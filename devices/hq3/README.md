@@ -24,7 +24,7 @@ Source: driver and diagnostic readings.
 
 ## Video DMA wait in the Octane digital video driver
 
-Read by disassembly from `srv_hq4_dma.o` in the 6.5.30 `srv.a` (sha256 `829bae1f9d5c57535068db5196960c641387792439cdfea764f9f2854d6f59fe`); every statement is a software expectation unless marked.
+Read by disassembly from `srv_hq4_dma.o` in the 6.5.30 `srv.a` (sha256 `829bae1f9d5c57535068db5196960c641387792439cdfea764f9f2854d6f59fe`); every statement is inferred from shipped software unless marked.
 
 - The wait polls a 32-bit word at the board base plus `0x20000`, the HQ status word (`HQ_GL_STATUS_OFFSET`), and tests bit 12 (`HQ_GL_STATUS_DMA_BUSY`). Bit set means busy, clear means done. The offset and width are read straight from the instructions; the register is the one the hq3 `status` register describes, which has no other bit 12 reader.
 - It polls up to 200 times. On board revision 1 it writes `0x55` to the word at `base + 0x70808` and sleeps 500 microseconds at intervals; on other revisions it waits a short nanosecond delay each pass. On timeout it stores 2 to `base + 0x81010` (abort) and logs.
