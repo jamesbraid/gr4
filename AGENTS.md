@@ -91,7 +91,7 @@ The paths below are or contain relative symbolic links resolving into `root/`:
 
 Our primary documentation output is a set of authoritative C header files mirroring the structure established in `gr2`. **The code is the document.** Each header sits in its unit's directory under `devices/`.
 
-1. **`MGRAS.h`**: Overall memory map, GIO64 (`0x1F000000`, inferred: the host's graphics-slot map, not read from the graphics binaries, which take the board base as a runtime argument) and XIO widget windows, board identification, DCB register transaction decode, and common types (`gr4_reg32_t`).
+1. **`MGRAS.h`**: Overall memory map, GIO64 (`0x1F000000` and, for a second Indigo2 board, `0x1F400000`; established, read from the board table in the IP22 and IP28 kernel objects and the PROMs, see [the second-board page](devices/mgras/indigo2-second-board.md)) and XIO widget windows, board identification, DCB register transaction decode, and common types (`gr4_reg32_t`).
 2. **`HQ3.h`**: Host interface registers, privileged and user command FIFOs, interrupt management, DMA channels, microcode control, and DCB bus protocol.
 3. **`GE11.h`**: Geometry Engine instruction formats, microcode layout, FIFO token definitions, primitive opcodes, matrix / vertex registers.
 4. **`RE4.h`**: Raster Engine registers, triangle setup parameters, edge iterators, line drawing parameters, screen masks, clipping registers, and fill modes.

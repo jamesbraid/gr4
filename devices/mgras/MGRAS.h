@@ -206,12 +206,12 @@ typedef union {
  */
 
 /* GIO Graphics Slots (Indigo2 / IP22 / IP26 / IP28) */
-#define MGRAS_SLOT_GFX_BASE     0x1F000000  /* Slot 0 base physical address (inferred: host slot map; the graphics objects take the base as an argument) */
+#define MGRAS_SLOT_GFX_BASE     0x1F000000  /* Slot 0 base physical address (established: IP22/IP28 board table; see indigo2-second-board.md) */
 #define MGRAS_SLOT_GFX_SIZE     0x00400000  /* 4 MB slot decode window */
 #define MGRAS_MAP_SIZE          0x00100000  /* 1 MB active register window */
 
 #define MGRAS_BASE0_PHYS        0x1F000000  /* Pipe 0 base address */
-#define MGRAS_BASE1_PHYS        0x1F400000  /* Pipe 1 base address (multi-pipe systems) */
+#define MGRAS_BASE1_PHYS        0x1F400000  /* Second Indigo2 board, GIO expansion slot 0 (2 MB window) */
 #define MGRAS_PX_RE4_PHYS       0x1F040000
 
 #define MGRAS_MAXBOARDS         2           /* Maximum boards in system */
