@@ -1,5 +1,11 @@
 {
   "family": "Impact (GR4 / MGRAS)",
+  "siblings": {
+    "kona": "../kona",
+    "crime": "../crime",
+    "odsy": "../odsy",
+    "gr2": "../gr2"
+  },
   "docs": {
     "prose": [
       "devices/*/*.md",
@@ -16,14 +22,13 @@
       "devices/*/*.h",
       "*/include/*.h"
     ],
-    "tables": [
-      "generated/inventory/*.tsv"
-    ],
+    "tables": [],
     "index": [
       "AGENTS.md",
       "references/irix-files.md"
     ],
     "skip": [
+      "generated/inventory/*",
       "devices/*/registers.md"
     ]
   },
@@ -97,6 +102,7 @@
     {
       "name": "mmio",
       "size": "0x100000",
+      "physical": "0x1f000000",
       "docs": [
         "devices/mgras/MGRAS.h",
         "devices/hq3/HQ3.h"
@@ -221,17 +227,16 @@
       "why": "mgras_kern.h declares each of these with mgras_hw *base as its first argument, the mapped register aperture"
     },
     {
-      "type": "field",
-      "disp": 38544,
-      "loads": [
-        "ld"
-      ],
+      "type": "constant",
+      "lo": "0x74080",
+      "hi": "0x74084",
+      "offset": "0x74080",
       "window": "mmio",
-      "label": "context +0x9690",
+      "label": "client command port",
       "binaries": [
         "*libGLcore.so"
       ],
-      "why": "glcore_mgras.h puts the mgras_hw pointer at context offset 0x9690, and libGLcore stores register writes through it"
+      "why": "libGLcore stores every command word to the one address 0x74080 (software/opengl/icd-sequences.md, How the stream is carried)"
     }
   ],
   "tokens": {
