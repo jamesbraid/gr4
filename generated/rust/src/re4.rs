@@ -1,6 +1,6 @@
 // @generated from devices/re4/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
-// defs-gen 4
+// defs-gen 5
 // input sha256 d826cf4cd23dad235f5abea2070ccd45e4af3d7b7f9eda4ae36f2df4ce9ffc1f
 // raster engine register contract for the Impact graphics
 #![allow(dead_code)]

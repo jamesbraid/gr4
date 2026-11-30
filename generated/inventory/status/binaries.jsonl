@@ -1,0 +1,39 @@
+{"doc":"software/kernel/hq4-host-interface.md#taking-the-board-back-after-a-crash-or-a-lost-manager","grade":"named-only","row":0,"section":"Taking the board back after a crash or a lost manager","state":"To do"}
+{"doc":"devices/mgras/indigo2-second-board.md#what-differs-for-board-1","grade":"named-only","row":1,"section":"What differs for board 1","state":"To do"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_ccv.o.md#readings-usrcpusysgenip28bootmgrasamgras_ccvo","grade":"named-only","row":2,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_ccv.o)`","state":"To do"}
+{"doc":"devices/mgras/indigo2-second-board.md#dma","grade":"named-only","row":3,"section":"DMA","state":"To do"}
+{"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":4,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
+{"doc":"devices/mgras/indigo2-second-board.md#what-differs-for-board-1","grade":"named-only","row":5,"section":"What differs for board 1","state":"To do"}
+{"doc":"software/kernel/display-timing.md#built-in-timing-records","grade":"understood","row":6,"section":"Built-in timing records","state":"Done"}
+{"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":7,"section":"A command cut short","state":"To do"}
+{"doc":"devices/mgras/two-re.md#texture-memory-on-two-engine-boards","grade":"named-only","row":8,"section":"Texture memory on two-engine boards","state":"To do"}
+{"doc":"devices/mgras/two-re.md#texture-memory-on-two-engine-boards","grade":"named-only","row":9,"section":"Texture memory on two-engine boards","state":"To do"}
+{"doc":"devices/hq3/README.md#video-dma-wait-in-the-octane-digital-video-driver","grade":"named-only","row":10,"section":"Video DMA wait in the Octane digital video driver","state":"To do"}
+{"doc":"devices/mgras/video-sync.md#22-the-flat-panel-i2c-bus","grade":"named-only","row":11,"section":"2.2 The flat-panel I2C bus","state":"To do"}
+{"doc":"devices/mgras/video-sync.md#2-external-status","grade":"named-only","row":12,"section":"2. External status","state":"To do"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_share.o.md#readings-usrcpusysgenip28bootmgrasamgras_shareo","grade":"named-only","row":13,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_share.o)`","state":"To do"}
+{"doc":"references/irix-files.md#a-kernel-driver-modules-softwarekernel","grade":"named-only","row":14,"section":"A. Kernel Driver Modules (`software/kernel/`)","state":"To do"}
+{"doc":"devices/mgras/video-sync.md#sources","grade":"named-only","row":15,"section":"Sources","state":"To do"}
+{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":16,"section":"gr4 ioctl request statements","state":"To do"}
+{"doc":"references/irix-files.md#1-directory-structure-overview","grade":"named-only","row":17,"section":"1. Directory Structure Overview","state":"To do"}
+{"doc":"software/opengl/icd-sequences.md#9-unknowns-and-what-would-settle-each","grade":"named-only","row":18,"section":"9. Unknowns, and what would settle each","state":"To do"}
+{"doc":"devices/mgras/board-identity.md#the-gl_renderer-and-gl_version-text","grade":"named-only","row":19,"section":"The GL_RENDERER and GL_VERSION text","state":"To do"}
+{"doc":"devices/ge11/program-format.md#ge11-microcode-word-what-the-shipped-images-show","grade":"named-only","row":20,"section":"GE11 microcode word: what the shipped images show","state":"To do"}
+{"doc":"references/irix-files.md#1-directory-structure-overview","grade":"named-only","row":21,"section":"1. Directory Structure Overview","state":"To do"}
+{"doc":"devices/mgras/raster-reference.md#9-fog","grade":"named-only","row":32,"section":"9. Fog","state":"To do"}
+{"doc":"software/kernel/microcode-download.md#which-file-established","grade":"named-only","row":38,"section":"Which file, established","state":"To do"}
+{"doc":"software/kernel/microcode-download.md#which-file-established","grade":"named-only","row":40,"section":"Which file, established","state":"To do"}
+{"doc":"software/kernel/microcode-download.md#which-file-established","grade":"named-only","row":41,"section":"Which file, established","state":"To do"}
+{"doc":"software/kernel/microcode-download.md#which-file-established","grade":"named-only","row":42,"section":"Which file, established","state":"To do"}
+{"doc":"software/kernel/microcode-download.md#what-the-loader-tells-the-kernel-afterwards-established","grade":"named-only","row":43,"section":"What the loader tells the kernel afterwards, established","state":"To do"}
+{"doc":"software/kernel/microcode-download.md#which-file-established","grade":"named-only","row":44,"section":"Which file, established","state":"To do"}
+{"doc":"software/kernel/microcode-download.md#which-file-established","grade":"named-only","row":46,"section":"Which file, established","state":"To do"}
+{"doc":"software/kernel/microcode-download.md#which-file-established","grade":"named-only","row":48,"section":"Which file, established","state":"To do"}
+{"doc":"software/kernel/microcode-download.md#which-file-established","grade":"named-only","row":49,"section":"Which file, established","state":"To do"}
+{"doc":"software/kernel/microcode-download.md#which-file-established","grade":"named-only","row":50,"section":"Which file, established","state":"To do"}
+{"doc":"software/kernel/microcode-download.md#which-file-established","grade":"named-only","row":51,"section":"Which file, established","state":"To do"}
+{"doc":"software/kernel/microcode-download.md#which-file-established","grade":"named-only","row":52,"section":"Which file, established","state":"To do"}
+{"doc":"devices/hq3/byte-order.md#unknown-and-what-settles-it","grade":"named-only","row":54,"section":"Unknown, and what settles it","state":"To do"}
+{"doc":"devices/mgras/video-sync.md#11-what-exists","grade":"understood","row":56,"section":"1.1 What exists","state":"Done"}
+{"doc":"devices/mgras/video-sync.md#sources","grade":"named-only","row":57,"section":"Sources","state":"To do"}
+{"doc":"references/irix-files.md#1-directory-structure-overview","grade":"named-only","row":58,"section":"1. Directory Structure Overview","state":"To do"}

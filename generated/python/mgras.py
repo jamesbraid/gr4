@@ -1,6 +1,6 @@
 """generated from devices/mgras/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
-defs-gen 4
+defs-gen 5
 input sha256 d57f30b0fa4e3ef163141a21e7df4515883b4a4840b2313300bf2e5d1aaf8920
 board-level words of the Impact graphics subsystem"""
 

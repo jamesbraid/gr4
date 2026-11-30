@@ -1,83 +1,84 @@
 /* generated from devices/hq3/registers.toml by defs-gen - do not edit, change
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
-/* defs-gen 4 */
+/* defs-gen 5 */
 /* input sha256 ee521a27af56f29bc85879f5dfd9c5e831b822dea69d08e218e68b1afd0b5c2c */
 /* host interface and command processor registers for the Impact graphics
  * subsystem */
 /* Names are MGRAS_HQ3_*; name source: ours. */
-/* Offsets are bytes; registers of a register-indexed space are written as index
- * * size. */
-#ifndef HW_SGI_GPU_MGRAS_HQ3_REGS_H
-#define HW_SGI_GPU_MGRAS_HQ3_REGS_H
+/* A register-indexed space has _INDEX numbers, not byte offsets. */
+#ifndef HW_MGRAS_HQ3_REGS_H
+#define HW_MGRAS_HQ3_REGS_H
 
 #include "hw/core/registerfields.h"
 
-REG32(MGRAS_HQ3_PC, 0x6000) /* inferred */
+#define MGRAS_HQ3_PC_INDEX 6144 /* inferred */
 
-REG32(MGRAS_HQ3_CP_DATA, 0x7000) /* inferred */
+#define MGRAS_HQ3_CP_DATA_INDEX 7168 /* inferred */
 
-REG32(MGRAS_HQ3_RSS_DIAG, 0xc000) /* inferred */
+#define MGRAS_HQ3_RSS_DIAG_INDEX 12288 /* inferred */
 
-REG32(MGRAS_HQ3_CONFIG, 0x10000) /* inferred */
+#define MGRAS_HQ3_CONFIG_INDEX 16384 /* inferred */
 FIELD(MGRAS_HQ3_CONFIG, DIAG_LOOPBACK, 7, 1) /* inferred */
 FIELD(MGRAS_HQ3_CONFIG, DIAG_ROUTE, 4, 2) /* inferred */
+#define MGRAS_HQ3_CONFIG_DIAG_ROUTE_GE0 2 /* inferred */
+#define MGRAS_HQ3_CONFIG_DIAG_ROUTE_GE1 3 /* inferred */
 FIELD(MGRAS_HQ3_CONFIG, UCODE_STALL, 3, 1) /* inferred */
 FIELD(MGRAS_HQ3_CONFIG, BIG_ENDIAN, 2, 1) /* unknown */
 
-REG32(MGRAS_HQ3_FLAG_CTX, 0x10004) /* inferred */
+#define MGRAS_HQ3_FLAG_CTX_INDEX 16385 /* inferred */
 
-REG32(MGRAS_HQ3_FLAG_SET_PRIV, 0x10008) /* established */
+#define MGRAS_HQ3_FLAG_SET_PRIV_INDEX 16386 /* established */
 
-REG32(MGRAS_HQ3_FLAG_CLR_PRIV, 0x1000c) /* inferred */
+#define MGRAS_HQ3_FLAG_CLR_PRIV_INDEX 16387 /* inferred */
 
-REG32(MGRAS_HQ3_FLAG_ENAB_SET, 0x10010) /* established */
+#define MGRAS_HQ3_FLAG_ENAB_SET_INDEX 16388 /* established */
 
-REG32(MGRAS_HQ3_FLAG_ENAB_CLR, 0x10014) /* inferred */
+#define MGRAS_HQ3_FLAG_ENAB_CLR_INDEX 16389 /* inferred */
 
-REG32(MGRAS_HQ3_INTR_ENAB_SET, 0x10018) /* established */
+#define MGRAS_HQ3_INTR_ENAB_SET_INDEX 16390 /* established */
 FIELD(MGRAS_HQ3_INTR_ENAB_SET, DFIFO_BELOW_LOW, 31, 1) /* established */
 FIELD(MGRAS_HQ3_INTR_ENAB_SET, DFIFO_ABOVE_HIGH, 30, 1) /* established */
 FIELD(MGRAS_HQ3_INTR_ENAB_SET, CFIFO_BELOW_LOW, 27, 1) /* established */
 FIELD(MGRAS_HQ3_INTR_ENAB_SET, CFIFO_ABOVE_HIGH, 26, 1) /* established */
 
-REG32(MGRAS_HQ3_INTR_ENAB_CLR, 0x1001c) /* inferred */
+#define MGRAS_HQ3_INTR_ENAB_CLR_INDEX 16391 /* inferred */
 
-REG32(MGRAS_HQ3_CFIFO_HIWATER, 0x10020) /* inferred */
+#define MGRAS_HQ3_CFIFO_HIWATER_INDEX 16392 /* inferred */
 
-REG32(MGRAS_HQ3_CFIFO_LOWATER, 0x10024) /* inferred */
-
-/* inferred; name source: public (OpenBSD impact(4) driver register header) */
-REG32(MGRAS_HQ3_CFIFO_DELAY, 0x10028)
-
-REG32(MGRAS_HQ3_DFIFO_HIWATER, 0x1002c) /* inferred */
-
-REG32(MGRAS_HQ3_DFIFO_LOWATER, 0x10030) /* inferred */
+#define MGRAS_HQ3_CFIFO_LOWATER_INDEX 16393 /* inferred */
 
 /* inferred; name source: public (OpenBSD impact(4) driver register header) */
-REG32(MGRAS_HQ3_DFIFO_DELAY, 0x10034)
+#define MGRAS_HQ3_CFIFO_DELAY_INDEX 16394
 
-REG32(MGRAS_HQ3_GE0_DIAG_DATA, 0x10040) /* inferred */
+#define MGRAS_HQ3_DFIFO_HIWATER_INDEX 16395 /* inferred */
 
-REG32(MGRAS_HQ3_GE0_DIAG_INDEX, 0x10044) /* inferred */
+#define MGRAS_HQ3_DFIFO_LOWATER_INDEX 16396 /* inferred */
 
-REG32(MGRAS_HQ3_GE1_DIAG_DATA, 0x10048) /* inferred */
+/* inferred; name source: public (OpenBSD impact(4) driver register header) */
+#define MGRAS_HQ3_DFIFO_DELAY_INDEX 16397
 
-REG32(MGRAS_HQ3_GE1_DIAG_INDEX, 0x1004c) /* inferred */
+#define MGRAS_HQ3_GE0_DIAG_DATA_INDEX 16400 /* inferred */
 
-REG32(MGRAS_HQ3_CTX_SWITCH, 0x10050) /* inferred */
+#define MGRAS_HQ3_GE0_DIAG_INDEX_INDEX 16401 /* inferred */
 
-REG64(MGRAS_HQ3_CFIFO_PRIV, 0x20100) /* inferred */
+#define MGRAS_HQ3_GE1_DIAG_DATA_INDEX 16402 /* inferred */
 
-REG32(MGRAS_HQ3_CTX_DATA, 0x10100) /* inferred */
+#define MGRAS_HQ3_GE1_DIAG_INDEX_INDEX 16403 /* inferred */
 
-REG32(MGRAS_HQ3_BFIFO_HIWATER, 0x10108) /* inferred */
+#define MGRAS_HQ3_CTX_SWITCH_INDEX 16404 /* inferred */
 
-REG32(MGRAS_HQ3_BFIFO_LOWATER, 0x1010c) /* inferred */
+#define MGRAS_HQ3_CFIFO_PRIV_INDEX 16416 /* inferred */
 
-REG32(MGRAS_HQ3_BFIFO_DELAY, 0x10110) /* inferred */
+#define MGRAS_HQ3_CTX_DATA_INDEX 16448 /* inferred */
 
-REG32(MGRAS_HQ3_GIO_CONFIG, 0x10114) /* inferred */
+#define MGRAS_HQ3_BFIFO_HIWATER_INDEX 16450 /* inferred */
+
+#define MGRAS_HQ3_BFIFO_LOWATER_INDEX 16451 /* inferred */
+
+#define MGRAS_HQ3_BFIFO_DELAY_INDEX 16452 /* inferred */
+
+#define MGRAS_HQ3_GIO_CONFIG_INDEX 16453 /* inferred */
 FIELD(MGRAS_HQ3_GIO_CONFIG, FIFO_HIGH_WATER, 12, 1) /* inferred */
 FIELD(MGRAS_HQ3_GIO_CONFIG, BUS_BYPASS, 6, 1) /* inferred */
 FIELD(MGRAS_HQ3_GIO_CONFIG, TLB_UPDATE, 3, 1) /* inferred */
@@ -85,31 +86,31 @@ FIELD(MGRAS_HQ3_GIO_CONFIG, EXT_PIPE_REGISTER, 2, 1) /* inferred */
 FIELD(MGRAS_HQ3_GIO_CONFIG, DISPLAY_BUS_BIG_ENDIAN, 1, 1) /* unknown */
 FIELD(MGRAS_HQ3_GIO_CONFIG, HOST_BIG_ENDIAN, 0, 1) /* unknown */
 
-REG32(MGRAS_HQ3_REG_4080, 0x10200) /* inferred */
+#define MGRAS_HQ3_REG_4080_INDEX 16512 /* inferred */
 #define MGRAS_HQ3_REG_4080_COUNT 64
-#define MGRAS_HQ3_REG_4080_STRIDE 0x4
+#define MGRAS_HQ3_REG_4080_STRIDE 1
 
-REG32(MGRAS_HQ3_REG_40C0, 0x10300) /* inferred */
+#define MGRAS_HQ3_REG_40C0_INDEX 16576 /* inferred */
 #define MGRAS_HQ3_REG_40C0_COUNT 128
-#define MGRAS_HQ3_REG_40C0_STRIDE 0x4
+#define MGRAS_HQ3_REG_40C0_STRIDE 1
 
-REG32(MGRAS_HQ3_REG_4140, 0x10500) /* inferred */
+#define MGRAS_HQ3_REG_4140_INDEX 16704 /* inferred */
 #define MGRAS_HQ3_REG_4140_COUNT 64
-#define MGRAS_HQ3_REG_4140_STRIDE 0x4
+#define MGRAS_HQ3_REG_4140_STRIDE 1
 
-REG32(MGRAS_HQ3_GIO_CTX, 0x10600) /* inferred */
+#define MGRAS_HQ3_GIO_CTX_INDEX 16768 /* inferred */
 #define MGRAS_HQ3_GIO_CTX_COUNT 64
-#define MGRAS_HQ3_GIO_CTX_STRIDE 0x4
+#define MGRAS_HQ3_GIO_CTX_STRIDE 1
 
-REG32(MGRAS_HQ3_TLB_ENTRIES, 0x10800) /* inferred */
+#define MGRAS_HQ3_TLB_ENTRIES_INDEX 16896 /* inferred */
 #define MGRAS_HQ3_TLB_ENTRIES_COUNT 32
-#define MGRAS_HQ3_TLB_ENTRIES_STRIDE 0x4
+#define MGRAS_HQ3_TLB_ENTRIES_STRIDE 1
 
-REG32(MGRAS_HQ3_TLB_FAULT_PAGE, 0x10880) /* inferred */
+#define MGRAS_HQ3_TLB_FAULT_PAGE_INDEX 16928 /* inferred */
 
-REG32(MGRAS_HQ3_TLB_VALID, 0x10900) /* inferred */
+#define MGRAS_HQ3_TLB_VALID_INDEX 16960 /* inferred */
 
-REG32(MGRAS_HQ3_STATUS, 0x30000) /* inferred */
+#define MGRAS_HQ3_STATUS_INDEX 49152 /* inferred */
 FIELD(MGRAS_HQ3_STATUS, DMA_BUSY, 12, 1) /* inferred */
 FIELD(MGRAS_HQ3_STATUS, DFIFO_BELOW_LOW, 8, 1) /* inferred */
 FIELD(MGRAS_HQ3_STATUS, DFIFO_ABOVE_HIGH, 7, 1) /* inferred */
@@ -118,13 +119,13 @@ FIELD(MGRAS_HQ3_STATUS, CFIFO_ABOVE_HIGH, 3, 1) /* inferred */
 FIELD(MGRAS_HQ3_STATUS, PIPE_IDLE, 1, 1) /* inferred */
 FIELD(MGRAS_HQ3_STATUS, COMMANDS_DONE, 0, 1) /* inferred */
 
-REG32(MGRAS_HQ3_FIFO_STATUS, 0x30004) /* inferred */
+#define MGRAS_HQ3_FIFO_STATUS_INDEX 49153 /* inferred */
 FIELD(MGRAS_HQ3_FIFO_STATUS, CFIFO_HIWATER_MARK, 22, 7) /* inferred */
 FIELD(MGRAS_HQ3_FIFO_STATUS, DFIFO_DEPTH, 15, 7) /* inferred */
 FIELD(MGRAS_HQ3_FIFO_STATUS, CFIFO_VALID, 7, 8) /* inferred */
 FIELD(MGRAS_HQ3_FIFO_STATUS, CFIFO_DEPTH, 0, 7) /* inferred */
 
-REG32(MGRAS_HQ3_FLAG_SET, 0x30008) /* inferred */
+#define MGRAS_HQ3_FLAG_SET_INDEX 49154 /* inferred */
 FIELD(MGRAS_HQ3_FLAG_SET, CONTEXT_SAVED, 19, 1) /* inferred */
 FIELD(MGRAS_HQ3_FLAG_SET, GE_DIAG, 18, 1) /* inferred */
 FIELD(MGRAS_HQ3_FLAG_SET, GE_DATA, 17, 1) /* inferred */
@@ -142,19 +143,19 @@ FIELD(MGRAS_HQ3_FLAG_SET, CFIFO_HIWATER, 2, 1) /* inferred */
 FIELD(MGRAS_HQ3_FLAG_SET, CFIFO_LOWATER, 1, 1) /* inferred */
 FIELD(MGRAS_HQ3_FLAG_SET, RETRACE, 0, 1) /* inferred */
 
-REG32(MGRAS_HQ3_FLAG_CLR, 0x3000c) /* inferred */
+#define MGRAS_HQ3_FLAG_CLR_INDEX 49155 /* inferred */
 
-REG32(MGRAS_HQ3_REG_C004, 0x30010) /* inferred */
+#define MGRAS_HQ3_REG_C004_INDEX 49156 /* inferred */
 
-REG32(MGRAS_HQ3_REG_C005, 0x30014) /* inferred */
+#define MGRAS_HQ3_REG_C005_INDEX 49157 /* inferred */
 
-REG64(MGRAS_HQ3_CFIFO_USER, 0x60100) /* inferred */
+#define MGRAS_HQ3_CFIFO_USER_INDEX 49184 /* inferred */
 
-REG32(MGRAS_HQ3_GIO_STATUS, 0x30100) /* inferred */
+#define MGRAS_HQ3_GIO_STATUS_INDEX 49216 /* inferred */
 FIELD(MGRAS_HQ3_GIO_STATUS, DISPLAY_BUS_BUSY, 5, 1) /* inferred */
 FIELD(MGRAS_HQ3_GIO_STATUS, BFIFO_DEPTH, 0, 5) /* inferred */
 
-REG32(MGRAS_HQ3_DMA_BUSY, 0x30104) /* inferred */
+#define MGRAS_HQ3_DMA_BUSY_INDEX 49217 /* inferred */
 FIELD(MGRAS_HQ3_DMA_BUSY, ADDRESS_GEN_DMA, 12, 1) /* inferred */
 FIELD(MGRAS_HQ3_DMA_BUSY, RASTER_DMA, 11, 1) /* inferred */
 FIELD(MGRAS_HQ3_DMA_BUSY, MASTER_DMA, 9, 1) /* inferred */
@@ -164,7 +165,7 @@ FIELD(MGRAS_HQ3_DMA_BUSY, CFIFO, 2, 1) /* inferred */
 FIELD(MGRAS_HQ3_DMA_BUSY, HOST_IF, 1, 1) /* inferred */
 FIELD(MGRAS_HQ3_DMA_BUSY, SYNC, 0, 1) /* inferred */
 
-REG64(MGRAS_HQ3_CFIFO_GL, 0x68100) /* inferred */
+#define MGRAS_HQ3_CFIFO_GL_INDEX 53280 /* inferred */
 
 #define MGRAS_HQ3_CFIFO_CTL_WIDTH 32 /* inferred; word */
 FIELD(MGRAS_HQ3_CFIFO_CTL, PIXEL, 31, 1) /* established */
@@ -302,4 +303,4 @@ FIELD(MGRAS_HQ3_CTX_FLAGS_WORD, BANKS_CHANGED, 26, 1) /* established */
 #define MGRAS_HQ3_TOKEN_TEX_WRITE_SETUP 0xd8u /* established */
 #define MGRAS_HQ3_TOKEN_TRANSFER_DONE 0xdau /* established */
 
-#endif /* HW_SGI_GPU_MGRAS_HQ3_REGS_H */
+#endif /* HW_MGRAS_HQ3_REGS_H */

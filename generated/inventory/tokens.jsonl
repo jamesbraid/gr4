@@ -1,0 +1,6 @@
+{"_names":["GE11_TOKEN_ENDTRIS"],"_reg":null,"_w":228,"binaries":0,"detail":"","example":"","kind":"geometry token","name":"GE11_TOKEN_ENDTRIS","register":"","sites":0,"sources":"GE11.h","value":"0x00e4"}
+{"_names":["GE11_TOKEN_TRISVERTEX"],"_reg":null,"_w":229,"binaries":0,"detail":"","example":"","kind":"geometry token","name":"GE11_TOKEN_TRISVERTEX","register":"","sites":0,"sources":"GE11.h","value":"0x00e5"}
+{"_names":["GE11_TOKEN_BGNTRIS"],"_reg":null,"_w":230,"binaries":0,"detail":"","example":"","kind":"geometry token","name":"GE11_TOKEN_BGNTRIS","register":"","sites":0,"sources":"GE11.h","value":"0x00e6"}
+{"_names":["GE11_TOKEN_ENDLINE"],"_reg":null,"_w":231,"binaries":0,"detail":"","example":"","kind":"geometry token","name":"GE11_TOKEN_ENDLINE","register":"","sites":0,"sources":"GE11.h","value":"0x00e7"}
+{"_names":["GE11_TOKEN_LINEVERTEX"],"_reg":null,"_w":232,"binaries":0,"detail":"","example":"","kind":"geometry token","name":"GE11_TOKEN_LINEVERTEX","register":"","sites":0,"sources":"GE11.h","value":"0x00e8"}
+{"_names":["GE11_TOKEN_BGNLINE"],"_reg":null,"_w":233,"binaries":0,"detail":"","example":"","kind":"geometry token","name":"GE11_TOKEN_BGNLINE","register":"","sites":0,"sources":"GE11.h","value":"0x00e9"}

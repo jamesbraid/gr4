@@ -1,139 +1,152 @@
 /* generated from devices/re4/registers.toml by defs-gen - do not edit, change
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
-/* defs-gen 4 */
+/* defs-gen 5 */
 /* input sha256 d826cf4cd23dad235f5abea2070ccd45e4af3d7b7f9eda4ae36f2df4ce9ffc1f */
 /* raster engine register contract for the Impact graphics */
 /* Names are MGRAS_RE4_*; name source: ours. */
-/* Offsets are bytes; registers of a register-indexed space are written as index
- * * size. */
-#ifndef HW_SGI_GPU_MGRAS_RE4_REGS_H
-#define HW_SGI_GPU_MGRAS_RE4_REGS_H
+/* A register-indexed space has _INDEX numbers, not byte offsets. */
+#ifndef HW_MGRAS_RE4_REGS_H
+#define HW_MGRAS_RE4_REGS_H
 
 #include "hw/core/registerfields.h"
 
-REG32(MGRAS_RE4_TRI_X_MAJOR, 0x38000) /* inferred */
+#define MGRAS_RE4_TRI_X_MAJOR_INDEX 57344 /* inferred */
 
-REG32(MGRAS_RE4_TRI_X_UPPER, 0x38004) /* inferred */
+#define MGRAS_RE4_TRI_X_UPPER_INDEX 57345 /* inferred */
 
-REG32(MGRAS_RE4_TRI_X_LOWER, 0x38008) /* inferred */
+#define MGRAS_RE4_TRI_X_LOWER_INDEX 57346 /* inferred */
 
-REG32(MGRAS_RE4_TRI_Y_TOP, 0x3800c) /* inferred */
+#define MGRAS_RE4_TRI_Y_TOP_INDEX 57347 /* inferred */
 
-REG32(MGRAS_RE4_TRI_Y_MID, 0x38010) /* inferred */
+#define MGRAS_RE4_TRI_Y_MID_INDEX 57348 /* inferred */
 
-REG32(MGRAS_RE4_TRI_Y_BOTTOM, 0x38014) /* inferred */
+#define MGRAS_RE4_TRI_Y_BOTTOM_INDEX 57349 /* inferred */
 
-REG32(MGRAS_RE4_TRI_SLOPE_MAJOR_HI, 0x38018) /* inferred */
+#define MGRAS_RE4_TRI_SLOPE_MAJOR_HI_INDEX 57350 /* inferred */
 
-REG32(MGRAS_RE4_TRI_SLOPE_MAJOR_LO, 0x3801c) /* inferred */
+#define MGRAS_RE4_TRI_SLOPE_MAJOR_LO_INDEX 57351 /* inferred */
 
-REG32(MGRAS_RE4_TRI_SLOPE_UPPER_HI, 0x38020) /* inferred */
+#define MGRAS_RE4_TRI_SLOPE_UPPER_HI_INDEX 57352 /* inferred */
 
-REG32(MGRAS_RE4_TRI_SLOPE_UPPER_LO, 0x38024) /* inferred */
+#define MGRAS_RE4_TRI_SLOPE_UPPER_LO_INDEX 57353 /* inferred */
 
-REG32(MGRAS_RE4_TRI_SLOPE_LOWER_HI, 0x38028) /* inferred */
+#define MGRAS_RE4_TRI_SLOPE_LOWER_HI_INDEX 57354 /* inferred */
 
-REG32(MGRAS_RE4_TRI_SLOPE_LOWER_LO, 0x3802c) /* inferred */
+#define MGRAS_RE4_TRI_SLOPE_LOWER_LO_INDEX 57355 /* inferred */
 
-REG32(MGRAS_RE4_AALINE_X_START, 0x38030) /* inferred */
+#define MGRAS_RE4_AALINE_X_START_INDEX 57356 /* inferred */
 
-REG32(MGRAS_RE4_AALINE_Y_START, 0x38034) /* inferred */
+#define MGRAS_RE4_AALINE_Y_START_INDEX 57357 /* inferred */
 
-REG32(MGRAS_RE4_AALINE_X_END, 0x38038) /* inferred */
+#define MGRAS_RE4_AALINE_X_END_INDEX 57358 /* inferred */
 
-REG32(MGRAS_RE4_AALINE_Y_END, 0x3803c) /* inferred */
+#define MGRAS_RE4_AALINE_Y_END_INDEX 57359 /* inferred */
 
-REG32(MGRAS_RE4_AALINE_DX, 0x38040) /* inferred */
+#define MGRAS_RE4_AALINE_DX_INDEX 57360 /* inferred */
 
-REG32(MGRAS_RE4_AALINE_DY, 0x38044) /* inferred */
+#define MGRAS_RE4_AALINE_DY_INDEX 57361 /* inferred */
 
-REG32(MGRAS_RE4_AALINE_ADJUST, 0x38048) /* inferred */
+#define MGRAS_RE4_AALINE_ADJUST_INDEX 57362 /* inferred */
 
-REG32(MGRAS_RE4_INSTR, 0x3804c) /* established */
+#define MGRAS_RE4_INSTR_INDEX 57363 /* established */
 FIELD(MGRAS_RE4_INSTR, SETUP, 4, 1) /* established */
 FIELD(MGRAS_RE4_INSTR, OPCODE, 0, 4) /* established */
+#define MGRAS_RE4_INSTR_OPCODE_AREA_LEFT_TO_RIGHT 0 /* established */
+#define MGRAS_RE4_INSTR_OPCODE_AREA_RIGHT_TO_LEFT 1 /* established */
+#define MGRAS_RE4_INSTR_OPCODE_AALINE 2 /* established */
+#define MGRAS_RE4_INSTR_OPCODE_POINT 4 /* established */
+#define MGRAS_RE4_INSTR_OPCODE_LINE 5 /* established */
+#define MGRAS_RE4_INSTR_OPCODE_BLOCK 8 /* established */
 
-REG32(MGRAS_RE4_LINE_XY_START, 0x38100) /* inferred */
+#define MGRAS_RE4_LINE_XY_START_INDEX 57408 /* inferred */
 
-REG32(MGRAS_RE4_LINE_XY_END, 0x38104) /* inferred */
+#define MGRAS_RE4_LINE_XY_END_INDEX 57409 /* inferred */
 
-REG32(MGRAS_RE4_LINE_STEP_A, 0x38108) /* inferred */
+#define MGRAS_RE4_LINE_STEP_A_INDEX 57410 /* inferred */
 
-REG32(MGRAS_RE4_LINE_STEP_B, 0x3810c) /* inferred */
+#define MGRAS_RE4_LINE_STEP_B_INDEX 57411 /* inferred */
 
-REG32(MGRAS_RE4_LINE_ERROR_OCTANT, 0x38110) /* inferred */
+#define MGRAS_RE4_LINE_ERROR_OCTANT_INDEX 57412 /* inferred */
 
-REG32(MGRAS_RE4_INSTR_ALIAS, 0x38114) /* established */
+#define MGRAS_RE4_INSTR_ALIAS_INDEX 57413 /* established */
 
-REG32(MGRAS_RE4_BLOCK_XY_START, 0x38118) /* inferred */
+#define MGRAS_RE4_BLOCK_XY_START_INDEX 57414 /* inferred */
 FIELD(MGRAS_RE4_BLOCK_XY_START, X, 16, 16) /* inferred */
 FIELD(MGRAS_RE4_BLOCK_XY_START, Y, 0, 16) /* inferred */
 
-REG32(MGRAS_RE4_BLOCK_XY_END, 0x3811c) /* inferred */
+#define MGRAS_RE4_BLOCK_XY_END_INDEX 57415 /* inferred */
 FIELD(MGRAS_RE4_BLOCK_XY_END, X, 16, 16) /* inferred */
 FIELD(MGRAS_RE4_BLOCK_XY_END, Y, 0, 16) /* inferred */
 
-REG32(MGRAS_RE4_BLOCK_XY_MOVE, 0x38120) /* inferred */
+#define MGRAS_RE4_BLOCK_XY_MOVE_INDEX 57416 /* inferred */
 
-REG32(MGRAS_RE4_BLOCK_SAVED_OCTANT, 0x38124) /* inferred */
+#define MGRAS_RE4_BLOCK_SAVED_OCTANT_INDEX 57417 /* inferred */
 
-REG32(MGRAS_RE4_COLOR_PACKED, 0x3816c) /* inferred */
+#define MGRAS_RE4_COLOR_PACKED_INDEX 57435 /* inferred */
 FIELD(MGRAS_RE4_COLOR_PACKED, BLUE, 16, 8) /* inferred */
 FIELD(MGRAS_RE4_COLOR_PACKED, GREEN, 8, 8) /* inferred */
 FIELD(MGRAS_RE4_COLOR_PACKED, RED, 0, 8) /* inferred */
 
-REG32(MGRAS_RE4_COLOR_RED, 0x38170) /* inferred */
+#define MGRAS_RE4_COLOR_RED_INDEX 57436 /* inferred */
 
-REG32(MGRAS_RE4_COLOR_GREEN, 0x38174) /* inferred */
+#define MGRAS_RE4_COLOR_GREEN_INDEX 57437 /* inferred */
 
-REG32(MGRAS_RE4_COLOR_BLUE, 0x38178) /* inferred */
+#define MGRAS_RE4_COLOR_BLUE_INDEX 57438 /* inferred */
 
-REG32(MGRAS_RE4_COLOR_ALPHA, 0x3817c) /* inferred */
+#define MGRAS_RE4_COLOR_ALPHA_INDEX 57439 /* inferred */
 
-REG32(MGRAS_RE4_COLOR_RED_EDGE, 0x38180) /* inferred */
+#define MGRAS_RE4_COLOR_RED_EDGE_INDEX 57440 /* inferred */
 
-REG32(MGRAS_RE4_COLOR_RED_SPAN, 0x38184) /* inferred */
+#define MGRAS_RE4_COLOR_RED_SPAN_INDEX 57441 /* inferred */
 
-REG32(MGRAS_RE4_COLOR_GREEN_EDGE, 0x38188) /* inferred */
+#define MGRAS_RE4_COLOR_GREEN_EDGE_INDEX 57442 /* inferred */
 
-REG32(MGRAS_RE4_COLOR_GREEN_SPAN, 0x3818c) /* inferred */
+#define MGRAS_RE4_COLOR_GREEN_SPAN_INDEX 57443 /* inferred */
 
-REG32(MGRAS_RE4_COLOR_BLUE_EDGE, 0x38190) /* inferred */
+#define MGRAS_RE4_COLOR_BLUE_EDGE_INDEX 57444 /* inferred */
 
-REG32(MGRAS_RE4_COLOR_BLUE_SPAN, 0x38194) /* inferred */
+#define MGRAS_RE4_COLOR_BLUE_SPAN_INDEX 57445 /* inferred */
 
-REG32(MGRAS_RE4_COLOR_ALPHA_EDGE, 0x38198) /* inferred */
+#define MGRAS_RE4_COLOR_ALPHA_EDGE_INDEX 57446 /* inferred */
 
-REG32(MGRAS_RE4_COLOR_ALPHA_SPAN, 0x3819c) /* inferred */
+#define MGRAS_RE4_COLOR_ALPHA_SPAN_INDEX 57447 /* inferred */
 
-REG32(MGRAS_RE4_DEPTH_HI, 0x381a0) /* inferred */
+#define MGRAS_RE4_DEPTH_HI_INDEX 57448 /* inferred */
 
-REG32(MGRAS_RE4_DEPTH_LO, 0x381a4) /* inferred */
+#define MGRAS_RE4_DEPTH_LO_INDEX 57449 /* inferred */
 
-REG32(MGRAS_RE4_DEPTH_SPAN_HI, 0x381a8) /* inferred */
+#define MGRAS_RE4_DEPTH_SPAN_HI_INDEX 57450 /* inferred */
 
-REG32(MGRAS_RE4_DEPTH_SPAN_LO, 0x381ac) /* inferred */
+#define MGRAS_RE4_DEPTH_SPAN_LO_INDEX 57451 /* inferred */
 
-REG32(MGRAS_RE4_DEPTH_EDGE_HI, 0x381b0) /* inferred */
+#define MGRAS_RE4_DEPTH_EDGE_HI_INDEX 57452 /* inferred */
 
-REG32(MGRAS_RE4_DEPTH_EDGE_LO, 0x381b4) /* inferred */
+#define MGRAS_RE4_DEPTH_EDGE_LO_INDEX 57453 /* inferred */
 
-REG32(MGRAS_RE4_GLYPH_HI, 0x381c0) /* inferred */
+#define MGRAS_RE4_GLYPH_HI_INDEX 57456 /* inferred */
 
-REG32(MGRAS_RE4_GLYPH_LO, 0x381c4) /* inferred */
+#define MGRAS_RE4_GLYPH_LO_INDEX 57457 /* inferred */
 
-REG32(MGRAS_RE4_XFER_ABORT, 0x38400) /* inferred */
+#define MGRAS_RE4_XFER_ABORT_INDEX 57600 /* inferred */
 
-REG32(MGRAS_RE4_XFER_CONTROL, 0x38408) /* inferred */
+#define MGRAS_RE4_XFER_CONTROL_INDEX 57602 /* inferred */
 FIELD(MGRAS_RE4_XFER_CONTROL, BUSY, 4, 1) /* inferred */
 FIELD(MGRAS_RE4_XFER_CONTROL, READ, 3, 1) /* inferred */
 FIELD(MGRAS_RE4_XFER_CONTROL, DEVICE, 2, 1) /* inferred */
+#define MGRAS_RE4_XFER_CONTROL_DEVICE_FRAMEBUFFER 0 /* inferred */
+#define MGRAS_RE4_XFER_CONTROL_DEVICE_TEXTURE_MEMORY 1 /* inferred */
 FIELD(MGRAS_RE4_XFER_CONTROL, PIO_START, 1, 1) /* inferred */
 FIELD(MGRAS_RE4_XFER_CONTROL, DMA_START, 0, 1) /* inferred */
 
-REG32(MGRAS_RE4_FILL_MODE, 0x38440) /* inferred */
+#define MGRAS_RE4_FILL_MODE_INDEX 57616 /* inferred */
 FIELD(MGRAS_RE4_FILL_MODE, BLOCK_TYPE, 22, 3) /* inferred */
+#define MGRAS_RE4_FILL_MODE_BLOCK_TYPE_GLYPH_DATA 0 /* inferred */
+#define MGRAS_RE4_FILL_MODE_BLOCK_TYPE_STIPPLED_BLOCK 1 /* inferred */
+#define MGRAS_RE4_FILL_MODE_BLOCK_TYPE_PIO_READ 2 /* inferred */
+#define MGRAS_RE4_FILL_MODE_BLOCK_TYPE_PIO_WRITE 3 /* inferred */
+#define MGRAS_RE4_FILL_MODE_BLOCK_TYPE_DMA_READ 4 /* inferred */
+#define MGRAS_RE4_FILL_MODE_BLOCK_TYPE_DMA_WRITE 5 /* inferred */
 FIELD(MGRAS_RE4_FILL_MODE, FAST_FILL, 20, 1) /* inferred */
 FIELD(MGRAS_RE4_FILL_MODE, SKIP_LAST_PIXEL, 10, 1) /* inferred */
 FIELD(MGRAS_RE4_FILL_MODE, LINE_ADVANCE, 7, 1) /* inferred */
@@ -143,62 +156,79 @@ FIELD(MGRAS_RE4_FILL_MODE, GLYPH_OPAQUE, 4, 1) /* inferred */
 FIELD(MGRAS_RE4_FILL_MODE, GLYPH_STIPPLE, 3, 1) /* inferred */
 FIELD(MGRAS_RE4_FILL_MODE, POLY_STIPPLE, 0, 1) /* inferred */
 
-REG32(MGRAS_RE4_TEXTURE_MODE_FIRST, 0x38444) /* inferred */
+#define MGRAS_RE4_TEXTURE_MODE_FIRST_INDEX 57617 /* inferred */
 FIELD(MGRAS_RE4_TEXTURE_MODE_FIRST, DEPTH_TERM, 16, 3) /* inferred */
 FIELD(MGRAS_RE4_TEXTURE_MODE_FIRST, COLOUR_TABLE, 12, 4) /* inferred */
+#define MGRAS_RE4_TEXTURE_MODE_FIRST_COLOUR_TABLE_NONE 0 /* inferred */
+#define MGRAS_RE4_TEXTURE_MODE_FIRST_COLOUR_TABLE_ALPHA 1 /* inferred */
+/* inferred */
+#define MGRAS_RE4_TEXTURE_MODE_FIRST_COLOUR_TABLE_INTENSITY_OR_LUMINANCE_ALPHA 9
+#define MGRAS_RE4_TEXTURE_MODE_FIRST_COLOUR_TABLE_RGB_LOOKUP 14 /* inferred */
 FIELD(MGRAS_RE4_TEXTURE_MODE_FIRST, TEXEL_CLASS, 9, 3) /* inferred */
+#define MGRAS_RE4_TEXTURE_MODE_FIRST_TEXEL_CLASS_ALPHA 1 /* inferred */
+#define MGRAS_RE4_TEXTURE_MODE_FIRST_TEXEL_CLASS_LUMINANCE 2 /* inferred */
+#define MGRAS_RE4_TEXTURE_MODE_FIRST_TEXEL_CLASS_INTENSITY 3 /* inferred */
+#define MGRAS_RE4_TEXTURE_MODE_FIRST_TEXEL_CLASS_COLOUR 4 /* inferred */
 FIELD(MGRAS_RE4_TEXTURE_MODE_FIRST, TEXTURE_RAM_SELECT, 7, 2) /* inferred */
 FIELD(MGRAS_RE4_TEXTURE_MODE_FIRST, TEXTURE_RAM_SIZE_CODE, 5, 2) /* inferred */
 FIELD(MGRAS_RE4_TEXTURE_MODE_FIRST, LAYOUT, 3, 2) /* inferred */
+#define MGRAS_RE4_TEXTURE_MODE_FIRST_LAYOUT_ONE_COMPONENT 0 /* inferred */
+#define MGRAS_RE4_TEXTURE_MODE_FIRST_LAYOUT_TWO_COMPONENT 1 /* inferred */
+#define MGRAS_RE4_TEXTURE_MODE_FIRST_LAYOUT_RGB 2 /* inferred */
+#define MGRAS_RE4_TEXTURE_MODE_FIRST_LAYOUT_RGBA 3 /* inferred */
 FIELD(MGRAS_RE4_TEXTURE_MODE_FIRST, ENVIRONMENT, 1, 2) /* inferred */
+#define MGRAS_RE4_TEXTURE_MODE_FIRST_ENVIRONMENT_MODULATE 0 /* inferred */
+#define MGRAS_RE4_TEXTURE_MODE_FIRST_ENVIRONMENT_DECAL 1 /* inferred */
+#define MGRAS_RE4_TEXTURE_MODE_FIRST_ENVIRONMENT_BLEND 2 /* inferred */
+#define MGRAS_RE4_TEXTURE_MODE_FIRST_ENVIRONMENT_ALPHA_ONLY 3 /* inferred */
 FIELD(MGRAS_RE4_TEXTURE_MODE_FIRST, TEXTURE_ENABLE, 0, 1) /* inferred */
 
-REG32(MGRAS_RE4_CONFIG, 0x38448) /* inferred */
+#define MGRAS_RE4_CONFIG_INDEX 57618 /* inferred */
 FIELD(MGRAS_RE4_CONFIG, LINE_ROUND, 4, 1) /* inferred */
 FIELD(MGRAS_RE4_CONFIG, Y_FLIP, 3, 1) /* inferred */
 FIELD(MGRAS_RE4_CONFIG, TARGET_RASTER, 0, 1) /* inferred */
 
-REG32(MGRAS_RE4_SCISSOR_X, 0x3844c) /* inferred */
+#define MGRAS_RE4_SCISSOR_X_INDEX 57619 /* inferred */
 
-REG32(MGRAS_RE4_SCISSOR_Y, 0x38450) /* inferred */
+#define MGRAS_RE4_SCISSOR_Y_INDEX 57620 /* inferred */
 
-REG32(MGRAS_RE4_WINDOW_ORIGIN, 0x38454) /* inferred */
+#define MGRAS_RE4_WINDOW_ORIGIN_INDEX 57621 /* inferred */
 FIELD(MGRAS_RE4_WINDOW_ORIGIN, Y, 16, 16) /* inferred */
 FIELD(MGRAS_RE4_WINDOW_ORIGIN, X, 0, 16) /* inferred */
 
-REG32(MGRAS_RE4_BACKGROUND_RG, 0x38500) /* inferred */
+#define MGRAS_RE4_BACKGROUND_RG_INDEX 57664 /* inferred */
 
-REG32(MGRAS_RE4_BACKGROUND_BA, 0x38504) /* inferred */
+#define MGRAS_RE4_BACKGROUND_BA_INDEX 57665 /* inferred */
 
-REG32(MGRAS_RE4_TEXENV_RG, 0x38508) /* inferred */
+#define MGRAS_RE4_TEXENV_RG_INDEX 57666 /* inferred */
 
-REG32(MGRAS_RE4_TEXENV_B, 0x3850c) /* inferred */
+#define MGRAS_RE4_TEXENV_B_INDEX 57667 /* inferred */
 
-REG32(MGRAS_RE4_FOG_RG, 0x38510) /* inferred */
+#define MGRAS_RE4_FOG_RG_INDEX 57668 /* inferred */
 
-REG32(MGRAS_RE4_FOG_B, 0x38514) /* inferred */
+#define MGRAS_RE4_FOG_B_INDEX 57669 /* inferred */
 
-REG32(MGRAS_RE4_AALINE_CONFIG, 0x38518) /* inferred */
+#define MGRAS_RE4_AALINE_CONFIG_INDEX 57670 /* inferred */
 FIELD(MGRAS_RE4_AALINE_CONFIG, WIDTH, 1, 7) /* inferred */
 FIELD(MGRAS_RE4_AALINE_CONFIG, SMOOTH, 0, 1) /* inferred */
 
-REG32(MGRAS_RE4_SCREEN_MASK1_X, 0x3851c) /* inferred */
+#define MGRAS_RE4_SCREEN_MASK1_X_INDEX 57671 /* inferred */
 
-REG32(MGRAS_RE4_SCREEN_MASK1_Y, 0x38520) /* inferred */
+#define MGRAS_RE4_SCREEN_MASK1_Y_INDEX 57672 /* inferred */
 
-REG32(MGRAS_RE4_SCREEN_MASK2_X, 0x38524) /* inferred */
+#define MGRAS_RE4_SCREEN_MASK2_X_INDEX 57673 /* inferred */
 
-REG32(MGRAS_RE4_SCREEN_MASK2_Y, 0x38528) /* inferred */
+#define MGRAS_RE4_SCREEN_MASK2_Y_INDEX 57674 /* inferred */
 
-REG32(MGRAS_RE4_SCREEN_MASK3_X, 0x3852c) /* inferred */
+#define MGRAS_RE4_SCREEN_MASK3_X_INDEX 57675 /* inferred */
 
-REG32(MGRAS_RE4_SCREEN_MASK3_Y, 0x38530) /* inferred */
+#define MGRAS_RE4_SCREEN_MASK3_Y_INDEX 57676 /* inferred */
 
-REG32(MGRAS_RE4_SCREEN_MASK4_X, 0x38534) /* inferred */
+#define MGRAS_RE4_SCREEN_MASK4_X_INDEX 57677 /* inferred */
 
-REG32(MGRAS_RE4_SCREEN_MASK4_Y, 0x38538) /* inferred */
+#define MGRAS_RE4_SCREEN_MASK4_Y_INDEX 57678 /* inferred */
 
-REG32(MGRAS_RE4_WINDOW_MODE, 0x3853c) /* inferred */
+#define MGRAS_RE4_WINDOW_MODE_INDEX 57679 /* inferred */
 FIELD(MGRAS_RE4_WINDOW_MODE, INSIDE4, 7, 1) /* inferred */
 FIELD(MGRAS_RE4_WINDOW_MODE, INSIDE3, 6, 1) /* inferred */
 FIELD(MGRAS_RE4_WINDOW_MODE, INSIDE2, 5, 1) /* inferred */
@@ -208,21 +238,21 @@ FIELD(MGRAS_RE4_WINDOW_MODE, ENABLE3, 2, 1) /* inferred */
 FIELD(MGRAS_RE4_WINDOW_MODE, ENABLE2, 1, 1) /* inferred */
 FIELD(MGRAS_RE4_WINDOW_MODE, ENABLE1, 0, 1) /* inferred */
 
-REG32(MGRAS_RE4_XFER_SIZE, 0x3854c) /* inferred */
+#define MGRAS_RE4_XFER_SIZE_INDEX 57683 /* inferred */
 FIELD(MGRAS_RE4_XFER_SIZE, LINES, 16, 16) /* inferred */
 FIELD(MGRAS_RE4_XFER_SIZE, WIDTH, 0, 16) /* inferred */
 
-REG32(MGRAS_RE4_XFER_ZOOM_INIT, 0x38550) /* inferred */
+#define MGRAS_RE4_XFER_ZOOM_INIT_INDEX 57684 /* inferred */
 
-REG32(MGRAS_RE4_XFER_ZOOM_STEP, 0x38554) /* inferred */
+#define MGRAS_RE4_XFER_ZOOM_STEP_INDEX 57685 /* inferred */
 
-REG32(MGRAS_RE4_XFER_MASK_LO, 0x38558) /* inferred */
+#define MGRAS_RE4_XFER_MASK_LO_INDEX 57686 /* inferred */
 
-REG32(MGRAS_RE4_XFER_MASK_HI, 0x3855c) /* inferred */
+#define MGRAS_RE4_XFER_MASK_HI_INDEX 57687 /* inferred */
 
-REG32(MGRAS_RE4_XFER_COUNTERS, 0x38560) /* inferred */
+#define MGRAS_RE4_XFER_COUNTERS_INDEX 57688 /* inferred */
 
-REG32(MGRAS_RE4_XFER_MODE, 0x38564) /* inferred */
+#define MGRAS_RE4_XFER_MODE_INDEX 57689 /* inferred */
 FIELD(MGRAS_RE4_XFER_MODE, OPAQUE, 23, 1) /* inferred */
 FIELD(MGRAS_RE4_XFER_MODE, RGB_ORDER, 22, 1) /* inferred */
 FIELD(MGRAS_RE4_XFER_MODE, DECIMATE, 20, 1) /* inferred */
@@ -233,17 +263,22 @@ FIELD(MGRAS_RE4_XFER_MODE, STRIDE_SKIP_BYTES, 14, 3) /* inferred */
 FIELD(MGRAS_RE4_XFER_MODE, BEGIN_SKIP_BITS, 11, 3) /* inferred */
 FIELD(MGRAS_RE4_XFER_MODE, BEGIN_SKIP_BYTES, 8, 3) /* inferred */
 FIELD(MGRAS_RE4_XFER_MODE, FORMAT, 4, 4) /* inferred */
+#define MGRAS_RE4_XFER_MODE_FORMAT_COLOR_INDEX 0 /* inferred */
+#define MGRAS_RE4_XFER_MODE_FORMAT_STENCIL 1 /* inferred */
+#define MGRAS_RE4_XFER_MODE_FORMAT_DEPTH 2 /* inferred */
+#define MGRAS_RE4_XFER_MODE_FORMAT_RGB 7 /* inferred */
+#define MGRAS_RE4_XFER_MODE_FORMAT_RGBA 8 /* inferred */
 FIELD(MGRAS_RE4_XFER_MODE, COMP_TYPE, 0, 4) /* inferred */
 
-REG32(MGRAS_RE4_LINE_STIPPLE_PATTERN, 0x38568) /* inferred */
+#define MGRAS_RE4_LINE_STIPPLE_PATTERN_INDEX 57690 /* inferred */
 
-REG32(MGRAS_RE4_LINE_STIPPLE_REPEAT, 0x3856c) /* inferred */
+#define MGRAS_RE4_LINE_STIPPLE_REPEAT_INDEX 57691 /* inferred */
 
-REG32(MGRAS_RE4_DEVICE_ADDR, 0x38570) /* inferred */
+#define MGRAS_RE4_DEVICE_ADDR_INDEX 57692 /* inferred */
 
-REG32(MGRAS_RE4_DEVICE_DATA, 0x38574) /* inferred */
+#define MGRAS_RE4_DEVICE_DATA_INDEX 57693 /* inferred */
 
-REG32(MGRAS_RE4_STATUS, 0x38578) /* inferred */
+#define MGRAS_RE4_STATUS_INDEX 57694 /* inferred */
 FIELD(MGRAS_RE4_STATUS, PIXEL_BUSY, 10, 1) /* inferred */
 FIELD(MGRAS_RE4_STATUS, RASTER_BUSY, 9, 1) /* inferred */
 FIELD(MGRAS_RE4_STATUS, FIFO_EMPTY, 8, 1) /* inferred */
@@ -251,11 +286,11 @@ FIELD(MGRAS_RE4_STATUS, REVISION, 4, 4) /* inferred */
 FIELD(MGRAS_RE4_STATUS, BOARD_INDEX, 2, 2) /* inferred */
 FIELD(MGRAS_RE4_STATUS, CHIP_COUNT, 0, 2) /* inferred */
 
-REG32(MGRAS_RE4_TOGGLE_CONTEXT, 0x3857c) /* inferred */
+#define MGRAS_RE4_TOGGLE_CONTEXT_INDEX 57695 /* inferred */
 
 /* inferred; name source: public (OpenBSD impact(4) driver register header) */
-REG32(MGRAS_RE4_PP1_FILL_MODE, 0x38584)
+#define MGRAS_RE4_PP1_FILL_MODE_INDEX 57697
 
 #define MGRAS_RE4_XFER_ZOOM_UNITY 0x100u /* established */
 
-#endif /* HW_SGI_GPU_MGRAS_RE4_REGS_H */
+#endif /* HW_MGRAS_RE4_REGS_H */

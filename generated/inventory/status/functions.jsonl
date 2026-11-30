@@ -1,0 +1,836 @@
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"understood","row":0,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Done"}
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"understood","row":1,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Done"}
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"understood","row":2,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Done"}
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"understood","row":3,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Done"}
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"understood","row":4,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Done"}
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"understood","row":5,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Done"}
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"understood","row":6,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Done"}
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"understood","row":7,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Done"}
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"understood","row":8,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Done"}
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"understood","row":9,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Done"}
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"understood","row":10,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Done"}
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"understood","row":11,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Done"}
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"understood","row":12,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Done"}
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"understood","row":13,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Done"}
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"understood","row":14,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Done"}
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"understood","row":15,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Done"}
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"understood","row":16,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Done"}
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"understood","row":17,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Done"}
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"understood","row":18,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Done"}
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"understood","row":19,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Done"}
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"understood","row":20,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Done"}
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"understood","row":21,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Done"}
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"understood","row":22,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Done"}
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"understood","row":23,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Done"}
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"understood","row":24,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Done"}
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"understood","row":25,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Done"}
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"located","row":26,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Partial"}
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"located","row":27,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Partial"}
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"located","row":28,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Partial"}
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"understood","row":29,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Done"}
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"understood","row":30,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Done"}
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"located","row":31,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Partial"}
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"understood","row":32,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Done"}
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"understood","row":33,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Done"}
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"understood","row":34,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Done"}
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"understood","row":35,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Done"}
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"understood","row":36,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Done"}
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"located","row":37,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Partial"}
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"located","row":38,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Partial"}
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"located","row":39,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Partial"}
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"understood","row":40,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Done"}
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"understood","row":41,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Done"}
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"understood","row":42,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Done"}
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"located","row":43,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Partial"}
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"understood","row":44,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Done"}
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"understood","row":45,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Done"}
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"understood","row":46,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Done"}
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"understood","row":47,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Done"}
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"understood","row":48,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Done"}
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"understood","row":49,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Done"}
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"understood","row":50,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Done"}
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"understood","row":51,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Done"}
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"understood","row":52,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Done"}
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"understood","row":53,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Done"}
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"understood","row":54,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Done"}
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"understood","row":55,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Done"}
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"understood","row":56,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Done"}
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"understood","row":57,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Done"}
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"understood","row":58,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":59,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":60,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":61,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":62,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":63,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":64,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":65,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":66,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":67,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":68,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":69,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":70,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"located","row":71,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":72,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":73,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":74,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":75,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":76,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":77,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":78,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":79,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":80,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":81,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"located","row":82,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":83,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":84,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":85,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":86,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":87,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":88,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":89,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":90,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":91,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"software/opengl/icd-sequences.md#9-unknowns-and-what-would-settle-each","grade":"understood","row":92,"section":"9. Unknowns, and what would settle each","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"located","row":93,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":94,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":95,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":96,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":97,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":98,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":99,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":100,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":101,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":102,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":103,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":104,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":105,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":106,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":107,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":108,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":109,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":110,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":111,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":112,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":113,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":114,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":115,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":116,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":117,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":118,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":119,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":120,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":121,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":122,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":123,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":124,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":125,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":126,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":127,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":128,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":129,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":130,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":131,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":132,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":133,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":134,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_ccv.o.md#readings-usrcpusysgenip28bootmgrasamgras_ccvo","grade":"understood","row":135,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_ccv.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_ccv.o.md#readings-usrcpusysgenip28bootmgrasamgras_ccvo","grade":"understood","row":136,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_ccv.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_ccv.o.md#readings-usrcpusysgenip28bootmgrasamgras_ccvo","grade":"understood","row":137,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_ccv.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_ccv.o.md#readings-usrcpusysgenip28bootmgrasamgras_ccvo","grade":"understood","row":138,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_ccv.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_ccv.o.md#readings-usrcpusysgenip28bootmgrasamgras_ccvo","grade":"understood","row":139,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_ccv.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_ccv.o.md#readings-usrcpusysgenip28bootmgrasamgras_ccvo","grade":"located","row":140,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_ccv.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_ccv.o.md#readings-usrcpusysgenip28bootmgrasamgras_ccvo","grade":"located","row":141,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_ccv.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_ccv.o.md#readings-usrcpusysgenip28bootmgrasamgras_ccvo","grade":"located","row":142,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_ccv.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_ccv.o.md#readings-usrcpusysgenip28bootmgrasamgras_ccvo","grade":"understood","row":143,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_ccv.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_ccv.o.md#mgrasinitccr-in-usrcpusysgenip28bootmgrasamgras_ccvo-at-0x54c","grade":"located","row":144,"section":"`MgrasInitCCR` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_ccv.o)` at 0x54c","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_dma.o.md#readings-usrcpusysgenip28bootmgrasamgras_dmao","grade":"understood","row":145,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_dma.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_dma.o.md#readings-usrcpusysgenip28bootmgrasamgras_dmao","grade":"understood","row":146,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_dma.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_dma.o.md#readings-usrcpusysgenip28bootmgrasamgras_dmao","grade":"located","row":147,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_dma.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_dma.o.md#readings-usrcpusysgenip28bootmgrasamgras_dmao","grade":"understood","row":148,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_dma.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_dma.o.md#readings-usrcpusysgenip28bootmgrasamgras_dmao","grade":"located","row":149,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_dma.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_dma.o.md#readings-usrcpusysgenip28bootmgrasamgras_dmao","grade":"located","row":150,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_dma.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_dma.o.md#readings-usrcpusysgenip28bootmgrasamgras_dmao","grade":"located","row":151,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_dma.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_dma.o.md#readings-usrcpusysgenip28bootmgrasamgras_dmao","grade":"located","row":152,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_dma.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_dma.o.md#readings-usrcpusysgenip28bootmgrasamgras_dmao","grade":"understood","row":153,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_dma.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_dma.o.md#readings-usrcpusysgenip28bootmgrasamgras_dmao","grade":"understood","row":154,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_dma.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_dma.o.md#readings-usrcpusysgenip28bootmgrasamgras_dmao","grade":"understood","row":155,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_dma.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_dma.o.md#readings-usrcpusysgenip28bootmgrasamgras_dmao","grade":"understood","row":156,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_dma.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_dma.o.md#readings-usrcpusysgenip28bootmgrasamgras_dmao","grade":"located","row":157,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_dma.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_dma.o.md#readings-usrcpusysgenip28bootmgrasamgras_dmao","grade":"located","row":158,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_dma.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_dma.o.md#readings-usrcpusysgenip28bootmgrasamgras_dmao","grade":"understood","row":159,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_dma.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_dma.o.md#readings-usrcpusysgenip28bootmgrasamgras_dmao","grade":"located","row":160,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_dma.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_dma.o.md#readings-usrcpusysgenip28bootmgrasamgras_dmao","grade":"located","row":161,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_dma.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_dma.o.md#readings-usrcpusysgenip28bootmgrasamgras_dmao","grade":"located","row":162,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_dma.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_dma.o.md#readings-usrcpusysgenip28bootmgrasamgras_dmao","grade":"understood","row":163,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_dma.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_dma.o.md#readings-usrcpusysgenip28bootmgrasamgras_dmao","grade":"understood","row":164,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_dma.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_dma.o.md#readings-usrcpusysgenip28bootmgrasamgras_dmao","grade":"located","row":165,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_dma.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_dma.o.md#readings-usrcpusysgenip28bootmgrasamgras_dmao","grade":"located","row":166,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_dma.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_dma.o.md#readings-usrcpusysgenip28bootmgrasamgras_dmao","grade":"located","row":167,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_dma.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_dma.o.md#readings-usrcpusysgenip28bootmgrasamgras_dmao","grade":"located","row":168,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_dma.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_dma.o.md#readings-usrcpusysgenip28bootmgrasamgras_dmao","grade":"located","row":169,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_dma.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_dma.o.md#readings-usrcpusysgenip28bootmgrasamgras_dmao","grade":"understood","row":170,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_dma.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_dma.o.md#readings-usrcpusysgenip28bootmgrasamgras_dmao","grade":"located","row":171,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_dma.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_dma.o.md#readings-usrcpusysgenip28bootmgrasamgras_dmao","grade":"located","row":172,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_dma.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#readings-usrcpusysgenip28bootmgrasamgras_inito","grade":"understood","row":173,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#readings-usrcpusysgenip28bootmgrasamgras_inito","grade":"located","row":174,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#readings-usrcpusysgenip28bootmgrasamgras_inito","grade":"located","row":175,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#readings-usrcpusysgenip28bootmgrasamgras_inito","grade":"located","row":176,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#readings-usrcpusysgenip28bootmgrasamgras_inito","grade":"understood","row":177,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#readings-usrcpusysgenip28bootmgrasamgras_inito","grade":"understood","row":178,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#readings-usrcpusysgenip28bootmgrasamgras_inito","grade":"located","row":179,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#readings-usrcpusysgenip28bootmgrasamgras_inito","grade":"understood","row":180,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasprobe-in-usrcpusysgenip28bootmgrasamgras_inito-at-0x770","grade":"understood","row":181,"section":"`MgrasProbe` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x770","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasprobe-in-usrcpusysgenip28bootmgrasamgras_inito-at-0x770","grade":"understood","row":182,"section":"`MgrasProbe` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x770","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasprobe-in-usrcpusysgenip28bootmgrasamgras_inito-at-0x770","grade":"understood","row":183,"section":"`MgrasProbe` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x770","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasreset-in-usrcpusysgenip28bootmgrasamgras_inito-at-0xee8","grade":"located","row":184,"section":"`MgrasReset` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0xee8","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasreset-in-usrcpusysgenip28bootmgrasamgras_inito-at-0xee8","grade":"located","row":185,"section":"`MgrasReset` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0xee8","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasreset-in-usrcpusysgenip28bootmgrasamgras_inito-at-0xee8","grade":"located","row":186,"section":"`MgrasReset` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0xee8","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasreset-in-usrcpusysgenip28bootmgrasamgras_inito-at-0xee8","grade":"understood","row":187,"section":"`MgrasReset` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0xee8","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasreset-in-usrcpusysgenip28bootmgrasamgras_inito-at-0xee8","grade":"located","row":188,"section":"`MgrasReset` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0xee8","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasreset-in-usrcpusysgenip28bootmgrasamgras_inito-at-0xee8","grade":"located","row":189,"section":"`MgrasReset` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0xee8","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasreset-in-usrcpusysgenip28bootmgrasamgras_inito-at-0xee8","grade":"located","row":190,"section":"`MgrasReset` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0xee8","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasreset-in-usrcpusysgenip28bootmgrasamgras_inito-at-0xee8","grade":"located","row":191,"section":"`MgrasReset` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0xee8","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasreset-in-usrcpusysgenip28bootmgrasamgras_inito-at-0xee8","grade":"located","row":192,"section":"`MgrasReset` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0xee8","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasreset-in-usrcpusysgenip28bootmgrasamgras_inito-at-0xee8","grade":"located","row":193,"section":"`MgrasReset` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0xee8","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasreset-in-usrcpusysgenip28bootmgrasamgras_inito-at-0xee8","grade":"located","row":194,"section":"`MgrasReset` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0xee8","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasreset-in-usrcpusysgenip28bootmgrasamgras_inito-at-0xee8","grade":"located","row":195,"section":"`MgrasReset` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0xee8","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasreset-in-usrcpusysgenip28bootmgrasamgras_inito-at-0xee8","grade":"located","row":196,"section":"`MgrasReset` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0xee8","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasreset-in-usrcpusysgenip28bootmgrasamgras_inito-at-0xee8","grade":"located","row":197,"section":"`MgrasReset` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0xee8","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasreset-in-usrcpusysgenip28bootmgrasamgras_inito-at-0xee8","grade":"located","row":198,"section":"`MgrasReset` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0xee8","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasreset-in-usrcpusysgenip28bootmgrasamgras_inito-at-0xee8","grade":"located","row":199,"section":"`MgrasReset` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0xee8","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasreset-in-usrcpusysgenip28bootmgrasamgras_inito-at-0xee8","grade":"understood","row":200,"section":"`MgrasReset` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0xee8","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasreset-in-usrcpusysgenip28bootmgrasamgras_inito-at-0xee8","grade":"located","row":201,"section":"`MgrasReset` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0xee8","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasreset-in-usrcpusysgenip28bootmgrasamgras_inito-at-0xee8","grade":"located","row":202,"section":"`MgrasReset` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0xee8","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasverifyvc3sram-in-usrcpusysgenip28bootmgrasamgras_inito-at-0x3c7c","grade":"located","row":203,"section":"`MgrasVerifyVC3SRAM` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x3c7c","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasloadvc3sram-in-usrcpusysgenip28bootmgrasamgras_inito-at-0x3eb4","grade":"understood","row":204,"section":"`MgrasLoadVC3SRAM` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x3eb4","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasclearcursor-in-usrcpusysgenip28bootmgrasamgras_inito-at-0x3fa4","grade":"located","row":205,"section":"`MgrasClearCursor` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x3fa4","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasenableretraceinterrupts-in-usrcpusysgenip28bootmgrasamgras_inito-at-0x4038","grade":"located","row":206,"section":"`MgrasEnableRetraceInterrupts` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x4038","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasenableretraceinterrupts-in-usrcpusysgenip28bootmgrasamgras_inito-at-0x4038","grade":"located","row":207,"section":"`MgrasEnableRetraceInterrupts` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x4038","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasenablevideotiming-in-usrcpusysgenip28bootmgrasamgras_inito-at-0x418c","grade":"located","row":208,"section":"`MgrasEnableVideoTiming` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x418c","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasenablevideotiming-in-usrcpusysgenip28bootmgrasamgras_inito-at-0x418c","grade":"located","row":209,"section":"`MgrasEnableVideoTiming` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x418c","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasenablevideotiming-in-usrcpusysgenip28bootmgrasamgras_inito-at-0x418c","grade":"located","row":210,"section":"`MgrasEnableVideoTiming` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x418c","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasenablevideotiming-in-usrcpusysgenip28bootmgrasamgras_inito-at-0x418c","grade":"located","row":211,"section":"`MgrasEnableVideoTiming` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x418c","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasenablevideotiming-in-usrcpusysgenip28bootmgrasamgras_inito-at-0x418c","grade":"located","row":212,"section":"`MgrasEnableVideoTiming` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x418c","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasenablevideotiming-in-usrcpusysgenip28bootmgrasamgras_inito-at-0x418c","grade":"located","row":213,"section":"`MgrasEnableVideoTiming` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x418c","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasenablevideotiming-in-usrcpusysgenip28bootmgrasamgras_inito-at-0x418c","grade":"located","row":214,"section":"`MgrasEnableVideoTiming` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x418c","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasblankscreen-in-usrcpusysgenip28bootmgrasamgras_inito-at-0x4ee8","grade":"understood","row":215,"section":"`MgrasBlankScreen` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x4ee8","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_retrace.o.md#readings-usrcpusysgenip28bootmgrasamgras_retraceo","grade":"located","row":216,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_retrace.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_retrace.o.md#readings-usrcpusysgenip28bootmgrasamgras_retraceo","grade":"located","row":217,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_retrace.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_retrace.o.md#readings-usrcpusysgenip28bootmgrasamgras_retraceo","grade":"located","row":218,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_retrace.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_retrace.o.md#readings-usrcpusysgenip28bootmgrasamgras_retraceo","grade":"located","row":219,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_retrace.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_retrace.o.md#readings-usrcpusysgenip28bootmgrasamgras_retraceo","grade":"located","row":220,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_retrace.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_retrace.o.md#readings-usrcpusysgenip28bootmgrasamgras_retraceo","grade":"understood","row":221,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_retrace.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_retrace.o.md#readings-usrcpusysgenip28bootmgrasamgras_retraceo","grade":"located","row":222,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_retrace.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_retrace.o.md#readings-usrcpusysgenip28bootmgrasamgras_retraceo","grade":"located","row":223,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_retrace.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_retrace.o.md#readings-usrcpusysgenip28bootmgrasamgras_retraceo","grade":"understood","row":224,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_retrace.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_retrace.o.md#readings-usrcpusysgenip28bootmgrasamgras_retraceo","grade":"understood","row":225,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_retrace.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_retrace.o.md#readings-usrcpusysgenip28bootmgrasamgras_retraceo","grade":"understood","row":226,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_retrace.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_retrace.o.md#readings-usrcpusysgenip28bootmgrasamgras_retraceo","grade":"understood","row":227,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_retrace.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_retrace.o.md#readings-usrcpusysgenip28bootmgrasamgras_retraceo","grade":"understood","row":228,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_retrace.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_retrace.o.md#readings-usrcpusysgenip28bootmgrasamgras_retraceo","grade":"located","row":229,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_retrace.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_retrace.o.md#readings-usrcpusysgenip28bootmgrasamgras_retraceo","grade":"understood","row":230,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_retrace.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_retrace.o.md#readings-usrcpusysgenip28bootmgrasamgras_retraceo","grade":"located","row":231,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_retrace.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_retrace.o.md#readings-usrcpusysgenip28bootmgrasamgras_retraceo","grade":"located","row":232,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_retrace.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_retrace.o.md#readings-usrcpusysgenip28bootmgrasamgras_retraceo","grade":"located","row":233,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_retrace.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_retrace.o.md#readings-usrcpusysgenip28bootmgrasamgras_retraceo","grade":"located","row":234,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_retrace.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_retrace.o.md#readings-usrcpusysgenip28bootmgrasamgras_retraceo","grade":"located","row":235,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_retrace.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_timing.o.md#readings-usrcpusysgenip28bootmgrasamgras_timingo","grade":"located","row":236,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_timing.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_tport.o.md#readings-usrcpusysgenip28bootmgrasamgras_tporto","grade":"located","row":237,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tport.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_tport.o.md#readings-usrcpusysgenip28bootmgrasamgras_tporto","grade":"understood","row":238,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tport.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_tport.o.md#readings-usrcpusysgenip28bootmgrasamgras_tporto","grade":"located","row":239,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tport.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_tport.o.md#readings-usrcpusysgenip28bootmgrasamgras_tporto","grade":"located","row":240,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tport.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_tport.o.md#readings-usrcpusysgenip28bootmgrasamgras_tporto","grade":"understood","row":241,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tport.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_tport.o.md#readings-usrcpusysgenip28bootmgrasamgras_tporto","grade":"located","row":242,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tport.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_tport.o.md#readings-usrcpusysgenip28bootmgrasamgras_tporto","grade":"located","row":243,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tport.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_tport.o.md#readings-usrcpusysgenip28bootmgrasamgras_tporto","grade":"located","row":244,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tport.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_tport.o.md#readings-usrcpusysgenip28bootmgrasamgras_tporto","grade":"located","row":245,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tport.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_tport.o.md#readings-usrcpusysgenip28bootmgrasamgras_tporto","grade":"understood","row":246,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tport.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_tex.o.md#readings-usrcpusysgenip28bootmgrasamgras_texo","grade":"located","row":247,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_tex.o.md#readings-usrcpusysgenip28bootmgrasamgras_texo","grade":"understood","row":248,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_tex.o.md#readings-usrcpusysgenip28bootmgrasamgras_texo","grade":"understood","row":249,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_tex.o.md#readings-usrcpusysgenip28bootmgrasamgras_texo","grade":"located","row":250,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_tex.o.md#readings-usrcpusysgenip28bootmgrasamgras_texo","grade":"located","row":251,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_tex.o.md#readings-usrcpusysgenip28bootmgrasamgras_texo","grade":"located","row":252,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_tex.o.md#readings-usrcpusysgenip28bootmgrasamgras_texo","grade":"understood","row":253,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_tex.o.md#readings-usrcpusysgenip28bootmgrasamgras_texo","grade":"located","row":254,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_tex.o.md#readings-usrcpusysgenip28bootmgrasamgras_texo","grade":"located","row":255,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_tex.o.md#readings-usrcpusysgenip28bootmgrasamgras_texo","grade":"located","row":256,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_texsr.o.md#readings-usrcpusysgenip28bootmgrasamgras_texsro","grade":"located","row":257,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_texsr.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_texsr.o.md#readings-usrcpusysgenip28bootmgrasamgras_texsro","grade":"located","row":258,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_texsr.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_texsr.o.md#readings-usrcpusysgenip28bootmgrasamgras_texsro","grade":"located","row":259,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_texsr.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_texsr.o.md#readings-usrcpusysgenip28bootmgrasamgras_texsro","grade":"located","row":260,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_texsr.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"located","row":261,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"located","row":262,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"understood","row":263,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"located","row":264,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"located","row":265,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"located","row":266,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"located","row":267,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"understood","row":268,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"located","row":269,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"located","row":270,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"located","row":271,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"located","row":272,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"located","row":273,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"located","row":274,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"located","row":275,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"located","row":276,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"understood","row":277,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"located","row":278,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_corona_i2c.o.md#readings-usrcpusysgenip28bootmgrasamgras_corona_i2co","grade":"located","row":279,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_corona_i2c.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_corona_i2c.o.md#readings-usrcpusysgenip28bootmgrasamgras_corona_i2co","grade":"located","row":280,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_corona_i2c.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_corona_i2c.o.md#readings-usrcpusysgenip28bootmgrasamgras_corona_i2co","grade":"located","row":281,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_corona_i2c.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_corona_i2c.o.md#readings-usrcpusysgenip28bootmgrasamgras_corona_i2co","grade":"located","row":282,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_corona_i2c.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_corona_i2c.o.md#readings-usrcpusysgenip28bootmgrasamgras_corona_i2co","grade":"located","row":283,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_corona_i2c.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_corona_i2c.o.md#readings-usrcpusysgenip28bootmgrasamgras_corona_i2co","grade":"located","row":284,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_corona_i2c.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_corona_i2c.o.md#readings-usrcpusysgenip28bootmgrasamgras_corona_i2co","grade":"located","row":285,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_corona_i2c.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_corona_i2c.o.md#readings-usrcpusysgenip28bootmgrasamgras_corona_i2co","grade":"located","row":286,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_corona_i2c.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_corona_i2c.o.md#readings-usrcpusysgenip28bootmgrasamgras_corona_i2co","grade":"located","row":287,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_corona_i2c.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_corona_i2c.o.md#readings-usrcpusysgenip28bootmgrasamgras_corona_i2co","grade":"located","row":288,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_corona_i2c.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_corona_i2c.o.md#readings-usrcpusysgenip28bootmgrasamgras_corona_i2co","grade":"understood","row":289,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_corona_i2c.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_corona_i2c.o.md#readings-usrcpusysgenip28bootmgrasamgras_corona_i2co","grade":"located","row":290,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_corona_i2c.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_corona_i2c.o.md#readings-usrcpusysgenip28bootmgrasamgras_corona_i2co","grade":"located","row":291,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_corona_i2c.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_corona_i2c.o.md#readings-usrcpusysgenip28bootmgrasamgras_corona_i2co","grade":"located","row":292,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_corona_i2c.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_corona_i2c.o.md#readings-usrcpusysgenip28bootmgrasamgras_corona_i2co","grade":"located","row":293,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_corona_i2c.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_corona_i2c.o.md#readings-usrcpusysgenip28bootmgrasamgras_corona_i2co","grade":"located","row":294,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_corona_i2c.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_corona_i2c.o.md#readings-usrcpusysgenip28bootmgrasamgras_corona_i2co","grade":"understood","row":295,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_corona_i2c.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_corona_i2c.o.md#readings-usrcpusysgenip28bootmgrasamgras_corona_i2co","grade":"understood","row":296,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_corona_i2c.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_corona_i2c.o.md#readings-usrcpusysgenip28bootmgrasamgras_corona_i2co","grade":"understood","row":297,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_corona_i2c.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_corona_i2c.o.md#readings-usrcpusysgenip28bootmgrasamgras_corona_i2co","grade":"understood","row":298,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_corona_i2c.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_corona_i2c.o.md#readings-usrcpusysgenip28bootmgrasamgras_corona_i2co","grade":"understood","row":299,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_corona_i2c.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_corona_i2c.o.md#readings-usrcpusysgenip28bootmgrasamgras_corona_i2co","grade":"understood","row":300,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_corona_i2c.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_corona_i2c.o.md#readings-usrcpusysgenip28bootmgrasamgras_corona_i2co","grade":"understood","row":301,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_corona_i2c.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_mco.o.md#readings-usrcpusysgenip28bootmgrasamgras_mcoo","grade":"understood","row":302,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_mco.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_mco.o.md#readings-usrcpusysgenip28bootmgrasamgras_mcoo","grade":"located","row":303,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_mco.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_mco.o.md#readings-usrcpusysgenip28bootmgrasamgras_mcoo","grade":"located","row":304,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_mco.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_mco.o.md#readings-usrcpusysgenip28bootmgrasamgras_mcoo","grade":"understood","row":305,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_mco.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_mco.o.md#readings-usrcpusysgenip28bootmgrasamgras_mcoo","grade":"understood","row":306,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_mco.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_mco.o.md#readings-usrcpusysgenip28bootmgrasamgras_mcoo","grade":"located","row":307,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_mco.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_mco.o.md#readings-usrcpusysgenip28bootmgrasamgras_mcoo","grade":"located","row":308,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_mco.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_mco.o.md#readings-usrcpusysgenip28bootmgrasamgras_mcoo","grade":"understood","row":309,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_mco.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_mco.o.md#readings-usrcpusysgenip28bootmgrasamgras_mcoo","grade":"understood","row":310,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_mco.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_mco.o.md#readings-usrcpusysgenip28bootmgrasamgras_mcoo","grade":"located","row":311,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_mco.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_mco.o.md#readings-usrcpusysgenip28bootmgrasamgras_mcoo","grade":"understood","row":312,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_mco.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_mco.o.md#readings-usrcpusysgenip28bootmgrasamgras_mcoo","grade":"named-only","row":313,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_mco.o)`","state":"To do"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_mco.o.md#readings-usrcpusysgenip28bootmgrasamgras_mcoo","grade":"located","row":314,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_mco.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_mco.o.md#readings-usrcpusysgenip28bootmgrasamgras_mcoo","grade":"understood","row":315,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_mco.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_mco.o.md#readings-usrcpusysgenip28bootmgrasamgras_mcoo","grade":"understood","row":316,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_mco.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_mco.o.md#readings-usrcpusysgenip28bootmgrasamgras_mcoo","grade":"understood","row":317,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_mco.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_mco.o.md#readings-usrcpusysgenip28bootmgrasamgras_mcoo","grade":"located","row":318,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_mco.o)`","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_mco.o.md#readings-usrcpusysgenip28bootmgrasamgras_mcoo","grade":"understood","row":319,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_mco.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_share.o.md#readings-usrcpusysgenip28bootmgrasamgras_shareo","grade":"understood","row":320,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_share.o)`","state":"Done"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_share.o.md#readings-usrcpusysgenip28bootmgrasamgras_shareo","grade":"understood","row":321,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_share.o)`","state":"Done"}
+{"doc":"software/kernel/readings/rrm.o.md#readings-usrcpusysgenip28bootrrmo","grade":"located","row":322,"section":"Readings: `usr/cpu/sysgen/IP28boot/rrm.o`","state":"Partial"}
+{"doc":"software/kernel/readings/rrm.o.md#readings-usrcpusysgenip28bootrrmo","grade":"understood","row":323,"section":"Readings: `usr/cpu/sysgen/IP28boot/rrm.o`","state":"Done"}
+{"doc":"software/kernel/readings/rrm.o.md#readings-usrcpusysgenip28bootrrmo","grade":"understood","row":324,"section":"Readings: `usr/cpu/sysgen/IP28boot/rrm.o`","state":"Done"}
+{"doc":"software/kernel/readings/rrm.o.md#readings-usrcpusysgenip28bootrrmo","grade":"understood","row":325,"section":"Readings: `usr/cpu/sysgen/IP28boot/rrm.o`","state":"Done"}
+{"doc":"software/kernel/readings/rrm.o.md#readings-usrcpusysgenip28bootrrmo","grade":"understood","row":326,"section":"Readings: `usr/cpu/sysgen/IP28boot/rrm.o`","state":"Done"}
+{"doc":"software/kernel/readings/rrm.o.md#readings-usrcpusysgenip28bootrrmo","grade":"located","row":327,"section":"Readings: `usr/cpu/sysgen/IP28boot/rrm.o`","state":"Partial"}
+{"doc":"software/kernel/readings/rrm.o.md#readings-usrcpusysgenip28bootrrmo","grade":"located","row":328,"section":"Readings: `usr/cpu/sysgen/IP28boot/rrm.o`","state":"Partial"}
+{"doc":"software/kernel/readings/rrm.o.md#readings-usrcpusysgenip28bootrrmo","grade":"understood","row":329,"section":"Readings: `usr/cpu/sysgen/IP28boot/rrm.o`","state":"Done"}
+{"doc":"software/kernel/readings/rrm.o.md#readings-usrcpusysgenip28bootrrmo","grade":"understood","row":330,"section":"Readings: `usr/cpu/sysgen/IP28boot/rrm.o`","state":"Done"}
+{"doc":"software/kernel/readings/rrm.o.md#readings-usrcpusysgenip28bootrrmo","grade":"understood","row":331,"section":"Readings: `usr/cpu/sysgen/IP28boot/rrm.o`","state":"Done"}
+{"doc":"software/kernel/readings/rrm.o.md#readings-usrcpusysgenip28bootrrmo","grade":"understood","row":332,"section":"Readings: `usr/cpu/sysgen/IP28boot/rrm.o`","state":"Done"}
+{"doc":"software/kernel/readings/rrm.o.md#readings-usrcpusysgenip28bootrrmo","grade":"understood","row":333,"section":"Readings: `usr/cpu/sysgen/IP28boot/rrm.o`","state":"Done"}
+{"doc":"software/kernel/readings/rrm.o.md#readings-usrcpusysgenip28bootrrmo","grade":"understood","row":334,"section":"Readings: `usr/cpu/sysgen/IP28boot/rrm.o`","state":"Done"}
+{"doc":"software/kernel/readings/rrm.o.md#readings-usrcpusysgenip28bootrrmo","grade":"understood","row":335,"section":"Readings: `usr/cpu/sysgen/IP28boot/rrm.o`","state":"Done"}
+{"doc":"software/kernel/readings/rrm.o.md#readings-usrcpusysgenip28bootrrmo","grade":"understood","row":336,"section":"Readings: `usr/cpu/sysgen/IP28boot/rrm.o`","state":"Done"}
+{"doc":"software/kernel/readings/rrm.o.md#readings-usrcpusysgenip28bootrrmo","grade":"understood","row":337,"section":"Readings: `usr/cpu/sysgen/IP28boot/rrm.o`","state":"Done"}
+{"doc":"software/kernel/readings/rrm.o.md#readings-usrcpusysgenip28bootrrmo","grade":"understood","row":338,"section":"Readings: `usr/cpu/sysgen/IP28boot/rrm.o`","state":"Done"}
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"named-only","row":339,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:313","grade":"named-only","row":340,"section":"","state":"To do"}
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"named-only","row":341,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"To do"}
+{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":342,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"named-only","row":352,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:311","grade":"named-only","row":354,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:313","grade":"named-only","row":355,"section":"","state":"To do"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_retrace.o.md#readings-usrcpusysgenip28bootmgrasamgras_retraceo","grade":"named-only","row":358,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_retrace.o)`","state":"To do"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_retrace.o.md#readings-usrcpusysgenip28bootmgrasamgras_retraceo","grade":"named-only","row":364,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_retrace.o)`","state":"To do"}
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"named-only","row":368,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"To do"}
+{"doc":"devices/mgras/video-sync.md#32-the-video-texture-request-0x6d670016","grade":"named-only","row":369,"section":"3.2 The video-texture request (`0x6d670016`)","state":"To do"}
+{"doc":"software/kernel/readings/rrm.o.md#readings-usrcpusysgenip28bootrrmo","grade":"named-only","row":372,"section":"Readings: `usr/cpu/sysgen/IP28boot/rrm.o`","state":"To do"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_retrace.o.md#readings-usrcpusysgenip28bootmgrasamgras_retraceo","grade":"named-only","row":379,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_retrace.o)`","state":"To do"}
+{"doc":"devices/mgras/video-sync.md#11-what-exists","grade":"named-only","row":387,"section":"1.1 What exists","state":"To do"}
+{"doc":"devices/mgras/video-sync.md#11-what-exists","grade":"named-only","row":388,"section":"1.1 What exists","state":"To do"}
+{"doc":"devices/mgras/video-sync.md#11-what-exists","grade":"named-only","row":389,"section":"1.1 What exists","state":"To do"}
+{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"named-only","row":391,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"To do"}
+{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":436,"section":"gr4 ioctl request statements","state":"To do"}
+{"doc":"devices/ge11/readings/usr-gfx-MGRAS-HQ3-ge11dump.HQ3.md#hw_release_pipe-in-usrgfxmgrashq3ge11dumphq3-at-0x409114","grade":"located","row":441,"section":"`hw_release_pipe` in `usr/gfx/MGRAS/HQ3/ge11dump.HQ3` at 0x409114","state":"Partial"}
+{"doc":"devices/ge11/readings/usr-gfx-MGRAS-HQ3-ge11dump.HQ3.md#hw_acquire_pipe-in-usrgfxmgrashq3ge11dumphq3-at-0x4091b0","grade":"located","row":442,"section":"`hw_acquire_pipe` in `usr/gfx/MGRAS/HQ3/ge11dump.HQ3` at 0x4091b0","state":"Partial"}
+{"doc":"","grade":"named-only","row":1864,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":2072,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":2486,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":2520,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":2664,"section":"","state":"To do"}
+{"doc":"devices/mgras/MGRAS.h:185","grade":"named-only","row":4592,"section":"listvisuals, 2026-10-10; not yet compared with a real board):","state":"To do"}
+{"doc":"software/kernel/display-timing.md#retrace","grade":"named-only","row":4593,"section":"Retrace","state":"To do"}
+{"doc":"software/kernel/display-timing.md#retrace","grade":"named-only","row":4594,"section":"Retrace","state":"To do"}
+{"doc":"devices/mgras/video-sync.md#35-who-uses-it","grade":"named-only","row":4597,"section":"3.5 Who uses it","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1075","grade":"named-only","row":4774,"section":"","state":"To do"}
+{"doc":"devices/mgras/MGRAS.h:195","grade":"named-only","row":4780,"section":"listvisuals, 2026-10-10; not yet compared with a real board):","state":"To do"}
+{"doc":"devices/mgras/MGRAS.h:170","grade":"named-only","row":4785,"section":"","state":"To do"}
+{"doc":"devices/mgras/MGRAS.h:170","grade":"named-only","row":4807,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":4866,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":4871,"section":"","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":4874,"section":"Context setup and state","state":"To do"}
+{"doc":"software/opengl/icd-sequences.md#sources-and-grades","grade":"named-only","row":4875,"section":"Sources and grades","state":"To do"}
+{"doc":"devices/mgras/board-identity.md#the-gl_renderer-and-gl_version-text","grade":"named-only","row":4876,"section":"The GL_RENDERER and GL_VERSION text","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#batched-register-blocks-and-table-loads","grade":"named-only","row":4877,"section":"Batched register blocks and table loads","state":"To do"}
+{"doc":"software/opengl/icd-sequences.md#6-swap","grade":"named-only","row":4879,"section":"6. Swap","state":"To do"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#__glmgrim_rendermode-in-usrgfxarchip28gr432libglcoreso-at-0xda6e7e4","grade":"located","row":4880,"section":"`__glMgrim_RenderMode` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xda6e7e4","state":"Partial"}
+{"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":4882,"section":"2.2 First make-current","state":"To do"}
+{"doc":"software/opengl/icd-sequences.md#81-in-the-client","grade":"named-only","row":4885,"section":"8.1 In the client","state":"To do"}
+{"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":4890,"section":"2.2 First make-current","state":"To do"}
+{"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":4891,"section":"2.2 First make-current","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#format-words-0x00009a08","grade":"named-only","row":4892,"section":"Format words, 0x00009a08","state":"To do"}
+{"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":4893,"section":"2.2 First make-current","state":"To do"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#makecurrentread-in-usrgfxarchip28gr432libglcoreso-at-0xda70048","grade":"located","row":4894,"section":"`MakeCurrentRead` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xda70048","state":"Partial"}
+{"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":4895,"section":"2.2 First make-current","state":"To do"}
+{"doc":"software/opengl/icd-sequences.md#21-create","grade":"understood","row":4897,"section":"2.1 Create","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#__glmgrasinitdefaultvalues-in-usrgfxarchip28gr432libglcoreso-at-0xda719b8","grade":"named-only","row":4898,"section":"`__glMgrasInitDefaultValues` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xda719b8","state":"To do"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#__glmgrasinitdefaultvalues-in-usrgfxarchip28gr432libglcoreso-at-0xda719b8","grade":"located","row":4899,"section":"`__glMgrasInitDefaultValues` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xda719b8","state":"Partial"}
+{"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":4901,"section":"3. State for a lit, textured triangle","state":"To do"}
+{"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":4902,"section":"3. State for a lit, textured triangle","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:955","grade":"named-only","row":4904,"section":"","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":4905,"section":"Lighting, materials and further state","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":4906,"section":"Lighting, materials and further state","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:954","grade":"named-only","row":4907,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:897","grade":"named-only","row":4908,"section":"","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":4909,"section":"Lighting, materials and further state","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":4910,"section":"Lighting, materials and further state","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:957","grade":"named-only","row":4911,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:956","grade":"named-only","row":4912,"section":"","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":4913,"section":"Lighting, materials and further state","state":"To do"}
+{"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":4914,"section":"3. State for a lit, textured triangle","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:896","grade":"named-only","row":4915,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:931","grade":"named-only","row":5015,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:208","grade":"named-only","row":5016,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:934","grade":"named-only","row":5017,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:935","grade":"named-only","row":5018,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:936","grade":"named-only","row":5019,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:937","grade":"named-only","row":5020,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:938","grade":"named-only","row":5021,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:961","grade":"named-only","row":5022,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:939","grade":"named-only","row":5023,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:940","grade":"named-only","row":5024,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:941","grade":"named-only","row":5025,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:942","grade":"named-only","row":5026,"section":"","state":"To do"}
+{"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":5027,"section":"3. State for a lit, textured triangle","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:966","grade":"named-only","row":5028,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1183","grade":"named-only","row":5029,"section":"","state":"To do"}
+{"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":5030,"section":"2.2 First make-current","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1263","grade":"named-only","row":5031,"section":"","state":"To do"}
+{"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":5032,"section":"2.2 First make-current","state":"To do"}
+{"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":5033,"section":"2.2 First make-current","state":"To do"}
+{"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":5034,"section":"2.2 First make-current","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:946","grade":"named-only","row":5035,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:945","grade":"named-only","row":5037,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:952","grade":"named-only","row":5038,"section":"","state":"To do"}
+{"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":5039,"section":"3. State for a lit, textured triangle","state":"To do"}
+{"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":5040,"section":"2.2 First make-current","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1214","grade":"named-only","row":5041,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:958","grade":"named-only","row":5046,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1195","grade":"named-only","row":5051,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1194","grade":"named-only","row":5053,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1219","grade":"named-only","row":5055,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1219","grade":"named-only","row":5056,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:971","grade":"named-only","row":5060,"section":"","state":"To do"}
+{"doc":"questions/README.md#9-pixel-transfer-zoom-registers","grade":"named-only","row":5070,"section":"9. Pixel transfer zoom registers","state":"To do"}
+{"doc":"questions/README.md#12-transfer-mode-register-bits-17-to-21","grade":"named-only","row":5072,"section":"12. Transfer mode register, bits 17 to 21","state":"To do"}
+{"doc":"questions/README.md#12-transfer-mode-register-bits-17-to-21","grade":"named-only","row":5073,"section":"12. Transfer mode register, bits 17 to 21","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1210","grade":"named-only","row":5074,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1211","grade":"named-only","row":5075,"section":"","state":"To do"}
+{"doc":"software/opengl/icd-sequences.md#7-one-image-transfer","grade":"named-only","row":5077,"section":"7. One image transfer","state":"To do"}
+{"doc":"software/opengl/icd-sequences.md#7-one-image-transfer","grade":"named-only","row":5078,"section":"7. One image transfer","state":"To do"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#__glmgrasinitdefaultvalues-in-usrgfxarchip28gr432libglcoreso-at-0xda719b8","grade":"understood","row":5079,"section":"`__glMgrasInitDefaultValues` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xda719b8","state":"Done"}
+{"doc":"devices/hq3/HQ3.h:974","grade":"named-only","row":5080,"section":"","state":"To do"}
+{"doc":"devices/ge11/GE11.h:541","grade":"named-only","row":5081,"section":"","state":"To do"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#__glmgrasinitdefaultvalues-in-usrgfxarchip28gr432libglcoreso-at-0xda719b8","grade":"understood","row":5082,"section":"`__glMgrasInitDefaultValues` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xda719b8","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_dotexread-in-usrgfxarchip28gr432libglcoreso-at-0xdac0444","grade":"named-only","row":5083,"section":"`mgrTM_DoTexRead` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdac0444","state":"To do"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#__glmgrasinitdefaultvalues-in-usrgfxarchip28gr432libglcoreso-at-0xda719b8","grade":"understood","row":5086,"section":"`__glMgrasInitDefaultValues` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xda719b8","state":"Done"}
+{"doc":"questions/README.md#9-pixel-transfer-zoom-registers","grade":"named-only","row":5087,"section":"9. Pixel transfer zoom registers","state":"To do"}
+{"doc":"questions/README.md#9-pixel-transfer-zoom-registers","grade":"named-only","row":5088,"section":"9. Pixel transfer zoom registers","state":"To do"}
+{"doc":"devices/mgras/two-re.md#texture-memory-on-two-engine-boards","grade":"named-only","row":5089,"section":"Texture memory on two-engine boards","state":"To do"}
+{"doc":"questions/README.md#9-pixel-transfer-zoom-registers","grade":"named-only","row":5091,"section":"9. Pixel transfer zoom registers","state":"To do"}
+{"doc":"questions/README.md#9-pixel-transfer-zoom-registers","grade":"named-only","row":5105,"section":"9. Pixel transfer zoom registers","state":"To do"}
+{"doc":"questions/README.md#9-pixel-transfer-zoom-registers","grade":"named-only","row":5108,"section":"9. Pixel transfer zoom registers","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":5111,"section":"Context setup and state","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:815","grade":"named-only","row":5159,"section":"","state":"To do"}
+{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":5160,"section":"gr4 ioctl request statements","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:899","grade":"named-only","row":5188,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:900","grade":"named-only","row":5189,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:901","grade":"named-only","row":5190,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:902","grade":"named-only","row":5191,"section":"","state":"To do"}
+{"doc":"software/opengl/icd-sequences.md#4-the-primitive","grade":"named-only","row":5192,"section":"4. The primitive","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:904","grade":"named-only","row":5193,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:905","grade":"named-only","row":5194,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:906","grade":"named-only","row":5195,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:907","grade":"named-only","row":5196,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:908","grade":"named-only","row":5197,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:909","grade":"named-only","row":5198,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:910","grade":"named-only","row":5199,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:911","grade":"named-only","row":5200,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:912","grade":"named-only","row":5201,"section":"","state":"To do"}
+{"doc":"software/opengl/icd-sequences.md#4-the-primitive","grade":"named-only","row":5202,"section":"4. The primitive","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:914","grade":"named-only","row":5203,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:915","grade":"named-only","row":5204,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:916","grade":"named-only","row":5205,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:917","grade":"named-only","row":5206,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:918","grade":"named-only","row":5207,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1207","grade":"named-only","row":5208,"section":"","state":"To do"}
+{"doc":"questions/README.md#9-pixel-transfer-zoom-registers","grade":"named-only","row":5211,"section":"9. Pixel transfer zoom registers","state":"To do"}
+{"doc":"questions/README.md#9-pixel-transfer-zoom-registers","grade":"named-only","row":5212,"section":"9. Pixel transfer zoom registers","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:892","grade":"named-only","row":5213,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:889","grade":"named-only","row":5219,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:890","grade":"named-only","row":5220,"section":"","state":"To do"}
+{"doc":"software/opengl/tram-corruption-analysis.md#bug-4-blind-dma-streaming-in-mgrtm_dotexload","grade":"named-only","row":5225,"section":"Bug 4: Blind DMA Streaming in `mgrTM_DoTexLoad`","state":"To do"}
+{"doc":"devices/te1/TE1.h:361","grade":"named-only","row":5234,"section":"","state":"To do"}
+{"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":5236,"section":"3. State for a lit, textured triangle","state":"To do"}
+{"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":5243,"section":"3. State for a lit, textured triangle","state":"To do"}
+{"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":5244,"section":"3. State for a lit, textured triangle","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:726","grade":"named-only","row":5246,"section":"","state":"To do"}
+{"doc":"devices/te1/TE1.h:209","grade":"named-only","row":5247,"section":"","state":"To do"}
+{"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":5253,"section":"3. State for a lit, textured triangle","state":"To do"}
+{"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":5255,"section":"3. State for a lit, textured triangle","state":"To do"}
+{"doc":"devices/te1/TE1.h:374","grade":"named-only","row":5256,"section":"","state":"To do"}
+{"doc":"devices/mgras/video-sync.md#35-who-uses-it","grade":"named-only","row":5257,"section":"3.5 Who uses it","state":"To do"}
+{"doc":"software/opengl/tram-corruption-analysis.md#key-findings","grade":"named-only","row":5259,"section":"Key Findings","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1262","grade":"named-only","row":5266,"section":"","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":5277,"section":"Lighting, materials and further state","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:895","grade":"named-only","row":5278,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1218","grade":"named-only","row":5280,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:933","grade":"named-only","row":5281,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1182","grade":"named-only","row":5282,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1182","grade":"named-only","row":5283,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:922","grade":"named-only","row":5284,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:922","grade":"named-only","row":5285,"section":"","state":"To do"}
+{"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":5286,"section":"3. State for a lit, textured triangle","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:920","grade":"named-only","row":5287,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:921","grade":"named-only","row":5288,"section":"","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":5289,"section":"Lighting, materials and further state","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":5290,"section":"Lighting, materials and further state","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":5291,"section":"Lighting, materials and further state","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":5292,"section":"Lighting, materials and further state","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:925","grade":"named-only","row":5293,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:925","grade":"named-only","row":5294,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:926","grade":"named-only","row":5295,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:926","grade":"named-only","row":5296,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:927","grade":"named-only","row":5297,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:927","grade":"named-only","row":5298,"section":"","state":"To do"}
+{"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":5299,"section":"2.2 First make-current","state":"To do"}
+{"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":5300,"section":"3. State for a lit, textured triangle","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:964","grade":"named-only","row":5301,"section":"","state":"To do"}
+{"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":5303,"section":"3. State for a lit, textured triangle","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":5304,"section":"Lighting, materials and further state","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:964","grade":"named-only","row":5305,"section":"","state":"To do"}
+{"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":5307,"section":"3. State for a lit, textured triangle","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":5308,"section":"Lighting, materials and further state","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1196","grade":"named-only","row":5309,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1197","grade":"named-only","row":5310,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1198","grade":"named-only","row":5311,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1199","grade":"named-only","row":5312,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1200","grade":"named-only","row":5313,"section":"","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":5314,"section":"Lighting, materials and further state","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1192","grade":"named-only","row":5333,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1190","grade":"named-only","row":5336,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1193","grade":"named-only","row":5338,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1191","grade":"named-only","row":5340,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1186","grade":"named-only","row":5352,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1187","grade":"named-only","row":5353,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1184","grade":"named-only","row":5354,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1185","grade":"named-only","row":5355,"section":"","state":"To do"}
+{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":5356,"section":"gr4 ioctl request statements","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1188","grade":"named-only","row":5376,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1188","grade":"named-only","row":5377,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1189","grade":"named-only","row":5378,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1189","grade":"named-only","row":5379,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1188","grade":"named-only","row":5384,"section":"","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":5385,"section":"Lighting, materials and further state","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1063","grade":"named-only","row":5386,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:982","grade":"named-only","row":5387,"section":"","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#queries-fences-and-transfers","grade":"named-only","row":5389,"section":"Queries, fences and transfers","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:963","grade":"named-only","row":5392,"section":"","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":5397,"section":"Lighting, materials and further state","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1265","grade":"named-only","row":5398,"section":"","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":5399,"section":"Lighting, materials and further state","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1264","grade":"named-only","row":5400,"section":"","state":"To do"}
+{"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":5417,"section":"3. State for a lit, textured triangle","state":"To do"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#global_tm_interface-in-usrgfxarchip28gr432libglcoreso-at-0xdab6974","grade":"located","row":5418,"section":"`Global_TM_Interface` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdab6974","state":"Partial"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_setbasereg-in-usrgfxarchip28gr432libglcoreso-at-0xdab6d80","grade":"located","row":5420,"section":"`mgrTM_SetBasereg` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdab6d80","state":"Partial"}
+{"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":5422,"section":"2.2 First make-current","state":"To do"}
+{"doc":"software/opengl/tram-corruption-analysis.md#bug-1-premature-fast-path-bypass-in-mgrtm_teximage2d_setup","grade":"named-only","row":5426,"section":"Bug 1: Premature Fast-Path Bypass in `mgrTM_TexImage2D_setup`","state":"To do"}
+{"doc":"software/opengl/tram-corruption-analysis.md#key-findings","grade":"named-only","row":5427,"section":"Key Findings","state":"To do"}
+{"doc":"software/opengl/tram-corruption-analysis.md#3-the-four-intersecting-bugs","grade":"named-only","row":5428,"section":"3. The Four Intersecting Bugs","state":"To do"}
+{"doc":"software/opengl/tram-corruption-analysis.md#why-is-unk55-zero","grade":"named-only","row":5429,"section":"Why is `unk55` zero?","state":"To do"}
+{"doc":"software/opengl/tram-corruption-analysis.md#bug-2-missing-stale-page-invalidation-on-eviction-returndesc","grade":"named-only","row":5435,"section":"Bug 2: Missing Stale Page Invalidation on Eviction (`ReturnDesc`)","state":"To do"}
+{"doc":"software/opengl/tram-corruption-analysis.md#key-findings","grade":"named-only","row":5436,"section":"Key Findings","state":"To do"}
+{"doc":"software/opengl/tram-corruption-analysis.md#key-findings","grade":"named-only","row":5439,"section":"Key Findings","state":"To do"}
+{"doc":"software/opengl/tram-corruption-analysis.md#3-the-four-intersecting-bugs","grade":"named-only","row":5440,"section":"3. The Four Intersecting Bugs","state":"To do"}
+{"doc":"software/opengl/tram-corruption-analysis.md#failure-mode-even-when-unk55--1","grade":"named-only","row":5441,"section":"Failure mode even when `unk55 == 1`","state":"To do"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_dotexread-in-usrgfxarchip28gr432libglcoreso-at-0xdac0444","grade":"named-only","row":5444,"section":"`mgrTM_DoTexRead` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdac0444","state":"To do"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_vidtexwait-in-usrgfxarchip28gr432libglcoreso-at-0xdabb6d0","grade":"located","row":5445,"section":"`mgrTM_VidTexWait` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdabb6d0","state":"Partial"}
+{"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":5446,"section":"3. State for a lit, textured triangle","state":"To do"}
+{"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":5448,"section":"3. State for a lit, textured triangle","state":"To do"}
+{"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":5449,"section":"3. State for a lit, textured triangle","state":"To do"}
+{"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":5450,"section":"3. State for a lit, textured triangle","state":"To do"}
+{"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":5451,"section":"3. State for a lit, textured triangle","state":"To do"}
+{"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":5452,"section":"3. State for a lit, textured triangle","state":"To do"}
+{"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":5453,"section":"3. State for a lit, textured triangle","state":"To do"}
+{"doc":"software/opengl/tram-corruption-analysis.md#why-is-unk55-zero","grade":"named-only","row":5457,"section":"Why is `unk55` zero?","state":"To do"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#restoredata-in-usrgfxarchip28gr432libglcoreso-at-0xdabda38","grade":"located","row":5459,"section":"`RestoreData` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdabda38","state":"Partial"}
+{"doc":"software/opengl/tram-corruption-analysis.md#1-tram-page-descriptor-48-bytes--0x30","grade":"named-only","row":5460,"section":"1. TRAM Page Descriptor (48 bytes / `0x30`)","state":"To do"}
+{"doc":"software/opengl/icd-sequences.md#81-in-the-client","grade":"named-only","row":5461,"section":"8.1 In the client","state":"To do"}
+{"doc":"software/opengl/icd-sequences.md#81-in-the-client","grade":"named-only","row":5462,"section":"8.1 In the client","state":"To do"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_appendpages-in-usrgfxarchip28gr432libglcoreso-at-0xdabe1a4","grade":"located","row":5463,"section":"`mgrTM_AppendPages` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdabe1a4","state":"Partial"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_locksavedata-in-usrgfxarchip28gr432libglcoreso-at-0xdabe368","grade":"located","row":5464,"section":"`mgrTM_LockSaveData` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdabe368","state":"Partial"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_unlocksavedata-in-usrgfxarchip28gr432libglcoreso-at-0xdabe494","grade":"understood","row":5465,"section":"`mgrTM_UnlockSaveData` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdabe494","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_unlockpages-in-usrgfxarchip28gr432libglcoreso-at-0xdabe608","grade":"located","row":5466,"section":"`mgrTM_UnlockPages` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdabe608","state":"Partial"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_freedmapool-in-usrgfxarchip28gr432libglcoreso-at-0xdabefa8","grade":"named-only","row":5468,"section":"`mgrTM_FreeDMAPool` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdabefa8","state":"To do"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_initdmapool-in-usrgfxarchip28gr432libglcoreso-at-0xdabed1c","grade":"located","row":5469,"section":"`mgrTM_InitDMAPool` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdabed1c","state":"Partial"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_freedmapool-in-usrgfxarchip28gr432libglcoreso-at-0xdabefa8","grade":"located","row":5470,"section":"`mgrTM_FreeDMAPool` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdabefa8","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"named-only","row":5471,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"To do"}
+{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":5472,"section":"gr4 ioctl request statements","state":"To do"}
+{"doc":"devices/mgras/video-sync.md#32-the-video-texture-request-0x6d670016","grade":"named-only","row":5473,"section":"3.2 The video-texture request (`0x6d670016`)","state":"To do"}
+{"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":5474,"section":"3. State for a lit, textured triangle","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1221","grade":"named-only","row":5475,"section":"","state":"To do"}
+{"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":5476,"section":"3. State for a lit, textured triangle","state":"To do"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_dotexread-in-usrgfxarchip28gr432libglcoreso-at-0xdac0444","grade":"located","row":5477,"section":"`mgrTM_DoTexRead` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdac0444","state":"Partial"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_dotexread-in-usrgfxarchip28gr432libglcoreso-at-0xdac0444","grade":"located","row":5478,"section":"`mgrTM_DoTexRead` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdac0444","state":"Partial"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#restoredata-in-usrgfxarchip28gr432libglcoreso-at-0xdabda38","grade":"named-only","row":5480,"section":"`RestoreData` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdabda38","state":"To do"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_dotexread-in-usrgfxarchip28gr432libglcoreso-at-0xdac0444","grade":"located","row":5481,"section":"`mgrTM_DoTexRead` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdac0444","state":"Partial"}
+{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":5482,"section":"gr4 ioctl request statements","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:977","grade":"named-only","row":5492,"section":"","state":"To do"}
+{"doc":"devices/mgras/two-re.md#unknowns","grade":"named-only","row":5497,"section":"Unknowns","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:968","grade":"named-only","row":5502,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:973","grade":"named-only","row":5507,"section":"","state":"To do"}
+{"doc":"questions/README.md#20-who-programs-the-display-servers-table-slot-and-whether-it-ever-restores-it","grade":"named-only","row":5510,"section":"20. Who programs the display server's table slot, and whether it ever restores it","state":"To do"}
+{"doc":"questions/README.md#20-who-programs-the-display-servers-table-slot-and-whether-it-ever-restores-it","grade":"named-only","row":5519,"section":"20. Who programs the display server's table slot, and whether it ever restores it","state":"To do"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#__glmgrim_rendermode-in-usrgfxarchip28gr432libglcoreso-at-0xda6e7e4","grade":"named-only","row":5524,"section":"`__glMgrim_RenderMode` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xda6e7e4","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1202","grade":"named-only","row":5528,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1203","grade":"named-only","row":5529,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1204","grade":"named-only","row":5530,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1205","grade":"named-only","row":5531,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:959","grade":"named-only","row":5533,"section":"","state":"To do"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#__glmgrim_rendermode-in-usrgfxarchip28gr432libglcoreso-at-0xda6e7e4","grade":"named-only","row":5535,"section":"`__glMgrim_RenderMode` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xda6e7e4","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:696","grade":"named-only","row":5544,"section":"","state":"To do"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_dotexread-in-usrgfxarchip28gr432libglcoreso-at-0xdac0444","grade":"named-only","row":5546,"section":"`mgrTM_DoTexRead` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdac0444","state":"To do"}
+{"doc":"software/opengl/tram-corruption-analysis.md#bug-4-blind-dma-streaming-in-mgrtm_dotexload","grade":"named-only","row":5551,"section":"Bug 4: Blind DMA Streaming in `mgrTM_DoTexLoad`","state":"To do"}
+{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":5552,"section":"gr4 ioctl request statements","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:975","grade":"named-only","row":5569,"section":"","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":5570,"section":"Lighting, materials and further state","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":5571,"section":"Lighting, materials and further state","state":"To do"}
+{"doc":"questions/README.md#20-who-programs-the-display-servers-table-slot-and-whether-it-ever-restores-it","grade":"named-only","row":5572,"section":"20. Who programs the display server's table slot, and whether it ever restores it","state":"To do"}
+{"doc":"questions/README.md#20-who-programs-the-display-servers-table-slot-and-whether-it-ever-restores-it","grade":"named-only","row":5573,"section":"20. Who programs the display server's table slot, and whether it ever restores it","state":"To do"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_dotexread-in-usrgfxarchip28gr432libglcoreso-at-0xdac0444","grade":"understood","row":5574,"section":"`mgrTM_DoTexRead` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdac0444","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_dotexread-in-usrgfxarchip28gr432libglcoreso-at-0xdac0444","grade":"understood","row":5575,"section":"`mgrTM_DoTexRead` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdac0444","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_dotexread-in-usrgfxarchip28gr432libglcoreso-at-0xdac0444","grade":"located","row":5577,"section":"`mgrTM_DoTexRead` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdac0444","state":"Partial"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_dotexread-in-usrgfxarchip28gr432libglcoreso-at-0xdac0444","grade":"located","row":5578,"section":"`mgrTM_DoTexRead` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdac0444","state":"Partial"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"named-only","row":5579,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"To do"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"named-only","row":5580,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"To do"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"named-only","row":5582,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"To do"}
+{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":5583,"section":"gr4 ioctl request statements","state":"To do"}
+{"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"named-only","row":5584,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1215","grade":"named-only","row":5587,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1215","grade":"named-only","row":5588,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:692","grade":"named-only","row":5597,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1215","grade":"named-only","row":5598,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1266","grade":"named-only","row":5602,"section":"","state":"To do"}
+{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":5603,"section":"gr4 ioctl request statements","state":"To do"}
+{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":5604,"section":"gr4 ioctl request statements","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1079","grade":"named-only","row":5605,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1082","grade":"named-only","row":5606,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1213","grade":"named-only","row":5608,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1212","grade":"named-only","row":5609,"section":"","state":"To do"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_dotexread-in-usrgfxarchip28gr432libglcoreso-at-0xdac0444","grade":"located","row":5611,"section":"`mgrTM_DoTexRead` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdac0444","state":"Partial"}
+{"doc":"devices/hq3/HQ3.h:972","grade":"named-only","row":5622,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:972","grade":"named-only","row":5623,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:972","grade":"named-only","row":5624,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:969","grade":"named-only","row":5625,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:969","grade":"named-only","row":5627,"section":"","state":"To do"}
+{"doc":"devices/ge11/GE11.h:543","grade":"named-only","row":5669,"section":"","state":"To do"}
+{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":5718,"section":"gr4 ioctl request statements","state":"To do"}
+{"doc":"devices/te1/TE1.h:154","grade":"named-only","row":5730,"section":"","state":"To do"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_dotexread-in-usrgfxarchip28gr432libglcoreso-at-0xdac0444","grade":"understood","row":5734,"section":"`mgrTM_DoTexRead` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdac0444","state":"Done"}
+{"doc":"devices/hq3/HQ3.h:928","grade":"named-only","row":5761,"section":"","state":"To do"}
+{"doc":"software/opengl/icd-sequences.md#sources-and-grades","grade":"named-only","row":5784,"section":"Sources and grades","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1216","grade":"named-only","row":5785,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1217","grade":"named-only","row":5786,"section":"","state":"To do"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_dotexread-in-usrgfxarchip28gr432libglcoreso-at-0xdac0444","grade":"named-only","row":6066,"section":"`mgrTM_DoTexRead` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdac0444","state":"To do"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_dotexread-in-usrgfxarchip28gr432libglcoreso-at-0xdac0444","grade":"named-only","row":6067,"section":"`mgrTM_DoTexRead` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdac0444","state":"To do"}
+{"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":6431,"section":"2.2 First make-current","state":"To do"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#__glmgrim_rendermode-in-usrgfxarchip28gr432libglcoreso-at-0xda6e7e4","grade":"named-only","row":6436,"section":"`__glMgrim_RenderMode` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xda6e7e4","state":"To do"}
+{"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":6439,"section":"2.2 First make-current","state":"To do"}
+{"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":6441,"section":"2.2 First make-current","state":"To do"}
+{"doc":"software/opengl/icd-sequences.md#81-in-the-client","grade":"named-only","row":6442,"section":"8.1 In the client","state":"To do"}
+{"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":7405,"section":"2.2 First make-current","state":"To do"}
+{"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":7476,"section":"2.2 First make-current","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:491","grade":"named-only","row":9004,"section":"","state":"To do"}
+{"doc":"devices/mgras/board-facts.md#software-limits","grade":"named-only","row":9005,"section":"Software limits","state":"To do"}
+{"doc":"devices/mgras/board-facts.md#software-limits","grade":"named-only","row":9008,"section":"Software limits","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#attribute-headers","grade":"named-only","row":9009,"section":"Attribute headers","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#word-framing","grade":"named-only","row":9010,"section":"Word framing","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#attribute-headers","grade":"named-only","row":9011,"section":"Attribute headers","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#attribute-headers","grade":"named-only","row":9013,"section":"Attribute headers","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#attribute-headers","grade":"named-only","row":9015,"section":"Attribute headers","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#attribute-headers","grade":"named-only","row":9017,"section":"Attribute headers","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#attribute-headers","grade":"named-only","row":9019,"section":"Attribute headers","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#attribute-headers","grade":"named-only","row":9021,"section":"Attribute headers","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#attribute-headers","grade":"named-only","row":9023,"section":"Attribute headers","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#attribute-headers","grade":"named-only","row":9025,"section":"Attribute headers","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1157","grade":"named-only","row":9037,"section":"","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":9043,"section":"Lighting, materials and further state","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#attribute-headers","grade":"named-only","row":9045,"section":"Attribute headers","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#attribute-headers","grade":"named-only","row":9046,"section":"Attribute headers","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#attribute-headers","grade":"named-only","row":9048,"section":"Attribute headers","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#attribute-headers","grade":"named-only","row":9050,"section":"Attribute headers","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#attribute-headers","grade":"named-only","row":9052,"section":"Attribute headers","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1157","grade":"named-only","row":9054,"section":"","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#attribute-headers","grade":"named-only","row":9056,"section":"Attribute headers","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#attribute-headers","grade":"named-only","row":9058,"section":"Attribute headers","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#attribute-headers","grade":"named-only","row":9062,"section":"Attribute headers","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#attribute-headers","grade":"named-only","row":9066,"section":"Attribute headers","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#attribute-headers","grade":"named-only","row":9068,"section":"Attribute headers","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#attribute-headers","grade":"named-only","row":9106,"section":"Attribute headers","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#attribute-headers","grade":"named-only","row":9116,"section":"Attribute headers","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#attribute-headers","grade":"named-only","row":9122,"section":"Attribute headers","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#attribute-headers","grade":"named-only","row":9128,"section":"Attribute headers","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#attribute-headers","grade":"named-only","row":9130,"section":"Attribute headers","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#attribute-headers","grade":"named-only","row":9132,"section":"Attribute headers","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#attribute-headers","grade":"named-only","row":9134,"section":"Attribute headers","state":"To do"}
+{"doc":"questions/README.md#18-two-component-vertex-control-word-hq-command-0x59000004","grade":"named-only","row":9135,"section":"18. Two-component vertex control word (HQ command 0x59000004)","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1157","grade":"named-only","row":9142,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1158","grade":"named-only","row":9144,"section":"","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":9152,"section":"Context setup and state","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":9153,"section":"Lighting, materials and further state","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":9154,"section":"Context setup and state","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":9159,"section":"Context setup and state","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":9161,"section":"Lighting, materials and further state","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":9162,"section":"Lighting, materials and further state","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":9163,"section":"Lighting, materials and further state","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":9164,"section":"Lighting, materials and further state","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":9169,"section":"Context setup and state","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":9170,"section":"Context setup and state","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":9171,"section":"Lighting, materials and further state","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":9172,"section":"Lighting, materials and further state","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":9175,"section":"Context setup and state","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":9176,"section":"Context setup and state","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":9177,"section":"Context setup and state","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":9178,"section":"Context setup and state","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":9179,"section":"Context setup and state","state":"To do"}
+{"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":9185,"section":"3. State for a lit, textured triangle","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"located","row":9198,"section":"Lighting, materials and further state","state":"Partial"}
+{"doc":"devices/hq3/HQ3.h:1026","grade":"named-only","row":9205,"section":"","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":9206,"section":"Context setup and state","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":9207,"section":"Context setup and state","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":9208,"section":"Context setup and state","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":9209,"section":"Context setup and state","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":9210,"section":"Context setup and state","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":9211,"section":"Context setup and state","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":9212,"section":"Context setup and state","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":9213,"section":"Context setup and state","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":9214,"section":"Context setup and state","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:993","grade":"named-only","row":9216,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:993","grade":"named-only","row":9217,"section":"","state":"To do"}
+{"doc":"software/kernel/hq4-host-interface.md#status-bits-and-waits","grade":"named-only","row":9218,"section":"Status bits and waits","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":9219,"section":"Context setup and state","state":"To do"}
+{"doc":"devices/ge11/GE11.h:668","grade":"named-only","row":9221,"section":"","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":9227,"section":"Context setup and state","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":9229,"section":"Context setup and state","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":9242,"section":"Context setup and state","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":9243,"section":"Context setup and state","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":9244,"section":"Context setup and state","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":9245,"section":"Context setup and state","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":9246,"section":"Context setup and state","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":9247,"section":"Context setup and state","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:640","grade":"named-only","row":9248,"section":"","state":"To do"}
+{"doc":"devices/re4/2d-transactions.md#copies","grade":"named-only","row":9257,"section":"Copies","state":"To do"}
+{"doc":"devices/mgras/raster-reference.md#4-depth-interpolation-store-rounding","grade":"named-only","row":9258,"section":"4. Depth interpolation, store, rounding","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#pixel-images","grade":"named-only","row":9259,"section":"Pixel images","state":"To do"}
+{"doc":"devices/ge11/GE11.h:732","grade":"named-only","row":9260,"section":"","state":"To do"}
+{"doc":"devices/ge11/GE11.h:666","grade":"named-only","row":9263,"section":"","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":9266,"section":"Lighting, materials and further state","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":9271,"section":"Lighting, materials and further state","state":"To do"}
+{"doc":"devices/ge11/GE11.h:505","grade":"named-only","row":9283,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:654","grade":"named-only","row":9288,"section":"","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":9290,"section":"Context setup and state","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":9291,"section":"Lighting, materials and further state","state":"To do"}
+{"doc":"devices/mgras/board-facts.md#software-limits","grade":"named-only","row":9292,"section":"Software limits","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":9293,"section":"Context setup and state","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":9295,"section":"Context setup and state","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":9296,"section":"Context setup and state","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":9298,"section":"Lighting, materials and further state","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":9299,"section":"Lighting, materials and further state","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":9300,"section":"Lighting, materials and further state","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":9302,"section":"Context setup and state","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":9304,"section":"Context setup and state","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":9306,"section":"Context setup and state","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":9307,"section":"Context setup and state","state":"To do"}
+{"doc":"","grade":"named-only","row":9309,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":9311,"section":"","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":9312,"section":"Context setup and state","state":"To do"}
+{"doc":"","grade":"named-only","row":9315,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":9381,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":9393,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":9397,"section":"","state":"To do"}
+{"doc":"devices/mgras/raster-reference.md#4-depth-interpolation-store-rounding","grade":"named-only","row":9411,"section":"4. Depth interpolation, store, rounding","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#attribute-headers","grade":"named-only","row":9412,"section":"Attribute headers","state":"To do"}
+{"doc":"devices/te1/texture-path.md#detail-texture","grade":"named-only","row":9419,"section":"Detail texture","state":"To do"}
+{"doc":"software/opengl/pixel-texture.md#four-dimensional-images","grade":"named-only","row":9437,"section":"Four-dimensional images","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":9458,"section":"Context setup and state","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#attribute-headers","grade":"named-only","row":9571,"section":"Attribute headers","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#attribute-headers","grade":"named-only","row":9573,"section":"Attribute headers","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:888","grade":"named-only","row":9583,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:888","grade":"named-only","row":9584,"section":"","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#attribute-headers","grade":"named-only","row":9589,"section":"Attribute headers","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#attribute-headers","grade":"named-only","row":9590,"section":"Attribute headers","state":"To do"}
+{"doc":"software/opengl/icd-sequences.md#4-the-primitive","grade":"named-only","row":9607,"section":"4. The primitive","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:932","grade":"named-only","row":9631,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:932","grade":"named-only","row":9632,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:891","grade":"named-only","row":9663,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:891","grade":"named-only","row":9664,"section":"","state":"To do"}
+{"doc":"questions/README.md#18-two-component-vertex-control-word-hq-command-0x59000004","grade":"named-only","row":9675,"section":"18. Two-component vertex control word (HQ command 0x59000004)","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:887","grade":"named-only","row":9687,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:887","grade":"named-only","row":9688,"section":"","state":"To do"}
+{"doc":"devices/mgras/video-sync.md#16-what-swap-group-software-and-the-diagnostic-expect","grade":"named-only","row":9880,"section":"1.6 What swap-group software and the diagnostic expect","state":"To do"}
+{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-impactpc.so.md#readings-usrlibx11dyddximpactpcso","grade":"located","row":10592,"section":"Readings: `usr/lib/X11/dyDDX/impactpc.so`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-impactpc.so.md#readings-usrlibx11dyddximpactpcso","grade":"located","row":10593,"section":"Readings: `usr/lib/X11/dyDDX/impactpc.so`","state":"Partial"}
+{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":10603,"section":"gr4 ioctl request statements","state":"To do"}
+{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-impactpc.so.md#readings-usrlibx11dyddximpactpcso","grade":"located","row":10604,"section":"Readings: `usr/lib/X11/dyDDX/impactpc.so`","state":"Partial"}
+{"doc":"devices/vc3/cursor-and-did.md#display-id-tables","grade":"named-only","row":10605,"section":"Display-ID tables","state":"To do"}
+{"doc":"devices/vc3/cursor-and-did.md#sources-and-grades","grade":"named-only","row":10681,"section":"Sources and grades","state":"To do"}
+{"doc":"devices/vc3/cursor-and-did.md#window-ids-and-clip-ids","grade":"named-only","row":10683,"section":"Window IDs and clip IDs","state":"To do"}
+{"doc":"devices/vc3/cursor-and-did.md#window-ids-and-clip-ids","grade":"named-only","row":10692,"section":"Window IDs and clip IDs","state":"To do"}
+{"doc":"devices/mgras/video-sync.md#15-interrupts-and-the-x-and-kernel-paths","grade":"named-only","row":10736,"section":"1.5 Interrupts and the X and kernel paths","state":"To do"}
+{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-impactpc.so.md#readings-usrlibx11dyddximpactpcso","grade":"named-only","row":10795,"section":"Readings: `usr/lib/X11/dyDDX/impactpc.so`","state":"To do"}
+{"doc":"questions/README.md#15-display-read-buffer-pointer-word-register-0x16d","grade":"named-only","row":10800,"section":"15. Display read buffer pointer word (register 0x16D)","state":"To do"}
+{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-impactpc.so.md#readings-usrlibx11dyddximpactpcso","grade":"located","row":10801,"section":"Readings: `usr/lib/X11/dyDDX/impactpc.so`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-impactpc.so.md#readings-usrlibx11dyddximpactpcso","grade":"located","row":10802,"section":"Readings: `usr/lib/X11/dyDDX/impactpc.so`","state":"Partial"}
+{"doc":"devices/vc3/cursor-and-did.md#sources-and-grades","grade":"named-only","row":10803,"section":"Sources and grades","state":"To do"}
+{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-impactpc.so.md#readings-usrlibx11dyddximpactpcso","grade":"named-only","row":10804,"section":"Readings: `usr/lib/X11/dyDDX/impactpc.so`","state":"To do"}
+{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-impactpc.so.md#readings-usrlibx11dyddximpactpcso","grade":"understood","row":10807,"section":"Readings: `usr/lib/X11/dyDDX/impactpc.so`","state":"Done"}
+{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-impactpc.so.md#readings-usrlibx11dyddximpactpcso","grade":"located","row":10809,"section":"Readings: `usr/lib/X11/dyDDX/impactpc.so`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-impactpc.so.md#readings-usrlibx11dyddximpactpcso","grade":"located","row":10810,"section":"Readings: `usr/lib/X11/dyDDX/impactpc.so`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-impactpc.so.md#readings-usrlibx11dyddximpactpcso","grade":"located","row":10811,"section":"Readings: `usr/lib/X11/dyDDX/impactpc.so`","state":"Partial"}
+{"doc":"devices/mgras/video-sync.md#12-the-genlock-request","grade":"named-only","row":10812,"section":"1.2 The genlock request","state":"To do"}
+{"doc":"devices/mgras/video-sync.md#12-the-genlock-request","grade":"named-only","row":10813,"section":"1.2 The genlock request","state":"To do"}
+{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-impactpc.so.md#readings-usrlibx11dyddximpactpcso","grade":"named-only","row":10815,"section":"Readings: `usr/lib/X11/dyDDX/impactpc.so`","state":"To do"}
+{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-impactpc.so.md#readings-usrlibx11dyddximpactpcso","grade":"located","row":10819,"section":"Readings: `usr/lib/X11/dyDDX/impactpc.so`","state":"Partial"}
+{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":10821,"section":"gr4 ioctl request statements","state":"To do"}
+{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-impactpc.so.md#readings-usrlibx11dyddximpactpcso","grade":"located","row":10822,"section":"Readings: `usr/lib/X11/dyDDX/impactpc.so`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-impactpc.so.md#readings-usrlibx11dyddximpactpcso","grade":"named-only","row":10833,"section":"Readings: `usr/lib/X11/dyDDX/impactpc.so`","state":"To do"}
+{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":10834,"section":"gr4 ioctl request statements","state":"To do"}
+{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":10835,"section":"gr4 ioctl request statements","state":"To do"}
+{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-impactpc.so.md#readings-usrlibx11dyddximpactpcso","grade":"named-only","row":10836,"section":"Readings: `usr/lib/X11/dyDDX/impactpc.so`","state":"To do"}
+{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-impactpc.so.md#readings-usrlibx11dyddximpactpcso","grade":"named-only","row":10837,"section":"Readings: `usr/lib/X11/dyDDX/impactpc.so`","state":"To do"}
+{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-impactpc.so.md#readings-usrlibx11dyddximpactpcso","grade":"understood","row":11039,"section":"Readings: `usr/lib/X11/dyDDX/impactpc.so`","state":"Done"}
+{"doc":"devices/vc3/cursor-and-did.md#sources-and-grades","grade":"named-only","row":11042,"section":"Sources and grades","state":"To do"}
+{"doc":"questions/README.md#20-who-programs-the-display-servers-table-slot-and-whether-it-ever-restores-it","grade":"named-only","row":11048,"section":"20. Who programs the display server's table slot, and whether it ever restores it","state":"To do"}
+{"doc":"questions/README.md#15-display-read-buffer-pointer-word-register-0x16d","grade":"named-only","row":11049,"section":"15. Display read buffer pointer word (register 0x16D)","state":"To do"}
+{"doc":"devices/mgras/video-sync.md#15-interrupts-and-the-x-and-kernel-paths","grade":"named-only","row":11055,"section":"1.5 Interrupts and the X and kernel paths","state":"To do"}
+{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-impactpc.so.md#readings-usrlibx11dyddximpactpcso","grade":"understood","row":11056,"section":"Readings: `usr/lib/X11/dyDDX/impactpc.so`","state":"Done"}
+{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-impactpc.so.md#readings-usrlibx11dyddximpactpcso","grade":"understood","row":11057,"section":"Readings: `usr/lib/X11/dyDDX/impactpc.so`","state":"Done"}
+{"doc":"devices/vc3/cursor-and-did.md#sources-and-grades","grade":"named-only","row":11059,"section":"Sources and grades","state":"To do"}
+{"doc":"devices/vc3/cursor-and-did.md#window-ids-and-clip-ids","grade":"named-only","row":11061,"section":"Window IDs and clip IDs","state":"To do"}
+{"doc":"questions/README.md#15-display-read-buffer-pointer-word-register-0x16d","grade":"named-only","row":11148,"section":"15. Display read buffer pointer word (register 0x16D)","state":"To do"}
+{"doc":"devices/mgras/MGRAS.h:293","grade":"named-only","row":11149,"section":"listvisuals, 2026-10-10; not yet compared with a real board):","state":"To do"}
+{"doc":"AGENTS.md#6-reverse-engineering-toolchain--pipeline","grade":"named-only","row":11906,"section":"6. Reverse Engineering Toolchain & Pipeline","state":"To do"}
