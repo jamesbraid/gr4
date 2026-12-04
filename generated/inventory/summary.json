@@ -1,5 +1,5 @@
 {
-  "checklist_key": "f28aa875ad43e8690e6f4fbb56c15bb2f1921014be76ae36799dac4e7fd8826d",
+  "checklist_key": "960aee0dbedf93d64864c8a389014998b6cdb5b932549b92e894bfaeee8fa767",
   "functions_in": [
     {
       "address_unknown": 0,
@@ -590,6 +590,8 @@
     },
     {
       "address_unknown": 0,
+      "copies": 11974,
+      "copies_done": 214,
       "done": 214,
       "grades": {
         "located": 167,
@@ -602,6 +604,7 @@
       "out_of_scope": 0,
       "partial": 167,
       "pct_done": "1.8",
+      "pct_done_copies": "1.8",
       "pct_mentioned": "7.0",
       "pct_partial_or_done": "3.2",
       "reused": 0,
