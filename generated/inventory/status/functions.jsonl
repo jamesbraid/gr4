@@ -357,7 +357,6 @@
 {"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":436,"section":"gr4 ioctl request statements","state":"To do"}
 {"doc":"devices/ge11/readings/usr-gfx-MGRAS-HQ3-ge11dump.HQ3.md#hw_release_pipe-in-usrgfxmgrashq3ge11dumphq3-at-0x409114","grade":"located","row":441,"section":"`hw_release_pipe` in `usr/gfx/MGRAS/HQ3/ge11dump.HQ3` at 0x409114","state":"Partial"}
 {"doc":"devices/ge11/readings/usr-gfx-MGRAS-HQ3-ge11dump.HQ3.md#hw_acquire_pipe-in-usrgfxmgrashq3ge11dumphq3-at-0x4091b0","grade":"located","row":442,"section":"`hw_acquire_pipe` in `usr/gfx/MGRAS/HQ3/ge11dump.HQ3` at 0x4091b0","state":"Partial"}
-{"doc":"","grade":"named-only","row":1864,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":2072,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":2486,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":2520,"section":"","state":"To do"}

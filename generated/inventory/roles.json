@@ -209,7 +209,7 @@
 "HQ_TOK_VERTEX4F":["glmgrim vertex f glmgrim vertex fv"],
 "HQ_TOK_VIEWPORT":["glmgrim viewport glmgrsetsofthardwarestate resize"],
 "I2C":["an i c read from address id a read of device id through id id id", "id to the display bus control word at id then the probe writes id to id and id to id writes id to id and id to id reads id and requires id to read back id then repeats with id", "leave id unreadable as id so id returns #", "other entries panel on and off backlight up and down audio volume bass treble and switch use the same bus", "software expectation id of the same archive"],
-"IP27":["a widget s crosstalk address for host memory is the system physical address itself with the node number in the address id id", "each entry is a whole # bit page frame number copied from the kernel s page walk and incremented by one for each physically contiguous page", "widget number from the master hub"],
+"IP27":["a widget s crosstalk address for host memory is the system physical address itself with the node number in the address id in the origin i o code", "each entry is a whole # bit page frame number copied from the kernel s page walk and incremented by one for each physically contiguous page", "widget number from the master hub"],
 "IP28GR432":["one entry per routine filed here from the reading batches by binary"],
 "IP28boot":["one entry per routine filed here from the reading batches by binary"],
 "IP30":["each entry is a # kib page frame number of the host physical address # bits at most"],
