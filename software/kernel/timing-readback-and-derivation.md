@@ -10,9 +10,10 @@ and clock arithmetic are in [display timing](display-timing.md).
 
 - `mgras_init.o`, `mgras_retrace.o`, `mgras_tex.o`, `mgras.o`, `mgras_i2c.o` and `mgras_timing.o`
   from the 6.5.30 `IP27boot/mgras.a` and `IP30boot/mgras.a`, disassembled with the mips64 `objdump`.
-  Addresses are text offsets in `mgras_init.o` (IP27 first) unless another object is named. Every
-  load from the board window was listed for both platforms; the sets are identical.
-- The IO6 PROM 6.156 (`io6prom.bin`, SHA-256 `bf341a71821541233cb96459f6b99f6f4ecd2cf90f7e9321d918686ee6c25047`,
+  Addresses are text offsets in `mgras_init.o` (IP27 first) unless another object is named. The board-window
+  loads that bear on timing are listed below; others exist (colormap, I2C, MCO) and are not timing state.
+- The IO6 PROM 6.156: the gzip payload at file offset `0x1000` of `io6prom.img` (SHA-256 `024d2f28b526...`), which
+  decompresses to 773,406 bytes with SHA-256 `bf341a71821541233cb96459f6b99f6f4ecd2cf90f7e9321d918686ee6c25047`,
   link base `0xc000000011c00000`, file offset = address minus base) and the Octane PROM 4.17
   (`IP30prom.bin`, SHA-256 `ee4722ca6f9b821ffadf156346c4d69bf5be71fc4b911cee75e36a1f51a49972`),
   disassembled linearly. Both were searched for the same stores and tables, not traced end to end.
@@ -57,13 +58,15 @@ context switch; the context switch saves HQ words only (`MgrasCtxsw`, `mgras.o`)
 
 ### Write-only as far as the kernel shows (established as absence)
 
-The check was run so a hit is possible: the same listing finds the SRAM, VC3-register, monitor-ID
-and XMAP reads above.
+The scan matched load immediates and the addresses it could resolve; the monitor-ID read above is found by
+the immediate match. About 5,000 loads per platform have bases it could not resolve, so these absences are
+strong but not exhaustive.
 
 - **DAC and its clock PLL** (registers `0x0c`, `0x0f`, `0x09`, the gamma ramp, the pixel mask).
   No load from the DAC window `0x071800` to `0x071bff` exists in any object of either platform.
   Whether the board's wiring lets the part be read is unknown.
-- **The seven-byte clock program** shifted out to `0x070400`. No load from that window.
+- **The seven-byte clock program** shifted out to `0x070400`. No load with a resolvable address in that window; one `lhu a0,1024(a5)` in
+  `mgras_mco_config_473_gamma` (0x16f4) has an argument-derived base and is not resolved.
 - **VC3 registers 0 to 7, `0x1d` and `0x1e`**. Only stores. Whether they return their value
   through the `0x072008` / `0x0720b0` pair is unknown: no shipped code tries.
 - **XMAP timing words** (indices `0`, `4`, `0x0c`, `0x10`, `0x14`, `0x18`, `0x20` and the word at
@@ -101,14 +104,14 @@ and XMAP reads above.
   - the DCB control stores of `MgrasInitDCBctrl` at `0xc000000011c1d0f0`, with every value of the
     kernel's routine except the device 15 word.
   The line sequences and the frame table of 1RSS record 0 are present byte for byte as in
-  `mgras_timing.o` (file offsets `0xab5e0` and later). `mgras_install` (`0xc000000011c3d92c`) calls the
+  `mgras_timing.o` (payload offsets `0xab5e0` for the line sequences and `0xab890` for the frame table). `mgras_install` (`0xc000000011c3d92c`) calls the
   init routine at `0xc000000011c3d738` for a board not yet initialised (call at `0xc000000011c3dad0`).
   So on an Origin the board comes out of the PROM timed by record 0 when the monitor ID is not 1, 9
   or `0x0b` and there is one raster engine. **Established** for presence and equality of code and
   data; **software expectation** that the path runs as the kernel's does. The IO6 PROM's
   `console=d` test (in the existing [PROM hand-off](../../devices/mgras/prom-handoff.md)) skips
   `mgras_install` entirely, so with a serial console the board is not programmed at all.
-- **Octane PROM 4.17.** The image holds the same table bytes (offset `0xc9f68`), 27 stores of the
+- **Octane PROM 4.17.** The image holds the same table bytes (line sequences at `0xc9f68`, frame table at `0xca218`), 27 stores of the
   VC3 index word `0x072038` and the same halfword SRAM accesses. Whether its power-on diagnostics
   program a board with `console=d` was not traced (source-based statement in the PROM hand-off
   page stands; **software expectation**).
@@ -282,7 +285,7 @@ framebuffer for the new line length; that reason is **inferred** from the order 
 
 ### How a driver counts raster engines
 
-The count is the info byte at +44 of the board information record, built by `MgrasGatherInfo` (0xcec) from
+The count is the info byte at +44 of the board information record, selected by `MgrasGatherInfo` (0xcec, stores at 0xe98 and later) from
 two read-only bytes, the top byte of the words at `0x072488` (call it S) and `0x072408` (F):
 
 - If S bits 6:5 (the product field) are 1 (Solid Impact): one engine.
