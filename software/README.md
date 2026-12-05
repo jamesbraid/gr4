@@ -6,6 +6,7 @@
 
 | Page | Title | Summary |
 |---|---|---|
+| [default-video-bringup.md](kernel/default-video-bringup.md) | Default video bring-up on an Origin or Octane IMPACT board | The writes the 6.5.22 and 6.5.30 kernel make to take an IMPACT board from reset to a displayed 1280 x 1024 text... |
 | [display-timing.md](kernel/display-timing.md) | MGRAS display timing | How the IRIX kernel programs the video timing of an MGRAS board, the clock arithmetic those settings imply, and the... |
 | [hq4-host-interface.md](kernel/hq4-host-interface.md) | MGRAS HQ4 host interface | How the host interface chip on an IMPACT board works as the IRIX software drives it: the interrupt block, the... |
 | [hq4-image-write.md](kernel/hq4-image-write.md) | HQ4 image writes: DMA and inline | How a host pushes pixels into an IMPACT board's raster engine: the page-list DMA sequence on an Origin (IP27) host... |

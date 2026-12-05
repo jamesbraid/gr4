@@ -101,11 +101,14 @@ this order:
    last, which enables the display. Which bit of that write gates the display is
    not settled here.
 
-The IRIX 6.5.30 IP27 build writes `0xc8000000` and then `0xe8000000`, or
-`0xe9000000` when the timing file sets its `RefPixClkSel` field, to the same
-register instead of `0x40000000` and `0x60000000`. That is IP27 only; the IP30
-object has no conditional `0xe9` write. No installed file sets `RefPixClkSel`,
-so what bit 24 selects is **unknown**.
+The 6.5.22 and 6.5.30 builds, IP27 and IP30 alike, write `0xc8000000` and then
+`0xe8000000`, or `0xe9000000` when the timing file sets its `RefPixClkSel` field,
+to the same register instead of `0x40000000` and `0x60000000`. Only the older IP30
+disc object above lacks the conditional `0xe9` write (an earlier version of this page
+called it IP27-only). No installed file sets `RefPixClkSel`, so what bit 24 selects is
+**unknown**. The complete write list for those builds, with the DAC, pixel-clock-program and
+VC3 stores and the default tables, is in
+[default video bring-up](default-video-bringup.md).
 
 Nothing in this sequence stops timing before the tables load.
 
