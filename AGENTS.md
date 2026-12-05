@@ -143,7 +143,7 @@ Every published SGI document, white paper and public web page found that bears o
 
 For a register or behaviour fact, take it from the highest source that states it and grade it by that source:
 
-1. IRIX source (public `irix-657m-src` tree): read it, write the fact in your own words, use its names, never copy source text or name its files. A fact it defines is `established`. The rules: `retools/docs/irix-source.md`.
+1. IRIX source (public `irix-657m-src` tree): read it, write the fact in your own words, use its names, never copy source text or name its files. A fact it defines is `established`. The rules: `retools/docs/irix-source.md`. A part name that a shipped binary itself carries (a microcode module in a shipped `.u` listing, a symbol, a section) may be written as that bare name, without extension or directory; the source file or build path around it, and the C source file names and build paths that DWARF and compiler command lines carry, may not.
 2. Shipped binaries (PROMs, kernels, libraries): confirm the source matches what shipped, and the release differences (6.5.7 source, 6.5.22 and 6.5.30 binaries).
 3. Public Linux, OpenBSD and NetBSD headers and drivers: `established` once the IRIX source confirms them.
 4. Published SGI and vendor manuals.
