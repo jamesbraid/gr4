@@ -2,7 +2,7 @@
 <!-- generated from devices/mgras/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 d57f30b0fa4e3ef163141a21e7df4515883b4a4840b2313300bf2e5d1aaf8920 -->
+<!-- input sha256 2a474d04a2a8efd1e72826e5e25ce040630907be7c43dcce5b5018447655afa0 -->
 <genxml unit="mgras" prefix="MGRAS" title="board-level words of the Impact graphics subsystem" from="driver and firmware readings">
   <doc>Board-level words of the Impact graphics subsystem.</doc>
   <enum name="bdvers2_product">
@@ -342,8 +342,29 @@ revision. Inferred from the kernel object.</doc>
   <constant name="ADV7162_REG_BLANK" value="0x4" grade="established"/>
   <constant name="ADV7162_REG_ID" value="0x3" grade="established"/>
   <constant name="ADV7162_RESTORE_VALUE" value="0xffff" grade="established"/>
+  <constant name="BOARD_CONFIG_AFTER_RESET" value="0x40000000" grade="established"/>
   <constant name="BOARD_CONFIG_OFFSET" value="0x72408" grade="established"/>
+  <constant name="BOARD_CONFIG_TIMING_RUN" value="0xe8000000" grade="established"/>
+  <constant name="BOARD_CONFIG_TIMING_START" value="0xc8000000" grade="established"/>
   <constant name="CMAP_ENTRIES" value="0x2000" grade="established"/>
+  <constant name="DAC_ADDR_HIGH_PORT" value="0x71810" grade="established"/>
+  <constant name="DAC_ADDR_LOW_PORT" value="0x71811" grade="established"/>
+  <constant name="DAC_DATA_PORT" value="0x71910" grade="established"/>
+  <constant name="DAC_GAMMA_PORT" value="0x71890" grade="established"/>
+  <constant name="DCBCTRL_DEV15_VALUE" value="0x14a58" grade="established"/>
+  <constant name="DCBCTRL_DEV1_VALUE" value="0x1088" grade="established"/>
+  <constant name="DCBCTRL_DEV3_VALUE" value="0x108c" grade="established"/>
+  <constant name="DCBCTRL_DEV4_VALUE" value="0x108c" grade="established"/>
+  <constant name="DCBCTRL_DEV5_VALUE" value="0x108c" grade="established"/>
+  <constant name="DCBCTRL_DEV6_VALUE" value="0x1084" grade="established"/>
+  <constant name="DCBCTRL_DEV7_VALUE" value="0x318c" grade="established"/>
+  <constant name="DCBCTRL_DEV8_VALUE" value="0x210a" grade="established"/>
+  <constant name="DCBCTRL_DEV9_VALUE" value="0x1090" grade="established"/>
+  <constant name="DCBCTRL_EXTRA_A_OFFSET" value="0x11088" grade="established"/>
+  <constant name="DCBCTRL_EXTRA_A_VALUE" value="0x68f" grade="established"/>
+  <constant name="DCBCTRL_EXTRA_B_OFFSET" value="0x60008" grade="established"/>
+  <constant name="DCBCTRL_EXTRA_B_VALUE" value="0x2" grade="established"/>
+  <constant name="DCBCTRL_OCTANE_BASE" value="0x61000" grade="established"/>
   <constant name="GE0_UPLOAD_PORT_A" value="0x58040" grade="established"/>
   <constant name="GE0_UPLOAD_PORT_B" value="0x58044" grade="established"/>
   <constant name="GE1_UPLOAD_PORT_A" value="0x58048" grade="established"/>
@@ -440,6 +461,7 @@ revision. Inferred from the kernel object.</doc>
   <constant name="MCO_SEL_TIMING_REG" value="0x4" grade="established"/>
   <constant name="MGRAS_SET_GENLOCK_REQUEST" value="0x6d670014" grade="established"/>
   <constant name="MGRAS_VIDEO_TEXTURE_XFER_REQUEST" value="0x6d670016" grade="established"/>
+  <constant name="PCD_SERIAL_PORT" value="0x70400" grade="established"/>
   <constant name="PP1_SELECT_ADDR" value="0x71c08" grade="established"/>
   <constant name="RDRAM_ADDR_PORT_ADDR" value="0x2c570" grade="inferred"/>
   <constant name="RDRAM_BUFFER_PORT_ADDR" value="0x2c5b4" grade="inferred"/>
@@ -450,6 +472,7 @@ revision. Inferred from the kernel object.</doc>
   <constant name="VC3_DISPLAY_GENSYNC" value="0x20" grade="inferred"/>
   <constant name="VC3_DISPLAY_RETRACE_ENABLE" value="0x1" grade="inferred"/>
   <constant name="VC3_DISPLAY_TIMING_BITS" value="0x1e" grade="inferred"/>
+  <constant name="VC3_FRAME_TABLE_SRAM_ADDR" value="0x380" grade="established"/>
   <constant name="VC3_REG_CONFIG" value="0x1f" grade="established"/>
   <constant name="VC3_REG_CURS_CONTROL" value="0x1d" grade="established"/>
   <constant name="VC3_REG_CURS_EP" value="0x1" grade="established"/>
@@ -472,6 +495,7 @@ revision. Inferred from the kernel object.</doc>
   <constant name="VC3_REG_VT_LINES_RUN" value="0xa" grade="established"/>
   <constant name="VC3_REG_VT_LINE_SEQ_PTR" value="0x9" grade="established"/>
   <constant name="VC3_REG_WORKING_CURS_Y" value="0xd" grade="established"/>
+  <constant name="WIDGET_CONTROL_OFFSET" value="0x20" grade="established"/>
   <constant name="WINDOW_MODE_MAIN_ADDR" value="0x71e00" grade="established"/>
   <constant name="WINDOW_MODE_OVERLAY_ADDR" value="0x71e80" grade="established"/>
   <constant name="WINDOW_SELECT_ADDR" value="0x71d80" grade="established"/>

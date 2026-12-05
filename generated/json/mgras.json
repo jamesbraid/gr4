@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "d57f30b0fa4e3ef163141a21e7df4515883b4a4840b2313300bf2e5d1aaf8920",
+ "input_sha256": "2a474d04a2a8efd1e72826e5e25ce040630907be7c43dcce5b5018447655afa0",
  "schema": "defs-flat/1",
  "source": "devices/mgras/registers.toml",
  "profile": "public",
@@ -846,8 +846,32 @@
   {
    "unit": "mgras",
    "kind": "constant",
+   "name": "BOARD_CONFIG_AFTER_RESET",
+   "value": 1073741824,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "mgras",
+   "kind": "constant",
    "name": "BOARD_CONFIG_OFFSET",
    "value": 467976,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "mgras",
+   "kind": "constant",
+   "name": "BOARD_CONFIG_TIMING_RUN",
+   "value": 3892314112,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "mgras",
+   "kind": "constant",
+   "name": "BOARD_CONFIG_TIMING_START",
+   "value": 3355443200,
    "count": 1,
    "grade": "established"
   },
@@ -859,6 +883,150 @@
    "count": 1,
    "grade": "established",
    "from": "driver and firmware readings"
+  },
+  {
+   "unit": "mgras",
+   "kind": "constant",
+   "name": "DAC_ADDR_HIGH_PORT",
+   "value": 464912,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "mgras",
+   "kind": "constant",
+   "name": "DAC_ADDR_LOW_PORT",
+   "value": 464913,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "mgras",
+   "kind": "constant",
+   "name": "DAC_DATA_PORT",
+   "value": 465168,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "mgras",
+   "kind": "constant",
+   "name": "DAC_GAMMA_PORT",
+   "value": 465040,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "mgras",
+   "kind": "constant",
+   "name": "DCBCTRL_DEV15_VALUE",
+   "value": 84568,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "mgras",
+   "kind": "constant",
+   "name": "DCBCTRL_DEV1_VALUE",
+   "value": 4232,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "mgras",
+   "kind": "constant",
+   "name": "DCBCTRL_DEV3_VALUE",
+   "value": 4236,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "mgras",
+   "kind": "constant",
+   "name": "DCBCTRL_DEV4_VALUE",
+   "value": 4236,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "mgras",
+   "kind": "constant",
+   "name": "DCBCTRL_DEV5_VALUE",
+   "value": 4236,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "mgras",
+   "kind": "constant",
+   "name": "DCBCTRL_DEV6_VALUE",
+   "value": 4228,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "mgras",
+   "kind": "constant",
+   "name": "DCBCTRL_DEV7_VALUE",
+   "value": 12684,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "mgras",
+   "kind": "constant",
+   "name": "DCBCTRL_DEV8_VALUE",
+   "value": 8458,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "mgras",
+   "kind": "constant",
+   "name": "DCBCTRL_DEV9_VALUE",
+   "value": 4240,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "mgras",
+   "kind": "constant",
+   "name": "DCBCTRL_EXTRA_A_OFFSET",
+   "value": 69768,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "mgras",
+   "kind": "constant",
+   "name": "DCBCTRL_EXTRA_A_VALUE",
+   "value": 1679,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "mgras",
+   "kind": "constant",
+   "name": "DCBCTRL_EXTRA_B_OFFSET",
+   "value": 393224,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "mgras",
+   "kind": "constant",
+   "name": "DCBCTRL_EXTRA_B_VALUE",
+   "value": 2,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "mgras",
+   "kind": "constant",
+   "name": "DCBCTRL_OCTANE_BASE",
+   "value": 397312,
+   "count": 1,
+   "grade": "established"
   },
   {
    "unit": "mgras",
@@ -1676,6 +1844,14 @@
   {
    "unit": "mgras",
    "kind": "constant",
+   "name": "PCD_SERIAL_PORT",
+   "value": 459776,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "mgras",
+   "kind": "constant",
    "name": "PP1_SELECT_ADDR",
    "value": 465928,
    "count": 1,
@@ -1758,6 +1934,14 @@
    "value": 30,
    "count": 1,
    "grade": "inferred"
+  },
+  {
+   "unit": "mgras",
+   "kind": "constant",
+   "name": "VC3_FRAME_TABLE_SRAM_ADDR",
+   "value": 896,
+   "count": 1,
+   "grade": "established"
   },
   {
    "unit": "mgras",
@@ -1932,6 +2116,14 @@
    "kind": "constant",
    "name": "VC3_REG_WORKING_CURS_Y",
    "value": 13,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "mgras",
+   "kind": "constant",
+   "name": "WIDGET_CONTROL_OFFSET",
+   "value": 32,
    "count": 1,
    "grade": "established"
   },

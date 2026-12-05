@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 d57f30b0fa4e3ef163141a21e7df4515883b4a4840b2313300bf2e5d1aaf8920 */
+/* input sha256 2a474d04a2a8efd1e72826e5e25ce040630907be7c43dcce5b5018447655afa0 */
 /* board-level words of the Impact graphics subsystem */
 #ifndef MGRAS_GEN_H
 #define MGRAS_GEN_H
@@ -389,8 +389,32 @@
 #define MGRAS_ADV7162_REG_BLANK                      0x4u /* established */
 #define MGRAS_ADV7162_REG_ID                         0x3u /* established */
 #define MGRAS_ADV7162_RESTORE_VALUE                  0xffffu /* established */
+/* established */
+#define MGRAS_BOARD_CONFIG_AFTER_RESET               0x40000000u
 #define MGRAS_BOARD_CONFIG_OFFSET                    0x72408u /* established */
+/* established */
+#define MGRAS_BOARD_CONFIG_TIMING_RUN                0xe8000000u
+/* established */
+#define MGRAS_BOARD_CONFIG_TIMING_START              0xc8000000u
 #define MGRAS_CMAP_ENTRIES                           0x2000u /* established */
+#define MGRAS_DAC_ADDR_HIGH_PORT                     0x71810u /* established */
+#define MGRAS_DAC_ADDR_LOW_PORT                      0x71811u /* established */
+#define MGRAS_DAC_DATA_PORT                          0x71910u /* established */
+#define MGRAS_DAC_GAMMA_PORT                         0x71890u /* established */
+#define MGRAS_DCBCTRL_DEV15_VALUE                    0x14a58u /* established */
+#define MGRAS_DCBCTRL_DEV1_VALUE                     0x1088u /* established */
+#define MGRAS_DCBCTRL_DEV3_VALUE                     0x108cu /* established */
+#define MGRAS_DCBCTRL_DEV4_VALUE                     0x108cu /* established */
+#define MGRAS_DCBCTRL_DEV5_VALUE                     0x108cu /* established */
+#define MGRAS_DCBCTRL_DEV6_VALUE                     0x1084u /* established */
+#define MGRAS_DCBCTRL_DEV7_VALUE                     0x318cu /* established */
+#define MGRAS_DCBCTRL_DEV8_VALUE                     0x210au /* established */
+#define MGRAS_DCBCTRL_DEV9_VALUE                     0x1090u /* established */
+#define MGRAS_DCBCTRL_EXTRA_A_OFFSET                 0x11088u /* established */
+#define MGRAS_DCBCTRL_EXTRA_A_VALUE                  0x68fu /* established */
+#define MGRAS_DCBCTRL_EXTRA_B_OFFSET                 0x60008u /* established */
+#define MGRAS_DCBCTRL_EXTRA_B_VALUE                  0x2u /* established */
+#define MGRAS_DCBCTRL_OCTANE_BASE                    0x61000u /* established */
 #define MGRAS_GE0_UPLOAD_PORT_A                      0x58040u /* established */
 #define MGRAS_GE0_UPLOAD_PORT_B                      0x58044u /* established */
 #define MGRAS_GE1_UPLOAD_PORT_A                      0x58048u /* established */
@@ -492,6 +516,7 @@
 #define MGRAS_MGRAS_SET_GENLOCK_REQUEST              0x6d670014u
 /* established */
 #define MGRAS_MGRAS_VIDEO_TEXTURE_XFER_REQUEST       0x6d670016u
+#define MGRAS_PCD_SERIAL_PORT                        0x70400u /* established */
 #define MGRAS_PP1_SELECT_ADDR                        0x71c08u /* established */
 #define MGRAS_RDRAM_ADDR_PORT_ADDR                   0x2c570u /* inferred */
 #define MGRAS_RDRAM_BUFFER_PORT_ADDR                 0x2c5b4u /* inferred */
@@ -502,6 +527,7 @@
 #define MGRAS_VC3_DISPLAY_GENSYNC                    0x20u /* inferred */
 #define MGRAS_VC3_DISPLAY_RETRACE_ENABLE             0x1u /* inferred */
 #define MGRAS_VC3_DISPLAY_TIMING_BITS                0x1eu /* inferred */
+#define MGRAS_VC3_FRAME_TABLE_SRAM_ADDR              0x380u /* established */
 #define MGRAS_VC3_REG_CONFIG                         0x1fu /* established */
 #define MGRAS_VC3_REG_CURS_CONTROL                   0x1du /* established */
 #define MGRAS_VC3_REG_CURS_EP                        0x1u /* established */
@@ -524,6 +550,7 @@
 #define MGRAS_VC3_REG_VT_LINES_RUN                   0xau /* established */
 #define MGRAS_VC3_REG_VT_LINE_SEQ_PTR                0x9u /* established */
 #define MGRAS_VC3_REG_WORKING_CURS_Y                 0xdu /* established */
+#define MGRAS_WIDGET_CONTROL_OFFSET                  0x20u /* established */
 #define MGRAS_WINDOW_MODE_MAIN_ADDR                  0x71e00u /* established */
 #define MGRAS_WINDOW_MODE_OVERLAY_ADDR               0x71e80u /* established */
 #define MGRAS_WINDOW_SELECT_ADDR                     0x71d80u /* established */

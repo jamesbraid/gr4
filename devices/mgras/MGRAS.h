@@ -421,7 +421,10 @@ typedef union {
 #define MGRAS_DCB_CSHOLD(x)     (((x) & 0x7) << 6)
 #define MGRAS_DCB_CSSETUP(x)    (((x) & 0x7) << 10)
 
-/* Standard DCB Protocol Settings (as programmed by MgrasInitDCBctrl) */
+/* Standard DCB Protocol Settings (as programmed by MgrasInitDCBctrl).
+ * Addresses are the Indigo2 map. Octane and Origin put device n's word at
+ * 0x61000 + 8*n with the device windows at 0x70000 + 0x400*n; same values.
+ * See software/kernel/default-video-bringup.md. */
 #define MGRAS_DCBCTRL_CMAPALL   0x108C      /* Dev 3 (0x6800C) */
 #define MGRAS_DCBCTRL_CMAP0     0x108C      /* Dev 4 (0x68010) */
 #define MGRAS_DCBCTRL_CMAP1     0x108C      /* Dev 5 (0x68014) */

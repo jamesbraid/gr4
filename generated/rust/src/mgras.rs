@@ -1,7 +1,7 @@
 // @generated from devices/mgras/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 d57f30b0fa4e3ef163141a21e7df4515883b4a4840b2313300bf2e5d1aaf8920
+// input sha256 2a474d04a2a8efd1e72826e5e25ce040630907be7c43dcce5b5018447655afa0
 // board-level words of the Impact graphics subsystem
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -728,8 +728,29 @@ pub const ADV7162_PORT_PROBE: u32 = 0x3; // inferred
 pub const ADV7162_REG_BLANK: u32 = 0x4; // established
 pub const ADV7162_REG_ID: u32 = 0x3; // established
 pub const ADV7162_RESTORE_VALUE: u32 = 0xffff; // established
+pub const BOARD_CONFIG_AFTER_RESET: u32 = 0x40000000; // established
 pub const BOARD_CONFIG_OFFSET: u32 = 0x72408; // established
+pub const BOARD_CONFIG_TIMING_RUN: u32 = 0xe8000000; // established
+pub const BOARD_CONFIG_TIMING_START: u32 = 0xc8000000; // established
 pub const CMAP_ENTRIES: u32 = 0x2000; // established
+pub const DAC_ADDR_HIGH_PORT: u32 = 0x71810; // established
+pub const DAC_ADDR_LOW_PORT: u32 = 0x71811; // established
+pub const DAC_DATA_PORT: u32 = 0x71910; // established
+pub const DAC_GAMMA_PORT: u32 = 0x71890; // established
+pub const DCBCTRL_DEV15_VALUE: u32 = 0x14a58; // established
+pub const DCBCTRL_DEV1_VALUE: u32 = 0x1088; // established
+pub const DCBCTRL_DEV3_VALUE: u32 = 0x108c; // established
+pub const DCBCTRL_DEV4_VALUE: u32 = 0x108c; // established
+pub const DCBCTRL_DEV5_VALUE: u32 = 0x108c; // established
+pub const DCBCTRL_DEV6_VALUE: u32 = 0x1084; // established
+pub const DCBCTRL_DEV7_VALUE: u32 = 0x318c; // established
+pub const DCBCTRL_DEV8_VALUE: u32 = 0x210a; // established
+pub const DCBCTRL_DEV9_VALUE: u32 = 0x1090; // established
+pub const DCBCTRL_EXTRA_A_OFFSET: u32 = 0x11088; // established
+pub const DCBCTRL_EXTRA_A_VALUE: u32 = 0x68f; // established
+pub const DCBCTRL_EXTRA_B_OFFSET: u32 = 0x60008; // established
+pub const DCBCTRL_EXTRA_B_VALUE: u32 = 0x2; // established
+pub const DCBCTRL_OCTANE_BASE: u32 = 0x61000; // established
 pub const GE0_UPLOAD_PORT_A: u32 = 0x58040; // established
 pub const GE0_UPLOAD_PORT_B: u32 = 0x58044; // established
 pub const GE1_UPLOAD_PORT_A: u32 = 0x58048; // established
@@ -826,6 +847,7 @@ pub const MCO_SEL_TIMING_RAM: u32 = 0x7; // established
 pub const MCO_SEL_TIMING_REG: u32 = 0x4; // established
 pub const MGRAS_SET_GENLOCK_REQUEST: u32 = 0x6d670014; // established
 pub const MGRAS_VIDEO_TEXTURE_XFER_REQUEST: u32 = 0x6d670016; // established
+pub const PCD_SERIAL_PORT: u32 = 0x70400; // established
 pub const PP1_SELECT_ADDR: u32 = 0x71c08; // established
 pub const RDRAM_ADDR_PORT_ADDR: u32 = 0x2c570; // inferred
 pub const RDRAM_BUFFER_PORT_ADDR: u32 = 0x2c5b4; // inferred
@@ -836,6 +858,7 @@ pub const VC3_DISPLAY_GENLOCK: u32 = 0x40; // inferred
 pub const VC3_DISPLAY_GENSYNC: u32 = 0x20; // inferred
 pub const VC3_DISPLAY_RETRACE_ENABLE: u32 = 0x1; // inferred
 pub const VC3_DISPLAY_TIMING_BITS: u32 = 0x1e; // inferred
+pub const VC3_FRAME_TABLE_SRAM_ADDR: u32 = 0x380; // established
 pub const VC3_REG_CONFIG: u32 = 0x1f; // established
 pub const VC3_REG_CURS_CONTROL: u32 = 0x1d; // established
 pub const VC3_REG_CURS_EP: u32 = 0x1; // established
@@ -858,6 +881,7 @@ pub const VC3_REG_VT_FRAME_TBL_PTR: u32 = 0x8; // established
 pub const VC3_REG_VT_LINES_RUN: u32 = 0xa; // established
 pub const VC3_REG_VT_LINE_SEQ_PTR: u32 = 0x9; // established
 pub const VC3_REG_WORKING_CURS_Y: u32 = 0xd; // established
+pub const WIDGET_CONTROL_OFFSET: u32 = 0x20; // established
 pub const WINDOW_MODE_MAIN_ADDR: u32 = 0x71e00; // established
 pub const WINDOW_MODE_OVERLAY_ADDR: u32 = 0x71e80; // established
 pub const WINDOW_SELECT_ADDR: u32 = 0x71d80; // established

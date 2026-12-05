@@ -1,7 +1,7 @@
 <!-- generated from devices/mgras/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 d57f30b0fa4e3ef163141a21e7df4515883b4a4840b2313300bf2e5d1aaf8920 -->
+<!-- input sha256 2a474d04a2a8efd1e72826e5e25ce040630907be7c43dcce5b5018447655afa0 -->
 
 # board-level words of the Impact graphics subsystem
 
@@ -326,8 +326,29 @@ revision. Inferred from the kernel object.
 | `ADV7162_REG_BLANK` | 0x4 | established | driver and firmware readings | the pixel mask register, 004H in the data sheet: 8 bits, ANDed with every pixel's red, green and blue bits |
 | `ADV7162_REG_ID` | 0x3 | established | driver and firmware readings |  |
 | `ADV7162_RESTORE_VALUE` | 0xffff | established | driver and firmware readings |  |
+| `BOARD_CONFIG_AFTER_RESET` | 0x40000000 | established |  | written to BOARD_CONFIG_OFFSET at the end of the reset; see software/kernel/default-video-bringup.md |
 | `BOARD_CONFIG_OFFSET` | 0x72408 | established |  | board configuration word: read for product identity, written with the top byte for clock, genlock and pixel-clock-doubler control; bit meanings unknown except that the diagnostic names bit 27 as the digital sync output pull-up (inferred) |
+| `BOARD_CONFIG_TIMING_RUN` | 0xe8000000 | established |  | written to BOARD_CONFIG_OFFSET after the clock program; 0xe9000000 when the timing record's clock-select flag is set; see software/kernel/default-video-bringup.md |
+| `BOARD_CONFIG_TIMING_START` | 0xc8000000 | established |  | written to BOARD_CONFIG_OFFSET before the DAC clock is programmed; see software/kernel/default-video-bringup.md |
 | `CMAP_ENTRIES` | 0x2000 | established | driver and firmware readings | per map; 24-bit width inferred |
+| `DAC_ADDR_HIGH_PORT` | 0x71810 | established |  | byte of the DAC address pair; a halfword store reaches both. Register meaning inferred; see software/kernel/default-video-bringup.md |
+| `DAC_ADDR_LOW_PORT` | 0x71811 | established |  | low byte of the DAC address; the PLL registers 0x0c, 0x0f and 0x09 are written here; see software/kernel/default-video-bringup.md |
+| `DAC_DATA_PORT` | 0x71910 | established |  | DAC data byte port; see software/kernel/default-video-bringup.md |
+| `DAC_GAMMA_PORT` | 0x71890 | established |  | halfword port the 256-entry ramp is written to, three stores per entry; see software/kernel/default-video-bringup.md |
+| `DCBCTRL_DEV15_VALUE` | 0x14a58 | established |  | device 15's word; role unknown; see software/kernel/default-video-bringup.md |
+| `DCBCTRL_DEV1_VALUE` | 0x1088 | established |  | device 1 display-bus control word; role unknown; see software/kernel/default-video-bringup.md |
+| `DCBCTRL_DEV3_VALUE` | 0x108c | established |  | device 3 (colormap broadcast) display-bus control word; see software/kernel/default-video-bringup.md |
+| `DCBCTRL_DEV4_VALUE` | 0x108c | established |  | device 4 (first colormap); see software/kernel/default-video-bringup.md |
+| `DCBCTRL_DEV5_VALUE` | 0x108c | established |  | device 5 (second colormap); see software/kernel/default-video-bringup.md |
+| `DCBCTRL_DEV6_VALUE` | 0x1084 | established |  | device 6 (DAC); see software/kernel/default-video-bringup.md |
+| `DCBCTRL_DEV7_VALUE` | 0x318c | established |  | device 7 (XMAP); see software/kernel/default-video-bringup.md |
+| `DCBCTRL_DEV8_VALUE` | 0x210a | established |  | device 8 (VC3); see software/kernel/default-video-bringup.md |
+| `DCBCTRL_DEV9_VALUE` | 0x1090 | established |  | device 9 (board version); see software/kernel/default-video-bringup.md |
+| `DCBCTRL_EXTRA_A_OFFSET` | 0x11088 | established |  | stored 0x68f by the same routine; role unknown; see software/kernel/default-video-bringup.md |
+| `DCBCTRL_EXTRA_A_VALUE` | 0x68f | established |  | value stored at DCBCTRL_EXTRA_A_OFFSET; see software/kernel/default-video-bringup.md |
+| `DCBCTRL_EXTRA_B_OFFSET` | 0x60008 | established |  | stored 2 by the same routine; role unknown; see software/kernel/default-video-bringup.md |
+| `DCBCTRL_EXTRA_B_VALUE` | 0x2 | established |  | value stored at DCBCTRL_EXTRA_B_OFFSET; see software/kernel/default-video-bringup.md |
+| `DCBCTRL_OCTANE_BASE` | 0x61000 | established |  | display-bus control words of the Octane and Origin board: device n is the 32-bit word at this base + 8 * n. The Indigo2 map differs (0x068000 + 4 * n); see software/kernel/default-video-bringup.md |
 | `GE0_UPLOAD_PORT_A` | 0x58040 | established | driver and firmware readings | first of the two program upload ports for geometry engine 0 |
 | `GE0_UPLOAD_PORT_B` | 0x58044 | established | driver and firmware readings | second of the two program upload ports for geometry engine 0 |
 | `GE1_UPLOAD_PORT_A` | 0x58048 | established | driver and firmware readings | first of the two program upload ports for geometry engine 1 |
@@ -424,6 +445,7 @@ revision. Inferred from the kernel object.
 | `MCO_SEL_TIMING_REG` | 0x4 | established | driver and firmware readings |  |
 | `MGRAS_SET_GENLOCK_REQUEST` | 0x6d670014 | established |  | kernel request number of the set-genlock call; the X server's error text names it MGRAS_SET_GENLOCK |
 | `MGRAS_VIDEO_TEXTURE_XFER_REQUEST` | 0x6d670016 | established |  | kernel request number of the video-texture transfer, a 0x28-byte record |
+| `PCD_SERIAL_PORT` | 0x70400 | established |  | one-bit-per-byte serial port the seven-byte clock program is shifted to; the device behind it is unknown; see software/kernel/default-video-bringup.md |
 | `PP1_SELECT_ADDR` | 0x71c08 | established | driver and firmware readings | pixel processor select: which pixel processors the XMAP registers reach |
 | `RDRAM_ADDR_PORT_ADDR` | 0x2c570 | inferred | driver and firmware readings | RDRAM address port in the raster window, as the diagnostic uses it |
 | `RDRAM_BUFFER_PORT_ADDR` | 0x2c5b4 | inferred | driver and firmware readings | buffer pointer for the RDRAM path, as the diagnostic uses it |
@@ -434,6 +456,7 @@ revision. Inferred from the kernel object.
 | `VC3_DISPLAY_GENSYNC` | 0x20 | inferred |  | bit 5 of VC3 register 0x1e, set by the first argument of the genlock request; the diagnostic prints it as VC3 GENSYNC |
 | `VC3_DISPLAY_RETRACE_ENABLE` | 0x1 | inferred |  | bit 0 of VC3 register 0x1e, set by MgrasEnableRetraceInterrupts; that it gates the retrace message is inferred |
 | `VC3_DISPLAY_TIMING_BITS` | 0x1e | inferred |  | bits 4:1 of VC3 register 0x1e: all set by the diagnostic's start-timing and cleared by its stop-timing; bit 1 is also the bit the kernel's blackout routine sets |
+| `VC3_FRAME_TABLE_SRAM_ADDR` | 0x380 | established |  | VC3 SRAM halfword address the kernel loads the frame table at; the line sequences go at 0; see software/kernel/default-video-bringup.md |
 | `VC3_REG_CONFIG` | 0x1f | established |  | VC3 register index written 0x0100 by the diagnostic's PLL set-up (message: VC3 Config register is set to 1) and the index selected to read the VC3 revision (bits 7:6) at attach |
 | `VC3_REG_CURS_CONTROL` | 0x1d | established |  | VC3 register index written zero by the diagnostic's start and stop timing; the chip header calls it cursor control. See devices/mgras/video-sync.md |
 | `VC3_REG_CURS_EP` | 0x1 | established |  | VC3 register index, named in the diagnostic's VC3 register test; the VC3 chip page lists the same index |
@@ -456,6 +479,7 @@ revision. Inferred from the kernel object.
 | `VC3_REG_VT_LINES_RUN` | 0xa | established |  | VC3 register index, named in the diagnostic's VC3 register test; the VC3 chip page lists the same index |
 | `VC3_REG_VT_LINE_SEQ_PTR` | 0x9 | established |  | VC3 register index, named in the diagnostic's VC3 register test; the VC3 chip page lists the same index |
 | `VC3_REG_WORKING_CURS_Y` | 0xd | established |  | VC3 register index, named in the diagnostic's VC3 register test; the VC3 chip page lists the same index |
+| `WIDGET_CONTROL_OFFSET` | 0x20 | established |  | widget control word as the reset reaches it: 32-bit access at this offset of the board window, not +4. The reset restores the word it read when it first found the board; no constant value; see software/kernel/default-video-bringup.md |
 | `WINDOW_MODE_MAIN_ADDR` | 0x71e00 | established | driver and firmware readings | display mode words for window IDs 0 to 31, under XMAP index (ID & 0x1f) << 2 |
 | `WINDOW_MODE_OVERLAY_ADDR` | 0x71e80 | established | driver and firmware readings | display mode words for overlay window IDs 32 to 39 |
 | `WINDOW_SELECT_ADDR` | 0x71d80 | established | driver and firmware readings | one bit per window ID, written at each buffer swap; overlay IDs use XMAP index 4. What a set bit shows is inferred |
