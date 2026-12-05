@@ -11,7 +11,7 @@ Grades: **established** is a store, load or constant read in an object or source
 
 ## Interrupt-destination words on an Origin or Onyx2 host
 
-The IP27 `MgrasSetHQ4IntrVectors` (`mgras_init.o` 0x8d8) is, instruction for instruction, the IP30 routine at 0x7a8: the two opcode streams (95 instructions each) are identical; only the per-board record offsets differ (the four handler vectors are the halfwords at +2048, +2050, +2052 and +2054 of the IP27 record, +2008 to +2014 in the IP30 one). **Established**, by diffing the two listings. So the page's earlier statement that they match is now read, not assumed.
+The IP27 `MgrasSetHQ4IntrVectors` (`mgras_init.o` 0x8d8) matches the IP30 routine at 0x7a8: both are 95 instructions with the same mnemonics, upper halfwords and relocation targets, and 12 instructions differ only in their 16-bit displacement, which is the per-board record layout (for example `ld a0,2016(s1)` against `ld a0,1976(s1)`) (the four handler vectors are the halfwords at +2048, +2050, +2052 and +2054 of the IP27 record, +2008 to +2014 in the IP30 one). **Established**, by diffing the two listings. So the page's earlier statement that they match is now read, not assumed.
 
 The routine is called once per board. It keeps the five words in a per-board table (a "built" flag, 4 bytes per board index, at +640 of a global table; the words at +656 with a stride of 28 bytes per board), builds them on the first call and on later calls stores the saved words again. It builds them from three inputs: the vectors of the four interrupt handles, the target widget number (`xtalk_intr_target_get`, low 8 bits, used as 4 bits) and the 64-bit address (`xtalk_intr_addr_get`) of the first handle. Established formulas:
 

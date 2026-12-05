@@ -58,7 +58,7 @@ The DMA type is 0xc here and 0xa on a read, where the diagnostic writes 4 and 2;
 1. XYWIN = (rows - 1) << 16; scan width (0xa02); PP1FILLMODE; XYWIN = 0; PixCmd = 2; XFRMASKLOW/HIGH all ones; ColorMaskMSBs = 0; DRB pointers (the source buffer); BLOCK_XYSTARTI.
 2. Formatter mode `0x200`; host address generator registers (`0x80000000`, the row and size words); kick `0x00080b04` payload `0xbf`.
 3. FILLMODE `0x01000000` (block type 4); DMA type (0xa06) = 0xa; XFRCONTROL = 8 (direction read, not started); register 0x0c = 1; IR_ALIAS execute 0x18; XFRCONTROL = 9 (read, DMA started).
-4. Register 0x0c = 0; 0x15f = 0; PixCmd = 0; formatter `0xe00`; XFRCONTROL = 0; CONFIG (0x112) = `0xcac`.
+4. Register 0x0c = 0; 0x15f = 0; PixCmd = 0; formatter `0xe00`; XFRCONTROL = 0; CONFIG (0x112) = `0xcac`; then a packet, a store to register 0x115 (value not traced) and a final packet before the return.
 
 The formatter mode is `0x600` for a write, `0x200` for a read and `0xe00` at rest: the X server changes it around each transfer and always restores `0xe00`. Which bits of the three differ is not placed (the diagnostic's header names bits 5:4 endian, 6 byte swap, 7 component swizzle, in [byte-order.md](../../devices/hq3/byte-order.md)); bits 11:9 are the ones that differ between `0x600` and `0xe00`, **unknown** meaning.
 
