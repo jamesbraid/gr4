@@ -244,3 +244,99 @@ All from [default video bring-up](default-video-bringup.md); what is formula and
   control); the values for 1280 x 1024 are constants of the default record. Whether they are formulas of
   the width is **unknown** (the records for other formats differ).
 - RSS: the two draw-buffer words of section 3 (formula).
+
+## 3. Open items from the bring-up page
+
+### What the two 64-bit stores of `MgrasSetRSSTiming` program
+
+Both go to `0x120400` (the raster command window) with the video timing turned off around them
+(`MgrasSetRSSTiming`, IP27 0x2254; the IP30 routine has the same instructions, shifted). Each is a command word in the high half
+and a 32-bit payload in the low half.
+
+- **First store: the draw-buffer size word**, command word `0x00196e04` (the repository's `DRB_SIZE_COMMAND_WORD`).
+  Payload fields, from the code at 0x22e8 to 0x2380 and the mask `~0x400`:
+
+  | Bits | Value |
+  |---|---|
+  | 1:0 | `ceil(width / 768)`, modulo 4 |
+  | 5:2 | `ceil(width / 192)`, modulo 16 |
+  | 6 | 1 when the board has two raster engines |
+  | 9:8 | 3 with one raster engine, 2 with two |
+  | 10 | cleared |
+  | 31:11 | not set by the routine: the word is loaded from an uninitialised stack slot (`lw` from `0(sp)` before any store to it) and these bits are whatever it held |
+
+  For 1280 pixels and one engine the payload is `0x31e`, for two engines `0x25e`. **Established** for
+  the instruction sequence; the formula was then checked against the `DRBsize` field of every shipped
+  format file that has one (56 of 56 over the two trees, widths 616, 640, 768, 1024, 1280, 1600 and 1920, one and two engines;
+  none differs). Those files hold zero in bits 31:11, so zero is the intended value. What a "size" word
+  means (the 192-pixel and 768-pixel steps look like tile counts of the framebuffer's page layout) is
+  **inferred**; no register manual exists.
+- **Second store: the draw-buffer pointer word**, command word `0x00196d04` (`DRB_POINTERS_COMMAND_WORD`),
+  payload = the record's word at +0x6c (`0x240` for record 0), the main buffer's page. The overlay (+0x68)
+  and auxiliary (+0x64) words are not written here. **Established**. The shipped file's
+  `DRBpointers_main` for the same format is `0x90240`, which has extra high bits the record does not
+  carry; what sets them on the way to the board is **unknown**.
+
+The video timing is off during both writes because they reconfigure how the raster side addresses the
+framebuffer for the new line length; that reason is **inferred** from the order of the writes only.
+
+### How a driver counts raster engines
+
+The count is the info byte at +44 of the board information record, built by `MgrasGatherInfo` (0xcec) from
+two read-only bytes, the top byte of the words at `0x072488` (call it S) and `0x072408` (F):
+
+- If S bits 6:5 (the product field) are 1 (Solid Impact): one engine.
+- If the product field is 0: two engines, unless F bits 6:4 equal 7 or 3, which gives one.
+- Otherwise (field 2 or 3): the count is S bits 1:0, unless a boot-time option string overrides that
+  byte, and a second option (a single digit) can then override the count directly (a count of 0 or 1 also
+  clears a flag at +51). For a count of 2 the code compares two presence masks built from F bits 1:0 and
+  3:2 and logs a message when they disagree.
+- The result selects `mgras_timing_tables_2RSS` when it is 2 and `1RSS` otherwise, and feeds the
+  draw-buffer size word, the XMAP word `0x071d00` and `MgrasStart`'s revision read (which is skipped when it
+  is 0).
+
+**Established** for the logic at the named addresses (IP27 and IP30 identical). Which product value is which
+board, and what S bits 4:2 and F bits 1:0 and 3:2 mean physically, stays as `BDVERS2` in
+`devices/mgras/registers.toml` has it (inferred). The same logic is present in the IO6 PROM at
+`0xc000000011c1d270` and later.
+
+### Size of the cursor zero block
+
+`MgrasClearCursor` (0x8c20) zeroes a 256-byte stack buffer and loads **128 halfwords** (256 bytes) at VC3
+SRAM address `0x400`, then stores register 1 = `0x0400`, register 2 = `0x0280` and register 3 = `0x0200`
+(position 640, 512). **Established**; it is the 32 by 32 two-bit glyph of
+[the cursor page](../../devices/vc3/cursor-and-did.md).
+
+### What a board with no monitor reads at `0x071308`
+
+**Unknown.** Nothing in the code, the PROM or the captures names the idle value of the four sense bits.
+What matters is the effect: the lookup only departs from record 0 for the values 1, 9 and 0x0b (record 1,
+72 Hz); the 4-bit field cannot reach 0x82 or 0x83. So a board that reads any other value, including
+all-ones or all-zeros, is timed 1280 x 1024 at 60 Hz. Decode: `0x1308` is device 4 (the first colormap
+chip) register select 6, one byte, by the display-bus address decode.
+
+### Roles of the six stores
+
+Offsets from the board base; the display-bus decode is `device = bits 14:10`, `register select = bits 9:7`
+of the offset within `0x070000`.
+
+| Store | Value | What is established | Role |
+|---|---|---|---|
+| `0x061008` | `0x1088` | the control word for display-bus device 1 (slot = (offset - `0x061000`) / 8). The kernel's clock-program routine stores its seven bytes to `0x070400`, which is device 1's window | the control word of the clock-program port; **inferred** from the two addresses agreeing |
+| `0x061078` | `0x14a58` | the control word for device 15. `mgras_i2c.o` loads `0x073c08` and `0x073c88`, device 15's window | the I2C master's control word; **inferred**. Its value has bits above bit 15 that no other word has; their meaning is unknown. The PROM does not store it |
+| `0x011088` | `0x068f` | written once in the same routine as the control words; never loaded in any object | **unknown**. It sits in the host-interface block (`0x011000` and up). No object reads it back |
+| `0x060008` | `2` | written once there; never loaded. The Indigo2 object stores `6`, `2`, `140` at `0x050108`, `0x05010c`, `0x050110` instead; the middle value equals this one | **unknown**. The correspondence with the Indigo2 `2` is by value and order only |
+| `0x071988` | bytes `3`, `2`, `3` | device 6 (the DAC), register select 3, one byte; first access of `MgrasInitDac` (0x262c), before any address register write; in both builds | **unknown**: some DAC control register, written as a three-step sequence. The sequence's role (reset, mode select or unlock) is not established |
+| `0x070d88` | `3` | device 3 (colormap broadcast), register select 3, one byte; stored once in `MgrasInitVC3`, and by the IP30 `MgrasBlankScreen` as `3` (unblank) or `1` (blank); the IO6 PROM stores `3` next to its cursor-on write | **inferred**: bit 1 enables the colormap output stage (set when the screen is on, clear when blanked on IP30). Bit 0's role is unknown |
+
+## What remains unknown
+
+1. Whether VC3 registers other than `0x0b` and `0x1f` read back, and whether the SRAM read pointer advances
+   by itself (the verify loop assumes it).
+2. The polarity of the sync outputs at the connector, and the reference clock behind the 107.25 MHz figure.
+3. The `TRQ_N` and related strobes' rules, and whether the board needs them for a picture.
+4. What the seven-byte clock program sets, and whether skipping it matters after the PROM has run.
+5. What a board with no monitor reads at `0x071308`.
+6. Whether the Octane PROM programs the board when `console=d`.
+7. The meaning of the extra high bits of the shipped files' `DRBpointers_main`, and of bits above 15 in the
+   device 15 control word.
