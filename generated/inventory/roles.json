@@ -786,7 +786,7 @@
 "mgrasFillTxTbl":["inferred role from name fills transmit table entries for a user buffer"],
 "mgrasGetFlushRanges":["inferred copies a flush range request in from user space"],
 "mgrasGetTxTbl":["inferred role from name makes sure a transmit table exists and is large enough"],
-"mgrasInitBoard":["id is the whole bring up", "id then id first time only or id and id then the default timing for the monitor id id id id id and the board initialised flags", "inferred appears to run the per board init sequence"],
+"mgrasInitBoard":["every call in code order repeats included id id id id id id id id id id id the calls sit under conditional and back branches so this is the static order not one path", "id is the whole bring up", "inferred appears to run the per board init sequence"],
 "mgrasInstall24Map":["the name suggests installing a # bit colormap or mapping record"],
 "mgrasInstallCursor":["role from name install a cursor image and load it into sram it sends an ioctl with request # at # and calls errorf with errno at # when the result is # the beq at #"],
 "mgrasJamTxTbl":["inferred a small range loop it walks from a up to a a the end computed at the top branches at # and # and stores one # byte word per step at #"],

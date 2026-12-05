@@ -235,6 +235,7 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras_corona_i2c.o.md#readings-usrcpusysgenip28bootmgrasamgras_corona_i2co","grade":"named-only","row":242,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_corona_i2c.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_corona_i2c.o.md#readings-usrcpusysgenip28bootmgrasamgras_corona_i2co","grade":"named-only","row":243,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_corona_i2c.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":244,"section":"","state":"To do"}
+{"doc":"software/kernel/hq4-host-interface.md#taking-the-board-back-after-a-crash-or-a-lost-manager","grade":"named-only","row":248,"section":"Taking the board back after a crash or a lost manager","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#22-the-flat-panel-i2c-bus","grade":"named-only","row":255,"section":"2.2 The flat-panel I2C bus","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#22-the-flat-panel-i2c-bus","grade":"named-only","row":257,"section":"2.2 The flat-panel I2C bus","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#the-shortest-take-back-the-software-itself-uses-i3-answer","grade":"named-only","row":259,"section":"The shortest take-back the software itself uses (I3 answer)","state":"To do"}
@@ -762,6 +763,7 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras_corona_i2c.o.md#readings-usrcpusysgenip28bootmgrasamgras_corona_i2co","grade":"named-only","row":801,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_corona_i2c.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_corona_i2c.o.md#readings-usrcpusysgenip28bootmgrasamgras_corona_i2co","grade":"named-only","row":802,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_corona_i2c.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":803,"section":"","state":"To do"}
+{"doc":"software/kernel/hq4-host-interface.md#taking-the-board-back-after-a-crash-or-a-lost-manager","grade":"named-only","row":807,"section":"Taking the board back after a crash or a lost manager","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#22-the-flat-panel-i2c-bus","grade":"named-only","row":814,"section":"2.2 The flat-panel I2C bus","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#22-the-flat-panel-i2c-bus","grade":"named-only","row":816,"section":"2.2 The flat-panel I2C bus","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#the-shortest-take-back-the-software-itself-uses-i3-answer","grade":"named-only","row":818,"section":"The shortest take-back the software itself uses (I3 answer)","state":"To do"}
@@ -1023,6 +1025,7 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras_corona_i2c.o.md#readings-usrcpusysgenip28bootmgrasamgras_corona_i2co","grade":"named-only","row":1319,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_corona_i2c.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_corona_i2c.o.md#readings-usrcpusysgenip28bootmgrasamgras_corona_i2co","grade":"named-only","row":1320,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_corona_i2c.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":1321,"section":"","state":"To do"}
+{"doc":"software/kernel/hq4-host-interface.md#taking-the-board-back-after-a-crash-or-a-lost-manager","grade":"named-only","row":1325,"section":"Taking the board back after a crash or a lost manager","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#22-the-flat-panel-i2c-bus","grade":"named-only","row":1332,"section":"2.2 The flat-panel I2C bus","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#22-the-flat-panel-i2c-bus","grade":"named-only","row":1334,"section":"2.2 The flat-panel I2C bus","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#the-shortest-take-back-the-software-itself-uses-i3-answer","grade":"named-only","row":1336,"section":"The shortest take-back the software itself uses (I3 answer)","state":"To do"}
@@ -1288,6 +1291,7 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras_corona_i2c.o.md#readings-usrcpusysgenip28bootmgrasamgras_corona_i2co","grade":"named-only","row":1614,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_corona_i2c.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_corona_i2c.o.md#readings-usrcpusysgenip28bootmgrasamgras_corona_i2co","grade":"named-only","row":1615,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_corona_i2c.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":1616,"section":"","state":"To do"}
+{"doc":"software/kernel/hq4-host-interface.md#taking-the-board-back-after-a-crash-or-a-lost-manager","grade":"named-only","row":1620,"section":"Taking the board back after a crash or a lost manager","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#22-the-flat-panel-i2c-bus","grade":"named-only","row":1627,"section":"2.2 The flat-panel I2C bus","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#22-the-flat-panel-i2c-bus","grade":"named-only","row":1629,"section":"2.2 The flat-panel I2C bus","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#the-shortest-take-back-the-software-itself-uses-i3-answer","grade":"named-only","row":1631,"section":"The shortest take-back the software itself uses (I3 answer)","state":"To do"}

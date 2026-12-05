@@ -281,16 +281,16 @@
       "done": 0,
       "grades": {
         "located": 0,
-        "named-only": 3,
+        "named-only": 4,
         "no-software-dependency": 0,
         "understood": 0,
-        "undocumented": 21
+        "undocumented": 20
       },
       "multi_unit": 0,
       "out_of_scope": 0,
       "partial": 0,
       "pct_done": "0.0",
-      "pct_mentioned": "12.5",
+      "pct_mentioned": "16.7",
       "pct_partial_or_done": "0.0",
       "reused": 0,
       "rows": 24,
@@ -1006,16 +1006,16 @@
       "done": 0,
       "grades": {
         "located": 0,
-        "named-only": 3,
+        "named-only": 4,
         "no-software-dependency": 0,
         "understood": 0,
-        "undocumented": 21
+        "undocumented": 20
       },
       "multi_unit": 0,
       "out_of_scope": 0,
       "partial": 0,
       "pct_done": "0.0",
-      "pct_mentioned": "12.5",
+      "pct_mentioned": "16.7",
       "pct_partial_or_done": "0.0",
       "reused": 0,
       "rows": 24,
@@ -1406,16 +1406,16 @@
       "done": 0,
       "grades": {
         "located": 0,
-        "named-only": 3,
+        "named-only": 4,
         "no-software-dependency": 0,
         "understood": 0,
-        "undocumented": 21
+        "undocumented": 20
       },
       "multi_unit": 0,
       "out_of_scope": 0,
       "partial": 0,
       "pct_done": "0.0",
-      "pct_mentioned": "12.5",
+      "pct_mentioned": "16.7",
       "pct_partial_or_done": "0.0",
       "reused": 0,
       "rows": 24,
@@ -1781,16 +1781,16 @@
       "done": 0,
       "grades": {
         "located": 0,
-        "named-only": 3,
+        "named-only": 4,
         "no-software-dependency": 0,
         "understood": 0,
-        "undocumented": 21
+        "undocumented": 20
       },
       "multi_unit": 0,
       "out_of_scope": 0,
       "partial": 0,
       "pct_done": "0.0",
-      "pct_mentioned": "12.5",
+      "pct_mentioned": "16.7",
       "pct_partial_or_done": "0.0",
       "reused": 0,
       "rows": 24,
@@ -2495,10 +2495,10 @@
       "done": 85,
       "grades": {
         "located": 284,
-        "named-only": 1115,
+        "named-only": 1116,
         "no-software-dependency": 0,
         "understood": 85,
-        "undocumented": 11612
+        "undocumented": 11611
       },
       "multi_unit": 24,
       "out_of_scope": 0,
@@ -2520,10 +2520,10 @@
       "done": 85,
       "grades": {
         "located": 282,
-        "named-only": 467,
+        "named-only": 468,
         "no-software-dependency": 0,
         "understood": 85,
-        "undocumented": 11389
+        "undocumented": 11388
       },
       "out_of_scope": 0,
       "partial": 282,
