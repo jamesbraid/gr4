@@ -7,6 +7,9 @@ follow. The VC3 register indexes are the `VC3_REG_*` constants in
 [the HQ4 host interface](hq4-host-interface.md#retrace-interrupt). Which format the
 X server and Smoke ask for is in [default video format](../xsgi/default-video-format.md).
 
+What a driver can read back from the board, and the parameters and generation rules for the default
+1280 x 1024 at 60 Hz mode, are in [readback and derivation](timing-readback-and-derivation.md).
+
 Grades are the repository's: established (read from a shipped file, binary or
 published document), inferred (follows from established facts by stated
 reasoning) and unknown.

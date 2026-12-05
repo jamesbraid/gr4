@@ -14,9 +14,10 @@ The timing arithmetic, file layout and retrace behaviour are in [display-timing.
   `mgras_init.o` text of 6.5.22 and 6.5.30 disassembles identically per platform, and the data of
   `mgras_timing.o` is byte-identical across all four archives, so everything below holds for both
   releases.
-- No IRIX source was read for this page. The IO6 PROM image was not read: the PROM's graphics code is
-  the same library by the source-based account in [prom-handoff.md](../../devices/mgras/prom-handoff.md),
-  which makes the PROM's sequence a software expectation here, not something read.
+- No IRIX source was read for this page. The IO6 and Octane PROM images were searched afterwards for the
+  same stores and tables ([readback and derivation](timing-readback-and-derivation.md#what-the-proms-do)):
+  they carry the same library and record 0 data, so the PROM's sequence is a software expectation that
+  the code runs as here, with the differences that page lists.
 - **Established** means a store, load or constant at the named object and address. Names of
   registers and fields are the ones used elsewhere in this repository; where a role is not settled
   the entry says so. Nothing here was observed on a board.
@@ -47,7 +48,7 @@ The timing arithmetic, file layout and retrace behaviour are in [display-timing.
    | Offset | Value | Device (by slot) | Grade |
    |---|---|---|---|
    | `0x061048` | `0x1090` | 9, board version | established store; device naming inferred |
-   | `0x061008` | `0x1088` | 1 | established store; role unknown |
+   | `0x061008` | `0x1088` | 1 | established store; control word of the clock-program port at `0x070400` (inferred) |
    | `0x061040` | `0x210a` | 8, VC3 | established store; device naming inferred |
    | `0x061028` | `0x108c` | 5, CMAP1 | established store; device naming inferred |
    | `0x061020` | `0x108c` | 4, CMAP0 | established store; device naming inferred |
@@ -56,7 +57,7 @@ The timing arithmetic, file layout and retrace behaviour are in [display-timing.
    | `0x061038` | `0x318c` | 7, XMAP | established store; device naming inferred |
    | `0x011088` | `0x068f` | not a display-bus slot | established store; role unknown |
    | `0x060008` | `0x0002` | not a display-bus slot | established store; role unknown |
-   | `0x061078` | `0x14a58` | 15 | established store; role unknown |
+   | `0x061078` | `0x14a58` | 15 | established store; control word of the I2C master at `0x073c00` (inferred) |
 
    The slot is `(offset - 0x061000) / 8`. On the Origin and Octane the display-bus control words
    are therefore 8 bytes apart from `0x061000` and the device windows start at `0x070000`
@@ -80,15 +81,17 @@ The timing arithmetic, file layout and retrace behaviour are in [display-timing.
 - **Lookup, established** (`mgrasInitBoard`, IP27 0xb6c to 0xc84, IP30 same shape): the object
   `mgras_timing.o` holds `mgras_default_timing`, 18 pairs of (monitor type, record index), and
   `mgras_num_monitor_defaults` = 18. The loop compares the monitor byte with every pair's type
-  and keeps the index of the last match (no early exit); with no match the index is 0. Types
+  and keeps the index of the last match (no early exit); with no match the index is 0. The monitor byte
+  is masked to four bits, so the entries for `0x82` and `0x83` cannot be reached from this read. Types
   `1`, `9`, `0xb` give index 1; `0x82` gives 2; `0x83` gives 3; every other type, `0` and `0xf`
-  included, gives 0. An info byte at +44 equal to 2 (two raster engines) selects
+  included, gives 0. An info byte at +44 equal to 2 (two raster engines; how it is built from the board-version bytes is in
+  [readback and derivation](timing-readback-and-derivation.md#how-a-driver-counts-raster-engines)) selects
   `mgras_timing_tables_2RSS`, otherwise `mgras_timing_tables_1RSS`; each holds four record
   pointers. `MgrasRecordTiming` copies the record (136 bytes, plus its two tables and the DAC
   triple) into kernel memory and keeps the copy's pointer per board; `MgrasSetTiming` and the
   other timing routines read that copy.
 - **Default after reset:** monitor ID 0xf, one raster engine: 1RSS record 0, 1280 x 1024 at 60 Hz,
-  pixel clock byte 107 MHz. Whether a board with no monitor reads 0xf is unknown.
+  pixel clock byte 107 MHz. Whether a board with no monitor reads 0xf is unknown; only IDs 1, 9 and 0xb leave record 0.
 - Record words used by the bring-up (record 0 of 1RSS; the 2RSS record 0 differs as noted). Word offsets are
   into the 136-byte record:
 
@@ -154,7 +157,7 @@ two optional arguments 0 (so the unconditional forms below are the ones taken):
    107 MHz picks the 133 entry; 65 MHz the 100 entry.
 7. `mgras_pcd_write` (0x16e4): for each of the 7 program bytes, wait until fill is 0, then store 8
    bytes to `0x070400`, one per bit, least significant bit first: value = the bit, and the very last bit
-   of the seventh byte also has bit 1 set. What device sits behind `0x070400` is **unknown**
+   of the seventh byte also has bit 1 set. What device sits behind `0x070400` is **unknown** (it is display-bus device 1, the one the `0x061008` store configures)
    (the routine's name suggests a programmable clock; an inference from a name only).
 8. wait fill < 7; `0x072408` = **`0xe8000000`**, or `(word | 0xe8) << 24` when the caller passes a
    per-board word (bit 0 of it is set from record flag bit 5, so `0xe9000000`). The same code
@@ -179,10 +182,12 @@ two optional arguments 0 (so the unconditional forms below are the ones taken):
 12. `MgrasCalcScreenSize` reads the record's width and height. They are stored later (step 15).
 13. If record flag bit 30 is clear (the default): `MgrasSetRSSTiming` (0x2254) runs first. It turns video
     timing off (`0x1e000000`), issues two 64-bit numeric stores to `0x120400` (a word built from
-    board state with the command header `0x00196e04`, then the record word at +0x6c ORed with the
-    header `0x00196d04` in the high half), and turns video timing on again. What the two commands
-    program in the raster engine is **unknown** here; the first store's low word is built from the raster-engine
-    count and a local the code reads before writing it, which is **unresolved**. With flag bit 30 set the step is skipped.
+    the width and the raster-engine count with the command header `0x00196e04`, then the record word at
+    +0x6c ORed with the header `0x00196d04` in the high half), and turns video timing on again. They are
+    the draw-buffer size and pointer words; the size formula, and the uninitialised stack slot that
+    supplies its upper bits, are in
+    [readback and derivation](timing-readback-and-derivation.md#what-the-two-64-bit-stores-of-mgrassetrsstiming-program).
+    With flag bit 30 set the step is skipped.
 14. `MgrasSetXMAPTiming` (0x1f44), flag bit 30 clear path: `0x071c08` (byte) = 1, `0x071c88` = 1,
     `0x071d08` (byte) = `0x48`; then through index port `0x071c88` and data port `0x071f00`:
     index `0x20` = record +0x60; index `0x08` = record +0x48; index `0` = record +0x44; index `4` =
@@ -197,7 +202,7 @@ two optional arguments 0 (so the unconditional forms below are the ones taken):
 **`MgrasInitVC3` (0x2984; identical stores on IP30)**, all through `0x072038` and the SRAM data
 port `0x072190`: register 7 = `0x0500`, then (record height) halfwords of `0x0d7c`; halfword `0xffff`; register
 7 = `0x093e`, then (height) halfwords of `0x46be`; halfword `0xffff`; the two-halfword block
-`0000 ffe0` loaded at SRAM `0x0d7c` and again at `0x46be`; `MgrasClearCursor` (zero block at SRAM
+`0000 ffe0` loaded at SRAM `0x0d7c` and again at `0x46be`; `MgrasClearCursor` (a zero block of 128 halfwords at SRAM
 `0x400`, then registers 1 = `0x0400`, 2 = `0x0280`, 3 = `0x0200`); register `0x1d` = `0xfffc`; byte
 `3` to `0x070d88` (role unknown). What the `0x0d7c` and `0x46be` entries mean is **unknown** (display-ID table
 contents; see [cursor-and-did.md](../../devices/vc3/cursor-and-did.md)).
@@ -207,6 +212,9 @@ contents; see [cursor-and-did.md](../../devices/vc3/cursor-and-did.md)).
 (blank) to `0x070d88`, and calls the flat-panel on and off routines.
 
 ## 4. The default tables (1RSS record 0, 1280 x 1024 at 60 Hz)
+
+The parameters these tables encode, and the rules for generating equivalents, are in
+[readback and derivation](timing-readback-and-derivation.md#2-deriving-1280-x-1024-at-60-hz-without-the-tables).
 
 Both tables are halfwords, big-endian, in `mgras_timing.o` `.data` (frame table at `.data+0x340`, line
 sequences at `.data+0x90`). Decoding: [display-timing.md](display-timing.md#line-and-frame-tables).
@@ -252,10 +260,12 @@ ffd3 00d5 053b 7fd3 12b3 0833 7bd3 0ba3 12b3 17b7 2f37 7fd3 0ebf 103f 7fdb 13bd
 
 ## Unknown
 
-- The role of the stores at `0x011088`, `0x060008`, `0x061008`, `0x061078`, `0x071988`, `0x070d88`
-  and the device behind `0x070400`.
+- The roles of the stores at `0x011088`, `0x060008`, `0x071988` and the bit 0 of `0x070d88`;
+  `0x061008` and `0x061078` are the control words of the clock-program port and the I2C master by the
+  window addresses, and `0x070d88` bit 1 looks like a colormap output enable
+  ([the table](timing-readback-and-derivation.md#roles-of-the-six-stores)).
 - The widget control word's value: it is restored from a copy, never set from a constant.
-- What the two numeric stores of `MgrasSetRSSTiming` program, and the full XMAP word meanings.
-- Whether the IO6 PROM sequence matches; it was not read.
+- The full XMAP word meanings, and what the clock-program device sets.
+- What the PROM does on an Octane with `console=d`; the IO6 PROM's sequence is checked for presence only.
 - The values the Indigo2-era `MGRAS.h` offsets give on an Origin: that header's display-bus control
   offsets are the Indigo2 map, not this one.
