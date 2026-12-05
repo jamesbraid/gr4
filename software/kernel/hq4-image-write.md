@@ -66,7 +66,7 @@ Host address form the board must present, by host:
 
 - IP27. The kernel's Hub DMA translation returns its input unchanged and its comment says the Hub has no DMA mapping
   registers: a widget's crosstalk address for host memory is the system physical address itself, with the node number in
-  the address (`hub_dmatrans_addr` in the Origin I/O code; node field position in `irix/kern/sys/SN/SN0/addrs.h`, shift 31
+  the address (`hub_dmatrans_addr` in the Origin I/O code; node field position in the Origin address header, shift 31
   with 9 node bits when the source is built for N mode, shift 32 with 8 bits in the default M mode; which one the shipped
   kernels use is not checked). Established for the kernel's rule. This is why the entries are 64 bits.
 - IP30. HEART's translation adds `0x20000000` to a physical address below its alias size and returns an address already at or
