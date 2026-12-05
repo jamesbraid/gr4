@@ -4,13 +4,13 @@ How IRIX puts the host-interface program and the GE11 program on an IMPACT board
 
 ## Sources and grades
 
-- **Loader.** `usr/gfx/gfxinit` of the June 1998 base set (SHA-256 `844c396b357a8207f3483f2a3cf7f4068b5701e8b931e703dfa20b6a2856a13b`, n32, stripped), routine `mgras_init` at `0x10009598`, read as disassembly with its global-offset-table slots resolved. The 6.5.30 `gfxinit` (`add7430a5ae4cc7f5eda546d9288e9505a32a8cabdafa37dec27e85d903a9c4a`) carries the same twelve file names and the same messages (strings compared; its selection code was not re-read).
+- **Loader.** `usr/gfx/gfxinit` of the June 1998 base set (SHA-256 `844c396b357a8207f3483f2a3cf7f4068b5701e8b931e703dfa20b6a2856a13b`, n32, stripped), routine `mgras_init` at `0x10009598`, read as disassembly with its global-offset-table slots resolved. The 6.5.30 `gfxinit` (`add7430a5ae4cc7f5eda546d9288e9505a32a8cabdafa37dec27e85d903a9c4a`, not stripped: its `mgras_init` is named) carries the same twelve file names and the same messages, and its selection code and request order were read as disassembly for this page: they match the base set's (next sections).
 - **Kernel, 6.5.0 Indigo2 build.** Under `usr/cpu/sysgen/IP28boot/`: `mgras.o` holds the user-buffer wrapper `MgrasDownload` (`0x215c`) and `MgrasStart` (`0x22d4`). The two download routines are in `mgras_init.o`, `MgrasDownloadHQ3Ucode` (`0x432c`) and `MgrasDownloadGE11Ucode` (`0x4404`), with `MgrasGatherInfo` (`0x8a8`).
 - **Kernel, 6.5.30 Octane and Origin builds.** `mgras.a` of `IP30boot` (SHA-256 `32a535dc...4f330f4614`) and `IP27boot` (`c3b1faac...e7b8e7134f`), the same two routines disassembled and compared with the 6.5.0 ones.
-- **Source.** IRIX 6.5.7 `stand/arcs/lib/libsk/graphics/MGRAS/mgras_init.c`, which holds the non-standalone (kernel) text of both download routines, and `stand/arcs/ide/isddevices/graphics/MGRAS/mgras_hq_download.c`, `mgrashw.h.diag`, `mgras_const.h` for the offsets and constants. The shipped header `usr/include/sys/gfx.h` for the ioctl numbers and the download argument record.
+- **Source.** IRIX 6.5.7: the standalone graphics library, which holds the non-standalone (kernel) text of both download routines, and the IDE diagnostic's own host-interface download, hardware header and constants for the offsets. The shipped header `usr/include/sys/gfx.h` for the ioctl numbers and the download argument record.
 - **Files.** `usr/gfx/ucode/` of the 6.5 base set and of the 6.5.30 overlay set. The 6.5.22 media is not held; nothing here says what it carried.
 
-Established below means read in the source, and found with the same constants in the object code. Anything the board does with the words is the board's, and is unknown unless a row says otherwise.
+Grades. **Established** means read in the IRIX source and found with the same constants in the object code: it is what the software does. **Software expectation** is what the software assumes the board does (a comment, a test's design). **Inferred** follows from established facts by stated reasoning. **Unknown** is not derived. No row here is **observed** (no board capture is held) or an **approximation**. Anything the board does with the words is the board's, and is unknown unless a row says otherwise.
 
 ## The loader's order
 
@@ -25,9 +25,11 @@ Established below means read in the source, and found with the same constants in
 5. GE11: the same with kind 11 (`0xb`) for the GE11 image; the message prints the length and length / 12 lines.
 6. Open the HQ3 listing (`.u`), read its first 2092 bytes (11 header words and the 512-entry token table, see below) and build twelve words for `ioctl(0x6d670009)`, which the loader's own failure text names `MGRAS_GE11_CONFIG`.
 
-Established from the 6.5 base `gfxinit` (SHA-256 above): `mgras_init` sends the host-interface request (record kind 3, at `0x100097d0`), then the GE11 request (kind 11, at `0x100098c8`), then the `0x6d670009` request (`lui $a1, 0x6d67` and `ori $a1, $a1, 9` at `0x10009afc`, passed to the same call slot with the fd and a twelve-word buffer). That call slot is used nowhere else in the routine, so no other request sits between them. Whether the board needs the order is unknown.
+Established from the 6.5 base `gfxinit` (SHA-256 above): `mgras_init` sends the host-interface request (record kind 3, at `0x100097d0`), then the GE11 request (kind 11, at `0x100098c8`), then the `0x6d670009` request (`lui $a1, 0x6d67` and `ori $a1, $a1, 9` at `0x10009afc`, passed to the same call slot with the fd and a twelve-word buffer). That call slot is used nowhere else in the routine, so no other request sits between them. Re-read in the 6.5.30 `gfxinit` (`mgras_init`): the host-interface request (kind 3) is at `0x10009554`, the geometry-engine request (kind 11) at `0x10009638`, the 2092-byte listing read at `0x1000966c`, and the `0x6d670009` constant is built at `0x10009888`; the order is the same. Whether the board needs the order is unknown for the host-interface program against the geometry engines; see the order paragraph below.
 
 ### Which file, established
+
+The choice is made by `gfxinit`, in user space, from the board record; the kernel is told only the kind (3 or 11), the address and the length. Established in both the base and the 6.5.30 `gfxinit`: the same tests in the same order (count of geometry engines zero: stop; two engines and one raster engine: the first-generation names unless the product is 2 or 3; product 2 or 3: the HQ4 names; otherwise geometry-engine revision above 1: the revB names; otherwise the first-generation names), then the `_DB` choice from the `impact_trace` flag.
 
 The record fields are product ID (byte +0x28, from bits 6:5 of the top byte at `0x072488`), geometry-engine count (+0x2b), raster-engine count (+0x2c) and geometry-engine revision (+0x38, stored by the probe in [board-identity.md](../../devices/mgras/board-identity.md), 0xff when it failed).
 
@@ -47,18 +49,18 @@ What `_DB` means is inferred from the name and the flag: the `_DB` listings put 
 |---|---|
 | 6.5 base (June 1998) | all twelve names above (six GE11 images, six HQ3 images, six listings under `MGRAS/`), in `usr/gfx/ucode/`; the GE11 sources (`mgras_ge*.hex`, `.u`) are under `MG/` |
 | 6.5.30 overlay | only `ge11_revB_HQ4`, `ge11_revB_HQ4_DB`, `hq3_revB_HQ4` and `hq3_revB_HQ4_DB`, with their listings and sources; the other eight names are not replaced |
-| 6.5.22 | not held; unknown |
+| 6.5.22 | not held; **unknown**. The only 6.5.22 records held name its ten installer source directories, not their files. |
 
 Sizes: every GE11 image is 712,704 bytes (59,392 twelve-byte lines, `0xE800`), every HQ3 image 20,480 bytes (5,120 words, against a 6,144-word RAM). The 6.5.30 HQ4 images have the same sizes and different contents from the base set's.
 
 ## The host-interface program, established
 
-`MgrasDownloadHQ3Ucode(base, image, length)` in kernel and library source:
+`MgrasDownloadHQ3Ucode(base, image, length)` in kernel and library source. The 6.5.7 library text divides the length by four, which drops a trailing partial word; the 6.5.0 object rounds the length up to whole words. The shipped files are whole words, so the two agree on them:
 
-1. For `i` from 0 to `(length + 3) / 4 - 1` (a length that is not a multiple of four rounds up to whole words): 32-bit store of image word `i` to board offset `0x040000 + 4 * i` (the microcode RAM, [HQ3.h](../../devices/hq3/HQ3.h)). The word is stored whole; the RAM keeps 24 bits.
+1. For `i` from 0 to the word count minus one (6.5.0 object: `(length + 3) / 4` words; 6.5.7 library: `length / 4`): 32-bit store of image word `i` to board offset `0x040000 + 4 * i` (the microcode RAM, [HQ3.h](../../devices/hq3/HQ3.h)). The word is stored whole; the RAM keeps 24 bits.
 2. Read each word back, mask both sides to 24 bits, count mismatches. Return the count.
 
-The 6.5.0 `mgras_init.o` routine (`0x432c`) is this loop, with a cache-barrier no-op in each store. The 6.5.30 builds use the same offset. The kernel's `MgrasDownload` maps the user buffer, calls this routine with print off, and reports 5 on a nonzero count. It does not touch the stall bit around this download (the geometry-engine routine does, below). The diagnostic's version (`mgras_hq_download.c`) does set the stall bit first and takes a table of address and word pairs, the word shifted right by 8; that is a different file format and not what the kernel loads.
+The 6.5.0 `mgras_init.o` routine (`0x432c`) is this loop, with a cache-barrier no-op in each store. The 6.5.30 builds use the same offset. The kernel's `MgrasDownload` maps the user buffer, calls this routine with print off, and reports 5 on a nonzero count. It does not touch the stall bit around this download (the geometry-engine routine does, below). The IDE diagnostic's own download routine does set the stall bit first and takes a table of address and word pairs, the word shifted right by 8; that is a different file format and not what the kernel loads.
 
 Establishing the format of the image: one big-endian 32-bit word per instruction, 24 bits used; the `.u` listing's container is described by `retools/tools/gr4/hq_ucode_disasm.py`.
 
@@ -68,19 +70,40 @@ No program-counter write exists in the kernel objects read: the only reference t
 
 ## The geometry engine program, established
 
-`MgrasDownloadGE11Ucode(base, image, length, numge, ...)`. Skipped (returns 0) when the kernel option `mgras_noge11bin` is set or `numge` is 0. Constants below are the 6.5.7 diagnostic header's (`mgrashw.h.diag`) and match the 6.5.0 object; the HQ4 builds differ only where marked.
+`MgrasDownloadGE11Ucode(base, image, length, numge, ...)`. Skipped (returns 0) when the kernel option `mgras_noge11bin` is set or `numge` is 0. Constants below are the 6.5.7 diagnostic's hardware header's and match the 6.5.0 object; the HQ4 builds differ only where marked.
 
 1. Save the host-interface configuration word and the GIO word. Set configuration bit 3 (stall).
 2. For each engine 0 and 1 (up to `numge`): select it in configuration bits 5:4 (2 for engine 0, 3 for engine 1), write the configuration word and read it back to flush the synchronising FIFO. The engine's diagnostic ports are data and address words at `0x050040`/`0x050044` (engine 0) and `0x050048`/`0x05004c` (engine 1) on HQ3, `0x058040` and following on HQ4. Set bit 6 (`HQBUS_BYPASS`) of the GIO word. Wait 25 microseconds.
 3. Write the address port with `0x200000` (microcode base). Then for each 12-byte line write its three words, in file order, to the data port, waiting after every store until the HQ synchronising FIFO is empty (bit 0 of `0x070104` on HQ3, `0x020200` on HQ4).
 4. Verify unless the option `mgras_noverify` is set: write `0x40038` (diagnostic mode) to the address port and `0xd1` to the data port (`DIAG_MODE` bit 0 plus the output-FIFO watermark; the 6.5.0 and 6.5.30 objects use `0xd0` as the watermark, the 6.5.7 header says `0x70`). Two passes, each starting at line `pass`: write the start address plus `pass`, write `0x80000000 | lines` to the address port, set and clear the board configuration word's force-status bit (`0x62000000` then `0x60000000` at `0x062408` on HQ3, `0xea000000` then `0xe8000000` at `0x072408` on HQ4, with 50 ms waits around the stores), then read the output words. Each pass checks three of every six file words (word 0, the low byte of word 2 and word 4, counted from the pass's own first line), and the second pass starts one line later, so between them all but one word of the file is checked. The source's own comment gives this rule. HQ3 waits for the flag-set bit `0x40000` before each read; HQ4 does not, because the source calls that bit unreliable there. The read-back port is `0x05022c`/`0x050230` on HQ3 and `0x05822c` on HQ4.
 5. Write the address port with `0x40038` and the data port with the watermark alone, ending diagnostic mode.
-6. On a mismatch count of zero: write line 0 again (address `0x200000`, then its three words) to reset the program counter; write `0x100` to `0x040010` (the source's note makes the diagnostic pin an output); write the cram trim word to `0x040018`; write `1` to `0x040000` (GO, latency 4). The cram trim word is `0x9b61`, or `0x493` when the engine revision (`info` +0x38) is above 2: the kernel passes that comparison as its last argument. On a nonzero count, no start is sent and the routine counts an error for that engine.
+6. On a mismatch count of zero, every store below goes to the engine's diagnostic ports, not to board offsets (the board's `0x040000` window is the host-interface microcode RAM). Address port gets `0x200000`, data port gets line 0's three words again (resets the engine's program counter). Address port gets `0x40010`, data port gets `0x100` (the source's note makes the diagnostic pin an output). Address port gets `0x40018`, data port gets the cram trim word. Address port gets `0x40000` (the engine's diagnostic execution address), data port gets `1` (GO, latency 4). The three addresses are engine-internal register addresses ([GE11.h](../../devices/ge11/GE11.h) names `0x40010` diagnostic select and `0x40018` output-FIFO tag configuration; the source calls the latter the cram trim, so the names disagree). Each store waits for the synchronising FIFO. The cram trim word is `0x9b61`, or `0x493` when the engine revision (`info` +0x38) is above 2: the kernel passes that comparison as its last argument. On a nonzero count, no start is sent and the routine counts an error for that engine.
 7. Restore the configuration and GIO words.
 
 The revision probe uses the same routine with a 0x300-byte program (64 lines, `gevers_ucode`) and the trim word `0x9b61`, then reads the revision from the read-back words (on the XIO boards `0x028000` and `0x028004` after a 13 microsecond wait, [board-identity.md](../../devices/mgras/board-identity.md)); that result becomes the record's byte +0x38. It runs before any file is loaded, in `MgrasGatherInfo` at board attach.
 
 Grades. The word order, the verification, the two start-up steps and the delays are established (source and both objects). That `0x40010`, `0x40018` and `0x40000` are the engine's diagnostic-select, cram-trim and execution-control registers is the source's naming plus [GE11.h](../../devices/ge11/GE11.h). The meaning of the trim values is unknown.
+
+## A driver that is not IRIX: the sequence and its grades
+
+For a driver that loads both programs from the user's own files. Each step names its grade; the stores and values are in the sections above.
+
+| Step | What | Grade |
+|---|---|---|
+| 1 | Skip everything when the board record's geometry-engine count is zero. | established |
+| 2 | Choose three files from the product, the geometry-engine count, the raster-engine count and the geometry-engine revision (table above). | established (selection is a `gfxinit` decision, not the board's) |
+| 3 | Have the stall bit (bit 3 of the host-interface configuration word) set. The host-interface download does not set it; the initialise request before it writes the configuration default, whose bit 3 is set: `0x7e8c` ORed with the engine count in the 6.5.0 Indigo2 object (`MgrasInitHQ`), `0x108c` ORed with the count in the 6.5.30 Octane object. So load a freshly initialised board with the program stalled, and set the bit yourself on any other board. | established for both objects |
+| 4 | Host-interface program: 32-bit stores of every word, in file order, to microcode RAM at `0x040000 + 4 * i` (Indigo2 group), then read each back, mask to 24 bits, compare. No wait between stores is coded. | established |
+| 5 | Geometry engines, one at a time: select, set `HQBUS_BYPASS`, 25 microseconds, write the three words of each 12-byte line to the data port with a sync-FIFO-empty wait after every store, verify through diagnostic mode (two passes), end diagnostic mode, rewrite line 0 to reset the engine's program counter, then through the diagnostic address and data ports: `0x100` at engine address `0x40010`, the trim word at `0x40018`, `1` at `0x40000` (step 6 of the engine section; these are engine-internal addresses, not board offsets). A nonzero mismatch count sends no start. | established; meaning of the three start writes unknown |
+| 6 | Clear the stall bit with the geometry-engine count ORed into the configuration word (the start of the host-interface program). | established as the write; that the program then runs from address 0 is inferred |
+| 7 | Tell the kernel (IRIX only): twelve words from the listing's header. A non-IRIX driver needs the same two numbers for its own context sizing: base and size in the listing's header at the offsets in the table below. | established |
+
+Order and waits.
+
+- **Host-interface program before or after the geometry engines.** `gfxinit` loads the host-interface program first and the geometry engines second. The geometry-engine routine sets the stall bit itself and touches only the diagnostic ports, the synchronising FIFO bit and the board configuration word, never the microcode RAM or the program. **Inferred:** the geometry-engine load does not need the host-interface program loaded, and a loaded but stalled program is not disturbed by it. Not shown on a board.
+- **Program counter.** The host-interface program has no counter-reset write in any shipped code read. A counter register is read at `0x046000` (Indigo2 group) by a debug dump, and the diagnostic's exerciser tests poll it to find out where the program has stopped (software expectation: the counter reads back the running address). Whether the stall bit's clear starts at address 0 is **unknown**; the first microcode word of the shipped listings is a jump, which fits a start at 0 (**inferred**). The geometry engine's counter is reset by rewriting its first line (established).
+- **Waits.** Established: sync-FIFO-empty after every geometry-engine word; 25 microseconds after setting the bypass bit; 50 milliseconds around each force-status pulse of the verification; 13 microseconds before the revision read. No wait is coded between the host-interface stores or after the start stores.
+- **Window.** Host-interface RAM at `0x040000`, 6,144 words of 24 bits. The 6.5.30 Octane and Origin routines use the same offset (compared earlier, not re-read here); the configuration word and the geometry-engine ports are at the XIO group's addresses given above.
 
 ## What the loader tells the kernel afterwards, established
 
@@ -106,9 +129,8 @@ The loader's text calls this area of the listing the microcode symbol table; `hq
 
 | Unknown | What would settle it |
 |---|---|
-| Whether the host-interface program must be loaded before the geometry engines. | A run that loads them the other way, or the program's start-up code once its instruction set is decoded. |
+| Whether the board itself needs the host-interface program loaded before the geometry engines (the loader's order is established; the geometry-engine routine's independence of it is inferred). | A run that loads them the other way, on a board or a model that reproduces the stall and synchronising-FIFO behaviour. |
 | What the stall bit's clearing does for the program counter, and whether address 0 is the entry. | The decoded program, or a board read of `0x046000` after the start. |
 | What `_DB` adds. | A diff of the listings' source-line tables (`hq_ucode_disasm.py --dispatch` on the two `.u` files). |
-| 6.5.22 file names and contents. | The 6.5.22 media, or its `gfxinit`. |
-| The 6.5.30 `gfxinit` selection code. | Disassembling it as was done for the base set's. |
-| What the geometry engine does with the trim values and with `0x100` at `0x040010`. | The chip description; not held. |
+| 6.5.22 file names and contents. | The 6.5.22 media's graphics subsystem, or its `gfxinit` (its twelve names and selection tests). If it is a 6.5.x `gfxinit` it carries the same twelve names (inferred from base and 6.5.30 agreeing; not shown). |
+| What the geometry engine does with the trim values and with `0x100` at engine address `0x40010`. | The chip description; not held. |
