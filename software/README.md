@@ -9,8 +9,10 @@
 | [display-timing.md](kernel/display-timing.md) | MGRAS display timing | How the IRIX kernel programs the video timing of an MGRAS board, the clock arithmetic those settings imply, and the... |
 | [hq4-host-interface.md](kernel/hq4-host-interface.md) | MGRAS HQ4 host interface | How the host interface chip on an IMPACT board works as the IRIX software drives it: the interrupt block, the... |
 | [hq4-image-write.md](kernel/hq4-image-write.md) | HQ4 image writes: DMA and inline | How a host pushes pixels into an IMPACT board's raster engine: the page-list DMA sequence on an Origin (IP27) host... |
+| [interrupts-and-hq3-group.md](kernel/interrupts-and-hq3-group.md) | MGRAS interrupts on an Origin host, status bits, and the Indigo2 register group | Three leftovers of the host-interface interrupt block: what the IRIX kernel puts in the interrupt-destination words... |
 | [ioctl-requests.md](kernel/ioctl-requests.md) | gr4 ioctl request statements | Each entry gives one ioctl request number from the graphics device driver, as the code sends it. |
 | [microcode-download.md](kernel/microcode-download.md) | MGRAS microcode download: host interface and geometry engines | How IRIX puts the host-interface program and the GE11 program on an IMPACT board, in the order it does it, which... |
+| [pio-readback-and-texture-load.md](kernel/pio-readback-and-texture-load.md) | MGRAS programmed-I/O pixel read-back, texture load, and state under one resident context | What shipped software does to read pixels back by programmed I/O, to load texture memory without the DMA path, and... |
 
 ## opengl
 
@@ -26,4 +28,7 @@
 
 | Page | Title | Summary |
 |---|---|---|
+| [clip-and-window-ids.md](xsgi/clip-and-window-ids.md) | MGRAS clipping: scissor masks, window modes and clip IDs | What bounds a draw on an IMPACT board when a window is not a single rectangle: the four screen masks and the... |
 | [default-video-format.md](xsgi/default-video-format.md) | MGRAS default video format | Which video format the IRIX X server loads on an IMPACT board when nothing has been configured, how a client such as... |
+| [screen-copy-and-image-transfer.md](xsgi/screen-copy-and-image-transfer.md) | MGRAS screen copy and host image transfer | Whether any IMPACT software copies pixels from one part of the frame buffer to another inside the board, what the... |
+| [text-and-8bit-modes.md](xsgi/text-and-8bit-modes.md) | MGRAS text drawing and the 8-bit colour-index path | How the shipped IRIX software draws text and fills on an IMPACT board in 8-bit colour-index mode and in the... |

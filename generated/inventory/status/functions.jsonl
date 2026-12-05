@@ -1,5 +1,5 @@
-{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":0,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
-{"doc":"software/opengl/icd-sequences.md#82-in-the-kernel","grade":"named-only","row":1,"section":"8.2 In the kernel","state":"To do"}
+{"doc":"software/kernel/interrupts-and-hq3-group.md#the-indigo2-hq3-group-against-the-octane-hq4-group","grade":"named-only","row":0,"section":"The Indigo2 (HQ3) group against the Octane (HQ4) group","state":"To do"}
+{"doc":"software/kernel/interrupts-and-hq3-group.md#the-indigo2-hq3-group-against-the-octane-hq4-group","grade":"named-only","row":1,"section":"The Indigo2 (HQ3) group against the Octane (HQ4) group","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#82-in-the-kernel","grade":"named-only","row":2,"section":"8.2 In the kernel","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":3,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":4,"section":"","state":"To do"}
@@ -109,7 +109,7 @@
 {"doc":"","grade":"named-only","row":114,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":115,"section":"","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#readings-usrcpusysgenip28bootmgrasamgras_inito","grade":"named-only","row":116,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)`","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#readings-usrcpusysgenip28bootmgrasamgras_inito","grade":"named-only","row":117,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)`","state":"To do"}
+{"doc":"software/kernel/interrupts-and-hq3-group.md#interrupt-destination-words-on-an-origin-or-onyx2-host","grade":"named-only","row":117,"section":"Interrupt-destination words on an Origin or Onyx2 host","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#taking-the-board-back-after-a-crash-or-a-lost-manager","grade":"named-only","row":118,"section":"Taking the board back after a crash or a lost manager","state":"To do"}
 {"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":119,"section":"gr4 ioctl request statements","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#retrace-interrupt","grade":"named-only","row":120,"section":"Retrace interrupt","state":"To do"}
@@ -119,6 +119,7 @@
 {"doc":"devices/mgras/indigo2-second-board.md#probe-as-the-prom-and-the-kernel-make-it","grade":"named-only","row":125,"section":"Probe, as the PROM and the kernel make it","state":"To do"}
 {"doc":"devices/hq3/byte-order.md#the-bits","grade":"named-only","row":126,"section":"The bits","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":127,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
+{"doc":"software/kernel/interrupts-and-hq3-group.md#interrupt-destination-words-on-an-origin-or-onyx2-host","grade":"named-only","row":128,"section":"Interrupt-destination words on an Origin or Onyx2 host","state":"To do"}
 {"doc":"devices/hq3/byte-order.md#the-bits","grade":"named-only","row":129,"section":"The bits","state":"To do"}
 {"doc":"devices/hq3/byte-order.md#the-bits","grade":"named-only","row":130,"section":"The bits","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#taking-the-board-back-after-a-crash-or-a-lost-manager","grade":"named-only","row":131,"section":"Taking the board back after a crash or a lost manager","state":"To do"}
@@ -259,8 +260,8 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras_mco.o.md#readings-usrcpusysgenip28bootmgrasamgras_mcoo","grade":"named-only","row":286,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_mco.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":287,"section":"","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_share.o.md#readings-usrcpusysgenip28bootmgrasamgras_shareo","grade":"named-only","row":288,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_share.o)`","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":291,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
-{"doc":"software/opengl/icd-sequences.md#82-in-the-kernel","grade":"named-only","row":292,"section":"8.2 In the kernel","state":"To do"}
+{"doc":"software/kernel/interrupts-and-hq3-group.md#the-indigo2-hq3-group-against-the-octane-hq4-group","grade":"named-only","row":291,"section":"The Indigo2 (HQ3) group against the Octane (HQ4) group","state":"To do"}
+{"doc":"software/kernel/interrupts-and-hq3-group.md#the-indigo2-hq3-group-against-the-octane-hq4-group","grade":"named-only","row":292,"section":"The Indigo2 (HQ3) group against the Octane (HQ4) group","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#82-in-the-kernel","grade":"named-only","row":293,"section":"8.2 In the kernel","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":294,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":295,"section":"","state":"To do"}
@@ -373,7 +374,7 @@
 {"doc":"","grade":"named-only","row":402,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":403,"section":"","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#readings-usrcpusysgenip28bootmgrasamgras_inito","grade":"named-only","row":404,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)`","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#readings-usrcpusysgenip28bootmgrasamgras_inito","grade":"named-only","row":405,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)`","state":"To do"}
+{"doc":"software/kernel/interrupts-and-hq3-group.md#interrupt-destination-words-on-an-origin-or-onyx2-host","grade":"named-only","row":405,"section":"Interrupt-destination words on an Origin or Onyx2 host","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#taking-the-board-back-after-a-crash-or-a-lost-manager","grade":"named-only","row":406,"section":"Taking the board back after a crash or a lost manager","state":"To do"}
 {"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":407,"section":"gr4 ioctl request statements","state":"To do"}
 {"doc":"devices/mgras/indigo2-second-board.md#interrupts","grade":"named-only","row":408,"section":"Interrupts","state":"To do"}
@@ -521,8 +522,8 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras_mco.o.md#readings-usrcpusysgenip28bootmgrasamgras_mcoo","grade":"named-only","row":550,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_mco.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":551,"section":"","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_share.o.md#readings-usrcpusysgenip28bootmgrasamgras_shareo","grade":"named-only","row":552,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_share.o)`","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":555,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
-{"doc":"software/opengl/icd-sequences.md#82-in-the-kernel","grade":"named-only","row":556,"section":"8.2 In the kernel","state":"To do"}
+{"doc":"software/kernel/interrupts-and-hq3-group.md#the-indigo2-hq3-group-against-the-octane-hq4-group","grade":"named-only","row":555,"section":"The Indigo2 (HQ3) group against the Octane (HQ4) group","state":"To do"}
+{"doc":"software/kernel/interrupts-and-hq3-group.md#the-indigo2-hq3-group-against-the-octane-hq4-group","grade":"named-only","row":556,"section":"The Indigo2 (HQ3) group against the Octane (HQ4) group","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#82-in-the-kernel","grade":"named-only","row":557,"section":"8.2 In the kernel","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":558,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":559,"section":"","state":"To do"}
@@ -634,7 +635,7 @@
 {"doc":"","grade":"named-only","row":671,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":672,"section":"","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#readings-usrcpusysgenip28bootmgrasamgras_inito","grade":"named-only","row":673,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)`","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#readings-usrcpusysgenip28bootmgrasamgras_inito","grade":"named-only","row":674,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)`","state":"To do"}
+{"doc":"software/kernel/interrupts-and-hq3-group.md#interrupt-destination-words-on-an-origin-or-onyx2-host","grade":"named-only","row":674,"section":"Interrupt-destination words on an Origin or Onyx2 host","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#taking-the-board-back-after-a-crash-or-a-lost-manager","grade":"named-only","row":675,"section":"Taking the board back after a crash or a lost manager","state":"To do"}
 {"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":676,"section":"gr4 ioctl request statements","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#retrace-interrupt","grade":"named-only","row":677,"section":"Retrace interrupt","state":"To do"}
@@ -788,8 +789,8 @@
 {"doc":"","grade":"named-only","row":846,"section":"","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_share.o.md#readings-usrcpusysgenip28bootmgrasamgras_shareo","grade":"named-only","row":847,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_share.o)`","state":"To do"}
 {"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":864,"section":"gr4 ioctl request statements","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1077,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
-{"doc":"software/opengl/icd-sequences.md#82-in-the-kernel","grade":"named-only","row":1078,"section":"8.2 In the kernel","state":"To do"}
+{"doc":"software/kernel/interrupts-and-hq3-group.md#the-indigo2-hq3-group-against-the-octane-hq4-group","grade":"named-only","row":1077,"section":"The Indigo2 (HQ3) group against the Octane (HQ4) group","state":"To do"}
+{"doc":"software/kernel/interrupts-and-hq3-group.md#the-indigo2-hq3-group-against-the-octane-hq4-group","grade":"named-only","row":1078,"section":"The Indigo2 (HQ3) group against the Octane (HQ4) group","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#82-in-the-kernel","grade":"named-only","row":1079,"section":"8.2 In the kernel","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1080,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":1081,"section":"","state":"To do"}
@@ -899,7 +900,7 @@
 {"doc":"","grade":"named-only","row":1191,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":1192,"section":"","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#readings-usrcpusysgenip28bootmgrasamgras_inito","grade":"named-only","row":1193,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)`","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#readings-usrcpusysgenip28bootmgrasamgras_inito","grade":"named-only","row":1194,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)`","state":"To do"}
+{"doc":"software/kernel/interrupts-and-hq3-group.md#interrupt-destination-words-on-an-origin-or-onyx2-host","grade":"named-only","row":1194,"section":"Interrupt-destination words on an Origin or Onyx2 host","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#taking-the-board-back-after-a-crash-or-a-lost-manager","grade":"named-only","row":1195,"section":"Taking the board back after a crash or a lost manager","state":"To do"}
 {"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":1196,"section":"gr4 ioctl request statements","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#retrace-interrupt","grade":"named-only","row":1197,"section":"Retrace interrupt","state":"To do"}
@@ -909,6 +910,7 @@
 {"doc":"devices/mgras/indigo2-second-board.md#probe-as-the-prom-and-the-kernel-make-it","grade":"named-only","row":1202,"section":"Probe, as the PROM and the kernel make it","state":"To do"}
 {"doc":"devices/hq3/byte-order.md#the-bits","grade":"named-only","row":1203,"section":"The bits","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1204,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
+{"doc":"software/kernel/interrupts-and-hq3-group.md#interrupt-destination-words-on-an-origin-or-onyx2-host","grade":"named-only","row":1205,"section":"Interrupt-destination words on an Origin or Onyx2 host","state":"To do"}
 {"doc":"devices/hq3/byte-order.md#the-bits","grade":"named-only","row":1206,"section":"The bits","state":"To do"}
 {"doc":"devices/hq3/byte-order.md#the-bits","grade":"named-only","row":1207,"section":"The bits","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#taking-the-board-back-after-a-crash-or-a-lost-manager","grade":"named-only","row":1208,"section":"Taking the board back after a crash or a lost manager","state":"To do"}
@@ -1049,8 +1051,8 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras_mco.o.md#readings-usrcpusysgenip28bootmgrasamgras_mcoo","grade":"named-only","row":1363,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_mco.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":1364,"section":"","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_share.o.md#readings-usrcpusysgenip28bootmgrasamgras_shareo","grade":"named-only","row":1365,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_share.o)`","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1368,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
-{"doc":"software/opengl/icd-sequences.md#82-in-the-kernel","grade":"named-only","row":1369,"section":"8.2 In the kernel","state":"To do"}
+{"doc":"software/kernel/interrupts-and-hq3-group.md#the-indigo2-hq3-group-against-the-octane-hq4-group","grade":"named-only","row":1368,"section":"The Indigo2 (HQ3) group against the Octane (HQ4) group","state":"To do"}
+{"doc":"software/kernel/interrupts-and-hq3-group.md#the-indigo2-hq3-group-against-the-octane-hq4-group","grade":"named-only","row":1369,"section":"The Indigo2 (HQ3) group against the Octane (HQ4) group","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#82-in-the-kernel","grade":"named-only","row":1370,"section":"8.2 In the kernel","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1371,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":1372,"section":"","state":"To do"}
@@ -1162,7 +1164,7 @@
 {"doc":"","grade":"named-only","row":1484,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":1485,"section":"","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#readings-usrcpusysgenip28bootmgrasamgras_inito","grade":"named-only","row":1486,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)`","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#readings-usrcpusysgenip28bootmgrasamgras_inito","grade":"named-only","row":1487,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)`","state":"To do"}
+{"doc":"software/kernel/interrupts-and-hq3-group.md#interrupt-destination-words-on-an-origin-or-onyx2-host","grade":"named-only","row":1487,"section":"Interrupt-destination words on an Origin or Onyx2 host","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#taking-the-board-back-after-a-crash-or-a-lost-manager","grade":"named-only","row":1488,"section":"Taking the board back after a crash or a lost manager","state":"To do"}
 {"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":1489,"section":"gr4 ioctl request statements","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#retrace-interrupt","grade":"named-only","row":1490,"section":"Retrace interrupt","state":"To do"}
@@ -1375,7 +1377,7 @@
 {"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"understood","row":1946,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Done"}
 {"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"understood","row":1947,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Done"}
 {"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"understood","row":1948,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Done"}
-{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1949,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
+{"doc":"software/kernel/interrupts-and-hq3-group.md#the-indigo2-hq3-group-against-the-octane-hq4-group","grade":"named-only","row":1949,"section":"The Indigo2 (HQ3) group against the Octane (HQ4) group","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"located","row":1950,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Partial"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"located","row":1951,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Partial"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"located","row":1952,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Partial"}
@@ -2109,17 +2111,33 @@
 {"doc":"devices/hq3/HQ3.h:887","grade":"named-only","row":11577,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:887","grade":"named-only","row":11578,"section":"","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#16-what-swap-group-software-and-the-diagnostic-expect","grade":"named-only","row":11770,"section":"1.6 What swap-group software and the diagnostic expect","state":"To do"}
+{"doc":"software/xsgi/clip-and-window-ids.md#sources-and-grades","grade":"named-only","row":12477,"section":"Sources and grades","state":"To do"}
+{"doc":"software/xsgi/text-and-8bit-modes.md#sources-and-grades","grade":"named-only","row":12478,"section":"Sources and grades","state":"To do"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-impactpc.so.md#readings-usrlibx11dyddximpactpcso","grade":"located","row":12482,"section":"Readings: `usr/lib/X11/dyDDX/impactpc.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-impactpc.so.md#readings-usrlibx11dyddximpactpcso","grade":"located","row":12483,"section":"Readings: `usr/lib/X11/dyDDX/impactpc.so`","state":"Partial"}
+{"doc":"software/xsgi/clip-and-window-ids.md#sources-and-grades","grade":"named-only","row":12484,"section":"Sources and grades","state":"To do"}
+{"doc":"software/xsgi/text-and-8bit-modes.md#8-bit-pixels-in-host-image-transfers","grade":"named-only","row":12485,"section":"8-bit pixels in host image transfers","state":"To do"}
 {"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":12493,"section":"gr4 ioctl request statements","state":"To do"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-impactpc.so.md#readings-usrlibx11dyddximpactpcso","grade":"located","row":12494,"section":"Readings: `usr/lib/X11/dyDDX/impactpc.so`","state":"Partial"}
 {"doc":"devices/vc3/cursor-and-did.md#display-id-tables","grade":"named-only","row":12495,"section":"Display-ID tables","state":"To do"}
+{"doc":"software/xsgi/clip-and-window-ids.md#sources-and-grades","grade":"named-only","row":12508,"section":"Sources and grades","state":"To do"}
+{"doc":"software/xsgi/clip-and-window-ids.md#sources-and-grades","grade":"named-only","row":12510,"section":"Sources and grades","state":"To do"}
+{"doc":"software/xsgi/text-and-8bit-modes.md#sources-and-grades","grade":"named-only","row":12511,"section":"Sources and grades","state":"To do"}
+{"doc":"software/xsgi/clip-and-window-ids.md#sources-and-grades","grade":"named-only","row":12533,"section":"Sources and grades","state":"To do"}
+{"doc":"software/xsgi/screen-copy-and-image-transfer.md#sources-and-grades","grade":"named-only","row":12550,"section":"Sources and grades","state":"To do"}
+{"doc":"software/xsgi/screen-copy-and-image-transfer.md#sources-and-grades","grade":"named-only","row":12551,"section":"Sources and grades","state":"To do"}
 {"doc":"devices/vc3/cursor-and-did.md#sources-and-grades","grade":"named-only","row":12571,"section":"Sources and grades","state":"To do"}
 {"doc":"devices/vc3/cursor-and-did.md#window-ids-and-clip-ids","grade":"named-only","row":12573,"section":"Window IDs and clip IDs","state":"To do"}
 {"doc":"devices/vc3/cursor-and-did.md#window-ids-and-clip-ids","grade":"named-only","row":12582,"section":"Window IDs and clip IDs","state":"To do"}
+{"doc":"software/xsgi/screen-copy-and-image-transfer.md#what-the-x-server-does-for-a-screen-copy","grade":"named-only","row":12617,"section":"What the X server does for a screen copy","state":"To do"}
+{"doc":"software/xsgi/screen-copy-and-image-transfer.md#sources-and-grades","grade":"named-only","row":12618,"section":"Sources and grades","state":"To do"}
+{"doc":"software/xsgi/screen-copy-and-image-transfer.md#sources-and-grades","grade":"named-only","row":12619,"section":"Sources and grades","state":"To do"}
+{"doc":"software/xsgi/screen-copy-and-image-transfer.md#sources-and-grades","grade":"named-only","row":12620,"section":"Sources and grades","state":"To do"}
+{"doc":"software/xsgi/screen-copy-and-image-transfer.md#sources-and-grades","grade":"named-only","row":12621,"section":"Sources and grades","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#15-interrupts-and-the-x-and-kernel-paths","grade":"named-only","row":12626,"section":"1.5 Interrupts and the X and kernel paths","state":"To do"}
+{"doc":"software/xsgi/screen-copy-and-image-transfer.md#sources-and-grades","grade":"named-only","row":12666,"section":"Sources and grades","state":"To do"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-impactpc.so.md#readings-usrlibx11dyddximpactpcso","grade":"named-only","row":12685,"section":"Readings: `usr/lib/X11/dyDDX/impactpc.so`","state":"To do"}
-{"doc":"questions/README.md#15-display-read-buffer-pointer-word-register-0x16d","grade":"named-only","row":12690,"section":"15. Display read buffer pointer word (register 0x16D)","state":"To do"}
+{"doc":"software/xsgi/clip-and-window-ids.md#still-unknown-and-what-would-settle-it","grade":"named-only","row":12690,"section":"Still unknown, and what would settle it","state":"To do"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-impactpc.so.md#readings-usrlibx11dyddximpactpcso","grade":"located","row":12691,"section":"Readings: `usr/lib/X11/dyDDX/impactpc.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-impactpc.so.md#readings-usrlibx11dyddximpactpcso","grade":"located","row":12692,"section":"Readings: `usr/lib/X11/dyDDX/impactpc.so`","state":"Partial"}
 {"doc":"devices/vc3/cursor-and-did.md#sources-and-grades","grade":"named-only","row":12693,"section":"Sources and grades","state":"To do"}
@@ -2141,8 +2159,12 @@
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-impactpc.so.md#readings-usrlibx11dyddximpactpcso","grade":"named-only","row":12727,"section":"Readings: `usr/lib/X11/dyDDX/impactpc.so`","state":"To do"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-impactpc.so.md#readings-usrlibx11dyddximpactpcso","grade":"understood","row":12929,"section":"Readings: `usr/lib/X11/dyDDX/impactpc.so`","state":"Done"}
 {"doc":"devices/vc3/cursor-and-did.md#sources-and-grades","grade":"named-only","row":12932,"section":"Sources and grades","state":"To do"}
-{"doc":"questions/README.md#20-who-programs-the-display-servers-table-slot-and-whether-it-ever-restores-it","grade":"named-only","row":12938,"section":"20. Who programs the display server's table slot, and whether it ever restores it","state":"To do"}
-{"doc":"questions/README.md#15-display-read-buffer-pointer-word-register-0x16d","grade":"named-only","row":12939,"section":"15. Display read buffer pointer word (register 0x16D)","state":"To do"}
+{"doc":"software/xsgi/text-and-8bit-modes.md#sources-and-grades","grade":"named-only","row":12935,"section":"Sources and grades","state":"To do"}
+{"doc":"software/kernel/pio-readback-and-texture-load.md#answer","grade":"named-only","row":12938,"section":"Answer","state":"To do"}
+{"doc":"software/kernel/pio-readback-and-texture-load.md#answer","grade":"named-only","row":12939,"section":"Answer","state":"To do"}
+{"doc":"software/xsgi/text-and-8bit-modes.md#sources-and-grades","grade":"named-only","row":12942,"section":"Sources and grades","state":"To do"}
+{"doc":"software/xsgi/clip-and-window-ids.md#gl-windows-the-kernels-four-masks-and-the-clip-id-fallback","grade":"named-only","row":12943,"section":"GL windows: the kernel's four masks and the clip-ID fallback","state":"To do"}
+{"doc":"software/xsgi/clip-and-window-ids.md#sources-and-grades","grade":"named-only","row":12944,"section":"Sources and grades","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#15-interrupts-and-the-x-and-kernel-paths","grade":"named-only","row":12945,"section":"1.5 Interrupts and the X and kernel paths","state":"To do"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-impactpc.so.md#readings-usrlibx11dyddximpactpcso","grade":"understood","row":12946,"section":"Readings: `usr/lib/X11/dyDDX/impactpc.so`","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-impactpc.so.md#readings-usrlibx11dyddximpactpcso","grade":"understood","row":12947,"section":"Readings: `usr/lib/X11/dyDDX/impactpc.so`","state":"Done"}
