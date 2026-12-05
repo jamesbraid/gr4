@@ -124,7 +124,24 @@ cases (the diagnostic's level-2 test plan), but no held source or `ide.IP30` str
 formatter sees the burst-write `sd` stream or only DMA and command-FIFO pixel data, and what bits 5:4 = 1 does to
 each component size.
 
-## Unknown, and what settles it
+## More from the 6.5.22 and 6.5.30 objects and the X server
+
+Read for the little-endian question after the rest of this page was written (gr4 `a33c43a` is the base). All **established** as stores or constants, with the board's reading a software expectation.
+
+- **The Origin builds set the same bits.** `MgrasInitHQ` of the 6.5.30 IP27 `mgras.a` (`mgras_init.o`) writes `0x765b900f` to board `+0x11008` (bits 0 and 1 set), as the Octane and Indigo2 builds do. So every shipped writer on every host, IP22 to IP30 and IP27, sets both bits. The configuration-register test mask in the diagnostic is `0x7fff` for HQ3 and `0x3ffff` for HQ4 (the HQ4 word has more bits; none of the extra bits is the endian bits).
+- **No shipped transfer uses the formatter's endian or swap fields.** The X server's DMA write sets the formatter to `0x600`, its read to `0x200`, and both return to `0xe00` ([screen-copy-and-image-transfer.md](../../software/xsgi/screen-copy-and-image-transfer.md)). Bits 7:4 (endian 5:4, byte swap 6, swizzle 7) are zero in all three, as in the values libGLcore and the PROM send. The differing bits are 11:9, whose meaning is not placed.
+- **Two more slots in the diagnostic's register list.** The diagnostic's writable-register index names `GIO_BIGENDIAN` (26) and `GIO_LITENDIAN` (27) between `GIO_CONFIG` (25) and the user flag register (28). No code in the diagnostic, the PROM library or the kernel objects uses them, and no store in the kernel objects lands in the words after `+0x50114`. They may be separate endian-select registers next to the bus word on HQ3, or unused names. **Unknown**.
+- **Packets are built from registers.** Every numeric and control packet the X server, the kernel and the PROM send is a 64-bit store of a value made in two 32-bit halves (`dsll32`, `or`, then `sd`), never loaded from memory as a doubleword. A little-endian driver must do the same: build the 64-bit value in a register as `(header << 32) | payload` and store it with `sd`. Established for the construction; the lane result on a little-endian host is the inferred one above.
+
+## Implementer checklist (little-endian host)
+
+1. Leave bits 0 and 1 of the bus word as the shipped value `0x765b900f` sets them. Setting them clear has no shipped user.
+2. Build every command word as a doubleword in a register and store it with `sd` (64-bit store); never copy two memory words as one doubleword.
+3. Reach 32-bit registers with `sw` at the offset a big-endian host uses plus 4 when the base is 8-byte aligned (the lane rule above); check the identity word at `+0` and `+4` before trusting the rule.
+4. For pixel data, byte-swap to the layout a big-endian host would have written, in software, and keep the formatter's endian field at 0 and its byte-swap bit clear. The formatter's modes 1 and 2 have no shipped user and the diagnostic never runs them in a source held here.
+5. For the burst write, assemble each 64-bit store from two 32-bit loads with the first word of memory in the high half, as the big-endian software does; do not load a doubleword from memory (no run backs the lane result).
+
+## Still unknown, and what would settle it
 
 | Unknown | Settled by |
 |---|---|
@@ -134,6 +151,8 @@ each component size.
 | The HQ4 command window's decode of a lone low-half word. | The host-interface microcode listing (`hq3_revB_HQ4.bin` and its `.u`) once decoded, or a model of the input logic. |
 | Whether the MC and MUX duplicate a 32-bit CPU word on a 64-bit slot. | The MC and MUX specifications (held, not read for this) or an Indigo2 capture. |
 | Formatter modes 1 and 2, and the formatter's input path. | The host-interface microcode listing; the formatter tests of the diagnostic if a build that carries them is found. |
+| Whether the diagnostic's `GIO_BIGENDIAN` and `GIO_LITENDIAN` slots (26 and 27) are registers next to the HQ3 bus word, and what a write to them does. | The HQ3 chip description (none held); a write-and-read of `+0x50118` and `+0x5011c` on an Indigo2, the owner's agreement needed. |
+| What bits 11:9 of the formatter mode (`0x600`, `0x200`, `0xe00`) select. | The formatter's description; the host-interface program's formatter handler once decoded. |
 
 ## Sources
 
