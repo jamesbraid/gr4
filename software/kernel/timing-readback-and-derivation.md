@@ -116,3 +116,131 @@ and XMAP reads above.
   ends with register `0x1d` = `0x0003` (cursor function and display on, `0xc000000011c1be08`) where the
   kernel's `MgrasInitVC3` writes `0xfffc`; both store `3` to `0x070d88`. A driver that wants no
   cursor after the PROM must clear register `0x1d` itself.
+
+## 2. Deriving 1280 x 1024 at 60 Hz without the tables
+
+### The parameters of 1RSS record 0
+
+Decoded from the record's frame and line tables in `mgras_timing.o` with `tools/vc3-timing-derive.py`
+(`--self-test` checks the numbers below) and, independently, read from the shipped
+`1280x1024_60.sdb` format file, whose `FormatInfo` fields give the same porches.
+
+| Quantity | Value | Grade |
+|---|---|---|
+| Pixels per line, active / front porch / sync / back porch | 1680 = 1280 + 40 + 120 + 240 | established (tables; file fields agree) |
+| Lines per frame, active / front porch / sync / back porch | 1065 = 1024 + 3 + 3 + 35 | established (tables; file fields agree) |
+| VC3 clocks per line, per frame | 840, 894,600 (the VC3 clock is half the pixel clock) | established |
+| Nominal pixel clock | 107.352 MHz = 60 x 1680 x 1065 (the file's requested frequency) | established (file field) |
+| Clock the PLL program actually gives | 107.25 MHz, so 59.943 Hz and 63.84 kHz line rate | inferred (needs a 33 MHz reference, which no binary names) |
+| Record's clock byte | 107 (MHz, truncated) | established |
+| Sync polarity at the VC3 outputs | both sync outputs and the composite sync are low during the pulse (names end in `_N`, and the composite sync is declared active low in the format rules); `MON_HSYNC_N` keeps pulsing through the vertical sync lines | established for the table levels; the polarity at the connector is **unknown** |
+| Monitor-side line phase | the sync edge falls 23 VC3 clocks after the start of the line in this built-in record and 24 in the shipped file (27 on two raster engines); the pixel-side blank window sits that many clocks ahead of the monitor-side timeline | established as table facts |
+
+Default PLL program for record 0: `R = 2`, `V = 4`, control `0x91` (S = 2, PSEL = 1, enable). With the
+data sheet formula `FVCO = PLLREF * (4 * (V + 2) + S) / (R + 2)` and `FOUT = FVCO / 2^PSEL` that is
+`33 * 26 / 4 / 2 = 107.25` MHz for PLLREF = 33 MHz (formula **established**, data sheet page 18;
+33 MHz **inferred**, see [display timing](display-timing.md#clocks)). The seven-byte program that the
+kernel shifts to `0x070400` for a 107 MHz clock is the table's 133 MHz entry (existing
+[bring-up page](default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets)); what it
+sets is unknown, and nothing reads it back.
+
+### Cross-check against 1280 x 1024 at 60 Hz in public sources
+
+Linux `modedb.c`, `vesa_modes[20]` (established, public source; VESA's own text was not in the
+Library, so the DMT column is Linux's transcription): pixel clock 108.000 MHz (9259 ps),
+1280 + 48 + 112 + 248 = 1688 pixels, 1024 + 1 + 3 + 38 = 1066 lines, positive sync on both.
+
+| | SGI record 0 | VESA (Linux table) | Difference |
+|---|---|---|---|
+| Pixel clock | 107.352 nominal, 107.25 achieved | 108.000 | -0.6 % |
+| Total pixels x lines | 1680 x 1065 | 1688 x 1066 | -8 pixels, -1 line |
+| Horizontal front porch / sync / back porch | 40 / 120 / 240 | 48 / 112 / 248 | +8 sync, -8 each porch |
+| Vertical front porch / sync / back porch | 3 / 3 / 35 | 1 / 3 / 38 | +2 front, -3 back |
+| Line rate | 63.84 kHz | 63.98 kHz | -0.2 % |
+| Frame rate | 59.94 Hz (60.00 nominal) | 60.02 Hz | within 0.1 % |
+| Sync polarity | low at the VC3 pins, connector unknown | positive | unresolved |
+
+So the SGI mode is its own timing, not DMT: the active area, sync widths in lines and the line and frame
+rates agree to well under 1 %, and the porch placement and the polarity do not. A multisync monitor will
+lock to either; the polarity is the open item. Every difference above is measured on the tables, not
+assumed from the name of the mode.
+
+### Encoding rules
+
+Both tables are 16-bit words in VC3 SRAM, written one halfword at a time through the data port. The
+words below are numbered as bit positions of the halfword.
+
+**Frame table** (SRAM address `0x380`). A list of pairs `(line sequence address, repeat count)`, the address
+in halfwords from SRAM address 0. A pair with count 0 ends the table. Record 0 uses 18 pairs and a frame of 1065 lines is the sum of the counts. Register 0 of the VC3
+holds `0x0380`, the address of this table. The count word loaded into SRAM is the table length including
+the terminating pair (38 halfwords here).
+
+**Line sequence** (anywhere from SRAM address 0; record 0 packs 18 of them back to back in 342
+halfwords). A list of entries followed by one halfword equal to the sequence's own start address (true
+for all 18 sequences of record 0; whether the VC3 reads it is unknown). An entry is one or two halfwords:
+
+| Halfword | Bits | Meaning |
+|---|---|---|
+| first | 15 | end of line: set on the last entry |
+| first | 14:8 | duration of this entry in VC3 clocks, 1 to 127 |
+| first | 7 | 1: one-halfword entry; 0: a second halfword follows |
+| first | 6:0 | group A levels, from bit 0: `VIS_LN_VC_N`, `HPOS_VC_N`, `DAC_CSYNC`, `UPDATE_EN_N`, `TRQ_N`, `VBLANK_PP_N`, `HBLANK_PP_N` |
+| second | 15 | end of line, set together with the first halfword's |
+| second | 14:8 | group B levels, from bit 8: `LDTOPSCAN_N`, `DAC_TRISYNC_N`, `MON_HSYNC_N`, `MON_VSYNC_N`, `ODDFIELD_VC_N`, `EOF_VC_N`, `VPOS_VC_N` |
+| second | 7 | set in every entry of record 0 and of the files compared; meaning unknown |
+| second | 6:0 | group C levels, from bit 0: `VINT_N`, `VSTAT_N`, `LEFT_LKOUT_N`, `VID_HDRIVE_N`, `VID_VDRIVE_N`, `FRAME_LOCK_N`, `MCO_VSYNC_N` |
+
+Each entry sets the levels it carries at its own start and holds them for its duration. A one-halfword
+entry changes group A only; B and C keep their last level, across lines too. The last entry of every
+line in record 0 is a two-halfword entry. Durations of a line add to the line length (840).
+Established as a decode that reproduces the file fields below; the signal names are the format
+compiler's (shipped rules file), the bit positions are from [display timing](display-timing.md#signals-the-line-table-drives).
+
+**What was checked.** The decode was replayed for every one-field, non-interlaced file of the 6.5-base and
+6.5.30 `vof` trees, both raster-engine counts (39 file instances; the two trees share most of the formats): sync width, back porch, front porch and active
+width in pixels, and sync, back porch, active lines and front porch in lines, from `MON_HSYNC_N`,
+`HBLANK_PP_N`, `MON_VSYNC_N` and `VBLANK_PP_N`, equal the file's `FormatInfo` fields in 39 of 39, horizontally and vertically. The built-in records 0 and 1 of the 1RSS set decode to 40 / 120 / 240 and 30 / 140 / 230 pixels,
+the second matching the 72 Hz file.
+
+### A generator, from formulas (T = pixels per line / 2)
+
+Let `Ha, Hf, Hs, Hb` be active width, front porch, sync and back porch in pixels, and `Va, Vf, Vs, Vb` the
+same in lines, with the sync edge placed at clock `L` (24 for one raster engine, 27 for two). With `h = x / 2`:
+
+- Line `n` of the frame starts at clock 0; the frame starts with the first sync line (`n = 0`).
+- `MON_HSYNC_N` low on `[L, L + hHs)` of every line.
+- `MON_VSYNC_N` low from clock `L` of line 0 to clock `L` of line `Vs`.
+- `HBLANK_PP_N` high on `[hHs + hHb, hHs + hHb + hHa)`, so back porch = start - sync width and front porch
+  = `T` - end. `VBLANK_PP_N` high on lines `Vs + Vb` up to `Vs + Vb + Va - 1`.
+- `DAC_CSYNC` low on `[L - 18, L - 18 + hHs)` of every line; during the vertical sync it stays low from
+  line 0 to clock `T - hHf + 6` of line `Vs - 1`. (Shipped files, one raster engine; the 6 and 18 are the
+  files' values, inferred as a fixed pipeline offset.)
+- `VIS_LN_VC_N` low from 1 clock before to 1 clock before the end of the `HBLANK_PP_N` high window on
+  active lines.
+- `EOF_VC_N` low during line 0 only. `VSTAT_N` high from the first active line to the last, low otherwise. `VINT_N` low for the
+  last 16 clocks (0.3 microseconds at this clock) of the last active line, high elsewhere.
+
+Not reduced to a rule here (**unknown**, and this is the part a generator cannot yet do): `TRQ_N` and
+`UPDATE_EN_N` strobes, `VID_HDRIVE_N`, `VID_VDRIVE_N`, `HPOS_VC_N`, `VPOS_VC_N`, `LDTOPSCAN_N`,
+`MCO_VSYNC_N`, `FRAME_LOCK_N`. Their transitions move with the format and with the compile (the
+`UPDATE_EN_N` window is 125 clocks in record 0 and 150 in the shipped file; the number of `TRQ_N` pulses
+per active line is 3 for 1280 pixels and 6 for 1024, and the shipped format source supplies them as data,
+not by rule). Whether the board needs them to display is not established. This is why section 1's
+readback matters: after the PROM has loaded record 0, reading the tables back gives these strobes without
+a rule.
+
+### The other registers a restore writes
+
+All from [default video bring-up](default-video-bringup.md); what is formula and what is constant:
+
+- VC3 register 0 = `0x0380`; register 6 = `(Ha << 5) & 0xffff` (`0xa000`); registers 4 and 5 = `0x0500`
+  and `0x093e`, the main and overlay display-ID frame table bases for a format of up to 1024 lines
+  (the table room is `0x43e` words each); register `0x1f` = `0x0100` for a pixel clock of 85 MHz or more,
+  `0x0300` below; register `0x1e` = `0x1e` then the enable write `0x1e001e00`. Established stores;
+  the formula for register 6 is inferred from two widths.
+- DAC: the PLL bytes above, then the bring-up page's init list (constants).
+- XMAP: eight record words and the `0x071d00` word `0x8073f | ((raster engines - 1) & 3) << 20`. The shipped
+  format file names the record words (display-buffer pointer, skip, top scan, four control words, reference
+  control); the values for 1280 x 1024 are constants of the default record. Whether they are formulas of
+  the width is **unknown** (the records for other formats differ).
+- RSS: the two draw-buffer words of section 3 (formula).
