@@ -3,7 +3,7 @@
 {"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"understood","row":2,"section":"gr4 ioctl request statements","state":"Done"}
 {"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"understood","row":3,"section":"gr4 ioctl request statements","state":"Done"}
 {"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"understood","row":4,"section":"gr4 ioctl request statements","state":"Done"}
-{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"understood","row":5,"section":"gr4 ioctl request statements","state":"Done"}
+{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":5,"section":"gr4 ioctl request statements","state":"To do"}
 {"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"understood","row":6,"section":"gr4 ioctl request statements","state":"Done"}
 {"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"understood","row":7,"section":"gr4 ioctl request statements","state":"Done"}
 {"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"understood","row":8,"section":"gr4 ioctl request statements","state":"Done"}
@@ -18,10 +18,11 @@
 {"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"understood","row":17,"section":"gr4 ioctl request statements","state":"Done"}
 {"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"understood","row":18,"section":"gr4 ioctl request statements","state":"Done"}
 {"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"understood","row":19,"section":"gr4 ioctl request statements","state":"Done"}
-{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":20,"section":"gr4 ioctl request statements","state":"To do"}
-{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"understood","row":21,"section":"gr4 ioctl request statements","state":"Done"}
+{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"understood","row":20,"section":"gr4 ioctl request statements","state":"Done"}
+{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":21,"section":"gr4 ioctl request statements","state":"To do"}
 {"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"understood","row":22,"section":"gr4 ioctl request statements","state":"Done"}
 {"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"understood","row":23,"section":"gr4 ioctl request statements","state":"Done"}
 {"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"understood","row":24,"section":"gr4 ioctl request statements","state":"Done"}
-{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"located","row":25,"section":"gr4 ioctl request statements","state":"Partial"}
-{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"understood","row":26,"section":"gr4 ioctl request statements","state":"Done"}
+{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"understood","row":25,"section":"gr4 ioctl request statements","state":"Done"}
+{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"located","row":26,"section":"gr4 ioctl request statements","state":"Partial"}
+{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"understood","row":27,"section":"gr4 ioctl request statements","state":"Done"}

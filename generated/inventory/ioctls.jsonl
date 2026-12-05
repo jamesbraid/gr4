@@ -3,6 +3,7 @@
 {"_names":[],"binaries":1,"evidence":"sent","example":"usr/lib/X11/dyDDX/impactpc.so:mgrasAttachXvc","handler":"","hex":"0x6d670003","number":1835466755,"senders":"mgrasAttachXvc;mgrasInstall24Map;mgrasStrGamma16;mgrasStrGamma8;+2 more","table":"mgras"}
 {"_names":[],"binaries":1,"evidence":"sent","example":"usr/gfx/MGRAS/HQ3/ge11dump.HQ3:hw_acquire_pipe","handler":"","hex":"0x6d670007","number":1835466759,"senders":"hw_acquire_pipe","table":"mgras"}
 {"_names":[],"binaries":1,"evidence":"sent","example":"usr/gfx/MGRAS/HQ3/ge11dump.HQ3:hw_release_pipe","handler":"","hex":"0x6d670008","number":1835466760,"senders":"hw_release_pipe","table":"mgras"}
+{"_names":[],"binaries":2,"evidence":"sent","example":"6.5.22/usr/gfx/gfxinit:mgras_init","handler":"","hex":"0x6d670009","number":1835466761,"senders":"mgras_init","table":"mgras"}
 {"_names":[],"binaries":2,"evidence":"sent","example":"usr/gfx/arch/IP28GR432/libGLcore.so:MakeCurrentRead","handler":"","hex":"0x6d67000a","number":1835466762,"senders":"MakeCurrentRead;mgrasKernInit","table":"mgras"}
 {"_names":[],"binaries":2,"evidence":"sent","example":"usr/gfx/arch/IP28GR432/libGLcore.so:__glMgr_LockSingleDMAPool","handler":"","hex":"0x6d67000b","number":1835466763,"senders":"__glMgr_LockSingleDMAPool;__glMgr_UnlockSingleDMAPool;mgrasCloseScreen;mgrasKernInit;+4 more","table":"mgras"}
 {"_names":[],"binaries":1,"evidence":"sent","example":"usr/lib/X11/dyDDX/impactpc.so:mgrasKernInit","handler":"","hex":"0x6d67000c","number":1835466764,"senders":"mgrasKernInit","table":"mgras"}

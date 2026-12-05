@@ -1,3 +1,10 @@
+3944f658d3b1fa91eda60660d56e82e55f220226df10a3b53bfb1bb20b474c22  6.5.22/usr/cpu/sysgen/IP27boot/mgras.a
+ce4cd9a23f54e9af91093875acb232ed5207b739078d128f5ef80692bb8384a9  6.5.22/usr/cpu/sysgen/IP28boot/mgras.a
+1185767b3a1ffce802638258d897b6a7552f4b748d6840fa61ac80da44f9dfdc  6.5.22/usr/cpu/sysgen/IP30boot/mgras.a
+dd11658e213b9552cd994c63f39bb9c61420281175f530abacfa68654e18dd9f  6.5.22/usr/gfx/gfxinit
+c3b1faac9a98280b117cd9f054c4c737d1f9844d697b8ed17bfd7e70b8e7134f  6.5.30/usr/cpu/sysgen/IP27boot/mgras.a
+32a535dc595727594b6ddf50897d87fced83202f5f78d271d22d97ab330f4614  6.5.30/usr/cpu/sysgen/IP30boot/mgras.a
+add7430a5ae4cc7f5eda546d9288e9505a32a8cabdafa37dec27e85d903a9c4a  6.5.30/usr/gfx/gfxinit
 ab0d2dee5e02c578b67685f73b2979532f4dff0975f9a04fbb765c2c0901ff62  usr/cpu/sysgen/IP28boot/gfx.o
 38b49485dc9faf441e362e22385ac6c4dbdf751dafc5d497d58dc1c456f4477f  usr/cpu/sysgen/IP28boot/mgras.a
 0833465ac68a6e8762c85dd936195de77f45417f5eec6c5c08969442763ad096  usr/cpu/sysgen/IP28boot/rrm.o

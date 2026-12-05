@@ -96,6 +96,31 @@
         "usr/gfx/ucode/MG/mgras_ge*.u",
         "usr/gfx/ucode/MG/mgras_geif*.u"
       ]
+    },
+    {
+      "group": "kernel-6.5.22",
+      "role": "board-kernel",
+      "paths": [
+        "6.5.22/usr/cpu/sysgen/IP27boot/mgras.a",
+        "6.5.22/usr/cpu/sysgen/IP28boot/mgras.a",
+        "6.5.22/usr/cpu/sysgen/IP30boot/mgras.a"
+      ]
+    },
+    {
+      "group": "kernel-6.5.30",
+      "role": "board-kernel",
+      "paths": [
+        "6.5.30/usr/cpu/sysgen/IP27boot/mgras.a",
+        "6.5.30/usr/cpu/sysgen/IP30boot/mgras.a"
+      ]
+    },
+    {
+      "group": "board-init",
+      "role": "board-tool",
+      "paths": [
+        "6.5.22/usr/gfx/gfxinit",
+        "6.5.30/usr/gfx/gfxinit"
+      ]
     }
   ],
   "windows": [

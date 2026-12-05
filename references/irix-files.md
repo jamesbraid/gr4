@@ -127,6 +127,15 @@ cd root/var/sysgen/boot && ar x mgras.a
 
 The decode table (`tools/ghidra/processors/ge11/tools/ge11_decode.py`) is learnt from all six `mgras_ge*.hex` / `mgras_ge*.u` pairs in `/usr/gfx/ucode/MG`, so copy that directory whole.
 
+### F. Later IMPACT Kernel Objects (6.5.22, 6.5.30)
+These sit under a release prefix in `root/`, since the install paths repeat across releases. The unprefixed `IP28boot/mgras.a` above is the 6.5.0 copy.
+| File | Source Path in IRIX | Root Path |
+|---|---|---|
+| `mgras.a` (IP27) | `/usr/cpu/sysgen/IP27boot/mgras.a` | `6.5.22/usr/cpu/sysgen/IP27boot/mgras.a`, `6.5.30/usr/cpu/sysgen/IP27boot/mgras.a` |
+| `mgras.a` (IP28) | `/usr/cpu/sysgen/IP28boot/mgras.a` | `6.5.22/usr/cpu/sysgen/IP28boot/mgras.a` |
+| `mgras.a` (IP30) | `/usr/cpu/sysgen/IP30boot/mgras.a` | `6.5.22/usr/cpu/sysgen/IP30boot/mgras.a`, `6.5.30/usr/cpu/sysgen/IP30boot/mgras.a` |
+| `gfxinit` | `/usr/gfx/gfxinit` | `6.5.22/usr/gfx/gfxinit`, `6.5.30/usr/gfx/gfxinit` |
+
 ---
 
 ## 3. How to Populate `root/` from an IRIX 6.5 System or CD
