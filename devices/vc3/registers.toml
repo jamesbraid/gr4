@@ -8,7 +8,7 @@ display-bus window; the ports are the byte-addressed registers, the numbered reg
 the vc3_index space (offset = register number). Each numbered register is 16 bits wide. The
 window address depends on the board's map and is not given here. Grades follow the
 repository legend; a bit named in a header and never seen used is inferred."""
-from = "irix-6.5.7 stand/arcs/ide/isddevices/graphics/MGRAS/mgrashw.h.diag; irix-6.5.7 stand/arcs/ide/isddevices/graphics/MGRAS/mgras_sim.h; irix-6.5.7 stand/arcs/ide/isddevices/graphics/MGRAS/mgras_vc3.c; irix-6.5.7 stand/arcs/ide/isddevices/graphics/MGRAS/mgras_cmap.c; irix-6.5.7 stand/arcs/ide/isddevices/graphics/MGRAS/mgras_macro.h"
+from = "irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header"
 public_from = ["driver and diagnostic readings"]
 name_source = "imported-unchecked"
 

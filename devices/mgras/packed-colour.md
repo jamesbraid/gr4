@@ -10,8 +10,8 @@ sequences are in [2d-transactions.md](../re4/2d-transactions.md); what the PROM 
 - OpenBSD `sys/arch/sgi/dev/impact.c` and `impactreg.h`, revision `2df91d80c104636deeef8124252ddd5951b55fbf` of
   [the-machine-hall/openbsd-sgi](https://github.com/the-machine-hall/openbsd-sgi): what the driver writes (software
   expectation for the board; the driver runs on Octane hardware).
-- IRIX 6.5.7 source tree: `stand/arcs/lib/libsk/graphics/MGRAS/mgras_init.c` (PROM raster init) and
-  `stand/arcs/ide/isddevices/graphics/MGRAS/mgras_hqpio_redma.c` (host pixel transfer test, the component-order field).
+- IRIX 6.5.7 source tree: the PROM graphics library's init module (PROM raster init) and
+  the diagnostic's host pixel-transfer test module (the component-order field).
 - The 6.5.22 X server and libGLcore traces recorded in [PP1.h](../pp1/PP1.h) and [CMAP.h](../cmap/CMAP.h): they are the evidence for
   the pixel-type and main-mode fields, graded in those headers.
 

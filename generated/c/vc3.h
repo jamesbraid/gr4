@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 9374ab79c9a0a7b287f1a095365143c0192d4b6111d7b3907264f2a6cfe684e3 */
+/* input sha256 914ba58ea6a1018bfbb5080184e1a77392bfb51a627cccb8f8f5c8517d2f13f2 */
 /* VC3 video controller registers of the Impact graphics subsystem */
 #ifndef VC3_GEN_H
 #define VC3_GEN_H

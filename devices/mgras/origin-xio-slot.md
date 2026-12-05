@@ -11,7 +11,7 @@ Origin 2000 and the SGI 2100, which this project identifies as a Solid IMPACT bo
 - SGI patch SG0002379, "Origin 2000 SI Viz Console graphics software", for IRIX 6.4 (release note `README.patch.2379`
   and install database `patchSG0002379.idb`, from the SGI FTP patch mirror; the tar's SHA-256 is
   `313a6ed66424bc335c14eb0ed6a060911606c9118886d3026d1cd2bfb9c0aae0`).
-- IRIX 6.5.7 source tree `stand/arcs/lib/libsk/io/klgraphics.c` (the Origin PROM's board table).
+- IRIX 6.5.7 source tree, the Origin graphics I/O module of the PROM library (the Origin PROM's board table).
 - The Origin 200 GIGAchannel owner's guide `007-3708-002` and the GIGAchannel upgrade note `007-3907-001` were read for
   graphics content and carry none.
 
@@ -27,7 +27,7 @@ Grades follow [AGENTS.md](../../AGENTS.md#7-published-documents). A published SG
 | SGI 2100: graphics interface (SI Viz Console Board) is listed among the optional XIO board types. Its Always and Never lists carry no SI Viz Console slot rule: the slots 3 to 12 and one-per-system rules are the Origin2000 guides' | 007-4114-001, "XIO Board Slots", printed p. 25 | established |
 | IRIX 6.4 patch 2379 "introduces support for the SI Viz Console graphics option in Origin 2000 systems", a "new graphics option that was not supported in the IRIX 6.4 release"; the software cannot be installed on other configurations; fixes "Support for SI graphics in Origin 2000" and large physical addresses in the SI graphics driver; a special miniroot is needed for an Origin2000 with an SI Viz Console | patch release note, sections 1.1, 1.3 and 1.5 | established |
 | The patch's install database carries the Origin (IP27) boot objects, the MGRAS libGL and libGLcore, the HQ4 host-interface microcode, the `ge11dump.HQ4` utility and a 1600 x 1024 two-raster-engine video format file | `patchSG0002379.idb` | established |
-| The Origin PROM's board-type table names its MGRAS driver as the "SI/MXI graphics" entry | `klgraphics.c`, `prom_gfx_info` | established (source) |
+| The Origin PROM's board-type table names its MGRAS driver as the "SI/MXI graphics" entry | the Origin graphics I/O module, `prom_gfx_info` | established (source) |
 
 "SI" is Solid IMPACT's abbreviation throughout the IMPACT documents ([board-identity.md](board-identity.md)); the patch's own
 bug title says "SI graphics", and its payload is the MGRAS driver set above. That the "SI Viz Console" is Solid IMPACT is therefore

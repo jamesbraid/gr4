@@ -20,7 +20,7 @@ published pixel texture text), and [devices/re4/registers.toml](../../devices/re
   addresses do not carry over.
 - **Re-read status.** The `IP27GR532` library is not in this checkout, so the
   addresses below could not be rechecked. The pixel texture control word logic was
-  re-read in the 6.5.0 `IP28GR432` library (`mgras_pixel.s`, the draw routine
+  re-read in the 6.5.0 `IP28GR432` library (the pixel module, the draw routine
   at `0x0da87dc8` to `0x0da88250`): the flag word at offset `0x58` of the bound
   texture object, bit 0 set before the send and cleared after it (`and` with `-2`),
   bit 1 set on a condition, bit 22 set from the alpha setting, the Q filter test
@@ -113,7 +113,7 @@ other values are **unknown**.
 
 The target values and the callback behaviour below are **inferred**, not re-read.
 The `glTexImage4DSGIS` entry point exists in the 6.5.0 `IP28GR432` library
-(`g_api.s`), but its upload path was not followed.
+(the GL API module), but its upload path was not followed.
 
 - The client accepts the target values `0x8134` and `0x8135` in
   `TexImage4DSGIS`. It keeps the depth and the extent argument apart in the image

@@ -3,7 +3,7 @@
 What the shipped standalone diagnostic (`ide`, IP30 build) says about IMPACT raster arithmetic, test by test. Every
 statement is a **software expectation** unless marked otherwise: it is what the diagnostic stores, computes or compares,
 not a measurement of a board. Grades are the ones in [raster-reference.md](raster-reference.md). Nothing in
-`refs/irix-source/` or the `irix-657m-src` submodule was opened, and no restricted search hit was seen.
+the local IRIX source copy or the `irix-657m-src` submodule was opened, and no restricted search hit was seen.
 
 ## The binary
 

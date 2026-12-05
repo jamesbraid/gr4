@@ -14,7 +14,7 @@ software, not the silicon. "Header" below means a comment in the named `devices/
 
 Scope. Indigo2 IMPACT and Octane MGRAS boards (RE4 raster engine, PP1 pixel processor, TE1 texture engine with TRAM).
 Facts about other families (InfiniteReality, VPro) do not transfer and none is used. No physical board was read.
-Nothing in `refs/irix-source/` or the `irix-657m-src` submodule was opened for this page; the repository's own
+Nothing in the local IRIX source copy or the `irix-657m-src` submodule was opened for this page; the repository's own
 earlier pages and headers were taken as they stand, and their grades were not re-derived.
 
 ## Sources

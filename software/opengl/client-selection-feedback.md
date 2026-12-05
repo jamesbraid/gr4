@@ -17,8 +17,8 @@ client binary, where the matching ELF resolves the indirect calls.
 
 That `IP27GR532` library is not in this checkout, so its addresses were not
 rechecked. The six command forms in the table below were found in the 6.5.0
-`IP28GR432` library (`mgras_select.s` for `0xc400`, `0xc504`, `0xc600`, `0xc704`
-and the `0x6100` and `0x6200` brackets, `mgras_context.s` for `0xcb04` and
+`IP28GR432` library (the selection module for `0xc400`, `0xc504`, `0xc600`, `0xc704`
+and the `0x6100` and `0x6200` brackets, the context module for `0xcb04` and
 `0xc900`), which confirms the forms but not the 6.5.30 addresses, the hit record
 layout or the zero-result query.
 

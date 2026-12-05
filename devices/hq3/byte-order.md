@@ -23,10 +23,10 @@ unknown. No capture or run backs any claim here.
 ## The bits
 
 - Bit 0 and bit 1 of the GIO configuration word are named for GIO-bus big-endian and DCB-bus big-endian in the
-  standalone graphics diagnostic (`stand/arcs/ide/isddevices/graphics/MGRAS/mgras_const.h`, `gio_be`, `dcb_be`,
+  standalone graphics diagnostic (its constants header, `gio_be`, `dcb_be`,
   and the "GIO_CONFIG reset conditions" block). The same diagnostic is built for the Octane with `-DHQ4`
-  (`MGRAS/Makefile`), so the names cover both chips. Established for names and positions.
-- Every write the scan found sets both. The diagnostic's default is `0xf` (`mgrashw.h.diag`); its GE download path writes
+  (the diagnostic's makefile), so the names cover both chips. Established for names and positions.
+- Every write the scan found sets both. The diagnostic's default is `0xf` (its hardware-structure header); its GE download path writes
   `0x765b104f`; the Indigo2 kernel (6.5.0 `mgras_init.o`, sha256 `8369b6d4a250d395...`) writes `0x765B900F` at board
   `+0x50114` in `MgrasGatherInfo`, `MgrasReset` and `MgrasInitHQ`; the Octane kernel (`mgras_init.o` from the 6.5.30 IP30
   `mgras.a`, sha256 `32a535dc59572759...`; the member is `ceb56765bf164654...`) writes the same constant at `+0x11008` in
@@ -45,7 +45,7 @@ unknown. No capture or run backs any claim here.
 - The diagnostic's init check expects both bits set, but runs after the diagnostic's own graphics reset, so it is not a
   power-on state, and its other expected word (host-interface config `0x89`, bit 2 clear) disagrees with what the
   Octane kernel and PROM write (`0x108c`, bit 2 set) and the Indigo2 kernel (`0x7E8C`). The shipped scripts ignore its result (the failure branch is
-  commented out in `ide/IP22/field`). The reset value of both bits stays unknown.
+  commented out in the IP22 field script). The reset value of both bits stays unknown.
 - The host-interface config word has a third bit named for big-endian, bit 2 (`big_endian`, `HQ3_CONFIG_BIGENDIAN`). It is set
   in every shipped write, and no reader turned up in the source tree. Unknown.
 
@@ -73,14 +73,14 @@ two numbering rules above.
 | | `sw V`, `a` mod 8 = 0 | Doubleword packet at `a`, `V` on bits 31:0 (DS4 to DS7). A big-endian `sw` at `a` puts `V` on DS0 to DS3. | inferred |
 | | `sw V`, `a` mod 8 = 4 | Doubleword packet at `a - 4`, `V` on bits 63:32 (DS0 to DS3), the lanes a big-endian `sw` at `a - 4` uses. | inferred |
 | | `sb`, `sh` | Lane `a XOR 7`, `a XOR 6`, as above. | inferred |
-| Indigo2 (R4x00 or R10000, MC, GIO64 slot) | `sd V` | 8-byte transfer, little-endian bit set, AD[63:0] = `V` (byte 0 on AD[7:0]). A big-endian `sd` sends the same 64 bits with the bit clear. | inferred (the MC performs 64-bit CPU transfers to a slot once `GIO64_ARB` size is set, established in `libsk/graphics/MGRAS/mgras_init.c`) |
+| Indigo2 (R4x00 or R10000, MC, GIO64 slot) | `sd V` | 8-byte transfer, little-endian bit set, AD[63:0] = `V` (byte 0 on AD[7:0]). A big-endian `sd` sends the same 64 bits with the bit clear. | inferred (the MC performs 64-bit CPU transfers to a slot once `GIO64_ARB` size is set, established in the PROM graphics library's init module) |
 | | `sw V` | 4-byte transfer, little-endian bit set; `V` on AD[31:0] for `a` mod 8 = 0 and AD[63:32] for 4. Whether the MC and the MUX chip also copy the word to the other half is unknown. | inferred / unknown |
 
 The board's side, with bits 0 and 1 left at their shipped value of 1 (inferred, reading the bits as "host is big
 endian"): the board decodes lanes as a big-endian host's would. Inferred: IRIX and OpenBSD reach every 32-bit HQ4 register with `lw`/`sw`
 at an 8-byte-aligned offset (`+0x20000` status, `+0x20008` FIFO status, `+0x20100`, `+0x20200`, `+0x40000` FIFO
 thresholds, `+0x11000`, `+0x11008`; OpenBSD `impactreg.h`, IP30 objects), which on a big-endian host rides DS0 to DS3, the high half. The
-Crosstalk generic widget registers sit in the other half (`xwidget.h`: `w_id` at `+4`). So on the Octane:
+Crosstalk generic widget registers sit in the other half (the Crosstalk widget header: `w_id` at `+4`). So on the Octane:
 
 - A register BE software reaches with `sw` at `b` (`b` mod 8 = 0) takes a little-endian `sw` at `b + 4`, value unchanged.
   A little-endian `sw` at `b` reaches the lanes of the generic widget register at `b + 4`. Inferred.
@@ -108,7 +108,7 @@ big-endian host the device sees the first `n` bytes in address order, the top `n
 from the public drivers. For a little-endian host the same lanes are reached by the address rule above with the value unchanged
 (inferred, with bit 1 at its shipped value); what clearing bit 1 would do is unknown.
 Inferred: the only "swap endian" bit in the IRIX graphics source for a display bus word is bit 28 of the field layout in
-`MGRAS/mgras_tv.c`, which is the REX3 `DCBMODE` layout (NetBSD `newportreg.h`: `REX3_DCBMODE_SWAPENDIAN` `0x10000000`)
+the diagnostic's TV-timing module, which is the REX3 `DCBMODE` layout (NetBSD `newportreg.h`: `REX3_DCBMODE_SWAPENDIAN` `0x10000000`)
 reused by a test file; none of the control words IRIX programs for IMPACT (`0x108c`, `0x1084`, `0x318c`, `0x210a`,
 `0x1090`) has bit 28. Whether IMPACT's per-device control word has any swap bit is unknown.
 
@@ -116,10 +116,10 @@ reused by a test file; none of the control words IRIX programs for IMPACT (`0x10
 
 The pixel-format word (`HQ_FC_ADDR_PIXEL_FORMAT_MODE`, sent as a command-FIFO header `0x000c0004` plus the word) has
 the endian field in bits 5:4: 0 BE_TO_BE, 1 LE_TO_BE, 2 BE_TO_LE; bit 6 swaps bytes, bit 7 swizzles components
-(`mgras_const.h`, names and positions established). Software leaves the field at 0: libGLcore sends `0xE00`
+(the diagnostic's constants header, names and positions established). Software leaves the field at 0: libGLcore sends `0xE00`
 (canonical), `0xE8D` and `0xE8E` (swizzled ABGR loads) and the PROM writes the canonical mode, established from the shipped
 binaries; the Linux driver writes `0xe00`, `0x200` and `0x600`, inferred from the public driver. The diagnostic plan lists tests for the BE-BE, BE-LE and LE-BE
-cases (`MGRAS/doc/hq_level2_diagplan.fmdoc`), but no held source or `ide.IP30` string contains them. Reading LE_TO_BE as
+cases (the diagnostic's level-2 test plan), but no held source or `ide.IP30` string contains them. Reading LE_TO_BE as
 "little-endian host data converted for the big-endian board" is inferred from the names. Unknown: whether the
 formatter sees the burst-write `sd` stream or only DMA and command-FIFO pixel data, and what bits 5:4 = 1 does to
 each component size.
@@ -137,9 +137,9 @@ each component size.
 
 ## Sources
 
-- IRIX 6.5.7 source tree: `stand/arcs/ide/isddevices/graphics/MGRAS/` (`mgras_const.h`, `mgras_hq3.c`, `mgrashw.h.diag`,
-  `mgras_ge11_download.c`, `Makefile`, `mgras_tv.c`, `doc/hq_level2_diagplan.fmdoc`), `stand/arcs/lib/libsk/graphics/MGRAS/mgras_init.c`,
-  `irix/kern/sys/xtalk/xwidget.h`. Read for facts and written in our own words.
+- IRIX 6.5.7 source tree, read for facts and written in our own words: the standalone graphics diagnostic's
+  constants, host-interface, hardware-structure, GE11 download, TV-timing and makefile sources, its level-2 test plan,
+  the PROM graphics library's init module, and the Crosstalk widget header.
 - Shipped objects read as disassembly: the sha256 values above.
 - Public drivers: the OpenBSD sgi `impact` driver (`sys/arch/sgi/dev/impactreg.h`, `impact.c`, `xbow/impact_xbow.c`) and the
   Linux Indigo2 and Octane framebuffer driver in the 2011 linux-mips posting "Impact video driver for SGI Indigo2"

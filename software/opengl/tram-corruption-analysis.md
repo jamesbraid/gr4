@@ -3,7 +3,7 @@
 **Author:** Antigravity / Reverse Engineering Toolchain  
 **Date:** October 14, 2026  
 **Target:** SGI IRIX `libGLcore.so` (Impact MGRAS / GR4 Architecture)  
-**Correlated Artifacts:** [`TE1.h` (line 488)](../../devices/te1/TE1.h#L488), [`mgras_texture.c`](decomp/MGRAS/mgras_texture.c), [`mgras_texman.c`](decomp/MGRAS/mgras_texman.c), [`mgras_tex_io.c`](decomp/MGRAS/mgras_tex_io.c)
+**Correlated Artifacts:** [`TE1.h` (line 488)](../../devices/te1/TE1.h#L488), [texture module listing](decomp/MGRAS/mgras_texture.c), [texture manager listing](decomp/MGRAS/mgras_texman.c), [texture I/O listing](decomp/MGRAS/mgras_tex_io.c)
 
 ---
 
@@ -113,7 +113,7 @@ Attached to texture object levels (`level->unk1C`).
 
 ### Bug 1: Premature Fast-Path Bypass in `mgrTM_TexImage2D_setup`
 
-In [`mgras_texture.c` (lines 2742–2765)](decomp/MGRAS/mgras_texture.c#L2742-L2765) and [`mgras_texture.s` (lines 5955–6145)](asm/MGRAS/mgras_texture.s#L5955-L6145):
+In [texture module listing (lines 2742–2765)](decomp/MGRAS/mgras_texture.c#L2742-L2765) and [texture module assembly (lines 5955–6145)](asm/MGRAS/mgras_texture.s#L5955-L6145):
 
 ```c
 if (memcmp(sp, (void *) var_a1_2, 0x18) == 0) {
@@ -149,7 +149,7 @@ In [`mgrTM_TexSubImage2D_setup` (lines 3060–3074)](decomp/MGRAS/mgras_texture.
 Under TRAM memory pressure, static wall textures require room. The placement engine calls [`EstablishLocation` (`0xdab9968`)](asm/MGRAS/mgras_texman.s#L5183), which selects the 16-page block at `0x28–0x37` (since the warp texture is unbound between frames) and evicts it via [`ReturnDesc` (`0xdaba72c`)](asm/MGRAS/mgras_texman.s#L6463):
 
 ```assembly
-# ReturnDesc in mgras_texman.s (lines 6510-6544)
+# ReturnDesc in texture manager assembly (lines 6510-6544)
 .L0daba7b4:
     li   $at, 1
     bnel $v0, $at, .L0daba7f0
@@ -170,7 +170,7 @@ Under TRAM memory pressure, static wall textures require room. The placement eng
 
 When Quake uploads the warp texture on the very next frame, `mgrTM_TexImage2D_setup` sees `level->unk59 == 0` and calls `mgrTM_MakeResident(texmgr, level, 1, 1, 1)`.
 
-Look at lines 6631–6637 in [`mgras_texman.s`](asm/MGRAS/mgras_texman.s#L6631-L6637):
+Look at lines 6631–6637 in [texture manager assembly](asm/MGRAS/mgras_texman.s#L6631-L6637):
 ```assembly
 mgrTM_MakeResident:
 .L0daba8c0:
@@ -189,7 +189,7 @@ And at `.L0dabaec4` (line 7131):
 ```
 
 #### Why is `unk55` zero?
-In [`mgras_tex_io.c` (line 787)](decomp/MGRAS/mgras_tex_io.c#L787) and [`mgras_tex_io.s` (line 895)](asm/MGRAS/mgras_tex_io.s#L895):
+In [texture I/O listing (line 787)](decomp/MGRAS/mgras_tex_io.c#L787) and [texture I/O assembly (line 895)](asm/MGRAS/mgras_tex_io.s#L895):
 ```c
 if (gc->texMgr->unk4D4 != 0) {
     mgrTM_SaveData(gc, level);
@@ -216,11 +216,11 @@ Because `level->unk0` was freed, dereferencing `0($a6)` traverses invalid descri
 In [`__glMgrim_TexImage2D` (lines 5175–5203)](asm/MGRAS/mgras_texture.s#L5175-L5203), because setup returned non-zero, it proceeds directly to `mgrTM_DoTexLoad`:
 
 ```assembly
-# __glMgrim_TexImage2D in mgras_texture.s
+# __glMgrim_TexImage2D in texture module assembly
 jal   mgrTM_DoTexLoad       # Called unconditionally after setup
 ```
 
-In [`mgras_tex_io.c` (lines 402–405)](decomp/MGRAS/mgras_tex_io.c#L402-L405) and [`mgras_tex_io.s` (lines 601–615)](asm/MGRAS/mgras_tex_io.s#L601-L615):
+In [texture I/O listing (lines 402–405)](decomp/MGRAS/mgras_tex_io.c#L402-L405) and [texture I/O assembly (lines 601–615)](asm/MGRAS/mgras_tex_io.s#L601-L615):
 ```assembly
 lw    $a0, 28($s4)          # a0 = level descriptor
 lh    $a0, 74($a0)          # a0 = level->unk4A (STALE 0x28!)
@@ -249,7 +249,7 @@ Because pages `0x28–0x37` are currently assigned to active wall textures, ever
 ## 5. Potential Fixes & Mitigations
 
 ### 1. Driver-Level Binary Patch (`libGLcore.so`)
-In `mgrTM_TexImage2D_setup` ([`mgras_texture.s:6096`](asm/MGRAS/mgras_texture.s#L6096)):
+In `mgrTM_TexImage2D_setup` ([texture module assembly line 6096](asm/MGRAS/mgras_texture.s#L6096)):
 ```assembly
 # Original:
 lbu   $t0, 89($a1)        # level->unk59
@@ -261,7 +261,7 @@ beqz  $t0, .L0da96f60     # Branch to mgrTM_MakeResident
 ```
 
 ### 2. Invalidation Fix in `ReturnDesc`
-In `ReturnDesc` ([`mgras_texman.s:6544`](asm/MGRAS/mgras_texman.s#L6544)):
+In `ReturnDesc` ([texture manager assembly line 6544](asm/MGRAS/mgras_texman.s#L6544)):
 ```assembly
 # When evicting a level:
 sb   $zero, 88($at)       # Clear residency flag

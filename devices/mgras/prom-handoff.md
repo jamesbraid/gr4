@@ -8,11 +8,11 @@ the list of registers a driver such as OpenBSD's rewrites after the firmware. Th
 
 ## Sources and grades
 
-- IRIX 6.5.7 source tree, PROM graphics library: `stand/arcs/lib/libsk/graphics/MGRAS/mgras_init.c`, `mgras_tport.c`,
-  `mgras_timing.c`; the textport selection in `stand/arcs/lib/libsk/graphics/gfx.c` and `htport.c`; the Origin install path
-  `stand/arcs/lib/libsk/io/klgraphics.c`; the Octane power-on diagnostics `stand/arcs/ide/IP30/pon/pon_gfx.c`,
-  `pon_more.c`. These are the 6.5.7-era sources of both PROMs' graphics code (the Origin `IO6prom` and the Octane
-  `IP30prom` link the same library; the IP27 branch of `mgras_install` is marked "IP27 PROM ONLY" in the file).
+- IRIX 6.5.7 source tree, PROM graphics library: the MGRAS init, text-port and timing modules; the textport
+  selection in the generic graphics module and the host textport module; the Origin install path (the Origin graphics
+  I/O module); the Octane power-on diagnostics' graphics module and the caller that runs it (`pon_morediags`). These are the
+  6.5.7-era sources of both PROMs' graphics code (the Origin `IO6prom` and the Octane `IP30prom` link the same library;
+  the IP27 branch of `mgras_install` is marked "IP27 PROM ONLY" in the file).
 - The shipped 6.5.30 PROMs: the IO6 PROM 6.156 (`io6prom.img`, decompressed payload `io6prom.bin`, SHA-256
   `bf341a71821541233cb96459f6b99f6f4ecd2cf90f7e9321d918686ee6c25047`) and the Octane PROM 4.17 (`IP30prom.bin`, SHA-256
   `ee4722ca6f9b821ffadf156346c4d69bf5be71fc4b911cee75e36a1f51a49972`). What was checked in them is string presence in

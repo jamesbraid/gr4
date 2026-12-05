@@ -6,7 +6,7 @@ What changes when a Solid IMPACT board is the second graphics board of an Indigo
 
 Grades follow the legend in [AGENTS.md](../../AGENTS.md#7-published-documents).
 
-- IRIX 6.5.7 source tree, own words: `stand/arcs/lib/libsk/graphics/MGRAS/mgras_init.c` (the PROM graphics library; board table, probe, reset, interrupt registration), `stand/arcs/ide/isddevices/graphics/MGRAS/mgras_info.c` (the diagnostic's slot selection), `irix/kern/sys/IP22.h`, `irix/kern/sys/hpc3.h`, `irix/kern/sys/GIO/gioio.h` (slot map comment), `irix/kern/ml/IP22.c` and `IP28.c` (`setgiovector` and the three fan-out handlers). The IRIX kernel's own MGRAS driver source is not in the tree, so kernel behaviour is from the shipped objects.
+- IRIX 6.5.7 source tree, own words: the PROM graphics library's init module (board table, probe, reset, interrupt registration), the diagnostic's board-info module (slot selection), the IP22 system header, the HPC3 header, and the GIO header (slot map comment), and the IP22 and IP28 machine-level kernel modules (`setgiovector` and the three fan-out handlers). The IRIX kernel's own MGRAS driver source is not in the tree, so kernel behaviour is from the shipped objects.
 - Shipped objects, June 1998 IRIX 6.5 base media: `usr/cpu/sysgen/IP22boot/mgras.a` (sha256 `28674c261d4ffa28a255dfd752931da002c0b5516614a6f49e922975da3b165f`, member `mgras_init.o` sha256 `aeda17c1bbcffcfb9943acca8bffe4d126ebe95e58c56c0beb23d4bc088a57e9`) and `usr/cpu/sysgen/IP28boot/mgras.a` (sha256 `38b49485dc9faf441e362e22385ac6c4dbdf751dafc5d497d58dc1c456f4477f`, member `mgras_init.o` sha256 `8369b6d4a250d395123793a8dd339bfa0f158caa32cbf218fdb76a904725c9d7`). Offsets below are `.text` or `.data` offsets in those members. No 6.5.22 or 6.5.30 IP22 or IP28 build was read for this page.
 - Shipped PROMs, loaded at `0xbfc00000` (image offset is the address minus that): IP22 5.3 Rev E (sha256 `7b3eb33889bcc40c3dadc7093c06d3e221b6e2a5073acc556f62932b08b6cd8a`) and IP28 6.2 Rev A, part 070-1477-002 (sha256 `a2c1cf6a8fcfe8e0bb8a82c77a0f3e4cb9b640fa995ee8a957069c993ede9246`). The IP26 board has no IMPACT driver: its 6.5 boot set carries only the stub object.
 - Published: Indigo2 IMPACT Dual Head Installation Guide `007-3301-001`, printed p. 8 (Table 1-1, Figure 1-9 and the note under it) and p. 59; MC chip specification (revision 1.15, via the held Indy MC document) printed p. 22 (CPU memory map) and pp. 30 to 31 (`GIO64_ARB`); GIO bus specification v1.1 draft, printed pp. 2-12 and 2-13.
@@ -17,7 +17,7 @@ Grades follow the legend in [AGENTS.md](../../AGENTS.md#7-published-documents).
 |---|---|---|
 | Owner's and dual-head guides | GIO logical slot 0 (connectors A and B) | GIO logical slot 1 (connectors C and D); a Solid board goes in D |
 | MGRAS driver and diagnostic | board 0, "slot 0" in the diagnostic's `mg_setboard 0` | board 1, "slot 1" in `mg_setboard 1` |
-| IRIX interrupt layer and `IP22.h` | `GIO_SLOT_GFX` (value 2) | `GIO_SLOT_0` (value 0) |
+| IRIX interrupt layer and the IP22 system header | `GIO_SLOT_GFX` (value 2) | `GIO_SLOT_0` (value 0) |
 | Memory controller | graphics slot (GRX) | expansion slot 0 (EXP0) |
 
 The pairing of the guide's logical slot 1 with the memory controller's expansion slot 0 is **inferred**: the guide gives no addresses. It states that board 0 is the primary head and board 1 the second head (p. 59), and the driver's board 1 is the one at `0x1f400000`; that this is the slot wired to connectors C and D follows from there being only two IMPACT-capable logical slots, and nothing contradicts it. A third memory-controller slot (EXP1, `0x1f600000`) exists on some base boards and has no IMPACT code path: the driver's board table has two entries (`MGRAS_MAXBOARDS` is 2).
@@ -27,7 +27,7 @@ The pairing of the guide's logical slot 1 with the memory controller's expansion
 | Item | Board 0 (primary) | Board 1 (second) | Grade, source |
 |---|---|---|---|
 | Base physical address | `0x1f000000` | `0x1f400000` | established: board table in the driver's initialised data, IP22 `mgras_init.o` `.data+0x00` holds `0xbf000000` and `.data+0x24` holds `0xbf400000` (kseg1 forms); IP28 holds `0x900000001f000000` at `.data+0x00` and `0x900000001f400000` at `.data+0x30`. The PROM carries the same pair (IP22 PROM table at image offset `0x6d350`, entries 28 bytes apart; IP28 PROM table at `0x5b898`) |
-| Slot window | 4 MB, `0x1f000000` to `0x1f3fffff` | 2 MB, `0x1f400000` to `0x1f5fffff` | established: MC specification p. 22; GIO specification p. 2-13; the IRIX `gioio.h` slot comment |
+| Slot window | 4 MB, `0x1f000000` to `0x1f3fffff` | 2 MB, `0x1f400000` to `0x1f5fffff` | established: MC specification p. 22; GIO specification p. 2-13; the GIO header's slot comment |
 | Board aperture used | first 1 MB (`0x100000`) | first 1 MB (`0x100000`) | established: the library sizes its map as the register structure (`MGRAS_MAPSIZE`, `MGRAS_TOP_OFFSET`); the kernel's attach routine maps a `0x100000`-byte region (`mgras.o`, see [its reading](readings/mgras.a-mgras.o.md)). Whether the board decodes more than 1 MB, or mirrors it, is unknown |
 | All register offsets | as in [registers.toml](registers.toml) | the same offsets from the new base | inferred: the driver routines take the board base as an argument and `mgras_baseindex` turns a base back into the board number by comparing it with the two table entries (established); no board-number-dependent register offset was seen in the routines read, which were the probe, reset, interrupt, retrace and DMA objects, not every routine |
 | Product ID word read at base+0 | passes the probe | passes the probe | established: the probe tests the same word at either base; no slot strap or head number is in it (below) |
@@ -39,7 +39,7 @@ The pairing of the guide's logical slot 1 with the memory controller's expansion
 
 ## Probe, as the PROM and the kernel make it
 
-All four implementations agree on the order (IP22 PROM `0xbfc16868`; IP28 PROM `0xbfc0a8bc` to `0xbfc0a9ac`; IP22 and IP28 kernel `MgrasProbe`, `mgras_init.o` `0x770`; source `mgras_init.c`, `MgrasProbe`). Established.
+All four implementations agree on the order (IP22 PROM `0xbfc16868`; IP28 PROM `0xbfc0a8bc` to `0xbfc0a9ac`; IP22 and IP28 kernel `MgrasProbe`, `mgras_init.o` `0x770`; source: the PROM graphics library's init module, `MgrasProbe`). Established.
 
 1. A bus-error-protected 4-byte read at the base. A bus error means no board, so a missing board 1 is just a failed probe of `0x1f400000`.
 2. The word read at the base must have bits 6:0 equal to `0x10` (the IMPACT product code), bit 16 set (a 64-bit GIO interface), bit 17 clear (no ROM) and bits 31:18 equal to 1. The held MGRAS.h value is `0x00050190`. The layout is the GIO specification's product identification word (pp. 2-12, 2-13). No bit of it depends on the slot.
@@ -53,7 +53,7 @@ After the probe the bring-up is the same for either board: reset through `PORT_C
 
 ## Interrupts
 
-The driver registers three vectors per found board, with the board number as the argument (`MgrasSetGioVectors`, IP22 `mgras_init.o` `0x410`; source `mgras_init.c`): GIO interrupt line 0 to `MgrasFIFOInterrupt`, line 1 to `MgrasGeneralInterrupt`, line 2 to `MgrasRetraceInterrupt`, each in the slot taken from the board's table entry. So board 1's interrupts are registered at `GIO_SLOT_0` and share the three lines with board 0. The lines and how the kernel tells the slots apart are on the chips repository's Indigo2 GIO graphics slots page (section "Interrupts"). Established.
+The driver registers three vectors per found board, with the board number as the argument (`MgrasSetGioVectors`, IP22 `mgras_init.o` `0x410`; source: the PROM graphics library's init module): GIO interrupt line 0 to `MgrasFIFOInterrupt`, line 1 to `MgrasGeneralInterrupt`, line 2 to `MgrasRetraceInterrupt`, each in the slot taken from the board's table entry. So board 1's interrupts are registered at `GIO_SLOT_0` and share the three lines with board 0. The lines and how the kernel tells the slots apart are on the chips repository's Indigo2 GIO graphics slots page (section "Interrupts"). Established.
 
 What the GIO specification says about use: its interrupt section reserves lines 0 and 2 for graphics boards and tells option-slot devices to use line 1 only (p. 2-12). The IMPACT driver uses all three lines in expansion slot 0 anyway, and the Indigo2 kernel provides slot 0 status bits for all three (`EXTIO_S0_IRQ_2`, `EXTIO_S0_IRQ_1` and `EXTIO_S0_RETRACE`). Established for the driver and header; that the board's HQ3 really drives all three pins in slot 0 follows from the dual-head product working and is inferred.
 

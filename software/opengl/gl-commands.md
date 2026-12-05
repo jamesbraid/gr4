@@ -610,8 +610,8 @@ Facts below come from the kernel listing.
   The kernel sends a changed clip as one `0xe43c` packet to a loaded context
   (`CFIFO_CMD_CLIP_BIND`). That the board treats mode 1 as inside the rectangles
   and mode 2 as outside is inferred. The raster engine's window mode register
-  names four enable bits and four inside-or-outside bits (IRIX 6.5.7
-  `mgras_init.c`, `MgrasInitRSS`), and the library and the kernel object both
+  names four enable bits and four inside-or-outside bits (IRIX 6.5.7,
+  the PROM graphics library's init module, `MgrasInitRSS`), and the library and the kernel object both
   initialise it to 0 with every inside-or-outside field set to the library's
   "out" value, so out is 0 and in is 1 (`mgras_init.o` literal pool). Copied raw
   into bits 7:4, mode 2 is "mask 2 in, mask 1 out" with both masks the whole

@@ -4,7 +4,7 @@ How the shipped software programs the VC3 hardware cursor and the display-ID (DI
 
 ## Sources and grades
 
-- IRIX 6.5.7 `stand/arcs/lib/libsk/graphics/MGRAS/mgras_init.c` (`MgrasInitVC3`, `MgrasSetVC3Timing`, `MgrasInitCursor`, `MgrasInitXMAP`), the PROM and kernel library; the numeric values of its `VC3_*` constants are not in the tree and come from [registers.toml](registers.toml).
+- IRIX 6.5.7, the PROM graphics library's init module (`MgrasInitVC3`, `MgrasSetVC3Timing`, `MgrasInitCursor`, `MgrasInitXMAP`), the PROM and kernel library; the numeric values of its `VC3_*` constants are not in the tree and come from [registers.toml](registers.toml).
 - 6.5.0 kernel object `usr/cpu/sysgen/IP28boot/mgras_retrace.o` (`MgrasPositionCursor`, `0x1598`).
 - 6.5.0 X server `usr/lib/X11/dyDDX/impactpc.so`, decompiled routines under `software/xsgi/decomp/` (`mgrasInstallCursor`, `mgrasCursorOn`, `mgrasInitDIDState`, `mgrasNeedCID`, `FindFreeCID`), read for constants and calls only.
 
@@ -39,7 +39,7 @@ A second window format on the screen therefore needs three things. A free ID: th
 
 ## Window IDs and clip IDs
 
-- **Window (display) IDs.** Reserved ID 0 is the default; the X server reserves IDs through `rrmSetReservedDID` and sets a window's through `SetDIDMode`, with `cmapDID` choosing the colour-map ID. The decompiled allocator was not followed, so the policy for picking a free ID is **unknown**. **Settled by:** reading `SetDIDMode`, `cmapDID` and `rrmSetReservedDID` in `software/xsgi/decomp/other/other.c` and `rrm/rrm.c`.
+- **Window (display) IDs.** Reserved ID 0 is the default; the X server reserves IDs through `rrmSetReservedDID` and sets a window's through `SetDIDMode`, with `cmapDID` choosing the colour-map ID. The decompiled allocator was not followed, so the policy for picking a free ID is **unknown**. **Settled by:** reading `SetDIDMode`, `cmapDID` and `rrmSetReservedDID` in the decompiled X server's miscellaneous module (under `software/xsgi/decomp/other/`) and its RRM module.
 - **Clip-ID plane.** There is one clip-ID plane for the whole screen, two bits per pixel, so IDs 1 to 3 (0 is "no clip"). A window gets an ID when its visible region needs more rectangles than the four screen masks of the raster engine hold: `FindFreeCID` picks the first free ID, `mgrasNeedCID` decides the need (returns 1 outright for more than 16 visible boxes and 0 for one box or none; the cases between were not decoded), `mgrasDrawCID` paints the region with the ID. The details of the fill and of the match word the kernel gives GL windows are in [PP1.h](../pp1/PP1.h) ("Clip IDs"). **Inferred** from the X server's calls and the PP1 fill mode it writes; where the IDs live in the RDRAM is unknown.
 
 ## Unknown, and what would settle it

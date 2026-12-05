@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 ded8e67cb35c81337325ab34e6f92ace2d9647686f1d95349deb829ab921207c */
+/* input sha256 ebe4cd1193ff71705338d38f5f940ddcf15f971d0e2cc341fb875bc86a34f074 */
 /* CMAP colour map chips of the Impact graphics subsystem */
 #ifndef CMAP_GEN_H
 #define CMAP_GEN_H
