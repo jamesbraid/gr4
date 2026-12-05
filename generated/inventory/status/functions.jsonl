@@ -165,7 +165,7 @@
 {"doc":"software/kernel/hq4-host-interface.md#buffer-swap-command","grade":"named-only","row":171,"section":"Buffer swap command","state":"To do"}
 {"doc":"questions/README.md#15-display-read-buffer-pointer-word-register-0x16d","grade":"named-only","row":172,"section":"15. Display read buffer pointer word (register 0x16D)","state":"To do"}
 {"doc":"","grade":"named-only","row":173,"section":"","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":174,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
+{"doc":"software/kernel/timing-readback-and-derivation.md#read-paths-that-exist-in-the-kernel-established","grade":"named-only","row":174,"section":"Read paths that exist in the kernel (established)","state":"To do"}
 {"doc":"devices/vc3/cursor-and-did.md#sources-and-grades","grade":"named-only","row":175,"section":"Sources and grades","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":176,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"devices/mgras/two-re.md#selecting-a-pixel-processor","grade":"named-only","row":177,"section":"Selecting a pixel processor","state":"To do"}
@@ -431,7 +431,7 @@
 {"doc":"software/kernel/hq4-host-interface.md#buffer-swap-command","grade":"named-only","row":459,"section":"Buffer swap command","state":"To do"}
 {"doc":"questions/README.md#15-display-read-buffer-pointer-word-register-0x16d","grade":"named-only","row":460,"section":"15. Display read buffer pointer word (register 0x16D)","state":"To do"}
 {"doc":"","grade":"named-only","row":461,"section":"","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":462,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
+{"doc":"software/kernel/timing-readback-and-derivation.md#read-paths-that-exist-in-the-kernel-established","grade":"named-only","row":462,"section":"Read paths that exist in the kernel (established)","state":"To do"}
 {"doc":"devices/vc3/cursor-and-did.md#sources-and-grades","grade":"named-only","row":463,"section":"Sources and grades","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":464,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"devices/mgras/two-re.md#selecting-a-pixel-processor","grade":"named-only","row":465,"section":"Selecting a pixel processor","state":"To do"}
@@ -693,7 +693,7 @@
 {"doc":"software/kernel/hq4-host-interface.md#buffer-swap-command","grade":"named-only","row":730,"section":"Buffer swap command","state":"To do"}
 {"doc":"questions/README.md#15-display-read-buffer-pointer-word-register-0x16d","grade":"named-only","row":731,"section":"15. Display read buffer pointer word (register 0x16D)","state":"To do"}
 {"doc":"","grade":"named-only","row":732,"section":"","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":733,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
+{"doc":"software/kernel/timing-readback-and-derivation.md#read-paths-that-exist-in-the-kernel-established","grade":"named-only","row":733,"section":"Read paths that exist in the kernel (established)","state":"To do"}
 {"doc":"devices/vc3/cursor-and-did.md#sources-and-grades","grade":"named-only","row":734,"section":"Sources and grades","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":735,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"devices/mgras/two-re.md#selecting-a-pixel-processor","grade":"named-only","row":736,"section":"Selecting a pixel processor","state":"To do"}
@@ -956,7 +956,7 @@
 {"doc":"software/kernel/hq4-host-interface.md#buffer-swap-command","grade":"named-only","row":1248,"section":"Buffer swap command","state":"To do"}
 {"doc":"questions/README.md#15-display-read-buffer-pointer-word-register-0x16d","grade":"named-only","row":1249,"section":"15. Display read buffer pointer word (register 0x16D)","state":"To do"}
 {"doc":"","grade":"named-only","row":1250,"section":"","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1251,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
+{"doc":"software/kernel/timing-readback-and-derivation.md#read-paths-that-exist-in-the-kernel-established","grade":"named-only","row":1251,"section":"Read paths that exist in the kernel (established)","state":"To do"}
 {"doc":"devices/vc3/cursor-and-did.md#sources-and-grades","grade":"named-only","row":1252,"section":"Sources and grades","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1253,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"devices/mgras/two-re.md#selecting-a-pixel-processor","grade":"named-only","row":1254,"section":"Selecting a pixel processor","state":"To do"}
@@ -1222,7 +1222,7 @@
 {"doc":"software/kernel/hq4-host-interface.md#buffer-swap-command","grade":"named-only","row":1543,"section":"Buffer swap command","state":"To do"}
 {"doc":"questions/README.md#15-display-read-buffer-pointer-word-register-0x16d","grade":"named-only","row":1544,"section":"15. Display read buffer pointer word (register 0x16D)","state":"To do"}
 {"doc":"","grade":"named-only","row":1545,"section":"","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1546,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
+{"doc":"software/kernel/timing-readback-and-derivation.md#read-paths-that-exist-in-the-kernel-established","grade":"named-only","row":1546,"section":"Read paths that exist in the kernel (established)","state":"To do"}
 {"doc":"devices/vc3/cursor-and-did.md#sources-and-grades","grade":"named-only","row":1547,"section":"Sources and grades","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1548,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"devices/mgras/two-re.md#selecting-a-pixel-processor","grade":"named-only","row":1549,"section":"Selecting a pixel processor","state":"To do"}
