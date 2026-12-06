@@ -114,6 +114,18 @@ and `0x069` (`Z_LOW`). The table is **established** as the diagnostic's
 content. Whether a write to a `0x2xx` register reaches the pair, and how wide
 that write is, is **unknown**.
 
+**The one-word packet `0x001a6804`.** The public framing for a one-word state write is
+`0x00180004 | register << 8`, with `0x400` added to execute, so `0x001a6804` is a write of one word, no execute, to
+register `0x268` (`0x180004 | 0x26800`). Software that sends it uses a ten-bit register field, bits 9:0 of the register number
+at bits 17:8 of the header, because `0x268` has bit 9 set, which no public driver's register ever does (they stop at
+`0x16d`): **established** as the software's use, **unknown** as the board's decode. Whether bit 9 is a register bit
+or a modifier selecting the 64-bit paired view of register `n & 0x1ff` cannot be told apart, since every `0x2xx`
+name is its `0x0xx` pair plus `0x200`. That `0x268` is the view of Z at the first pixel, `0x068` (`Z_HI`,
+mask `0x7ff`) with `0x069` (`Z_LOW`), is **inferred** from the diagnostic's labels and the header's register view; what a
+four-byte write to `0x268` does (the high word alone, or both words) and the reset value of `0x268`, `0x068`
+and `0x069` are **unknown**: no source states one. Guest traffic on the project's emulator, as its notes report it, shows the IP30 PROM and the kernel sending it with payload 0 as the last word of a run of raster-state writes; that shows what a guest sends, not what a board does, and no sender code was read for this page.
+
+
 ## Batched register blocks and table loads
 
 Re-read in the `IP27GR532` client. **Established** as what the routines store;
@@ -329,6 +341,14 @@ is **inferred**. A light number is the application's enumerant less `GL_LIGHT0`
 | `glBitmap` | `0x00009420`, eight words; the fields were not decoded here | `__glMgrim_Bitmap`, `__glMgrRenderBitmap` |
 | swap | `0x00003700`, sent by the kernel's swap scheduler to the command port after it writes `0x400` to `0x011040`; what the board does is unknown | `MgrasSchedSwapBuf` (6.5.30 `mgras.a`) |
 
+**Light position is not transformed by the client.** In the 6.5.0 `IP28GR432` client,
+`__glMgrim_Lightfv` (0x0da7253c, 660 bytes) stores the `GL_POSITION` header `0x4f14`, the light number and four floats loaded
+straight from the caller's array to the port at +0x74080, with no arithmetic between the loads and the
+stores (read in the routine's `GL_POSITION` path). **Established** for that path. OpenGL requires the
+position to be transformed by the modelview matrix current at the call, so the board's geometry engine
+must do it, using the matrix it holds at that moment: **inferred** from the GL rule, since no client code
+transforms it.
+
 **Matrix stack depth.** `__glMgrim_PushMatrix` (`0xd97ccc0`) and `PopMatrix` test a
 state word (raising `GL_INVALID_OPERATION` when it is 1, probably inside
 `glBegin`) and otherwise store their token (`0x2f00`, `0x2e00`). The client keeps no
@@ -433,6 +453,31 @@ right after the `0x00080b04` header.
 
 Bit 4 of the kick byte is clear for transfers the geometry engine runs. Its
 meaning for the board is inferred from that split, not confirmed.
+
+### The `0x00009d10` header, and what does not use it
+
+`TOKEN_CLIENT_GE_DMA_SETUP` is emitted by one client routine, `__glMgr_WriteDMAGESetup`
+(6.5.0 `IP28GR432` N32 `libGLcore.so`, 0x0dade8dc, 108 bytes, read in full), which stores
+five words to the immediate-mode command port at board +0x74080 (`HQ3_CFIFO_GL`): the header `0x00009d10`, then
+the word count `n` as three fields, bits 26:18, bits 17:9 and bits 8:0, then one word looked
+up in a small table by the routine's third argument. The count is `(row bytes / 4) x rows`, so the
+header plus four payload words is the framing the restore path above shows. **Established.**
+The routine has two callers in that library, `__glMgrFastSendPixels` (it follows the pair
+`0x000c0004` and one word, and precedes `__glMgr_WriteDMAHQSetup`; the row byte count it passes is
+rounded up to a multiple of 8) and `mgrTM_SR_TexLoad`. **Established.** The kernel's `mgras_tex_io.o`
+carries a routine of the same name (0x424) that stores four words to the user port at +0x70080 and is
+called from its texture restore (**inferred**, [reading](../../devices/mgras/readings/mgras.a-mgras_tex_io.o.md)).
+So the header belongs to pixel and texture transfers that ride the host DMA. That the board reads it as "the next `n` DMA words are
+data for the geometry engine's path" is **inferred** from the name and the position before the
+DMA descriptor words; what the board does with the table word is **unknown**.
+
+Vertex arrays do not use it and set up no DMA. In the 6.5.0 library `__glDrawArraysV`
+(0x0dbd0d34, 164 bytes, read in full) calls `glBegin`, then a per-vertex element function
+through a pointer held in the context, once per vertex, then `glEnd`. **Established** for this routine; the other
+`__glDrawArrays*` routines (from 0x0dbd0dd8) were not read. So a vertex array reaches the board as the same programmed-I/O words an immediate-mode
+vertex sends; that those words match `glVertex3fv` word for word follows if the element
+function is the immediate-mode vertex entry, which the 6.5.30 `IP27GR532` reading names and this
+listing does not trace (**inferred**). No `0x9d10` appears in a vertex-array path.
 
 ### Pixel images
 
@@ -590,6 +635,20 @@ Facts below come from the kernel listing.
   rows counted up from the screen's bottom. All four pairs are stored on every
   call, so a pair with its bit clear holds stale data.
   - One to four visible rectangles: mode 1, one enable bit each.
+  - Word 2 is the window's lower-left pixel as `(y << 16) | x`, y counted up from the
+    screen's bottom. **Inferred** from two images of one guest probe window of 128 by 128 on a screen
+    1024 high: at (256, 256) the word was `0x02800100` (y 640 = 1024 - 256 - 128, x 256) and after the
+    window moved to (352, 288) it was `0x02600160`; the kernel code that builds it was not traced.
+  - **One covered-window sample, and a conflict with "visible rectangles".** After that move a second
+    128 by 128 window was mapped at (416, 336), over the first window's lower right. The image then had word 3
+    `0x13` (mode 1, enable bits 0 and 1), rectangle 0 (words 11 and 12) `0x016001df`, `0x026002df`: columns 352 to
+    479, rows 608 to 735, the whole window, and rectangle 1 (words 9 and 10) `0x01a001df`, `0x026002af`: columns
+    416 to 479, rows 608 to 687, which is exactly the part the second window hides. Two non-overlapping visible
+    pieces of that window would be a left strip and a top strip, and neither matches rectangle 0. So the
+    sample fits "rectangle 0 is the window, rectangle 1 is the covered part, drawn outside" (the raw-copy reading of the
+    mode field below, mode 1 meaning mask 1 in and masks 2 to 4 out), and does not fit "each rectangle is a visible piece" that the routine's
+    name and the listing's stores suggest. Which of the two the board follows is **unknown**; one sample, and the
+    `MgrasValidateClip` store pattern for two covered pieces was not compared against it.
   - No visible rectangle but a window of nonzero width: mode 1, rectangle 0 is
     the window clamped to the screen.
   - Five or more visible rectangles: mode 1, no enables (`0x10`), so the four

@@ -1,7 +1,7 @@
 <!-- generated from devices/hq3/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 ee521a27af56f29bc85879f5dfd9c5e831b822dea69d08e218e68b1afd0b5c2c -->
+<!-- input sha256 2e0dc7ff58faeb067dff60cbba3b0acfd2ffa506f6c92ee2f532ecc799c0f46b -->
 
 # host interface and command processor registers for the Impact graphics subsystem
 
@@ -416,7 +416,7 @@ own context at creation). Formerly CTX_W1.
 | `INIT_INTR_ENABLE` | 0x4400e200 | established | driver and diagnostic readings |  |
 | `TLB_ENTRIES` | 0x20 | established | driver and diagnostic readings |  |
 | `TLB_PAGE_SHIFT` | 0xc | established | driver and diagnostic readings |  |
-| `TOKEN_CLIENT_GE_DMA_SETUP` | 0x9d | established | driver and diagnostic readings | client's geometry-engine DMA set-up: header 0x00009d10 followed by four payload words; see software/opengl/gl-commands.md |
+| `TOKEN_CLIENT_GE_DMA_SETUP` | 0x9d | established | driver and diagnostic readings | client's geometry-engine DMA set-up (the name is the routine's, the role is inferred): header 0x00009d10 followed by four payload words, sent by the pixel-send and texture-load paths only; see software/opengl/gl-commands.md |
 | `TOKEN_CLIENT_POLYGON_STIPPLE_LOAD` | 0x4e | inferred | driver and diagnostic readings | client's polygon stipple upload: header 0x00004e80 followed by 32 words, 128 bytes; see software/opengl/gl-commands.md |
 | `TOKEN_READBACK_BEGIN` | 0x96 | established | driver and diagnostic readings |  |
 | `TOKEN_READBACK_END` | 0x97 | established | driver and diagnostic readings |  |
