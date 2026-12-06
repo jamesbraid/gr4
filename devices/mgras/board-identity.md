@@ -51,6 +51,19 @@ relate to the widget identification word at 0x000004 is unknown.
 Between steps the kernel waits on the HQ status word and the FIFO level,
 which belong to the host interface, not to this page.
 
+### Narrow reads of the GIO ID word
+
+Every shipped probe reads the ID word as one aligned 4-byte load (step 1 of [the probe](indigo2-second-board.md#probe-as-the-prom-and-the-kernel-make-it)), and the GIO specification says the
+Product Identification Word must be read as a word, which keeps the read independent of the CPU's byte order (GIO bus
+specification v1.1, 7 April 1992 draft, section 2.10.1, page 2-12, from the Indy documents in the project Library;
+**established** as what the specification says). It gives no rule for a byte or halfword read of that word, and its
+byte-lane rules (sections 2.5 and 4.2.1) cover data transfers, not identification reads. So what a High IMPACT answers for
+a read at base+0 to +3 of one byte or two (the right byte lane, the word replicated on every lane, or a bus error) is **unknown**, and
+the same holds for Solid and Maximum IMPACT, which present the same word `0x00050190` in `MGRAS.h` and are told apart by the board-version
+words, not by this one. No shipped software performs a narrow read, so nothing depends on it. **What would settle it:** a bus
+analyser or a narrow load from a real board's base; an emulator should answer a word read as above and make a narrow read
+observable instead of choosing a lane.
+
 ## Product ID and what it decides
 
 Let `t` be the top byte of the word at 0x072408. Inferred from the kernel
