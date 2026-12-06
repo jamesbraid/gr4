@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "8ee765eb25302e83f0b76fd3fd6d61ad0223693cf3052508164eda23983dc1e5",
+ "input_sha256": "52d9644ff4a6d6d862d478e12bbd3cb1202c93187d762900e9c3a8c8b7fade5a",
  "schema": "defs-flat/1",
  "source": "devices/te1/registers.toml",
  "profile": "public",
@@ -427,6 +427,24 @@
   {
    "unit": "te1",
    "kind": "field",
+   "name": "texture_mode_drawn.detail_128",
+   "hi": 10,
+   "lo": 10,
+   "grade": "inferred",
+   "from": "driver readings"
+  },
+  {
+   "unit": "te1",
+   "kind": "field",
+   "name": "texture_mode_drawn.detail_on",
+   "hi": 9,
+   "lo": 9,
+   "grade": "inferred",
+   "from": "driver readings"
+  },
+  {
+   "unit": "te1",
+   "kind": "field",
    "name": "texture_mode_drawn.min_within_level",
    "hi": 8,
    "lo": 8,
@@ -589,7 +607,7 @@
    "name": "texture_lod.context_bits",
    "hi": 15,
    "lo": 10,
-   "grade": "unknown",
+   "grade": "inferred",
    "from": "driver readings"
   },
   {

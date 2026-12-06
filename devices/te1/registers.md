@@ -1,7 +1,7 @@
 <!-- generated from devices/te1/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 8ee765eb25302e83f0b76fd3fd6d61ad0223693cf3052508164eda23983dc1e5 -->
+<!-- input sha256 52d9644ff4a6d6d862d478e12bbd3cb1202c93187d762900e9c3a8c8b7fade5a -->
 
 # texture engine and texture RAM registers of the Impact graphics subsystem
 
@@ -198,6 +198,8 @@ and its meaning is unknown. Formerly texmode2.
 | 13 | `r_clamp` | inferred |  | driver readings |  |
 | 12 | `t_clamp` | inferred |  | driver readings |  |
 | 11 | `s_clamp` | inferred |  | driver readings |  |
+| 10 | `detail_128` | inferred |  | driver readings | detail image is 128 by 128, clear for 256 by 256; the client declines other sizes. Reported by the public gr4 repository |
+| 9 | `detail_on` | inferred |  | driver readings | detail texture on; sent with bits 5, 6 and 19, so the base must be mipmapped. Reported by the public gr4 repository from dettex traces |
 | 8 | `min_within_level` | inferred |  | driver readings |  |
 | 7 | `mag_linear` | inferred |  | driver readings |  |
 | 6 | `min_between_levels` | inferred |  | driver readings |  |
@@ -234,7 +236,7 @@ word are outside the mask and their meaning is unknown. Formerly txlod.
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 25:16 | `min_lod_64ths` | inferred |  | driver readings |  |
-| 15:10 | `context_bits` | unknown |  | driver readings |  |
+| 15:10 | `context_bits` | inferred |  | driver readings | twice the index of the last nonzero detail weight, zero when the table is all zero; no detail from that index on. Reported by the public gr4 repository from board measurements |
 | 3:0 | `last_level` | inferred |  | driver readings |  |
 
 ### Register `texture_border_color_rg`
@@ -358,7 +360,10 @@ register. The diagnostic's mask is 9 bits. Formerly txborder.
 
 Detail weight by level of detail: a 32-entry table of 6-bit values, filled
 through the indexed-write token. The client's default fills the table with 31,
-31, 31, 29, 28 down to 1. The diagnostic's mask is 6 bits.
+31, 31, 29, 28 down to 1. The diagnostic's mask is 6 bits, but the weights the
+client writes are five bits (31 means 31/32), and entry k serves a level of
+detail of log2(k / 32). The public gr4 repository reports the weight scale from
+measurements on a real board.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|

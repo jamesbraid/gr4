@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 8ee765eb25302e83f0b76fd3fd6d61ad0223693cf3052508164eda23983dc1e5 */
+/* input sha256 52d9644ff4a6d6d862d478e12bbd3cb1202c93187d762900e9c3a8c8b7fade5a */
 /* texture engine and texture RAM registers of the Impact graphics subsystem */
 /* Names are MGRAS_TE1_*; name source: ours. */
 /* A register-indexed space has _INDEX numbers, not byte offsets. */
@@ -68,6 +68,8 @@ FIELD(MGRAS_TE1_TEXTURE_MODE_DRAWN, CLAMP_IS_GL_CLAMP, 14, 1) /* inferred */
 FIELD(MGRAS_TE1_TEXTURE_MODE_DRAWN, R_CLAMP, 13, 1) /* inferred */
 FIELD(MGRAS_TE1_TEXTURE_MODE_DRAWN, T_CLAMP, 12, 1) /* inferred */
 FIELD(MGRAS_TE1_TEXTURE_MODE_DRAWN, S_CLAMP, 11, 1) /* inferred */
+FIELD(MGRAS_TE1_TEXTURE_MODE_DRAWN, DETAIL_128, 10, 1) /* inferred */
+FIELD(MGRAS_TE1_TEXTURE_MODE_DRAWN, DETAIL_ON, 9, 1) /* inferred */
 FIELD(MGRAS_TE1_TEXTURE_MODE_DRAWN, MIN_WITHIN_LEVEL, 8, 1) /* inferred */
 FIELD(MGRAS_TE1_TEXTURE_MODE_DRAWN, MAG_LINEAR, 7, 1) /* inferred */
 FIELD(MGRAS_TE1_TEXTURE_MODE_DRAWN, MIN_BETWEEN_LEVELS, 6, 1) /* inferred */
@@ -87,7 +89,7 @@ FIELD(MGRAS_TE1_TEXTURE_SIZE, WIDTH_LOG2, 0, 4) /* inferred */
 
 #define MGRAS_TE1_TEXTURE_LOD_INDEX 61827 /* inferred */
 FIELD(MGRAS_TE1_TEXTURE_LOD, MIN_LOD_64THS, 16, 10) /* inferred */
-FIELD(MGRAS_TE1_TEXTURE_LOD, CONTEXT_BITS, 10, 6) /* unknown */
+FIELD(MGRAS_TE1_TEXTURE_LOD, CONTEXT_BITS, 10, 6) /* inferred */
 FIELD(MGRAS_TE1_TEXTURE_LOD, LAST_LEVEL, 0, 4) /* inferred */
 
 #define MGRAS_TE1_TEXTURE_BORDER_COLOR_RG_INDEX 61828 /* inferred */

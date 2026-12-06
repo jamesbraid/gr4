@@ -1686,7 +1686,7 @@
 {"doc":"software/kernel/display-timing.md#retrace","grade":"named-only","row":6483,"section":"Retrace","state":"To do"}
 {"doc":"software/kernel/display-timing.md#retrace","grade":"named-only","row":6484,"section":"Retrace","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#35-who-uses-it","grade":"named-only","row":6487,"section":"3.5 Who uses it","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1075","grade":"named-only","row":6664,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1082","grade":"named-only","row":6664,"section":"","state":"To do"}
 {"doc":"devices/mgras/MGRAS.h:195","grade":"named-only","row":6670,"section":"listvisuals, 2026-10-10; not yet compared with a real board):","state":"To do"}
 {"doc":"devices/mgras/MGRAS.h:170","grade":"named-only","row":6675,"section":"","state":"To do"}
 {"doc":"devices/mgras/MGRAS.h:170","grade":"named-only","row":6697,"section":"","state":"To do"}
@@ -1711,59 +1711,59 @@
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#__glmgrasinitdefaultvalues-in-usrgfxarchip28gr432libglcoreso-at-0xda719b8","grade":"located","row":6789,"section":"`__glMgrasInitDefaultValues` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xda719b8","state":"Partial"}
 {"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":6791,"section":"3. State for a lit, textured triangle","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":6792,"section":"3. State for a lit, textured triangle","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:955","grade":"named-only","row":6794,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:962","grade":"named-only","row":6794,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":6795,"section":"Lighting, materials and further state","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":6796,"section":"Lighting, materials and further state","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:954","grade":"named-only","row":6797,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:897","grade":"named-only","row":6798,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:961","grade":"named-only","row":6797,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:904","grade":"named-only","row":6798,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":6799,"section":"Lighting, materials and further state","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":6800,"section":"Lighting, materials and further state","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:957","grade":"named-only","row":6801,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:956","grade":"named-only","row":6802,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:964","grade":"named-only","row":6801,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:963","grade":"named-only","row":6802,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":6803,"section":"Lighting, materials and further state","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":6804,"section":"3. State for a lit, textured triangle","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:896","grade":"named-only","row":6805,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:931","grade":"named-only","row":6905,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:903","grade":"named-only","row":6805,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:938","grade":"named-only","row":6905,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:208","grade":"named-only","row":6906,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:934","grade":"named-only","row":6907,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:935","grade":"named-only","row":6908,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:936","grade":"named-only","row":6909,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:937","grade":"named-only","row":6910,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:938","grade":"named-only","row":6911,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:961","grade":"named-only","row":6912,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:939","grade":"named-only","row":6913,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:940","grade":"named-only","row":6914,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:941","grade":"named-only","row":6915,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:942","grade":"named-only","row":6916,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:941","grade":"named-only","row":6907,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:942","grade":"named-only","row":6908,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:943","grade":"named-only","row":6909,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:944","grade":"named-only","row":6910,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:945","grade":"named-only","row":6911,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:968","grade":"named-only","row":6912,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:946","grade":"named-only","row":6913,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:947","grade":"named-only","row":6914,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:948","grade":"named-only","row":6915,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:949","grade":"named-only","row":6916,"section":"","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":6917,"section":"3. State for a lit, textured triangle","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:966","grade":"named-only","row":6918,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1183","grade":"named-only","row":6919,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:973","grade":"named-only","row":6918,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1190","grade":"named-only","row":6919,"section":"","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":6920,"section":"2.2 First make-current","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1263","grade":"named-only","row":6921,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1270","grade":"named-only","row":6921,"section":"","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":6922,"section":"2.2 First make-current","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":6923,"section":"2.2 First make-current","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":6924,"section":"2.2 First make-current","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:946","grade":"named-only","row":6925,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:945","grade":"named-only","row":6927,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:952","grade":"named-only","row":6928,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:953","grade":"named-only","row":6925,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:952","grade":"named-only","row":6927,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:959","grade":"named-only","row":6928,"section":"","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":6929,"section":"3. State for a lit, textured triangle","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":6930,"section":"2.2 First make-current","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1214","grade":"named-only","row":6931,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:958","grade":"named-only","row":6936,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1195","grade":"named-only","row":6941,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1194","grade":"named-only","row":6943,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1219","grade":"named-only","row":6945,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1219","grade":"named-only","row":6946,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:971","grade":"named-only","row":6950,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1221","grade":"named-only","row":6931,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:965","grade":"named-only","row":6936,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1202","grade":"named-only","row":6941,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1201","grade":"named-only","row":6943,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1226","grade":"named-only","row":6945,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1226","grade":"named-only","row":6946,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:978","grade":"named-only","row":6950,"section":"","state":"To do"}
 {"doc":"questions/README.md#9-pixel-transfer-zoom-registers","grade":"named-only","row":6960,"section":"9. Pixel transfer zoom registers","state":"To do"}
 {"doc":"questions/README.md#12-transfer-mode-register-bits-17-to-21","grade":"named-only","row":6962,"section":"12. Transfer mode register, bits 17 to 21","state":"To do"}
 {"doc":"questions/README.md#12-transfer-mode-register-bits-17-to-21","grade":"named-only","row":6963,"section":"12. Transfer mode register, bits 17 to 21","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1210","grade":"named-only","row":6964,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1211","grade":"named-only","row":6965,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1217","grade":"named-only","row":6964,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1218","grade":"named-only","row":6965,"section":"","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#7-one-image-transfer","grade":"named-only","row":6967,"section":"7. One image transfer","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#the-0x00009d10-header-and-what-does-not-use-it","grade":"named-only","row":6968,"section":"The `0x00009d10` header, and what does not use it","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#__glmgrasinitdefaultvalues-in-usrgfxarchip28gr432libglcoreso-at-0xda719b8","grade":"understood","row":6969,"section":"`__glMgrasInitDefaultValues` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xda719b8","state":"Done"}
-{"doc":"devices/hq3/HQ3.h:974","grade":"named-only","row":6970,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:981","grade":"named-only","row":6970,"section":"","state":"To do"}
 {"doc":"devices/ge11/GE11.h:541","grade":"named-only","row":6971,"section":"","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#__glmgrasinitdefaultvalues-in-usrgfxarchip28gr432libglcoreso-at-0xda719b8","grade":"understood","row":6972,"section":"`__glMgrasInitDefaultValues` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xda719b8","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_dotexread-in-usrgfxarchip28gr432libglcoreso-at-0xdac0444","grade":"named-only","row":6973,"section":"`mgrTM_DoTexRead` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdac0444","state":"To do"}
@@ -1775,105 +1775,105 @@
 {"doc":"questions/README.md#9-pixel-transfer-zoom-registers","grade":"named-only","row":6995,"section":"9. Pixel transfer zoom registers","state":"To do"}
 {"doc":"questions/README.md#9-pixel-transfer-zoom-registers","grade":"named-only","row":6998,"section":"9. Pixel transfer zoom registers","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":7001,"section":"Context setup and state","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:815","grade":"named-only","row":7049,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:822","grade":"named-only","row":7049,"section":"","state":"To do"}
 {"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":7050,"section":"gr4 ioctl request statements","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:899","grade":"named-only","row":7078,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:900","grade":"named-only","row":7079,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:901","grade":"named-only","row":7080,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:902","grade":"named-only","row":7081,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:906","grade":"named-only","row":7078,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:907","grade":"named-only","row":7079,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:908","grade":"named-only","row":7080,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:909","grade":"named-only","row":7081,"section":"","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#4-the-primitive","grade":"named-only","row":7082,"section":"4. The primitive","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:904","grade":"named-only","row":7083,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:905","grade":"named-only","row":7084,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:906","grade":"named-only","row":7085,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:907","grade":"named-only","row":7086,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:908","grade":"named-only","row":7087,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:909","grade":"named-only","row":7088,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:910","grade":"named-only","row":7089,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:911","grade":"named-only","row":7090,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:912","grade":"named-only","row":7091,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:911","grade":"named-only","row":7083,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:912","grade":"named-only","row":7084,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:913","grade":"named-only","row":7085,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:914","grade":"named-only","row":7086,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:915","grade":"named-only","row":7087,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:916","grade":"named-only","row":7088,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:917","grade":"named-only","row":7089,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:918","grade":"named-only","row":7090,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:919","grade":"named-only","row":7091,"section":"","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#4-the-primitive","grade":"named-only","row":7092,"section":"4. The primitive","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:914","grade":"named-only","row":7093,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:915","grade":"named-only","row":7094,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:916","grade":"named-only","row":7095,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:917","grade":"named-only","row":7096,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:918","grade":"named-only","row":7097,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1207","grade":"named-only","row":7098,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:921","grade":"named-only","row":7093,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:922","grade":"named-only","row":7094,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:923","grade":"named-only","row":7095,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:924","grade":"named-only","row":7096,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:925","grade":"named-only","row":7097,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1214","grade":"named-only","row":7098,"section":"","state":"To do"}
 {"doc":"questions/README.md#9-pixel-transfer-zoom-registers","grade":"named-only","row":7101,"section":"9. Pixel transfer zoom registers","state":"To do"}
 {"doc":"questions/README.md#9-pixel-transfer-zoom-registers","grade":"named-only","row":7102,"section":"9. Pixel transfer zoom registers","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:892","grade":"named-only","row":7103,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:889","grade":"named-only","row":7109,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:890","grade":"named-only","row":7110,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:899","grade":"named-only","row":7103,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:896","grade":"named-only","row":7109,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:897","grade":"named-only","row":7110,"section":"","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#1-reset-mgrasreset-0x1334-and-0x1248","grade":"named-only","row":7115,"section":"1. Reset (`MgrasReset`, 0x1334 and 0x1248)","state":"To do"}
-{"doc":"devices/te1/TE1.h:361","grade":"named-only","row":7124,"section":"","state":"To do"}
+{"doc":"devices/te1/TE1.h:402","grade":"named-only","row":7124,"section":"","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":7126,"section":"3. State for a lit, textured triangle","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":7133,"section":"3. State for a lit, textured triangle","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":7134,"section":"3. State for a lit, textured triangle","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:726","grade":"named-only","row":7136,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:733","grade":"named-only","row":7136,"section":"","state":"To do"}
 {"doc":"devices/te1/TE1.h:209","grade":"named-only","row":7137,"section":"","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":7143,"section":"3. State for a lit, textured triangle","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":7145,"section":"3. State for a lit, textured triangle","state":"To do"}
-{"doc":"devices/te1/TE1.h:374","grade":"named-only","row":7146,"section":"","state":"To do"}
+{"doc":"devices/te1/TE1.h:415","grade":"named-only","row":7146,"section":"","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#35-who-uses-it","grade":"named-only","row":7147,"section":"3.5 Who uses it","state":"To do"}
 {"doc":"software/opengl/tram-corruption-analysis.md#key-findings","grade":"named-only","row":7149,"section":"Key Findings","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1262","grade":"named-only","row":7156,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1269","grade":"named-only","row":7156,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":7167,"section":"Lighting, materials and further state","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:895","grade":"named-only","row":7168,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1218","grade":"named-only","row":7170,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:933","grade":"named-only","row":7171,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1182","grade":"named-only","row":7172,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1182","grade":"named-only","row":7173,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:922","grade":"named-only","row":7174,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:922","grade":"named-only","row":7175,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:902","grade":"named-only","row":7168,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1225","grade":"named-only","row":7170,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:940","grade":"named-only","row":7171,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1189","grade":"named-only","row":7172,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1189","grade":"named-only","row":7173,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:929","grade":"named-only","row":7174,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:929","grade":"named-only","row":7175,"section":"","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":7176,"section":"3. State for a lit, textured triangle","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:920","grade":"named-only","row":7177,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:921","grade":"named-only","row":7178,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:927","grade":"named-only","row":7177,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:928","grade":"named-only","row":7178,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":7179,"section":"Lighting, materials and further state","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":7180,"section":"Lighting, materials and further state","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":7181,"section":"Lighting, materials and further state","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":7182,"section":"Lighting, materials and further state","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:925","grade":"named-only","row":7183,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:925","grade":"named-only","row":7184,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:926","grade":"named-only","row":7185,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:926","grade":"named-only","row":7186,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:927","grade":"named-only","row":7187,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:927","grade":"named-only","row":7188,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:932","grade":"named-only","row":7183,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:932","grade":"named-only","row":7184,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:933","grade":"named-only","row":7185,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:933","grade":"named-only","row":7186,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:934","grade":"named-only","row":7187,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:934","grade":"named-only","row":7188,"section":"","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":7189,"section":"2.2 First make-current","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":7190,"section":"3. State for a lit, textured triangle","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:964","grade":"named-only","row":7191,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:971","grade":"named-only","row":7191,"section":"","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":7193,"section":"3. State for a lit, textured triangle","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":7194,"section":"Lighting, materials and further state","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:964","grade":"named-only","row":7195,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:971","grade":"named-only","row":7195,"section":"","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":7197,"section":"3. State for a lit, textured triangle","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":7198,"section":"Lighting, materials and further state","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1196","grade":"named-only","row":7199,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1197","grade":"named-only","row":7200,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1198","grade":"named-only","row":7201,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1199","grade":"named-only","row":7202,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1200","grade":"named-only","row":7203,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1203","grade":"named-only","row":7199,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1204","grade":"named-only","row":7200,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1205","grade":"named-only","row":7201,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1206","grade":"named-only","row":7202,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1207","grade":"named-only","row":7203,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":7204,"section":"Lighting, materials and further state","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1192","grade":"named-only","row":7223,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1190","grade":"named-only","row":7226,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1193","grade":"named-only","row":7228,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1191","grade":"named-only","row":7230,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1186","grade":"named-only","row":7242,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1187","grade":"named-only","row":7243,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1184","grade":"named-only","row":7244,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1185","grade":"named-only","row":7245,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1199","grade":"named-only","row":7223,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1197","grade":"named-only","row":7226,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1200","grade":"named-only","row":7228,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1198","grade":"named-only","row":7230,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1193","grade":"named-only","row":7242,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1194","grade":"named-only","row":7243,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1191","grade":"named-only","row":7244,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1192","grade":"named-only","row":7245,"section":"","state":"To do"}
 {"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":7246,"section":"gr4 ioctl request statements","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1188","grade":"named-only","row":7266,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1188","grade":"named-only","row":7267,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1189","grade":"named-only","row":7268,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1189","grade":"named-only","row":7269,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1188","grade":"named-only","row":7274,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1195","grade":"named-only","row":7266,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1195","grade":"named-only","row":7267,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1196","grade":"named-only","row":7268,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1196","grade":"named-only","row":7269,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1195","grade":"named-only","row":7274,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":7275,"section":"Lighting, materials and further state","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1063","grade":"named-only","row":7276,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:982","grade":"named-only","row":7277,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1070","grade":"named-only","row":7276,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:989","grade":"named-only","row":7277,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#queries-fences-and-transfers","grade":"named-only","row":7279,"section":"Queries, fences and transfers","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:963","grade":"named-only","row":7282,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:970","grade":"named-only","row":7282,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":7287,"section":"Lighting, materials and further state","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1265","grade":"named-only","row":7288,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1272","grade":"named-only","row":7288,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":7289,"section":"Lighting, materials and further state","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1264","grade":"named-only","row":7290,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1271","grade":"named-only","row":7290,"section":"","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":7307,"section":"3. State for a lit, textured triangle","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#global_tm_interface-in-usrgfxarchip28gr432libglcoreso-at-0xdab6974","grade":"located","row":7308,"section":"`Global_TM_Interface` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdab6974","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_setbasereg-in-usrgfxarchip28gr432libglcoreso-at-0xdab6d80","grade":"located","row":7310,"section":"`mgrTM_SetBasereg` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdab6d80","state":"Partial"}
@@ -1912,31 +1912,31 @@
 {"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":7362,"section":"gr4 ioctl request statements","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#32-the-video-texture-request-0x6d670016","grade":"named-only","row":7363,"section":"3.2 The video-texture request (`0x6d670016`)","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":7364,"section":"3. State for a lit, textured triangle","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1221","grade":"named-only","row":7365,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1228","grade":"named-only","row":7365,"section":"","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":7366,"section":"3. State for a lit, textured triangle","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_dotexread-in-usrgfxarchip28gr432libglcoreso-at-0xdac0444","grade":"located","row":7367,"section":"`mgrTM_DoTexRead` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdac0444","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_dotexread-in-usrgfxarchip28gr432libglcoreso-at-0xdac0444","grade":"located","row":7368,"section":"`mgrTM_DoTexRead` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdac0444","state":"Partial"}
 {"doc":"software/opengl/gl-commands.md#the-0x00009d10-header-and-what-does-not-use-it","grade":"named-only","row":7370,"section":"The `0x00009d10` header, and what does not use it","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_dotexread-in-usrgfxarchip28gr432libglcoreso-at-0xdac0444","grade":"located","row":7371,"section":"`mgrTM_DoTexRead` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdac0444","state":"Partial"}
 {"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":7372,"section":"gr4 ioctl request statements","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:977","grade":"named-only","row":7382,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:984","grade":"named-only","row":7382,"section":"","state":"To do"}
 {"doc":"devices/mgras/two-re.md#unknowns","grade":"named-only","row":7387,"section":"Unknowns","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:968","grade":"named-only","row":7392,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:973","grade":"named-only","row":7397,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:975","grade":"named-only","row":7392,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:980","grade":"named-only","row":7397,"section":"","state":"To do"}
 {"doc":"questions/README.md#20-who-programs-the-display-servers-table-slot-and-whether-it-ever-restores-it","grade":"named-only","row":7400,"section":"20. Who programs the display server's table slot, and whether it ever restores it","state":"To do"}
 {"doc":"questions/README.md#20-who-programs-the-display-servers-table-slot-and-whether-it-ever-restores-it","grade":"named-only","row":7409,"section":"20. Who programs the display server's table slot, and whether it ever restores it","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#__glmgrim_rendermode-in-usrgfxarchip28gr432libglcoreso-at-0xda6e7e4","grade":"named-only","row":7414,"section":"`__glMgrim_RenderMode` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xda6e7e4","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1202","grade":"named-only","row":7418,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1203","grade":"named-only","row":7419,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1204","grade":"named-only","row":7420,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1205","grade":"named-only","row":7421,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:959","grade":"named-only","row":7423,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1209","grade":"named-only","row":7418,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1210","grade":"named-only","row":7419,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1211","grade":"named-only","row":7420,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1212","grade":"named-only","row":7421,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:966","grade":"named-only","row":7423,"section":"","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#__glmgrim_rendermode-in-usrgfxarchip28gr432libglcoreso-at-0xda6e7e4","grade":"named-only","row":7425,"section":"`__glMgrim_RenderMode` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xda6e7e4","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:696","grade":"named-only","row":7434,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:703","grade":"named-only","row":7434,"section":"","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_dotexread-in-usrgfxarchip28gr432libglcoreso-at-0xdac0444","grade":"named-only","row":7436,"section":"`mgrTM_DoTexRead` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdac0444","state":"To do"}
 {"doc":"software/opengl/tram-corruption-analysis.md#bug-4-blind-dma-streaming-in-mgrtm_dotexload","grade":"named-only","row":7441,"section":"Bug 4: Blind DMA Streaming in `mgrTM_DoTexLoad`","state":"To do"}
 {"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":7442,"section":"gr4 ioctl request statements","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:975","grade":"named-only","row":7459,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:982","grade":"named-only","row":7459,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":7460,"section":"Lighting, materials and further state","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":7461,"section":"Lighting, materials and further state","state":"To do"}
 {"doc":"questions/README.md#20-who-programs-the-display-servers-table-slot-and-whether-it-ever-restores-it","grade":"named-only","row":7462,"section":"20. Who programs the display server's table slot, and whether it ever restores it","state":"To do"}
@@ -1950,31 +1950,31 @@
 {"doc":"software/opengl/gl-commands.md#the-0x00009d10-header-and-what-does-not-use-it","grade":"named-only","row":7472,"section":"The `0x00009d10` header, and what does not use it","state":"To do"}
 {"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":7473,"section":"gr4 ioctl request statements","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"named-only","row":7474,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1215","grade":"named-only","row":7477,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1215","grade":"named-only","row":7478,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:692","grade":"named-only","row":7487,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1215","grade":"named-only","row":7488,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1266","grade":"named-only","row":7492,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1222","grade":"named-only","row":7477,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1222","grade":"named-only","row":7478,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:699","grade":"named-only","row":7487,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1222","grade":"named-only","row":7488,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1273","grade":"named-only","row":7492,"section":"","state":"To do"}
 {"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":7493,"section":"gr4 ioctl request statements","state":"To do"}
 {"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":7494,"section":"gr4 ioctl request statements","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1079","grade":"named-only","row":7495,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1082","grade":"named-only","row":7496,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1213","grade":"named-only","row":7498,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1212","grade":"named-only","row":7499,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1086","grade":"named-only","row":7495,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1089","grade":"named-only","row":7496,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1220","grade":"named-only","row":7498,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1219","grade":"named-only","row":7499,"section":"","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_dotexread-in-usrgfxarchip28gr432libglcoreso-at-0xdac0444","grade":"located","row":7501,"section":"`mgrTM_DoTexRead` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdac0444","state":"Partial"}
-{"doc":"devices/hq3/HQ3.h:972","grade":"named-only","row":7512,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:972","grade":"named-only","row":7513,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:972","grade":"named-only","row":7514,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:969","grade":"named-only","row":7515,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:969","grade":"named-only","row":7517,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:979","grade":"named-only","row":7512,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:979","grade":"named-only","row":7513,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:979","grade":"named-only","row":7514,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:976","grade":"named-only","row":7515,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:976","grade":"named-only","row":7517,"section":"","state":"To do"}
 {"doc":"devices/ge11/GE11.h:543","grade":"named-only","row":7559,"section":"","state":"To do"}
 {"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":7608,"section":"gr4 ioctl request statements","state":"To do"}
 {"doc":"devices/te1/TE1.h:154","grade":"named-only","row":7620,"section":"","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_dotexread-in-usrgfxarchip28gr432libglcoreso-at-0xdac0444","grade":"understood","row":7624,"section":"`mgrTM_DoTexRead` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdac0444","state":"Done"}
-{"doc":"devices/hq3/HQ3.h:928","grade":"named-only","row":7651,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:935","grade":"named-only","row":7651,"section":"","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#sources-and-grades","grade":"named-only","row":7674,"section":"Sources and grades","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1216","grade":"named-only","row":7675,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1217","grade":"named-only","row":7676,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1223","grade":"named-only","row":7675,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1224","grade":"named-only","row":7676,"section":"","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_dotexread-in-usrgfxarchip28gr432libglcoreso-at-0xdac0444","grade":"named-only","row":7956,"section":"`mgrTM_DoTexRead` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdac0444","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_dotexread-in-usrgfxarchip28gr432libglcoreso-at-0xdac0444","grade":"named-only","row":7957,"section":"`mgrTM_DoTexRead` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdac0444","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":8321,"section":"2.2 First make-current","state":"To do"}
@@ -1998,14 +1998,14 @@
 {"doc":"software/opengl/gl-commands.md#attribute-headers","grade":"named-only","row":10911,"section":"Attribute headers","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#attribute-headers","grade":"named-only","row":10913,"section":"Attribute headers","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#attribute-headers","grade":"named-only","row":10915,"section":"Attribute headers","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1157","grade":"named-only","row":10927,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1164","grade":"named-only","row":10927,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":10933,"section":"Lighting, materials and further state","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#attribute-headers","grade":"named-only","row":10935,"section":"Attribute headers","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#attribute-headers","grade":"named-only","row":10936,"section":"Attribute headers","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#attribute-headers","grade":"named-only","row":10938,"section":"Attribute headers","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#attribute-headers","grade":"named-only","row":10940,"section":"Attribute headers","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#attribute-headers","grade":"named-only","row":10942,"section":"Attribute headers","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1157","grade":"named-only","row":10944,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1164","grade":"named-only","row":10944,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#attribute-headers","grade":"named-only","row":10946,"section":"Attribute headers","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#attribute-headers","grade":"named-only","row":10948,"section":"Attribute headers","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#attribute-headers","grade":"named-only","row":10952,"section":"Attribute headers","state":"To do"}
@@ -2020,8 +2020,8 @@
 {"doc":"software/opengl/gl-commands.md#attribute-headers","grade":"named-only","row":11024,"section":"Attribute headers","state":"To do"}
 {"doc":"questions/README.md#18-two-component-vertex-control-word-hq-command-0x59000004","grade":"named-only","row":11025,"section":"18. Two-component vertex control word (HQ command 0x59000004)","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#the-0x00009d10-header-and-what-does-not-use-it","grade":"named-only","row":11029,"section":"The `0x00009d10` header, and what does not use it","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1157","grade":"named-only","row":11032,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1158","grade":"named-only","row":11034,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1164","grade":"named-only","row":11032,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1165","grade":"named-only","row":11034,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":11042,"section":"Context setup and state","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":11043,"section":"Lighting, materials and further state","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":11044,"section":"Context setup and state","state":"To do"}
@@ -2041,7 +2041,7 @@
 {"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":11069,"section":"Context setup and state","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":11075,"section":"3. State for a lit, textured triangle","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"located","row":11088,"section":"Lighting, materials and further state","state":"Partial"}
-{"doc":"devices/hq3/HQ3.h:1026","grade":"named-only","row":11095,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1033","grade":"named-only","row":11095,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":11096,"section":"Context setup and state","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":11097,"section":"Context setup and state","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":11098,"section":"Context setup and state","state":"To do"}
@@ -2051,11 +2051,11 @@
 {"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":11102,"section":"Context setup and state","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":11103,"section":"Context setup and state","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":11104,"section":"Context setup and state","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:993","grade":"named-only","row":11106,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:993","grade":"named-only","row":11107,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1000","grade":"named-only","row":11106,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1000","grade":"named-only","row":11107,"section":"","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#status-bits-and-waits","grade":"named-only","row":11108,"section":"Status bits and waits","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":11109,"section":"Context setup and state","state":"To do"}
-{"doc":"devices/ge11/GE11.h:668","grade":"named-only","row":11111,"section":"","state":"To do"}
+{"doc":"devices/ge11/GE11.h:686","grade":"named-only","row":11111,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":11117,"section":"Context setup and state","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":11119,"section":"Context setup and state","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":11132,"section":"Context setup and state","state":"To do"}
@@ -2064,16 +2064,16 @@
 {"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":11135,"section":"Context setup and state","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":11136,"section":"Context setup and state","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":11137,"section":"Context setup and state","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:640","grade":"named-only","row":11138,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:647","grade":"named-only","row":11138,"section":"","state":"To do"}
 {"doc":"devices/re4/2d-transactions.md#copies","grade":"named-only","row":11147,"section":"Copies","state":"To do"}
 {"doc":"devices/mgras/raster-reference.md#4-depth-interpolation-store-rounding","grade":"named-only","row":11148,"section":"4. Depth interpolation, store, rounding","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#pixel-images","grade":"named-only","row":11149,"section":"Pixel images","state":"To do"}
-{"doc":"devices/ge11/GE11.h:732","grade":"named-only","row":11150,"section":"","state":"To do"}
-{"doc":"devices/ge11/GE11.h:666","grade":"named-only","row":11153,"section":"","state":"To do"}
+{"doc":"devices/ge11/GE11.h:752","grade":"named-only","row":11150,"section":"","state":"To do"}
+{"doc":"devices/ge11/GE11.h:684","grade":"named-only","row":11153,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":11156,"section":"Lighting, materials and further state","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":11161,"section":"Lighting, materials and further state","state":"To do"}
 {"doc":"devices/ge11/GE11.h:505","grade":"named-only","row":11173,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:654","grade":"named-only","row":11178,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:661","grade":"named-only","row":11178,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":11180,"section":"Context setup and state","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":11181,"section":"Lighting, materials and further state","state":"To do"}
 {"doc":"devices/mgras/board-facts.md#software-limits","grade":"named-only","row":11182,"section":"Software limits","state":"To do"}
@@ -2101,18 +2101,18 @@
 {"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":11348,"section":"Context setup and state","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#attribute-headers","grade":"named-only","row":11461,"section":"Attribute headers","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#attribute-headers","grade":"named-only","row":11463,"section":"Attribute headers","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:888","grade":"named-only","row":11473,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:888","grade":"named-only","row":11474,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:895","grade":"named-only","row":11473,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:895","grade":"named-only","row":11474,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#attribute-headers","grade":"named-only","row":11479,"section":"Attribute headers","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#attribute-headers","grade":"named-only","row":11480,"section":"Attribute headers","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#4-the-primitive","grade":"named-only","row":11497,"section":"4. The primitive","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:932","grade":"named-only","row":11521,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:932","grade":"named-only","row":11522,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:891","grade":"named-only","row":11553,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:891","grade":"named-only","row":11554,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:939","grade":"named-only","row":11521,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:939","grade":"named-only","row":11522,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:898","grade":"named-only","row":11553,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:898","grade":"named-only","row":11554,"section":"","state":"To do"}
 {"doc":"questions/README.md#18-two-component-vertex-control-word-hq-command-0x59000004","grade":"named-only","row":11565,"section":"18. Two-component vertex control word (HQ command 0x59000004)","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:887","grade":"named-only","row":11577,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:887","grade":"named-only","row":11578,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:894","grade":"named-only","row":11577,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:894","grade":"named-only","row":11578,"section":"","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#16-what-swap-group-software-and-the-diagnostic-expect","grade":"named-only","row":11770,"section":"1.6 What swap-group software and the diagnostic expect","state":"To do"}
 {"doc":"software/xsgi/clip-and-window-ids.md#sources-and-grades","grade":"named-only","row":12477,"section":"Sources and grades","state":"To do"}
 {"doc":"software/xsgi/text-and-8bit-modes.md#sources-and-grades","grade":"named-only","row":12478,"section":"Sources and grades","state":"To do"}

@@ -30,6 +30,8 @@ mipmap_active = { bits = [5, 5], grade = "inferred" }
 min_between_levels = { bits = [6, 6], grade = "inferred" }
 mag_linear = { bits = [7, 7], grade = "inferred" }
 min_within_level = { bits = [8, 8], grade = "inferred" }
+detail_on = { bits = [9, 9], grade = "inferred", doc = "detail texture on; sent with bits 5, 6 and 19, so the base must be mipmapped. Reported by the public gr4 repository from dettex traces" }
+detail_128 = { bits = [10, 10], grade = "inferred", doc = "detail image is 128 by 128, clear for 256 by 256; the client declines other sizes. Reported by the public gr4 repository" }
 s_clamp = { bits = [11, 11], grade = "inferred" }
 t_clamp = { bits = [12, 12], grade = "inferred" }
 r_clamp = { bits = [13, 13], grade = "inferred" }
@@ -82,7 +84,7 @@ word are outside the mask and their meaning is unknown. Formerly txlod."""
 
 [registers.texture_lod.fields]
 min_lod_64ths = { bits = [25, 16], grade = "inferred" }
-context_bits = { bits = [15, 10], grade = "unknown" }
+context_bits = { bits = [15, 10], grade = "inferred", doc = "twice the index of the last nonzero detail weight, zero when the table is all zero; no detail from that index on. Reported by the public gr4 repository from board measurements" }
 last_level = { bits = [3, 0], grade = "inferred" }
 
 [registers.texture_border_color_rg]
@@ -277,7 +279,10 @@ space = "te1_regs"
 doc = """
 Detail weight by level of detail: a 32-entry table of 6-bit values, filled
 through the indexed-write token. The client's default fills the table with 31,
-31, 31, 29, 28 down to 1. The diagnostic's mask is 6 bits."""
+31, 31, 29, 28 down to 1. The diagnostic's mask is 6 bits, but the weights the
+client writes are five bits (31 means 31/32), and entry k serves a level of
+detail of log2(k / 32). The public gr4 repository reports the weight scale from
+measurements on a real board."""
 
 [registers.detailscale.fields]
 value = { bits = [5, 0], grade = "inferred" }

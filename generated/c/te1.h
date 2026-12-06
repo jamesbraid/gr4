@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 8ee765eb25302e83f0b76fd3fd6d61ad0223693cf3052508164eda23983dc1e5 */
+/* input sha256 52d9644ff4a6d6d862d478e12bbd3cb1202c93187d762900e9c3a8c8b7fade5a */
 /* texture engine and texture RAM registers of the Impact graphics subsystem */
 #ifndef TE_GEN_H
 #define TE_GEN_H
@@ -238,6 +238,12 @@
 #define TE_TEXTURE_MODE_DRAWN_S_CLAMP_SHIFT          11 /* inferred */
 #define TE_TEXTURE_MODE_DRAWN_S_CLAMP_MASK           0x1u
 #define TE_TEXTURE_MODE_DRAWN_S_CLAMP_INPLACE (TE_TEXTURE_MODE_DRAWN_S_CLAMP_MASK << TE_TEXTURE_MODE_DRAWN_S_CLAMP_SHIFT)
+#define TE_TEXTURE_MODE_DRAWN_DETAIL_128_SHIFT       10 /* inferred */
+#define TE_TEXTURE_MODE_DRAWN_DETAIL_128_MASK        0x1u
+#define TE_TEXTURE_MODE_DRAWN_DETAIL_128_INPLACE (TE_TEXTURE_MODE_DRAWN_DETAIL_128_MASK << TE_TEXTURE_MODE_DRAWN_DETAIL_128_SHIFT)
+#define TE_TEXTURE_MODE_DRAWN_DETAIL_ON_SHIFT        9 /* inferred */
+#define TE_TEXTURE_MODE_DRAWN_DETAIL_ON_MASK         0x1u
+#define TE_TEXTURE_MODE_DRAWN_DETAIL_ON_INPLACE (TE_TEXTURE_MODE_DRAWN_DETAIL_ON_MASK << TE_TEXTURE_MODE_DRAWN_DETAIL_ON_SHIFT)
 #define TE_TEXTURE_MODE_DRAWN_MIN_WITHIN_LEVEL_SHIFT 8 /* inferred */
 #define TE_TEXTURE_MODE_DRAWN_MIN_WITHIN_LEVEL_MASK  0x1u
 #define TE_TEXTURE_MODE_DRAWN_MIN_WITHIN_LEVEL_INPLACE (TE_TEXTURE_MODE_DRAWN_MIN_WITHIN_LEVEL_MASK << TE_TEXTURE_MODE_DRAWN_MIN_WITHIN_LEVEL_SHIFT)
@@ -303,7 +309,7 @@
 #define TE_TEXTURE_LOD_MIN_LOD_64THS_SHIFT           16 /* inferred */
 #define TE_TEXTURE_LOD_MIN_LOD_64THS_MASK            0x3ffu
 #define TE_TEXTURE_LOD_MIN_LOD_64THS_INPLACE (TE_TEXTURE_LOD_MIN_LOD_64THS_MASK << TE_TEXTURE_LOD_MIN_LOD_64THS_SHIFT)
-#define TE_TEXTURE_LOD_CONTEXT_BITS_SHIFT            10 /* unknown */
+#define TE_TEXTURE_LOD_CONTEXT_BITS_SHIFT            10 /* inferred */
 #define TE_TEXTURE_LOD_CONTEXT_BITS_MASK             0x3fu
 #define TE_TEXTURE_LOD_CONTEXT_BITS_INPLACE (TE_TEXTURE_LOD_CONTEXT_BITS_MASK << TE_TEXTURE_LOD_CONTEXT_BITS_SHIFT)
 #define TE_TEXTURE_LOD_LAST_LEVEL_SHIFT              0 /* inferred */
@@ -480,7 +486,12 @@
  * Detail weight by level of detail: a 32-entry table of 6-bit values, filled
  * through the indexed-write token. The client's default fills the table with
  * 31,
- * 31, 31, 29, 28 down to 1. The diagnostic's mask is 6 bits.
+ * 31, 31, 29, 28 down to 1. The diagnostic's mask is 6 bits, but the weights
+ * the
+ * client writes are five bits (31 means 31/32), and entry k serves a level of
+ * detail of log2(k / 32). The public gr4 repository reports the weight scale
+ * from
+ * measurements on a real board.
  */
 /* detailscale: rw32, space te1_regs, reset unknown; driver readings */
 #define TE_DETAILSCALE_OFFSET                        0xf194u /* inferred */

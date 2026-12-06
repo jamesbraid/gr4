@@ -127,7 +127,7 @@
 "HAG_REG_IM_TABLE_BASE_3":["image table # base physical address"],
 "HAG_REG_MAX_DL_PTR_OFFSET":["max pointer offset dl table"],
 "HAG_REG_MAX_GL_PTR_OFFSET":["max pointer offset gl table"],
-"HAG_REG_MAX_IM1_PTR_OFFSET":["max pointer offset table #"],
+"HAG_REG_MAX_IM1_PTR_OFFSET":["a # kb glreadpixels through image pool # with dma pg range im # and max im ptr offset # table entries # # filled and # on zero line cnt # lines of # bytes row start advancing by # between transfers # # #"],
 "HAG_REG_MAX_IM2_PTR_OFFSET":["max pointer offset table #"],
 "HAG_REG_MAX_IM3_PTR_OFFSET":["max pointer offset table #"],
 "HBLANK_PP_N":["id high on id so back porch start sync width and front porch id end"],
