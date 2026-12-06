@@ -14,6 +14,7 @@
 | [ioctl-requests.md](kernel/ioctl-requests.md) | gr4 ioctl request statements | Each entry gives one ioctl request number from the graphics device driver, as the code sends it. |
 | [microcode-download.md](kernel/microcode-download.md) | MGRAS microcode download: host interface and geometry engines | How IRIX puts the host-interface program and the GE11 program on an IMPACT board, in the order it does it, which... |
 | [pio-readback-and-texture-load.md](kernel/pio-readback-and-texture-load.md) | MGRAS programmed-I/O pixel read-back, texture load, and state under one resident context | What shipped software does to read pixels back by programmed I/O, to load texture memory without the DMA path, and... |
+| [timing-readback-and-derivation.md](kernel/timing-readback-and-derivation.md) | IMPACT video timing: what can be read back, and how to derive it | Written for a driver that must put an Origin 2000 or Octane IMPACT board back to 1280 x 1024 at 60 Hz after a crash... |
 
 ## opengl
 
