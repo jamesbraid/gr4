@@ -201,8 +201,8 @@
 {"doc":"devices/mgras/video-sync.md#32-the-video-texture-request-0x6d670016","grade":"named-only","row":207,"section":"3.2 The video-texture request (`0x6d670016`)","state":"To do"}
 {"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":208,"section":"gr4 ioctl request statements","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"named-only","row":209,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"named-only","row":210,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"named-only","row":211,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#the-0x00009d10-header-and-what-does-not-use-it","grade":"named-only","row":210,"section":"The `0x00009d10` header, and what does not use it","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#the-0x00009d10-header-and-what-does-not-use-it","grade":"named-only","row":211,"section":"The `0x00009d10` header, and what does not use it","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"named-only","row":212,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":213,"section":"","state":"To do"}
 {"doc":"software/opengl/tram-corruption-analysis.md#hardware-tram-architecture-te1--tr1","grade":"named-only","row":214,"section":"Hardware TRAM Architecture (TE1 / TR1)","state":"To do"}
@@ -467,8 +467,8 @@
 {"doc":"devices/mgras/video-sync.md#32-the-video-texture-request-0x6d670016","grade":"named-only","row":495,"section":"3.2 The video-texture request (`0x6d670016`)","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"located","row":496,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"Partial"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"named-only","row":497,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"named-only","row":498,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"named-only","row":499,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#the-0x00009d10-header-and-what-does-not-use-it","grade":"named-only","row":498,"section":"The `0x00009d10` header, and what does not use it","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#the-0x00009d10-header-and-what-does-not-use-it","grade":"named-only","row":499,"section":"The `0x00009d10` header, and what does not use it","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"named-only","row":500,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":501,"section":"","state":"To do"}
 {"doc":"software/opengl/tram-corruption-analysis.md#hardware-tram-architecture-te1--tr1","grade":"named-only","row":502,"section":"Hardware TRAM Architecture (TE1 / TR1)","state":"To do"}
@@ -729,8 +729,8 @@
 {"doc":"devices/mgras/video-sync.md#32-the-video-texture-request-0x6d670016","grade":"named-only","row":766,"section":"3.2 The video-texture request (`0x6d670016`)","state":"To do"}
 {"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":767,"section":"gr4 ioctl request statements","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"named-only","row":768,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"named-only","row":769,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"named-only","row":770,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#the-0x00009d10-header-and-what-does-not-use-it","grade":"named-only","row":769,"section":"The `0x00009d10` header, and what does not use it","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#the-0x00009d10-header-and-what-does-not-use-it","grade":"named-only","row":770,"section":"The `0x00009d10` header, and what does not use it","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"named-only","row":771,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":772,"section":"","state":"To do"}
 {"doc":"software/opengl/tram-corruption-analysis.md#hardware-tram-architecture-te1--tr1","grade":"named-only","row":773,"section":"Hardware TRAM Architecture (TE1 / TR1)","state":"To do"}
@@ -992,8 +992,8 @@
 {"doc":"devices/mgras/video-sync.md#32-the-video-texture-request-0x6d670016","grade":"named-only","row":1284,"section":"3.2 The video-texture request (`0x6d670016`)","state":"To do"}
 {"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":1285,"section":"gr4 ioctl request statements","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"named-only","row":1286,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"named-only","row":1287,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"named-only","row":1288,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#the-0x00009d10-header-and-what-does-not-use-it","grade":"named-only","row":1287,"section":"The `0x00009d10` header, and what does not use it","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#the-0x00009d10-header-and-what-does-not-use-it","grade":"named-only","row":1288,"section":"The `0x00009d10` header, and what does not use it","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"named-only","row":1289,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":1290,"section":"","state":"To do"}
 {"doc":"software/opengl/tram-corruption-analysis.md#hardware-tram-architecture-te1--tr1","grade":"named-only","row":1291,"section":"Hardware TRAM Architecture (TE1 / TR1)","state":"To do"}
@@ -1258,8 +1258,8 @@
 {"doc":"devices/mgras/video-sync.md#32-the-video-texture-request-0x6d670016","grade":"named-only","row":1579,"section":"3.2 The video-texture request (`0x6d670016`)","state":"To do"}
 {"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":1580,"section":"gr4 ioctl request statements","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"named-only","row":1581,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"named-only","row":1582,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"named-only","row":1583,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#the-0x00009d10-header-and-what-does-not-use-it","grade":"named-only","row":1582,"section":"The `0x00009d10` header, and what does not use it","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#the-0x00009d10-header-and-what-does-not-use-it","grade":"named-only","row":1583,"section":"The `0x00009d10` header, and what does not use it","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"named-only","row":1584,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":1585,"section":"","state":"To do"}
 {"doc":"software/opengl/tram-corruption-analysis.md#hardware-tram-architecture-te1--tr1","grade":"named-only","row":1586,"section":"Hardware TRAM Architecture (TE1 / TR1)","state":"To do"}
@@ -1585,7 +1585,7 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"located","row":2154,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"Partial"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"located","row":2155,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"Partial"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"located","row":2156,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"Partial"}
-{"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"named-only","row":2157,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#the-0x00009d10-header-and-what-does-not-use-it","grade":"named-only","row":2157,"section":"The `0x00009d10` header, and what does not use it","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"located","row":2158,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"Partial"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"located","row":2159,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"Partial"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"located","row":2160,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"Partial"}
@@ -1761,7 +1761,7 @@
 {"doc":"devices/hq3/HQ3.h:1210","grade":"named-only","row":6964,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:1211","grade":"named-only","row":6965,"section":"","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#7-one-image-transfer","grade":"named-only","row":6967,"section":"7. One image transfer","state":"To do"}
-{"doc":"software/opengl/icd-sequences.md#7-one-image-transfer","grade":"named-only","row":6968,"section":"7. One image transfer","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#the-0x00009d10-header-and-what-does-not-use-it","grade":"named-only","row":6968,"section":"The `0x00009d10` header, and what does not use it","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#__glmgrasinitdefaultvalues-in-usrgfxarchip28gr432libglcoreso-at-0xda719b8","grade":"understood","row":6969,"section":"`__glMgrasInitDefaultValues` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xda719b8","state":"Done"}
 {"doc":"devices/hq3/HQ3.h:974","grade":"named-only","row":6970,"section":"","state":"To do"}
 {"doc":"devices/ge11/GE11.h:541","grade":"named-only","row":6971,"section":"","state":"To do"}
@@ -1916,7 +1916,7 @@
 {"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":7366,"section":"3. State for a lit, textured triangle","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_dotexread-in-usrgfxarchip28gr432libglcoreso-at-0xdac0444","grade":"located","row":7367,"section":"`mgrTM_DoTexRead` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdac0444","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_dotexread-in-usrgfxarchip28gr432libglcoreso-at-0xdac0444","grade":"located","row":7368,"section":"`mgrTM_DoTexRead` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdac0444","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#restoredata-in-usrgfxarchip28gr432libglcoreso-at-0xdabda38","grade":"named-only","row":7370,"section":"`RestoreData` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdabda38","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#the-0x00009d10-header-and-what-does-not-use-it","grade":"named-only","row":7370,"section":"The `0x00009d10` header, and what does not use it","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_dotexread-in-usrgfxarchip28gr432libglcoreso-at-0xdac0444","grade":"located","row":7371,"section":"`mgrTM_DoTexRead` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdac0444","state":"Partial"}
 {"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":7372,"section":"gr4 ioctl request statements","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:977","grade":"named-only","row":7382,"section":"","state":"To do"}
@@ -1946,8 +1946,8 @@
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_dotexread-in-usrgfxarchip28gr432libglcoreso-at-0xdac0444","grade":"located","row":7467,"section":"`mgrTM_DoTexRead` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdac0444","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_dotexread-in-usrgfxarchip28gr432libglcoreso-at-0xdac0444","grade":"located","row":7468,"section":"`mgrTM_DoTexRead` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdac0444","state":"Partial"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"named-only","row":7469,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"named-only","row":7470,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"named-only","row":7472,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#the-0x00009d10-header-and-what-does-not-use-it","grade":"named-only","row":7470,"section":"The `0x00009d10` header, and what does not use it","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#the-0x00009d10-header-and-what-does-not-use-it","grade":"named-only","row":7472,"section":"The `0x00009d10` header, and what does not use it","state":"To do"}
 {"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":7473,"section":"gr4 ioctl request statements","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"named-only","row":7474,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:1215","grade":"named-only","row":7477,"section":"","state":"To do"}
@@ -1984,6 +1984,7 @@
 {"doc":"software/opengl/icd-sequences.md#81-in-the-client","grade":"named-only","row":8332,"section":"8.1 In the client","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":9295,"section":"2.2 First make-current","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":9366,"section":"2.2 First make-current","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#the-0x00009d10-header-and-what-does-not-use-it","grade":"named-only","row":10720,"section":"The `0x00009d10` header, and what does not use it","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:491","grade":"named-only","row":10894,"section":"","state":"To do"}
 {"doc":"devices/mgras/board-facts.md#software-limits","grade":"named-only","row":10895,"section":"Software limits","state":"To do"}
 {"doc":"devices/mgras/board-facts.md#software-limits","grade":"named-only","row":10898,"section":"Software limits","state":"To do"}
@@ -2018,6 +2019,7 @@
 {"doc":"software/opengl/gl-commands.md#attribute-headers","grade":"named-only","row":11022,"section":"Attribute headers","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#attribute-headers","grade":"named-only","row":11024,"section":"Attribute headers","state":"To do"}
 {"doc":"questions/README.md#18-two-component-vertex-control-word-hq-command-0x59000004","grade":"named-only","row":11025,"section":"18. Two-component vertex control word (HQ command 0x59000004)","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#the-0x00009d10-header-and-what-does-not-use-it","grade":"named-only","row":11029,"section":"The `0x00009d10` header, and what does not use it","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:1157","grade":"named-only","row":11032,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:1158","grade":"named-only","row":11034,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":11042,"section":"Context setup and state","state":"To do"}
