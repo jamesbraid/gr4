@@ -54,8 +54,7 @@ which belong to the host interface, not to this page.
 ### Narrow reads of the GIO ID word
 
 Every shipped probe reads the ID word as one aligned 4-byte load (step 1 of [the probe](indigo2-second-board.md#probe-as-the-prom-and-the-kernel-make-it)), and the GIO specification says the
-Product Identification Word must be read as a word, which keeps the read independent of the CPU's byte order (GIO bus
-specification v1.1, 7 April 1992 draft, section 2.10.1, page 2-12, from the Indy documents in the project Library;
+Product Identification Word must be read as a word, which keeps the read independent of the CPU's byte order (GIO Bus Specification version 1.1 (draft cover dated 7 April 1992; running headers 'GIO32 Specification 6 May 1992'), section 2.10.1, printed page 2-12, `docs/library/cache/graphics/indy/erikarn-sgi_indy_gio64.pdf` in the Origami repository;
 **established** as what the specification says). It gives no rule for a byte or halfword read of that word, and its
 byte-lane rules (sections 2.5 and 4.2.1) cover data transfers, not identification reads. So what a High IMPACT answers for
 a read at base+0 to +3 of one byte or two (the right byte lane, the word replicated on every lane, or a bus error) is **unknown**, and
