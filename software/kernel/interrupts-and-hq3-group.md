@@ -36,6 +36,19 @@ The vectors are the Hub's interrupt bit numbers handed out per handler and diffe
 
 **IP27 attach also does Hub work that the IP30 attach does not (established as calls, not decoded as values).** `mgras_attach` (0x4c0): it reads a per-node Hub register at a base from the object's literal pool and, when its nibble `(value >> 4) & 0xf` is below 4, goes to an error path with two `cmn_err` messages (a Hub revision or presence check; the register and the failure text were not resolved). It calls the local `hub_set_fire_n_forget(nasid, widget)` (0x12e0) both here (0x628) and in `MgrasFindBoardAddr` (0x2d8): that routine ORs bit 42 into the 64-bit Hub register at offset 0x198 plus 8 times the widget index from a Hub-space constant of the literal pool (the widget index is the widget number for 0 to 7 and the widget number minus 7 above). From its name the bit lets writes to that widget post without waiting for a response; the register is **unknown** (it was not matched to a Hub register definition). A HAL for an Origin host needs the same Hub setting before the board's DMA and interrupt writes behave as under IRIX (**inferred**).
 
+**The Hub revision check, and the text it prints.** The 6.5.30 and 6.5.22 IP27 `mgras.a` carry this message,
+two lines under the title `INCOMPATIBLE HARDWARE`: the installed graphics hardware requires its master node to have a hub
+chip of version 2.3 or better (read from the archive's strings; **established** that the text is shipped).
+That it is what `mgras_attach` prints when the nibble `(value >> 4) & 0xf` above is below 4 is **inferred**: the
+two `cmn_err` calls sit on that branch and no other message in the archive mentions a hub. Which Hub register
+the value comes from is still **unknown**; "revision code 4 or higher" is the code's threshold and "version 2.3" the
+message's wording, so code 4 reads as 2.3 and the table that maps codes to versions is not in this archive.
+In guest runs on the project's emulator (model behaviour, not hardware), an Origin 200 or 2000 whose Hubs reported code 3
+(2.1) printed the banner and IRIX refused to attach the Solid Impact board, so no window system started, and code 5
+attached it; code 4 was not tried. Published `hinv` listings of IP27 machines with graphics show `HUB ... Revision 5`, which
+is community evidence, not a manual. So an Origin host model that fits a board needs a master-node Hub that reports at least
+code 4, and 5 is the value seen on real machines.
+
 ## Reading status bits without their enables
 
 The general handler of every build reads the status word and the enable word separately and ANDs them in software (HQ4: reads of `0x011020` then `0x011040`; HQ3: `0x050008` then `0x050018`, then a mask of `0x7fffff`). So the status word is not pre-masked by the enable in what the code expects; that the hardware latches a source whether or not it is enabled is **inferred** from the software mask.

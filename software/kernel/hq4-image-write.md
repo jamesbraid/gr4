@@ -64,6 +64,13 @@ Page-list entry contents:
 - IP27: each entry is a whole 64-bit page frame number, copied from the kernel's page walk and incremented by one for each
   physically contiguous page. The driver does not translate it. Established for the driver.
 
+Which entry format a transfer uses is not chosen per DMA slot or pool. Every transfer on a host reads the one
+translation table, in the entry width of that host (4 bytes on IP30, 8 on IP27, one entry per 4 KiB page, so four per
+16 KiB host page), and the width is set once, globally, by the table mode word (bit 22 of `0x040918`, inferred above).
+The per-pool registers carry the table base, the page granularity (payload 0 for 4 KiB, the only value either driver
+sends) and the page count; whether another granularity code is accepted is unknown. A table entry is a page frame number, nothing else (above). **Established** for the two kernels' widths and the one granularity value; **inferred**
+for the selector.
+
 Host address form the board must present, by host:
 
 - IP27. The kernel's Hub DMA translation returns its input unchanged and its comment says the Hub has no DMA mapping
