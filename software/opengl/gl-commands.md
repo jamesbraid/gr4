@@ -400,7 +400,7 @@ board does with the token is unknown.
 - **Query.** Clear flag `0x20000` (write to `0x020018`). Write `0x0000a20c` and
   three int words. Poll flags bit 17 until set. Read the answer at `0x028004`.
   `__Mgr_ReturnMode` (`0xd990d10`, re-read) does the first two steps and then
-  calls the poll routine. It is called from more than a hundred sites.
+  calls the poll routine. It is called from more than a hundred sites. In the IP28 build of the client library held in this repository (`IP28GR432`, where the routine is at 0xdaae884) the disassembly has 123 direct call sites. **Established** for that count; the IP27 build above was not recounted.
 - **Poll routine** (`0xd9917e0`, re-read). It reads flags `0x020010` and tests bit
   17. If the bit is clear it reads again up to four more times on a counter that
   starts at 5, then once more: six reads of `0x020010` with no call between them.

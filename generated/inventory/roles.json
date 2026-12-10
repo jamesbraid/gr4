@@ -300,7 +300,7 @@
 "MgrasInitCCR":["inferred # bytes at # to #"],
 "MgrasInitCMAP":["inferred spins re reading the status word at a # while a derived value is at or above # # # calls mgrassetcolors at # with a # a # and a # and has a byte store to a # sb at # immediately after the call at #"],
 "MgrasInitDCBctrl":["id # and #", "inferred role from name writes the dcb control registers", "inferred straight line code with no branches or calls it writes ten # bit words through a seven at offsets # to # and three at # to #"],
-"MgrasInitDMA":["inferred initializes a dma state block through its argument pointer", "inferred role from facts stores words into the block at a # and loads a status word # repeatedly", "inferred stores through a at offsets # to # sd and sw and polls the word at a # with mask #"],
+"MgrasInitDMA":["id waits on the fifo level with no bound", "inferred initializes a dma state block through its argument pointer", "inferred role from facts stores words into the block at a # and loads a status word # repeatedly", "inferred stores through a at offsets # to # sd and sw and polls the word at a # with mask #"],
 "MgrasInitDac":["inferred role from name programs the dac registers of the board"],
 "MgrasInitGblTexMgr":["inferred role from name initializes the global texture manager"],
 "MgrasInitGioIntrVectors":["inferred appears to wrap mgrassetgiovectors in an interrupt level change"],
