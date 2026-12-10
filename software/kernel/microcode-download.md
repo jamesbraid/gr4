@@ -1,6 +1,6 @@
 # MGRAS microcode download: host interface and geometry engines
 
-How IRIX puts the host-interface program and the GE11 program on an IMPACT board, in the order it does it, which file each board takes, and what the board does afterwards. The PROMs load no microcode (`devices/mgras/prom-handoff.md`), so everything here is the job of a driver that wants level-B and level-C behaviour. The register words are in [HQ3.h](../../devices/hq3/HQ3.h) and [GE11.h](../../devices/ge11/GE11.h); the instruction word is in [program-format.md](../../devices/ge11/program-format.md).
+How IRIX puts the host-interface program and the GE11 program on an IMPACT board, in the order it does it, which file each board takes, and what the board does afterwards. The PROMs load no microcode (`devices/mgras/prom-handoff.md`), so everything here is the job of a driver that wants level-B and level-C behaviour. The register words are in [HQ3.h](../../devices/hq3/HQ3.h) and [GE11.h](../../devices/ge11/GE11.h); the instruction word is in [program-format.md](../../devices/ge11/program-format.md). File names with hashes, the byte layout of every file and a step table with the address of each store in the shipped loader and kernel are in [microcode-files.md](../ucode/microcode-files.md).
 
 ## Sources and grades
 
@@ -77,7 +77,7 @@ Establishing the format of the image: one big-endian 32-bit word per instruction
 
 ### Starting it, established
 
-No program-counter write exists in the kernel objects read: the only reference to board offset `0x046000` in the six 6.5.0 objects is a debug dump's read (`mgras_hqlook`, `mgras.o` `0x75c8`). The start is the stall bit. In the host-interface configuration word (`0x050000` on the Indigo2 board, `0x011000` on the XIO boards) bit 3 is `HQ3_UCODE_STALL` (diagnostic header). In the 6.5.0 `mgras.o`, `MgrasStart` writes `0x7e8c` (HQ3 build) or `0x108c` (HQ4 build) to that word. When a kernel option supplies a number, it writes `((n & 0x3f) << 9) | 0x8c` instead. It then ORs in the whole geometry-engine count byte (+0x2b, not only bits 1:0) and clears bit 3: `(value | numge) & ~8`. With no geometry engine bit 3 stays set. That clearing is what lets the program run. That the program then starts at its word 0 is inferred; the evidence is in the next section.
+No program-counter write exists in the kernel objects read: the only reference to board offset `0x046000` in the six 6.5.0 objects is a debug dump's read (`mgras_hqlook`, `mgras.o` `0x75c8`). The start is the stall bit. In the host-interface configuration word (`0x050000` on the Indigo2 board, `0x011000` on the XIO boards) bit 3 is `HQ3_UCODE_STALL` (diagnostic header). In the 6.5.0 `mgras.o`, `MgrasStart` writes `0x7e8c` (HQ3 build) or `0x108c` (HQ4 build) to that word. When a kernel option supplies a number, it writes `((n & 0x3f) << 9) | 0x8c` instead. It then ORs in the whole geometry-engine count byte (+0x2b, not only bits 1:0) and clears bit 3: `(value | numge) & ~8`. With no geometry engine bit 3 stays set. That clearing is what lets the program run. That the program then starts at its word 0 is inferred; the evidence is in the next section. Before that store `MgrasStart` queues two tokens in the command FIFO, `0x0000ff04` with the engine count byte and `0x00008c04` with the raster-engine count byte shifted right by one (both objects, engine-count token first), so the program's first commands are those two (the stores' addresses are step 15 of the [load table](../ucode/microcode-files.md#load-sequence)). The 6.5.30 Octane object also ORs `0x40000` (bit 18) into the word (`or` at `0x21e8` of `MgrasStart` in the IP30 `mgras.o`); what the bit does is unknown.
 
 ### Where the program starts
 
@@ -127,7 +127,7 @@ Order and waits.
 
 ## What the loader tells the kernel afterwards, established
 
-The twelve words of `ioctl(0x6d670009)` are read from the `.u` listing's header (the container is in `hq_ucode_disasm.py`: words 0 to 10, then 512 words of token-table entries; the loader reads the file bytes at the offsets below, no other part). Byte offsets, then the names the loader prints:
+The twelve words of `ioctl(0x6d670009)` (their order, and the kernel's copy of them into the board record and its three consumers, are in [microcode-files.md](../ucode/microcode-files.md#the-loader-record-ioctl-0x6d670009)) are read from the `.u` listing's header (the container is in `hq_ucode_disasm.py`: words 0 to 10, then 512 words of token-table entries; the loader reads the file bytes at the offsets below, no other part). Byte offsets, then the names the loader prints:
 
 | File offset | Name | Value in `hq3_revB_HQ4.u` | `hq3_revB_HQ4_DB.u` |
 |---|---|---|---|

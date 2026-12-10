@@ -2,7 +2,7 @@
 <!-- generated from devices/hq3/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 2e0dc7ff58faeb067dff60cbba3b0acfd2ffa506f6c92ee2f532ecc799c0f46b -->
+<!-- input sha256 305ae12797fb42415503208642573ad219c89a409d36890618a8177f65aff599 -->
 <genxml unit="hq3" prefix="HQ" title="host interface and command processor registers for the Impact graphics subsystem" from="driver and diagnostic readings">
   <doc>Host interface and command processor registers of the Impact graphics subsystem.</doc>
   <space name="hq3_regs" unit="reg"/>
@@ -374,4 +374,18 @@ own context at creation). Formerly CTX_W1.</doc>
   <constant name="TOKEN_TEX_RESTORE_PREP" value="0xe3" grade="established"/>
   <constant name="TOKEN_TEX_WRITE_SETUP" value="0xd8" grade="established"/>
   <constant name="TOKEN_TRANSFER_DONE" value="0xda" grade="established"/>
+  <constant name="UCODE_CONFIG_DEFAULT_GIO" value="0x7e8c" grade="established"/>
+  <constant name="UCODE_CONFIG_DEFAULT_XIO" value="0x108c" grade="established"/>
+  <constant name="UCODE_DISPATCH_SLOT_WORDS" value="0x2" grade="inferred"/>
+  <constant name="UCODE_FORCE_STATUS_SET_GIO" value="0x62000000" grade="established"/>
+  <constant name="UCODE_FORCE_STATUS_SET_XIO" value="0xea000000" grade="established"/>
+  <constant name="UCODE_IMAGE_WORDS" value="0x1400" grade="established"/>
+  <constant name="UCODE_LISTING_CONTEXT_BASE_OFFSET" value="0x380" grade="established"/>
+  <constant name="UCODE_LISTING_CONTEXT_SIZE_OFFSET" value="0x384" grade="established"/>
+  <constant name="UCODE_LISTING_READ_BYTES" value="0x82c" grade="established"/>
+  <constant name="UCODE_RAM_OFFSET_GIO" value="0x40000" grade="established"/>
+  <constant name="UCODE_RAM_OFFSET_XIO" value="0x50000" grade="established"/>
+  <constant name="UCODE_RAM_WORDS" value="0x1800" grade="inferred"/>
+  <constant name="UCODE_VERIFY_FLAG_WAIT" value="0x40000" grade="established"/>
+  <constant name="UCODE_WORD_MASK" value="0xffffff" grade="established"/>
 </genxml>

@@ -26,6 +26,12 @@
 | [pixel-texture.md](opengl/pixel-texture.md) | MGRAS pixel texture state | The words the IRIX OpenGL client writes when pixel texture is on, plus what its code says about the colour-table... |
 | [tram-corruption-analysis.md](opengl/tram-corruption-analysis.md) | SGI Impact Graphics (MGRAS / GR4): TRAM Page Desynchronization & Corruption Analysis | Author: Antigravity / Reverse Engineering Toolchain Date: October 14, 2026 Target: SGI IRIX `libGLcore.so` (Impact... |
 
+## ucode
+
+| Page | Title | Summary |
+|---|---|---|
+| [microcode-files.md](ucode/microcode-files.md) | IMPACT microcode files: names, hashes, formats and the load sequence | What a driver that loads IRIX's microcode from the user's own media needs: the file names and which board takes... |
+
 ## xsgi
 
 | Page | Title | Summary |

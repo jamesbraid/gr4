@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "2e0dc7ff58faeb067dff60cbba3b0acfd2ffa506f6c92ee2f532ecc799c0f46b",
+ "input_sha256": "305ae12797fb42415503208642573ad219c89a409d36890618a8177f65aff599",
  "schema": "defs-flat/1",
  "source": "devices/hq3/registers.toml",
  "profile": "public",
@@ -2292,6 +2292,132 @@
    "kind": "constant",
    "name": "TOKEN_TRANSFER_DONE",
    "value": 218,
+   "count": 1,
+   "grade": "established",
+   "from": "driver and diagnostic readings"
+  },
+  {
+   "unit": "hq3",
+   "kind": "constant",
+   "name": "UCODE_CONFIG_DEFAULT_GIO",
+   "value": 32396,
+   "count": 1,
+   "grade": "established",
+   "from": "driver and diagnostic readings"
+  },
+  {
+   "unit": "hq3",
+   "kind": "constant",
+   "name": "UCODE_CONFIG_DEFAULT_XIO",
+   "value": 4236,
+   "count": 1,
+   "grade": "established",
+   "from": "driver and diagnostic readings"
+  },
+  {
+   "unit": "hq3",
+   "kind": "constant",
+   "name": "UCODE_DISPATCH_SLOT_WORDS",
+   "value": 2,
+   "count": 1,
+   "grade": "inferred",
+   "from": "driver and diagnostic readings"
+  },
+  {
+   "unit": "hq3",
+   "kind": "constant",
+   "name": "UCODE_FORCE_STATUS_SET_GIO",
+   "value": 1644167168,
+   "count": 1,
+   "grade": "established",
+   "from": "driver and diagnostic readings"
+  },
+  {
+   "unit": "hq3",
+   "kind": "constant",
+   "name": "UCODE_FORCE_STATUS_SET_XIO",
+   "value": 3925868544,
+   "count": 1,
+   "grade": "established",
+   "from": "driver and diagnostic readings"
+  },
+  {
+   "unit": "hq3",
+   "kind": "constant",
+   "name": "UCODE_IMAGE_WORDS",
+   "value": 5120,
+   "count": 1,
+   "grade": "established",
+   "from": "driver and diagnostic readings"
+  },
+  {
+   "unit": "hq3",
+   "kind": "constant",
+   "name": "UCODE_LISTING_CONTEXT_BASE_OFFSET",
+   "value": 896,
+   "count": 1,
+   "grade": "established",
+   "from": "driver and diagnostic readings"
+  },
+  {
+   "unit": "hq3",
+   "kind": "constant",
+   "name": "UCODE_LISTING_CONTEXT_SIZE_OFFSET",
+   "value": 900,
+   "count": 1,
+   "grade": "established",
+   "from": "driver and diagnostic readings"
+  },
+  {
+   "unit": "hq3",
+   "kind": "constant",
+   "name": "UCODE_LISTING_READ_BYTES",
+   "value": 2092,
+   "count": 1,
+   "grade": "established",
+   "from": "driver and diagnostic readings"
+  },
+  {
+   "unit": "hq3",
+   "kind": "constant",
+   "name": "UCODE_RAM_OFFSET_GIO",
+   "value": 262144,
+   "count": 1,
+   "grade": "established",
+   "from": "driver and diagnostic readings"
+  },
+  {
+   "unit": "hq3",
+   "kind": "constant",
+   "name": "UCODE_RAM_OFFSET_XIO",
+   "value": 327680,
+   "count": 1,
+   "grade": "established",
+   "from": "driver and diagnostic readings"
+  },
+  {
+   "unit": "hq3",
+   "kind": "constant",
+   "name": "UCODE_RAM_WORDS",
+   "value": 6144,
+   "count": 1,
+   "grade": "inferred",
+   "from": "driver and diagnostic readings"
+  },
+  {
+   "unit": "hq3",
+   "kind": "constant",
+   "name": "UCODE_VERIFY_FLAG_WAIT",
+   "value": 262144,
+   "count": 1,
+   "grade": "established",
+   "from": "driver and diagnostic readings"
+  },
+  {
+   "unit": "hq3",
+   "kind": "constant",
+   "name": "UCODE_WORD_MASK",
+   "value": 16777215,
    "count": 1,
    "grade": "established",
    "from": "driver and diagnostic readings"

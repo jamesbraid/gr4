@@ -1,7 +1,7 @@
 // @generated from devices/hq3/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 2e0dc7ff58faeb067dff60cbba3b0acfd2ffa506f6c92ee2f532ecc799c0f46b
+// input sha256 305ae12797fb42415503208642573ad219c89a409d36890618a8177f65aff599
 // host interface and command processor registers for the Impact graphics subsystem
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -1061,6 +1061,20 @@ pub const TOKEN_TEX_READ_SETUP: u32 = 0xe5; // established
 pub const TOKEN_TEX_RESTORE_PREP: u32 = 0xe3; // established
 pub const TOKEN_TEX_WRITE_SETUP: u32 = 0xd8; // established
 pub const TOKEN_TRANSFER_DONE: u32 = 0xda; // established
+pub const UCODE_CONFIG_DEFAULT_GIO: u32 = 0x7e8c; // established
+pub const UCODE_CONFIG_DEFAULT_XIO: u32 = 0x108c; // established
+pub const UCODE_DISPATCH_SLOT_WORDS: u32 = 0x2; // inferred
+pub const UCODE_FORCE_STATUS_SET_GIO: u32 = 0x62000000; // established
+pub const UCODE_FORCE_STATUS_SET_XIO: u32 = 0xea000000; // established
+pub const UCODE_IMAGE_WORDS: u32 = 0x1400; // established
+pub const UCODE_LISTING_CONTEXT_BASE_OFFSET: u32 = 0x380; // established
+pub const UCODE_LISTING_CONTEXT_SIZE_OFFSET: u32 = 0x384; // established
+pub const UCODE_LISTING_READ_BYTES: u32 = 0x82c; // established
+pub const UCODE_RAM_OFFSET_GIO: u32 = 0x40000; // established
+pub const UCODE_RAM_OFFSET_XIO: u32 = 0x50000; // established
+pub const UCODE_RAM_WORDS: u32 = 0x1800; // inferred
+pub const UCODE_VERIFY_FLAG_WAIT: u32 = 0x40000; // established
+pub const UCODE_WORD_MASK: u32 = 0xffffff; // established
 
 #[cfg(test)]
 mod tests {

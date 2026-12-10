@@ -2470,15 +2470,15 @@
       "done": 1,
       "grades": {
         "located": 0,
-        "named-only": 24,
+        "named-only": 44,
         "no-software-dependency": 0,
         "understood": 1,
-        "undocumented": 111
+        "undocumented": 91
       },
       "out_of_scope": 0,
       "partial": 0,
       "pct_done": "0.7",
-      "pct_mentioned": "18.4",
+      "pct_mentioned": "33.1",
       "pct_partial_or_done": "0.7",
       "reused": 0,
       "rows": 136,

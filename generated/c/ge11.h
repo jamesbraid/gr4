@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 817914a4ae5a04440d0c6b7b9face4bb4b60c4761b20164000e4f1fc915ec240 */
+/* input sha256 cc25d20ad6daad63008e4f41bf0fb61f82b9f08d0b87a9adb2683070c91f5cda */
 /* geometry engine control registers for the Impact graphics subsystem */
 #ifndef GE_GEN_H
 #define GE_GEN_H
@@ -116,5 +116,15 @@
 #define GE_OFIFO_CONTROL_DIAG_MODE_INPLACE (GE_OFIFO_CONTROL_DIAG_MODE_MASK << GE_OFIFO_CONTROL_DIAG_MODE_SHIFT)
 
 #define GE_OFIFO_WATERMARK_DEFAULT                   0x38u /* inferred */
+/* established */
+#define GE_UCODE_FILL_WORD                           0xbaadcafeu
+#define GE_UCODE_IMAGE_LINES                         0xe800u /* established */
+#define GE_UCODE_LINE_BYTES                          0xcu /* established */
+#define GE_UCODE_LOAD_ADDRESS                        0x200000u /* established */
+#define GE_UCODE_START_DIAG_SELECT_DATA              0x100u /* established */
+#define GE_UCODE_START_TRIM                          0x9b61u /* established */
+#define GE_UCODE_START_TRIM_REV_ABOVE_2              0x493u /* established */
+#define GE_UCODE_VERIFY_END_DATA                     0xd0u /* established */
+#define GE_UCODE_VERIFY_MODE_DATA                    0xd1u /* established */
 
 #endif /* GE_GEN_H */

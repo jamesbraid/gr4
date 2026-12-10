@@ -2,7 +2,7 @@
 {"doc":"software/kernel/interrupts-and-hq3-group.md#the-indigo2-hq3-group-against-the-octane-hq4-group","grade":"named-only","row":1,"section":"The Indigo2 (HQ3) group against the Octane (HQ4) group","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#82-in-the-kernel","grade":"named-only","row":2,"section":"8.2 In the kernel","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":3,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
-{"doc":"","grade":"named-only","row":4,"section":"","state":"To do"}
+{"doc":"software/ucode/microcode-files.md#the-loader-record-0x6d670009","grade":"named-only","row":4,"section":"The loader record, `0x6d670009`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":5,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":6,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":7,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
@@ -13,7 +13,7 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":12,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":13,"section":"","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":14,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":15,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
+{"doc":"software/ucode/microcode-files.md#the-loader-record-0x6d670009","grade":"named-only","row":15,"section":"The loader record, `0x6d670009`","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#82-in-the-kernel","grade":"named-only","row":16,"section":"8.2 In the kernel","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":17,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#82-in-the-kernel","grade":"named-only","row":18,"section":"8.2 In the kernel","state":"To do"}
@@ -264,7 +264,7 @@
 {"doc":"software/kernel/interrupts-and-hq3-group.md#the-indigo2-hq3-group-against-the-octane-hq4-group","grade":"named-only","row":292,"section":"The Indigo2 (HQ3) group against the Octane (HQ4) group","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#82-in-the-kernel","grade":"named-only","row":293,"section":"8.2 In the kernel","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":294,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
-{"doc":"","grade":"named-only","row":295,"section":"","state":"To do"}
+{"doc":"software/ucode/microcode-files.md#the-loader-record-0x6d670009","grade":"named-only","row":295,"section":"The loader record, `0x6d670009`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":296,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":297,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":298,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
@@ -275,7 +275,7 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":303,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":304,"section":"","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":305,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":306,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
+{"doc":"software/ucode/microcode-files.md#the-loader-record-0x6d670009","grade":"named-only","row":306,"section":"The loader record, `0x6d670009`","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#82-in-the-kernel","grade":"named-only","row":307,"section":"8.2 In the kernel","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":308,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
 {"doc":"software/opengl/icd-sequences.md#82-in-the-kernel","grade":"named-only","row":309,"section":"8.2 In the kernel","state":"To do"}
@@ -526,7 +526,7 @@
 {"doc":"software/kernel/interrupts-and-hq3-group.md#the-indigo2-hq3-group-against-the-octane-hq4-group","grade":"named-only","row":556,"section":"The Indigo2 (HQ3) group against the Octane (HQ4) group","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#82-in-the-kernel","grade":"named-only","row":557,"section":"8.2 In the kernel","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":558,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
-{"doc":"","grade":"named-only","row":559,"section":"","state":"To do"}
+{"doc":"software/ucode/microcode-files.md#the-loader-record-0x6d670009","grade":"named-only","row":559,"section":"The loader record, `0x6d670009`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":560,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":561,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":562,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
@@ -537,7 +537,7 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":567,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":568,"section":"","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":569,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":570,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
+{"doc":"software/ucode/microcode-files.md#the-loader-record-0x6d670009","grade":"named-only","row":570,"section":"The loader record, `0x6d670009`","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#82-in-the-kernel","grade":"named-only","row":571,"section":"8.2 In the kernel","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":572,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#82-in-the-kernel","grade":"named-only","row":573,"section":"8.2 In the kernel","state":"To do"}
@@ -793,7 +793,7 @@
 {"doc":"software/kernel/interrupts-and-hq3-group.md#the-indigo2-hq3-group-against-the-octane-hq4-group","grade":"named-only","row":1078,"section":"The Indigo2 (HQ3) group against the Octane (HQ4) group","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#82-in-the-kernel","grade":"named-only","row":1079,"section":"8.2 In the kernel","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1080,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
-{"doc":"","grade":"named-only","row":1081,"section":"","state":"To do"}
+{"doc":"software/ucode/microcode-files.md#the-loader-record-0x6d670009","grade":"named-only","row":1081,"section":"The loader record, `0x6d670009`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1082,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1083,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1084,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
@@ -804,7 +804,7 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1089,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":1090,"section":"","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1091,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1092,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
+{"doc":"software/ucode/microcode-files.md#the-loader-record-0x6d670009","grade":"named-only","row":1092,"section":"The loader record, `0x6d670009`","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#82-in-the-kernel","grade":"named-only","row":1093,"section":"8.2 In the kernel","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1094,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#82-in-the-kernel","grade":"named-only","row":1095,"section":"8.2 In the kernel","state":"To do"}
@@ -1055,7 +1055,7 @@
 {"doc":"software/kernel/interrupts-and-hq3-group.md#the-indigo2-hq3-group-against-the-octane-hq4-group","grade":"named-only","row":1369,"section":"The Indigo2 (HQ3) group against the Octane (HQ4) group","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#82-in-the-kernel","grade":"named-only","row":1370,"section":"8.2 In the kernel","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1371,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
-{"doc":"","grade":"named-only","row":1372,"section":"","state":"To do"}
+{"doc":"software/ucode/microcode-files.md#the-loader-record-0x6d670009","grade":"named-only","row":1372,"section":"The loader record, `0x6d670009`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1373,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1374,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1375,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
@@ -1066,7 +1066,7 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1380,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":1381,"section":"","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1382,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1383,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
+{"doc":"software/ucode/microcode-files.md#the-loader-record-0x6d670009","grade":"named-only","row":1383,"section":"The loader record, `0x6d670009`","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#82-in-the-kernel","grade":"named-only","row":1384,"section":"8.2 In the kernel","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1385,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#82-in-the-kernel","grade":"named-only","row":1386,"section":"8.2 In the kernel","state":"To do"}

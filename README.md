@@ -67,6 +67,7 @@ opening heading or first sentence.
 - [software/opengl/gl-commands.md](software/opengl/gl-commands.md): The word framing and command forms the IRIX GL client writes to the command port, the status and flag offsets it polls, and the kernel's context image and clip words.
 - [software/opengl/pixel-texture.md](software/opengl/pixel-texture.md): The words the IRIX GL client writes for pixel texture (record 0x18a and its bits), its colour-table upload and the four-dimensional image path, with grades and open questions.
 - [software/opengl/tram-corruption-analysis.md](software/opengl/tram-corruption-analysis.md): TRAM page desynchronization and texture corruption analysis for libGLcore.
+- [software/ucode/microcode-files.md](software/ucode/microcode-files.md): The IMPACT microcode files a loader needs: names, hashes, byte layouts and the load sequence with the address of each store in the shipped loader and kernel.
 
 ### Published documents (`references/documents/`)
 

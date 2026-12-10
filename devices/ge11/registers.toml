@@ -155,3 +155,12 @@ expect = { diag_mode = 0, watermark = 56 }
 
 [constants]
 OFIFO_WATERMARK_DEFAULT = { value = 0x38, grade = "inferred" }
+UCODE_LOAD_ADDRESS = { value = 0x200000, grade = "established", doc = "value the loader writes to the engine address port to select the program memory before the first line; read from the kernel download routines (software expectation); see software/ucode/microcode-files.md" }
+UCODE_LINE_BYTES = { value = 12, grade = "established", doc = "bytes in one line of a ge11 image: three big-endian words, W[31:0], W[63:32], then W[71:64] in the low byte" }
+UCODE_IMAGE_LINES = { value = 0xe800, grade = "established", doc = "lines in every ge11 image (712704 bytes); unused addresses hold three words 0xbaadcafe" }
+UCODE_FILL_WORD = { value = 0xbaadcafe, grade = "established", doc = "each of the three words of a fill line in a ge11 image" }
+UCODE_VERIFY_MODE_DATA = { value = 0xd1, grade = "established", doc = "data-port word written after the address 0x40038 to enter diagnostic mode for the verify: bit 0 diagnostic mode, bits 7:1 watermark 0x68" }
+UCODE_VERIFY_END_DATA = { value = 0xd0, grade = "established", doc = "data-port word written after the address 0x40038 to leave diagnostic mode" }
+UCODE_START_DIAG_SELECT_DATA = { value = 0x100, grade = "established", doc = "data-port word written after the address 0x40010 (diag_select) when starting the engine" }
+UCODE_START_TRIM = { value = 0x9b61, grade = "established", doc = "data-port word written after the address 0x40018 (ofifo_tag_config here; the loader's source calls it the cram trim) when starting an engine of revision 2 or lower; meaning unknown" }
+UCODE_START_TRIM_REV_ABOVE_2 = { value = 0x493, grade = "established", doc = "the same word for an engine revision above 2" }

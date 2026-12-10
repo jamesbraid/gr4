@@ -683,3 +683,17 @@ TOKEN_TEX_READ_SETUP = { value = 0xe5, grade = "established", doc = "texture rea
 TOKEN_TEX_RESTORE_PREP = { value = 0xe3, grade = "established", doc = "kernel texture restore, sent after the transfer register set-up and before the write set-up; payload not read" }
 TOKEN_TEX_WRITE_SETUP = { value = 0xd8, grade = "established", doc = "kernel texture restore write set-up: header 0x0000d80c with three payload words, the transfer's word count split into 9-bit parts" }
 TOKEN_TRANSFER_DONE = { value = 0xda, grade = "established", doc = "ordering, meaning inferred" }
+UCODE_RAM_OFFSET_GIO = { value = 0x040000, grade = "established", doc = "host-interface microcode RAM on the Indigo2 group, word i at +4i; 6144 words of 24 bits (software expectation, kernel download routine); software/ucode/microcode-files.md" }
+UCODE_RAM_OFFSET_XIO = { value = 0x050000, grade = "established", doc = "the same RAM on the Octane and Origin group" }
+UCODE_RAM_WORDS = { value = 6144, grade = "inferred", doc = "RAM size in words; the shipped images fill the first 5120" }
+UCODE_IMAGE_WORDS = { value = 5120, grade = "established", doc = "words in every hq3 image (20480 bytes); bits 31:24 are zero" }
+UCODE_WORD_MASK = { value = 0xffffff, grade = "established", doc = "mask both sides of the read-back compare after the host-interface download" }
+UCODE_DISPATCH_SLOT_WORDS = { value = 2, grade = "inferred", doc = "words per dispatch slot; the slot of command t is program word 2t and holds a jump to its handler (software expectation, inferred for the board); devices/ge11/geometry-tokens.md" }
+UCODE_CONFIG_DEFAULT_GIO = { value = 0x7e8c, grade = "established", doc = "configuration word the Indigo2 initialise stores, ORed with its argument; the start stores this ORed with the engine count and with bit 3 cleared" }
+UCODE_CONFIG_DEFAULT_XIO = { value = 0x108c, grade = "established", doc = "the same default on the Octane and Origin group; the Octane start also ORs in bit 18 (meaning unknown)" }
+UCODE_FORCE_STATUS_SET_GIO = { value = 0x62000000, grade = "established", doc = "stored to the board configuration word of the display-bus group during the engine verify; 0x60000000 clears it; 50 ms waits around the stores" }
+UCODE_FORCE_STATUS_SET_XIO = { value = 0xea000000, grade = "established", doc = "the same store on the Octane and Origin group; 0xe8000000 clears it" }
+UCODE_VERIFY_FLAG_WAIT = { value = 0x40000, grade = "established", doc = "bit of the privileged flag word that the Indigo2 verify waits for before each read; the Octane verify does not wait" }
+UCODE_LISTING_CONTEXT_BASE_OFFSET = { value = 896, grade = "established", doc = "byte offset in the host-interface listing of the context-area base word, which the loader sends the kernel" }
+UCODE_LISTING_CONTEXT_SIZE_OFFSET = { value = 900, grade = "established", doc = "byte offset of the context size word" }
+UCODE_LISTING_READ_BYTES = { value = 2092, grade = "established", doc = "bytes the loader reads from the listing: 11 header words and 512 symbol words" }

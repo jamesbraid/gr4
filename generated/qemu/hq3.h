@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 2e0dc7ff58faeb067dff60cbba3b0acfd2ffa506f6c92ee2f532ecc799c0f46b */
+/* input sha256 305ae12797fb42415503208642573ad219c89a409d36890618a8177f65aff599 */
 /* host interface and command processor registers for the Impact graphics
  * subsystem */
 /* Names are MGRAS_HQ3_*; name source: ours. */
@@ -302,5 +302,19 @@ FIELD(MGRAS_HQ3_CTX_FLAGS_WORD, BANKS_CHANGED, 26, 1) /* established */
 #define MGRAS_HQ3_TOKEN_TEX_RESTORE_PREP 0xe3u /* established */
 #define MGRAS_HQ3_TOKEN_TEX_WRITE_SETUP 0xd8u /* established */
 #define MGRAS_HQ3_TOKEN_TRANSFER_DONE 0xdau /* established */
+#define MGRAS_HQ3_UCODE_CONFIG_DEFAULT_GIO 0x7e8cu /* established */
+#define MGRAS_HQ3_UCODE_CONFIG_DEFAULT_XIO 0x108cu /* established */
+#define MGRAS_HQ3_UCODE_DISPATCH_SLOT_WORDS 0x2u /* inferred */
+#define MGRAS_HQ3_UCODE_FORCE_STATUS_SET_GIO 0x62000000u /* established */
+#define MGRAS_HQ3_UCODE_FORCE_STATUS_SET_XIO 0xea000000u /* established */
+#define MGRAS_HQ3_UCODE_IMAGE_WORDS 0x1400u /* established */
+#define MGRAS_HQ3_UCODE_LISTING_CONTEXT_BASE_OFFSET 0x380u /* established */
+#define MGRAS_HQ3_UCODE_LISTING_CONTEXT_SIZE_OFFSET 0x384u /* established */
+#define MGRAS_HQ3_UCODE_LISTING_READ_BYTES 0x82cu /* established */
+#define MGRAS_HQ3_UCODE_RAM_OFFSET_GIO 0x40000u /* established */
+#define MGRAS_HQ3_UCODE_RAM_OFFSET_XIO 0x50000u /* established */
+#define MGRAS_HQ3_UCODE_RAM_WORDS 0x1800u /* inferred */
+#define MGRAS_HQ3_UCODE_VERIFY_FLAG_WAIT 0x40000u /* established */
+#define MGRAS_HQ3_UCODE_WORD_MASK 0xffffffu /* established */
 
 #endif /* HW_MGRAS_HQ3_REGS_H */

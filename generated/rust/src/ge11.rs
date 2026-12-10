@@ -1,7 +1,7 @@
 // @generated from devices/ge11/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 817914a4ae5a04440d0c6b7b9face4bb4b60c4761b20164000e4f1fc915ec240
+// input sha256 cc25d20ad6daad63008e4f41bf0fb61f82b9f08d0b87a9adb2683070c91f5cda
 // geometry engine control registers for the Impact graphics subsystem
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -233,3 +233,12 @@ pub mod ofifo_control {
     }
 }
 pub const OFIFO_WATERMARK_DEFAULT: u32 = 0x38; // inferred
+pub const UCODE_FILL_WORD: u32 = 0xbaadcafe; // established
+pub const UCODE_IMAGE_LINES: u32 = 0xe800; // established
+pub const UCODE_LINE_BYTES: u32 = 0xc; // established
+pub const UCODE_LOAD_ADDRESS: u32 = 0x200000; // established
+pub const UCODE_START_DIAG_SELECT_DATA: u32 = 0x100; // established
+pub const UCODE_START_TRIM: u32 = 0x9b61; // established
+pub const UCODE_START_TRIM_REV_ABOVE_2: u32 = 0x493; // established
+pub const UCODE_VERIFY_END_DATA: u32 = 0xd0; // established
+pub const UCODE_VERIFY_MODE_DATA: u32 = 0xd1; // established

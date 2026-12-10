@@ -2,7 +2,7 @@
 <!-- generated from devices/ge11/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 817914a4ae5a04440d0c6b7b9face4bb4b60c4761b20164000e4f1fc915ec240 -->
+<!-- input sha256 cc25d20ad6daad63008e4f41bf0fb61f82b9f08d0b87a9adb2683070c91f5cda -->
 <genxml unit="ge11" prefix="GE" title="geometry engine control registers for the Impact graphics subsystem" from="driver and diagnostic readings">
   <doc>Geometry engine control registers of the Impact graphics subsystem.</doc>
   <space name="ge11_regs" unit="reg"/>
@@ -70,4 +70,13 @@
     </test>
   </struct>
   <constant name="OFIFO_WATERMARK_DEFAULT" value="0x38" grade="inferred"/>
+  <constant name="UCODE_FILL_WORD" value="0xbaadcafe" grade="established"/>
+  <constant name="UCODE_IMAGE_LINES" value="0xe800" grade="established"/>
+  <constant name="UCODE_LINE_BYTES" value="0xc" grade="established"/>
+  <constant name="UCODE_LOAD_ADDRESS" value="0x200000" grade="established"/>
+  <constant name="UCODE_START_DIAG_SELECT_DATA" value="0x100" grade="established"/>
+  <constant name="UCODE_START_TRIM" value="0x9b61" grade="established"/>
+  <constant name="UCODE_START_TRIM_REV_ABOVE_2" value="0x493" grade="established"/>
+  <constant name="UCODE_VERIFY_END_DATA" value="0xd0" grade="established"/>
+  <constant name="UCODE_VERIFY_MODE_DATA" value="0xd1" grade="established"/>
 </genxml>

@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "817914a4ae5a04440d0c6b7b9face4bb4b60c4761b20164000e4f1fc915ec240",
+ "input_sha256": "cc25d20ad6daad63008e4f41bf0fb61f82b9f08d0b87a9adb2683070c91f5cda",
  "schema": "defs-flat/1",
  "source": "devices/ge11/registers.toml",
  "profile": "public",
@@ -358,6 +358,87 @@
    "value": 56,
    "count": 1,
    "grade": "inferred",
+   "from": "driver and diagnostic readings"
+  },
+  {
+   "unit": "ge11",
+   "kind": "constant",
+   "name": "UCODE_FILL_WORD",
+   "value": 3131951870,
+   "count": 1,
+   "grade": "established",
+   "from": "driver and diagnostic readings"
+  },
+  {
+   "unit": "ge11",
+   "kind": "constant",
+   "name": "UCODE_IMAGE_LINES",
+   "value": 59392,
+   "count": 1,
+   "grade": "established",
+   "from": "driver and diagnostic readings"
+  },
+  {
+   "unit": "ge11",
+   "kind": "constant",
+   "name": "UCODE_LINE_BYTES",
+   "value": 12,
+   "count": 1,
+   "grade": "established",
+   "from": "driver and diagnostic readings"
+  },
+  {
+   "unit": "ge11",
+   "kind": "constant",
+   "name": "UCODE_LOAD_ADDRESS",
+   "value": 2097152,
+   "count": 1,
+   "grade": "established",
+   "from": "driver and diagnostic readings"
+  },
+  {
+   "unit": "ge11",
+   "kind": "constant",
+   "name": "UCODE_START_DIAG_SELECT_DATA",
+   "value": 256,
+   "count": 1,
+   "grade": "established",
+   "from": "driver and diagnostic readings"
+  },
+  {
+   "unit": "ge11",
+   "kind": "constant",
+   "name": "UCODE_START_TRIM",
+   "value": 39777,
+   "count": 1,
+   "grade": "established",
+   "from": "driver and diagnostic readings"
+  },
+  {
+   "unit": "ge11",
+   "kind": "constant",
+   "name": "UCODE_START_TRIM_REV_ABOVE_2",
+   "value": 1171,
+   "count": 1,
+   "grade": "established",
+   "from": "driver and diagnostic readings"
+  },
+  {
+   "unit": "ge11",
+   "kind": "constant",
+   "name": "UCODE_VERIFY_END_DATA",
+   "value": 208,
+   "count": 1,
+   "grade": "established",
+   "from": "driver and diagnostic readings"
+  },
+  {
+   "unit": "ge11",
+   "kind": "constant",
+   "name": "UCODE_VERIFY_MODE_DATA",
+   "value": 209,
+   "count": 1,
+   "grade": "established",
    "from": "driver and diagnostic readings"
   }
  ]

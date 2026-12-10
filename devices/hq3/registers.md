@@ -1,7 +1,7 @@
 <!-- generated from devices/hq3/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 2e0dc7ff58faeb067dff60cbba3b0acfd2ffa506f6c92ee2f532ecc799c0f46b -->
+<!-- input sha256 305ae12797fb42415503208642573ad219c89a409d36890618a8177f65aff599 -->
 
 # host interface and command processor registers for the Impact graphics subsystem
 
@@ -426,6 +426,20 @@ own context at creation). Formerly CTX_W1.
 | `TOKEN_TEX_RESTORE_PREP` | 0xe3 | established | driver and diagnostic readings | kernel texture restore, sent after the transfer register set-up and before the write set-up; payload not read |
 | `TOKEN_TEX_WRITE_SETUP` | 0xd8 | established | driver and diagnostic readings | kernel texture restore write set-up: header 0x0000d80c with three payload words, the transfer's word count split into 9-bit parts |
 | `TOKEN_TRANSFER_DONE` | 0xda | established | driver and diagnostic readings | ordering, meaning inferred |
+| `UCODE_CONFIG_DEFAULT_GIO` | 0x7e8c | established | driver and diagnostic readings | configuration word the Indigo2 initialise stores, ORed with its argument; the start stores this ORed with the engine count and with bit 3 cleared |
+| `UCODE_CONFIG_DEFAULT_XIO` | 0x108c | established | driver and diagnostic readings | the same default on the Octane and Origin group; the Octane start also ORs in bit 18 (meaning unknown) |
+| `UCODE_DISPATCH_SLOT_WORDS` | 0x2 | inferred | driver and diagnostic readings | words per dispatch slot; the slot of command t is program word 2t and holds a jump to its handler (software expectation, inferred for the board); devices/ge11/geometry-tokens.md |
+| `UCODE_FORCE_STATUS_SET_GIO` | 0x62000000 | established | driver and diagnostic readings | stored to the board configuration word of the display-bus group during the engine verify; 0x60000000 clears it; 50 ms waits around the stores |
+| `UCODE_FORCE_STATUS_SET_XIO` | 0xea000000 | established | driver and diagnostic readings | the same store on the Octane and Origin group; 0xe8000000 clears it |
+| `UCODE_IMAGE_WORDS` | 0x1400 | established | driver and diagnostic readings | words in every hq3 image (20480 bytes); bits 31:24 are zero |
+| `UCODE_LISTING_CONTEXT_BASE_OFFSET` | 0x380 | established | driver and diagnostic readings | byte offset in the host-interface listing of the context-area base word, which the loader sends the kernel |
+| `UCODE_LISTING_CONTEXT_SIZE_OFFSET` | 0x384 | established | driver and diagnostic readings | byte offset of the context size word |
+| `UCODE_LISTING_READ_BYTES` | 0x82c | established | driver and diagnostic readings | bytes the loader reads from the listing: 11 header words and 512 symbol words |
+| `UCODE_RAM_OFFSET_GIO` | 0x40000 | established | driver and diagnostic readings | host-interface microcode RAM on the Indigo2 group, word i at +4i; 6144 words of 24 bits (software expectation, kernel download routine); software/ucode/microcode-files.md |
+| `UCODE_RAM_OFFSET_XIO` | 0x50000 | established | driver and diagnostic readings | the same RAM on the Octane and Origin group |
+| `UCODE_RAM_WORDS` | 0x1800 | inferred | driver and diagnostic readings | RAM size in words; the shipped images fill the first 5120 |
+| `UCODE_VERIFY_FLAG_WAIT` | 0x40000 | established | driver and diagnostic readings | bit of the privileged flag word that the Indigo2 verify waits for before each read; the Octane verify does not wait |
+| `UCODE_WORD_MASK` | 0xffffff | established | driver and diagnostic readings | mask both sides of the read-back compare after the host-interface download |
 
 ## Test vectors
 
