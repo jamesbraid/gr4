@@ -168,7 +168,14 @@ none of it says what the board does with the words.
   symbol table binds to the libm import `exp`, and the two multipliers are the
   doubles 0.0625 and 0.000244140625 in the literal pool. The 6.5.0 `IP28GR432`
   client has the same routine at `0xda6e488` with the same constants and loop
-  counts. What the destinations are is unknown.
+  counts. The destination words are not constants of the file. They are loaded at run time from a global block (the pointer
+  comes from the global offset table slot at gp-17968, `lw s8,-17968(gp)` at `0xda6e4c4` in the `IP28GR432` file) at offsets 776,
+  780, 980, 984 and 988, which are `0xdbfb5d0`, `0xdbfb5d4`, `0xdbfb69c`, `0xdbfb6a0` and `0xdbfb6a4`, inside the zero-initialised
+  `.bss` that starts at `0xdbfb2c8`. A search of the disassembly for a `sw` or `sd` store with any of those five
+  displacements finds only stack stores, so the library has no direct store to them: something else (a copy into the block, or a store
+  through a computed address) fills them. Established for the location and the absence of a direct store; what writes them, and so
+  what the destinations are, is unknown. The route is to find the routine that fills the block among its 387 users, or the kernel call that
+  returns the values.
 
 ## Attribute headers
 
