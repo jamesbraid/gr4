@@ -1,7 +1,7 @@
 <!-- generated from devices/ge11/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 cc25d20ad6daad63008e4f41bf0fb61f82b9f08d0b87a9adb2683070c91f5cda -->
+<!-- input sha256 94379775801ae9e8296093dd58b9f4bdb1c6e2bb3b4406bf5f14451ab443f8e6 -->
 
 # geometry engine control registers for the Impact graphics subsystem
 
@@ -108,8 +108,8 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `UCODE_LINE_BYTES` | 0xc | established | driver and diagnostic readings | bytes in one line of a ge11 image: three big-endian words, W[31:0], W[63:32], then W[71:64] in the low byte |
 | `UCODE_LOAD_ADDRESS` | 0x200000 | established | driver and diagnostic readings | value the loader writes to the engine address port to select the program memory before the first line; read from the kernel download routines (software expectation); see software/ucode/microcode-files.md |
 | `UCODE_START_DIAG_SELECT_DATA` | 0x100 | established | driver and diagnostic readings | data-port word written after the address 0x40010 (diag_select) when starting the engine |
-| `UCODE_START_TRIM` | 0x9b61 | established | driver and diagnostic readings | data-port word written after the address 0x40018 (ofifo_tag_config here; the loader's source calls it the cram trim) when starting an engine of revision 2 or lower; meaning unknown |
-| `UCODE_START_TRIM_REV_ABOVE_2` | 0x493 | established | driver and diagnostic readings | the same word for an engine revision above 2 |
+| `UCODE_START_TRIM` | 0x9b61 | established | driver and diagnostic readings | data-port word written after the address 0x40018 (ofifo_tag_config here; the name cram trim is source-derived) when the download routine's sixth argument is zero, which the shipped caller passes for an engine revision of 2 or lower; meaning unknown |
+| `UCODE_START_TRIM_REV_ABOVE_2` | 0x493 | established | driver and diagnostic readings | the same word when the download routine's sixth argument is nonzero; the shipped caller sets that argument to whether the engine revision is above 2 |
 | `UCODE_VERIFY_END_DATA` | 0xd0 | established | driver and diagnostic readings | data-port word written after the address 0x40038 to leave diagnostic mode |
 | `UCODE_VERIFY_MODE_DATA` | 0xd1 | established | driver and diagnostic readings | data-port word written after the address 0x40038 to enter diagnostic mode for the verify: bit 0 diagnostic mode, bits 7:1 watermark 0x68 |
 

@@ -38,7 +38,7 @@
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":37,"section":"A command cut short","state":"To do"}
 {"doc":"questions/README.md#15-display-read-buffer-pointer-word-register-0x16d","grade":"named-only","row":38,"section":"15. Display read buffer pointer word (register 0x16D)","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":39,"section":"A command cut short","state":"To do"}
-{"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":40,"section":"A command cut short","state":"To do"}
+{"doc":"devices/ge11/geometry-tokens.md#the-six-names-in-ge11h","grade":"named-only","row":40,"section":"The six names in GE11.h","state":"To do"}
 {"doc":"","grade":"named-only","row":41,"section":"","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":42,"section":"A command cut short","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":43,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
@@ -300,7 +300,7 @@
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":328,"section":"A command cut short","state":"To do"}
 {"doc":"questions/README.md#15-display-read-buffer-pointer-word-register-0x16d","grade":"named-only","row":329,"section":"15. Display read buffer pointer word (register 0x16D)","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":330,"section":"A command cut short","state":"To do"}
-{"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":331,"section":"A command cut short","state":"To do"}
+{"doc":"devices/ge11/geometry-tokens.md#the-six-names-in-ge11h","grade":"named-only","row":331,"section":"The six names in GE11.h","state":"To do"}
 {"doc":"","grade":"named-only","row":332,"section":"","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":333,"section":"A command cut short","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":334,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
@@ -562,7 +562,7 @@
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":592,"section":"A command cut short","state":"To do"}
 {"doc":"questions/README.md#15-display-read-buffer-pointer-word-register-0x16d","grade":"named-only","row":593,"section":"15. Display read buffer pointer word (register 0x16D)","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":594,"section":"A command cut short","state":"To do"}
-{"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":595,"section":"A command cut short","state":"To do"}
+{"doc":"devices/ge11/geometry-tokens.md#the-six-names-in-ge11h","grade":"named-only","row":595,"section":"The six names in GE11.h","state":"To do"}
 {"doc":"","grade":"named-only","row":596,"section":"","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":597,"section":"A command cut short","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":598,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
@@ -829,7 +829,7 @@
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":1114,"section":"A command cut short","state":"To do"}
 {"doc":"questions/README.md#15-display-read-buffer-pointer-word-register-0x16d","grade":"named-only","row":1115,"section":"15. Display read buffer pointer word (register 0x16D)","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":1116,"section":"A command cut short","state":"To do"}
-{"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":1117,"section":"A command cut short","state":"To do"}
+{"doc":"devices/ge11/geometry-tokens.md#the-six-names-in-ge11h","grade":"named-only","row":1117,"section":"The six names in GE11.h","state":"To do"}
 {"doc":"","grade":"named-only","row":1118,"section":"","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":1119,"section":"A command cut short","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1120,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
@@ -1091,7 +1091,7 @@
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":1405,"section":"A command cut short","state":"To do"}
 {"doc":"questions/README.md#15-display-read-buffer-pointer-word-register-0x16d","grade":"named-only","row":1406,"section":"15. Display read buffer pointer word (register 0x16D)","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":1407,"section":"A command cut short","state":"To do"}
-{"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":1408,"section":"A command cut short","state":"To do"}
+{"doc":"devices/ge11/geometry-tokens.md#the-six-names-in-ge11h","grade":"named-only","row":1408,"section":"The six names in GE11.h","state":"To do"}
 {"doc":"","grade":"named-only","row":1409,"section":"","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":1410,"section":"A command cut short","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1411,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
@@ -1725,6 +1725,7 @@
 {"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":6803,"section":"Lighting, materials and further state","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":6804,"section":"3. State for a lit, textured triangle","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:903","grade":"named-only","row":6805,"section":"","state":"To do"}
+{"doc":"devices/ge11/geometry-tokens.md#the-six-names-in-ge11h","grade":"named-only","row":6885,"section":"The six names in GE11.h","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:938","grade":"named-only","row":6905,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:208","grade":"named-only","row":6906,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:941","grade":"named-only","row":6907,"section":"","state":"To do"}
@@ -1766,7 +1767,7 @@
 {"doc":"software/opengl/gl-commands.md#the-0x00009d10-header-and-what-does-not-use-it","grade":"named-only","row":6968,"section":"The `0x00009d10` header, and what does not use it","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#__glmgrasinitdefaultvalues-in-usrgfxarchip28gr432libglcoreso-at-0xda719b8","grade":"understood","row":6969,"section":"`__glMgrasInitDefaultValues` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xda719b8","state":"Done"}
 {"doc":"devices/hq3/HQ3.h:981","grade":"named-only","row":6970,"section":"","state":"To do"}
-{"doc":"devices/ge11/GE11.h:542","grade":"named-only","row":6971,"section":"","state":"To do"}
+{"doc":"devices/ge11/GE11.h:545","grade":"named-only","row":6971,"section":"","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#__glmgrasinitdefaultvalues-in-usrgfxarchip28gr432libglcoreso-at-0xda719b8","grade":"understood","row":6972,"section":"`__glMgrasInitDefaultValues` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xda719b8","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_dotexread-in-usrgfxarchip28gr432libglcoreso-at-0xdac0444","grade":"named-only","row":6973,"section":"`mgrTM_DoTexRead` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdac0444","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#__glmgrasinitdefaultvalues-in-usrgfxarchip28gr432libglcoreso-at-0xda719b8","grade":"understood","row":6976,"section":"`__glMgrasInitDefaultValues` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xda719b8","state":"Done"}
@@ -1843,10 +1844,10 @@
 {"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":7190,"section":"3. State for a lit, textured triangle","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:971","grade":"named-only","row":7191,"section":"","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":7193,"section":"3. State for a lit, textured triangle","state":"To do"}
-{"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":7194,"section":"Lighting, materials and further state","state":"To do"}
+{"doc":"devices/ge11/geometry-tokens.md#the-six-names-in-ge11h","grade":"named-only","row":7194,"section":"The six names in GE11.h","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:971","grade":"named-only","row":7195,"section":"","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":7197,"section":"3. State for a lit, textured triangle","state":"To do"}
-{"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":7198,"section":"Lighting, materials and further state","state":"To do"}
+{"doc":"devices/ge11/geometry-tokens.md#the-six-names-in-ge11h","grade":"named-only","row":7198,"section":"The six names in GE11.h","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:1203","grade":"named-only","row":7199,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:1204","grade":"named-only","row":7200,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:1205","grade":"named-only","row":7201,"section":"","state":"To do"}
@@ -1969,7 +1970,7 @@
 {"doc":"devices/hq3/HQ3.h:979","grade":"named-only","row":7514,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:976","grade":"named-only","row":7515,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:976","grade":"named-only","row":7517,"section":"","state":"To do"}
-{"doc":"devices/ge11/GE11.h:544","grade":"named-only","row":7559,"section":"","state":"To do"}
+{"doc":"devices/ge11/GE11.h:547","grade":"named-only","row":7559,"section":"","state":"To do"}
 {"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":7608,"section":"gr4 ioctl request statements","state":"To do"}
 {"doc":"devices/te1/TE1.h:154","grade":"named-only","row":7620,"section":"","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_dotexread-in-usrgfxarchip28gr432libglcoreso-at-0xdac0444","grade":"understood","row":7624,"section":"`mgrTM_DoTexRead` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdac0444","state":"Done"}
@@ -2060,7 +2061,7 @@
 {"doc":"devices/hq3/HQ3.h:1000","grade":"named-only","row":11107,"section":"","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#status-bits-and-waits","grade":"named-only","row":11108,"section":"Status bits and waits","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":11109,"section":"Context setup and state","state":"To do"}
-{"doc":"devices/ge11/GE11.h:687","grade":"named-only","row":11111,"section":"","state":"To do"}
+{"doc":"devices/ge11/GE11.h:690","grade":"named-only","row":11111,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":11117,"section":"Context setup and state","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":11119,"section":"Context setup and state","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":11132,"section":"Context setup and state","state":"To do"}
@@ -2073,11 +2074,11 @@
 {"doc":"devices/re4/2d-transactions.md#copies","grade":"named-only","row":11147,"section":"Copies","state":"To do"}
 {"doc":"devices/mgras/raster-reference.md#4-depth-interpolation-store-rounding","grade":"named-only","row":11148,"section":"4. Depth interpolation, store, rounding","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#pixel-images","grade":"named-only","row":11149,"section":"Pixel images","state":"To do"}
-{"doc":"devices/ge11/GE11.h:753","grade":"named-only","row":11150,"section":"","state":"To do"}
-{"doc":"devices/ge11/GE11.h:685","grade":"named-only","row":11153,"section":"","state":"To do"}
+{"doc":"devices/ge11/GE11.h:756","grade":"named-only","row":11150,"section":"","state":"To do"}
+{"doc":"devices/ge11/GE11.h:688","grade":"named-only","row":11153,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":11156,"section":"Lighting, materials and further state","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":11161,"section":"Lighting, materials and further state","state":"To do"}
-{"doc":"devices/ge11/GE11.h:506","grade":"named-only","row":11173,"section":"","state":"To do"}
+{"doc":"devices/ge11/GE11.h:509","grade":"named-only","row":11173,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:661","grade":"named-only","row":11178,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":11180,"section":"Context setup and state","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":11181,"section":"Lighting, materials and further state","state":"To do"}

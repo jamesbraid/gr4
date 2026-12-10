@@ -86,7 +86,7 @@ A handler is a short run of program words. In the HQ4 image, a handler that take
 
 A long payload uses a block form instead: `KERN_WINDOW` (`0xe4`, 60 bytes) is `op55 0x000f` (15) and one `mov r27 -> d5.0 low=08` at `0x95f` to `0x961`, then `op5a 0x5307` (`attrib`). 15 words is 60 bytes.
 
-Worked examples. HQ addresses are program words; GE addresses are engine-program words.
+Worked examples, read in `hq3_revB_HQ4.bin` with `ge11_revB_HQ4.bin`. HQ addresses are program words; GE addresses are engine-program words. The other images place the same handlers elsewhere: in the base `hq3.bin` (with `ge11.bin`) the viewport slot `0x066` jumps to `0x881` and its `op5a` names `0xc43d`, matrix mode `0x054` to `0x88b` (`0x9402`), load matrix `0x056` to `0x82b` (`0x65c2`) and clip plane `0x14a` to `0xab9` (`0xc3de`). A reader must use one image's pair throughout.
 
 | Command | Header the client stores | Slot | Handler | Forwarded | Engine routine |
 |---|---|---|---|---|---|
@@ -98,9 +98,9 @@ Worked examples. HQ addresses are program words; GE addresses are engine-program
 
 Evidence that a handler forwards its payload and then names an engine routine:
 
-1. Of the 104 tokens that [HQ3.h](../hq3/HQ3.h) gives a payload size for and whose handler reaches an `op5a`, the count of `mov ... -> d5.0` words in the handler's first block equals the payload size in words for 98. The six that do not are `0x11` material (24 bytes), `0x38` raster position (16), `0x9d` DMA set-up (16), `0xa1` spin-and-return (4) and `0xe4` window clip (60; the block form above), which forward through other forms, and `0x36` flush (0 bytes, 2 words forwarded).
+1. Recomputed for this revision against both the HQ4 and the base images: of the 104 tokens (commands `0x00` to `0x100`) that [HQ3.h](../hq3/HQ3.h) gives a payload size for and whose handler reaches an `op5a`, the count of `mov ... -> d5.0` words in the handler's first block equals the payload size in words for 98 (both images). The six that do not are `0x11` material (24 bytes), `0x38` raster position (16), `0x9d` DMA set-up (16), `0xa1` spin-and-return (4) and `0xe4` window clip (60; the block form above), which forward through other forms, and `0x36` flush (0 bytes, 2 words forwarded).
 2. The `op5a` operand is an instruction address inside the engine program in all 234 uses (190 distinct). The modules are the engine program's state, attribute, lighting, evaluator, texture and primitive-entry modules (table above); the evaluator and map-grid tokens reach `ueval1D`, `ueval2D` and `uevalcoord`, three of them at the modules' first words (`0x53`, `0x18b`, `0x39b`).
-3. For those 104, the engine routine reads the same number of operand words as the payload (highest `A = 0x1f` offset read, plus one, over the routine's first 120 words) in 66. That count misses operands read after a branch; the viewport row is one match.
+3. For those 104, the engine routine reads the same number of operand words as the payload (highest `A = 0x1f` offset read, plus one, over the routine's first 120 words, stopping at the end-of-command wait) in 66 for the HQ4 pair and 67 for the base pair. That count misses operands read after a branch; the viewport row is one match.
 4. In the engine program, command words are read as source `A = 0x1f` with a word offset `D = k` ([GE11.h](GE11.h)).
 
 `op5a` is the form the token handlers use. Two other forms carry engine addresses in the context-switch code: `op5f` with `0x7a14` and `0x7a63` (`ctxSave`) and `0x6e98` (`sync`), and `op59` with `0x6e80` (`sync`), `0x94dd` (`select`) and, in the `0x8c` handler, `0x633f` (`miscl`). The roles of `op59 0x0001`, `op02` and `op20 0x0200` are **unknown**.
@@ -133,25 +133,45 @@ The `0x00008c04` and `0x0000ff04` words that `MgrasStart` stores before it clear
 
 ## The six names in GE11.h
 
-`GE11.h` names six protocol tokens. An earlier version of this page graded each **inferred** from the header's label alone. The shipped software withdraws that: at a host-visible token number the values mean other things, and none of the dispatch slots at those numbers is in a primitive-assembly module. The real primitive begin and end tokens are `0x16` to `0x29` ([gl-commands.md](../../software/opengl/gl-commands.md#primitives)); a vertex is the attribute command `0x00`, its format in the control word's high bits.
+`GE11.h` names six protocol tokens. An earlier version of this page graded each **inferred** from the header's label alone. Reading the senders shows that five of the six values are host commands that shipped software does send, but for other purposes than the header's labels; none is a primitive delimiter. The real primitive begin and end tokens are `0x16` to `0x29` ([gl-commands.md](../../software/opengl/gl-commands.md#primitives)); a vertex is the attribute command `0x00`, its format in the control word's high bits. Sender counts are immediate loads of the header word in the disassembly (software expectation).
 
-- `GE11_TOKEN_BGNLINE` (0xE9): **Unknown: no shipped software or published source depends on it as a begin-line token.** Command `0xE9` is save-texture-mode: the client stores the header `0x0000e910` (16 payload bytes) once. Routes tried: the client's and the kernel objects' constants in the `0xe3xx` to `0xeaxx` range, and the dispatch slot at word `0x1d2` (see the table below).
-- `GE11_TOKEN_LINEVERTEX` (0xE8): **Unknown: no shipped software or published source depends on it as a line-vertex token.** Command `0xE8` is a one-word state command: the client stores `0x0000e804` six times, on the branch of its enable and disable routines for enumerant `0x2a01`, which reads as a polygon-offset enable (inferred). Routes tried: as for `0xE9`.
-- `GE11_TOKEN_ENDLINE` (0xE7): **Unknown: no shipped software or published source depends on it as an end-line token.** Command `0xE7` is polygon offset: the client stores `0x0000e70c` six times (12 payload bytes). Routes tried: as for `0xE9`.
-- `GE11_TOKEN_BGNTRIS` (0xE6): **Unknown: no shipped software or published source depends on it as a begin-triangles token.** No sender of command `0xE6` is in the client or the kernel objects read. Routes tried: a scan of the client's immediates for `0xe3xx` to `0xeaxx`, with `0xe70c`, `0xe804`, `0xe910` and `0xe50c` found as positive controls, and the same scan of the kernel objects, which found none in that range; a scan of constants, not a read of every routine.
-- `GE11_TOKEN_TRISVERTEX` (0xE5): **Unknown: no shipped software or published source depends on it as a triangle-vertex token.** Command `0xE5` is texture read-back set-up (`0x0000e50c`, 12 payload bytes: a row count, a format word and a fixed third word), sent by the kernel and the client. Routes tried: as for `0xE9`.
-- `GE11_TOKEN_ENDTRIS` (0xE4): **Unknown: no shipped software or published source depends on it as an end-triangles token.** Command `0xE4` is the kernel's window clip packet, 60 payload bytes. Routes tried: as for `0xE9`.
+- `GE11_TOKEN_BGNLINE` (0xE9): **Established** as the save-texture-mode command, not a begin-line token: `libGLcore.so` stores the header `0x0000e910` with 16 payload bytes at 0xdabf42c, and nothing else in the client or kernel sends the value.
+
+- `GE11_TOKEN_LINEVERTEX` (0xE8): **Established** as a one-word state command, not a line-vertex token: `__glMgrim_Enable` and `__glMgrim_Disable` store `0x0000e804` at six sites, the first at 0xda9bdb0, on the branch for enumerant `0x2a01`. **Inferred** from that pairing: a polygon-offset enable.
+
+- `GE11_TOKEN_ENDLINE` (0xE7): **Established** as polygon offset, not an end-line token: `libGLcore.so` stores the header `0x0000e70c` with three payload words at four sites, the first at 0xda77990; a fifth immediate load at 0xda79f44 is only a comparison in the display-list interpreter.
+
+- `GE11_TOKEN_BGNTRIS` (0xE6): **Unknown: no shipped software or published source depends on it as a begin-triangles token.** No sender of command `0xE6` is in the client or the kernel objects read. Routes tried: the constant scans listed after this list.
+
+- `GE11_TOKEN_TRISVERTEX` (0xE5): **Established** as texture read-back set-up, not a triangle-vertex token: the client stores `0x0000e50c` (12 payload bytes: a row count, a format word and a fixed third word) at five sites, the first at 0xdac2744, and the kernel's `mgras_tex_io.o` at address 0x1480 in the 6.5.0 IP28 build.
+
+- `GE11_TOKEN_ENDTRIS` (0xE4): **Established** as the kernel's window clip packet (60 payload bytes), not an end-triangles token: `MgrasValidateClip` in `mgras.o` builds the header by a shift at address 0x38e0 in the 6.5.0 IP28 build, so no literal `0xe43c` exists.
+
+The scans for `0xE6`: the client's immediates for `0xe3xx` to `0xeaxx` (with `0xe70c`, `0xe804`, `0xe910` and `0xe50c` found as positive controls), the same scan of every 6.5.0 and 6.5.30 kernel member, and a scan for headers built by a shift as the kernel builds `0x0000ff04`, which found only `0xe43c`. They are scans of constants, not a read of every routine.
+
+All sender sites, from the disassembly of `libGLcore.so` (6.5.0, `IP28GR432`) and of the 6.5.0 IP28 and 6.5.30 IP30 members of `mgras.a`:
+
+| Command | Header | Object and addresses |
+|---|---|---|
+| `0xE9` | `0x0000e910` | `libGLcore.so`: `0xdabf42c` |
+| `0xE8` | `0x0000e804` | `libGLcore.so`, in `__glMgrim_Enable` and `__glMgrim_Disable`: `0xda9bdb0`, `0xda9c0c8`, `0xda9c38c`, `0xda9db2c`, `0xda9dec8`, `0xda9e1c0` |
+| `0xE7` | `0x0000e70c` | `libGLcore.so` stores: `0xda77990`, `0xda77a24`, `0xda7f2a4`, `0xda7f310`; comparison in `__glMgr_InterpretDL`: `0xda79f44` |
+| `0xE5` | `0x0000e50c` | `libGLcore.so`: `0xdac2744`, `0xdb20194`, `0xdb3f1fc`, `0xdb3f21c`, `0xdb3f23c`; `mgras_tex_io.o`: IP28 text `0x1480`, IP30 text `0x135c` |
+| `0xE4` | `0x0000e43c`, built as `0x390f << 2` in the high word of a 64-bit store | `MgrasValidateClip` in `mgras.o`: IP28 text `0x38e0` (routine `0x353c`), IP30 text `0x3668` (routine `0x3364`) |
+| `0xE6` | none found | none |
+
+Dispatch slots and handlers for the six commands in the host-interface image (`hq3_revB_HQ4.bin`):
 
 | Command | Dispatch slot (HQ word) | Handler module | What the handler does |
 |---|---|---|---|
 | `0xE4` | `0x1c8` | `hq3misc` at `0x95e` | the block form above (`op55 0x000f`), then `op5a 0x5307` (`attrib`) |
 | `0xE5` | `0x1ca` | `hq3texture` | forwards its words, then `op5a` |
-| `0xE6` | `0x1cc` | `hq3misc` | forwards two words, then `op5a 0x6e2d` (`sync`) |
+| `0xE6` | `0x1cc` | `hq3misc` | forwards two words, then `op5a 0x6e2d` (`sync`); no shipped sender |
 | `0xE7` | `0x1ce` | `hq3modes` | state handler |
 | `0xE8` | `0x1d0` | `hq3modes` | state handler |
 | `0xE9` | `0x1d2` | `hq3texture` | forwards its words |
 
-Inside the engine program, immediates `0xe1` to `0xeb` in the `ge` module (`0x8161` to `0x818d`) are control-memory addresses of stores (`r95 = 4`, `C = 0x1e`), not token values; the same run uses `0xe2` and `0xe3`, which `GE11.h` does not name. What, if anything, a host-interface-to-engine or engine-to-raster word of these values means is unknown. The values stay in `GE11.h`, marked there as unsupported.
+Inside the engine program, immediates `0xe1` to `0xeb` in the `ge` module (`0x8161` to `0x818d`) are control-memory addresses of stores (`r95 = 4`, `C = 0x1e`), not token values; the same run uses `0xe2` and `0xe3`, which `GE11.h` does not name. Whether any host-interface-to-engine or engine-to-raster word has the header's meaning for these values is unknown; the names stay in `GE11.h`, marked there as not matching the host commands. Only `0xE6` has no sender at all.
 
 ## Unknown, and what would settle each
 

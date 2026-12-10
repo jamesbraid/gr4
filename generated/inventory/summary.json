@@ -1,5 +1,5 @@
 {
-  "checklist_key": "71e486babe06e9e85f4988fab87416e4b2a988a6c8432294ef0ddb7848c51cb6",
+  "checklist_key": "8229ae9f7c388cc266af7c7455a86f4722c9f1e852118478f9e22afb65f54eb1",
   "functions_in": [
     {
       "address_unknown": 0,
@@ -2356,10 +2356,10 @@
       "done": 8,
       "grades": {
         "located": 19,
-        "named-only": 399,
+        "named-only": 400,
         "no-software-dependency": 0,
         "understood": 8,
-        "undocumented": 4407
+        "undocumented": 4406
       },
       "multi_unit": 23,
       "out_of_scope": 0,
@@ -2495,10 +2495,10 @@
       "done": 85,
       "grades": {
         "located": 286,
-        "named-only": 1143,
+        "named-only": 1144,
         "no-software-dependency": 0,
         "understood": 85,
-        "undocumented": 11582
+        "undocumented": 11581
       },
       "multi_unit": 24,
       "out_of_scope": 0,
@@ -2520,10 +2520,10 @@
       "done": 85,
       "grades": {
         "located": 282,
-        "named-only": 496,
+        "named-only": 497,
         "no-software-dependency": 0,
         "understood": 85,
-        "undocumented": 11360
+        "undocumented": 11359
       },
       "out_of_scope": 0,
       "partial": 282,
@@ -2566,8 +2566,8 @@
       "grades": {
         "located": 0,
         "named-only": 0,
-        "no-software-dependency": 6,
-        "understood": 0,
+        "no-software-dependency": 1,
+        "understood": 5,
         "undocumented": 0
       },
       "out_of_scope": 0,
@@ -2580,7 +2580,7 @@
       "table": "tokens",
       "templated": 0,
       "to_do": 0,
-      "understood_distinct": 0,
+      "understood_distinct": 5,
       "understood_with_open": 0
     },
     {

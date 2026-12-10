@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 cc25d20ad6daad63008e4f41bf0fb61f82b9f08d0b87a9adb2683070c91f5cda */
+/* input sha256 94379775801ae9e8296093dd58b9f4bdb1c6e2bb3b4406bf5f14451ab443f8e6 */
 /* geometry engine control registers for the Impact graphics subsystem */
 #ifndef GE_GEN_H
 #define GE_GEN_H

@@ -84,7 +84,7 @@ The diagnostic `usr/gfx/MGRAS/HQ3/ge11dump.HQ3` (54180 bytes, SHA-256 `4cb946805
 
 All multi-byte fields in the listings and in the `.bin` files are big-endian. None of the images or listings has a checksum, CRC, length field or version word that a loader checks: the kernel takes the byte length from `fstat` and verifies by reading the board back ([sequence below](#load-sequence)). Software expectation, from the loader and kernel disassembly plus a field-by-field parse of all six images and listings.
 
-### `hq3*.bin`: host-interface image
+### `hq3.bin`, `hq3_DB.bin`, `hq3_revB.bin`, `hq3_revB_DB.bin`, `hq3_revB_HQ4.bin`, `hq3_revB_HQ4_DB.bin`: host-interface images
 
 | Offset | Size | Content |
 |---|---|---|
@@ -95,7 +95,7 @@ All multi-byte fields in the listings and in the `.bin` files are big-endian. No
 - The program ends at word `0x1260` in the HQ4 images; words `0x1261` to `0x13ff` (415 words) are jump-to-self fill, as are the 10 unused dispatch slots (two words each). The fill word is `0x83` in the top byte and the word's own address in the low 13 bits, so an unused address halts.
 - The six images differ in code and in the context-area symbols below; the sizes are equal.
 
-### `MGRAS/hq3*.u`: host-interface listing
+### `MGRAS/hq3.u` and its five variants: host-interface listings
 
 The loader opens the listing, reads its first 2092 bytes (`gfxinit` 6.5.30 `0x1000966c`: size 2092, count 1) and takes ten fields from it ([loader record](#the-loader-record-ioctl-0x6d670009)). The listing is the assembler's container; it is not loaded onto the board. Sizes: 59154 bytes (four HQ3-family files) and 59394 (the two HQ4 files).
 
@@ -126,7 +126,7 @@ The code section is a list of segments, each an 8-byte header (byte address, byt
 
 The gaps between segments are the unused dispatch slots; the end address `0x1261` is where the `.bin` fill starts. The four HQ3-family listings have the same segments except segment 7 (`0x4034` bytes, end `0x4934`). The line table is 8-byte records (instruction address 32 bits, source line 16 bits, index into the name-offset table 16 bits). Jump words in the listing carry symbolic fix-ups; the `.bin` is the authoritative image. The banner reads `uasm 6.0` and a build date, 30 April 1998 04:16:19 to 04:16:48, in all six.
 
-### `ge11*.bin`: geometry-engine image
+### `ge11.bin`, `ge11_DB.bin`, `ge11_revB.bin`, `ge11_revB_DB.bin`, `ge11_revB_HQ4.bin`, `ge11_revB_HQ4_DB.bin`: geometry-engine images
 
 | Offset | Size | Content |
 |---|---|---|
@@ -145,7 +145,7 @@ A line holds the 72-bit instruction word `W` as `W[31:0]`, `W[63:32]`, then `W[7
 
 The count of fill lines is 59392 minus the two segments (4757 in `ge11.bin`). In all six the first words are two zero words, then `0x77f9c007c88cf80000`, then a transfer to the boot-initialisation module (`0x2702`; `0x271d` in the two `_DB` images); the program starts at word 0.
 
-### `MG/mgras_ge*.u`: geometry-engine listing
+### `MG/mgras_ge.u`, `mgras_ge_DB.u`, `mgras_ge_revB.u`, `mgras_ge_revB_DB.u`, `mgras_ge_revB_HQ4.u` and `mgras_ge_revB_HQ4_DB.u`: geometry-engine listings
 
 Not loaded. Same container as the host-interface listing with a different magic and 32-byte records.
 
@@ -158,15 +158,15 @@ Not loaded. Same container as the host-interface listing with a different magic 
 | 7, 8 | name-offset table offset, length | `0x209ec9`, `0x11c` |
 | 9, 10 | name strings offset, length | `0x209fe5`, `0x283b` |
 
-The code section is segments of (byte address, byte length, 32-byte records) with word address = byte address / 32, as in the table above; the last segment's address is the program end and its length is 0. The line table is 8-byte records as in the host-interface listing and names 142 source files; module starts in the first-line order give 132 modules. Each 32-byte record is a decoded copy of the 72-bit word at the same address in the `.hex` ([GE11.h](../../devices/ge11/GE11.h)); a driver that loads `ge11*.bin` never needs it.
+The code section is segments of (byte address, byte length, 32-byte records) with word address = byte address / 32, as in the table above; the last segment's address is the program end and its length is 0. The line table is 8-byte records as in the host-interface listing and names 142 source files; module starts in the first-line order give 132 modules. Each 32-byte record is a decoded copy of the 72-bit word at the same address in the `.hex` ([GE11.h](../../devices/ge11/GE11.h)); a driver that loads a `ge11` image never needs it.
 
-### `MG/mgras_ge*.hex`
+### `MG/mgras_ge.hex` and its five variants
 
 Text, one line per program word: four hex digits of address, a space, 18 hex digits of `W`. Lines run over the two segments only (54635 lines for `mgras_ge.hex`).
 
-### `MG/mgras_geif*.u`
+### `MG/mgras_geif.u` and its five variants
 
-2048 bytes, 512 big-endian 32-bit words. 90 are nonzero, each the address of a GE11 program word below `0xd5d9`. No shipped loader, kernel object or host-interface program reads this file ([geometry-tokens.md](../../devices/ge11/geometry-tokens.md#what-the-geometry-engine-does-with-an-address) says what it is not). Software expectation for the negative: a byte search of every file in this workspace's `root/` for three consecutive entries finds only the six `mgras_geif*.u` files themselves.
+2048 bytes, 512 big-endian 32-bit words. 90 are nonzero, each the address of a GE11 program word below `0xd5d9`. No shipped loader, kernel object or host-interface program reads this file ([geometry-tokens.md](../../devices/ge11/geometry-tokens.md#what-the-geometry-engine-does-with-an-address) says what it is not). Software expectation for the negative: a byte search of every file in this workspace's `root/` for three consecutive entries finds only the six `mgras_geif` files themselves (`mgras_geif.u`, `mgras_geif_DB.u`, `mgras_geif_revB.u`, `mgras_geif_revB_DB.u`, `mgras_geif_revB_HQ4.u`, `mgras_geif_revB_HQ4_DB.u`); their word 0 is zero, unlike the `mgras_ge` listings, whose word 0 is the magic `0x45900003`.
 
 ## Load sequence
 
@@ -187,7 +187,7 @@ Offsets are from the board base. HQ3 is the Indigo2 (GIO) group; HQ4 is the Octa
 | 10 | Verify (skipped when the kernel option `mgras_noverify` is set): diagnostic mode, address port then data port | engine ports | engine ports | address `0x40038`, data `0xd1` | sync FIFO empty | `0x4780`, `0x47ac` | `0x9530`, `0x95a8` |
 | 11 | Two passes (0 and 1): address port `0x200000 + pass`; address port `0x80000000 \| lines`; set-force-status pulse, then clear pulse; read back three of every six words | pulses at `0x062408`; read port `0x05022c` after a dummy read of `0x050230` | pulses at `0x072408`; read port `0x05822c` after a dummy read of `0x058230` | pulse values `0x62000000` then `0x60000000` (HQ3) or `0xea000000` then `0xe8000000` (HQ4) | 50 ms after each of the count store and the two pulse stores, then 20 microseconds; HQ3 also waits for flag bit `0x40000` at `0x050008` before each read, HQ4 does not | addr `0x481c`, count `0x486c`, pulses `0x4884`, `0x489c`, delay calls `0x4868`, `0x4880`, `0x4898`, `0x48c0`; reads `0x490c` to `0x49d4` | addr `0x961c`, count `0x96a0`, pulses `0x96b4`, `0x96c8`, delay calls `0x969c`, `0x96b0`, `0x96c4`, `0x972c`; reads `0x975c` to `0x97c8` |
 | 12 | End diagnostic mode | engine ports | engine ports | address `0x40038`, data `0xd0` | sync FIFO empty | `0x4518`, `0x4544` | `0x9220`, `0x928c` |
-| 13 | If the mismatch count is zero, start the engine: address `0x200000` and line 0 again (program counter reset), then address and data pairs `0x40010` / `0x100`, `0x40018` / trim, `0x40000` / `1` | engine ports | engine ports | trim `0x9b61`, or `0x493` when the engine revision (`+0x38`) is above 2 | sync FIFO empty after each store | address `0x4a38`; line 0 `0x4a68`, `0x4a98`, `0x4ac8`; pairs `0x4b00`/`0x4b28`, `0x4b5c`/`0x4b88`, `0x4bb4`/`0x4bdc` | address `0x9850`; line 0 `0x98bc`, `0x9924`, `0x9994`; pairs `0x99f8`/`0x9a60`, `0x9ac4`/`0x9b28`, `0x9b8c`/`0x9bf0` |
+| 13 | If the mismatch count is zero, start the engine: address `0x200000` and line 0 again (program counter reset), then address and data pairs `0x40010` / `0x100`, `0x40018` / trim, `0x40000` / `1` | engine ports | engine ports | trim `0x9b61` when the sixth argument is zero, else `0x493`; the caller sets it to `2 < engine revision` in the call's delay slot (IP28 `0x227c`, IP30 `0x1fac`) | sync FIFO empty after each store | address `0x4a38`; line 0 `0x4a68`, `0x4a98`, `0x4ac8`; pairs `0x4b00`/`0x4b28`, `0x4b5c`/`0x4b88`, `0x4bb4`/`0x4bdc` | address `0x9850`; line 0 `0x98bc`, `0x9924`, `0x9994`; pairs `0x99f8`/`0x9a60`, `0x9ac4`/`0x9b28`, `0x9b8c`/`0x9bf0` |
 | 14 | Restore the bus word, then the configuration word saved in step 4 | `0x050114`, `0x050000` | `0x011008`, `0x011000` | the saved values | none | `0x4718`, `0x4720` | `0x97e0`, `0x97e4` |
 | 15 | `MgrasStart` (the later `GFX_START` request): store the token `0x0000ff04` with the engine count byte as its payload, then `0x00008c04` with the raster-engine count byte shifted right by one, to the command port; then store the configuration word | tokens to `0x070080` (64-bit stores, header in the high word); config `0x050000` | tokens to `0x120400` (64-bit); config `0x011000` | config `((0x7e8c or 0x108c) \| engine count) & ~8`; a kernel option `n` replaces the default with `((n & 0x3f) << 9) \| 0x8c` on IP28 and `((n & 0x1ff) << 9) \| 0x8c` on IP30. The IP30 object also ORs in `0x40000` | none | `MgrasStart 0x22d4`: tokens `0x2344`, `0x2384`; config `0x23d4` | `MgrasStart 0x2058`: tokens `0x214c`, `0x2178`; config `0x21f0` (the `0x40000` is ORed at `0x21e8`) |
 

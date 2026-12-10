@@ -308,8 +308,10 @@ extern "C" {
  * ============================================================================
  */
 
-/* Primitive Delimiters. Unsupported: at host level 0xE4 to 0xE9 are window clip, texture
- * read-back, polygon offset and texture-mode commands; see devices/ge11/geometry-tokens.md. */
+/* Primitive Delimiters. These names do not match shipped use: as host commands 0xE4 is the
+ * kernel window clip packet, 0xE5 texture read-back set-up, 0xE7 polygon offset, 0xE8 a one-word
+ * state command and 0xE9 save-texture-mode; 0xE6 has no shipped sender. See
+ * devices/ge11/geometry-tokens.md. */
 #define GE11_TOKEN_BGNLINE              0xE9        /* Begin Line */
 #define GE11_TOKEN_LINEVERTEX           0xE8        /* Line Vertex */
 #define GE11_TOKEN_ENDLINE              0xE7        /* End Line */
@@ -444,8 +446,9 @@ extern "C" {
  *    making it the dedicated setup engine for all 3D primitives.
  *
  * 2. GE11 MICROCODE TRIANGLE PIPELINE STEPS:
- *    - Assembly & Clipping: Primitive assembly from vertex tokens (GE11_TOKEN_BGNTRIS,
- *      TRISVERTEX, ENDTRIS). Evaluates user clip planes and view frustum bounds;
+ *    - Assembly & Clipping: Primitive assembly from the begin, vertex and end commands of
+ *      the host protocol (HQ_TOK_BEGIN_TRIANGLES 0x1A and the attribute commands; not the
+ *      GE11_TOKEN_* values above, which do not match them). Evaluates user clip planes and view frustum bounds;
  *      clips geometry using Sutherland-Hodgman polygon clipping in homogeneous space.
  *    - Perspective Division & Viewport Transform:
  *      Computes 1/w via reciprocal seed ROM, transforms normalized coordinates into
