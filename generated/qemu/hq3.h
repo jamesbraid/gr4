@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 305ae12797fb42415503208642573ad219c89a409d36890618a8177f65aff599 */
+/* input sha256 6fc8dd86574956abb31776adf292d0b63ae889538faf5d4af4db198f258ea23c */
 /* host interface and command processor registers for the Impact graphics
  * subsystem */
 /* Names are MGRAS_HQ3_*; name source: ours. */
@@ -297,6 +297,7 @@ FIELD(MGRAS_HQ3_CTX_FLAGS_WORD, BANKS_CHANGED, 26, 1) /* established */
 #define MGRAS_HQ3_TOKEN_READBACK_BEGIN 0x96u /* established */
 #define MGRAS_HQ3_TOKEN_READBACK_END 0x97u /* established */
 #define MGRAS_HQ3_TOKEN_SECOND_TEXMODE 0x5fu /* established */
+#define MGRAS_HQ3_TOKEN_START_GE_COUNT 0xffu /* established */
 #define MGRAS_HQ3_TOKEN_TEX_BASE_WRITE 0xebu /* established */
 #define MGRAS_HQ3_TOKEN_TEX_READ_SETUP 0xe5u /* established */
 #define MGRAS_HQ3_TOKEN_TEX_RESTORE_PREP 0xe3u /* established */

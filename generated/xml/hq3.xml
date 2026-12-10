@@ -2,7 +2,7 @@
 <!-- generated from devices/hq3/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 305ae12797fb42415503208642573ad219c89a409d36890618a8177f65aff599 -->
+<!-- input sha256 6fc8dd86574956abb31776adf292d0b63ae889538faf5d4af4db198f258ea23c -->
 <genxml unit="hq3" prefix="HQ" title="host interface and command processor registers for the Impact graphics subsystem" from="driver and diagnostic readings">
   <doc>Host interface and command processor registers of the Impact graphics subsystem.</doc>
   <space name="hq3_regs" unit="reg"/>
@@ -369,6 +369,7 @@ own context at creation). Formerly CTX_W1.</doc>
   <constant name="TOKEN_READBACK_BEGIN" value="0x96" grade="established"/>
   <constant name="TOKEN_READBACK_END" value="0x97" grade="established"/>
   <constant name="TOKEN_SECOND_TEXMODE" value="0x5f" grade="established"/>
+  <constant name="TOKEN_START_GE_COUNT" value="0xff" grade="established"/>
   <constant name="TOKEN_TEX_BASE_WRITE" value="0xeb" grade="established"/>
   <constant name="TOKEN_TEX_READ_SETUP" value="0xe5" grade="established"/>
   <constant name="TOKEN_TEX_RESTORE_PREP" value="0xe3" grade="established"/>

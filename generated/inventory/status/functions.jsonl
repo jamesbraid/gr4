@@ -18,9 +18,9 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":17,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#82-in-the-kernel","grade":"named-only","row":18,"section":"8.2 In the kernel","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":19,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
-{"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":20,"section":"A command cut short","state":"To do"}
+{"doc":"devices/ge11/geometry-tokens.md#who-sends-a-token","grade":"named-only","row":20,"section":"Who sends a token","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#82-in-the-kernel","grade":"named-only","row":21,"section":"8.2 In the kernel","state":"To do"}
-{"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":22,"section":"A command cut short","state":"To do"}
+{"doc":"devices/ge11/geometry-tokens.md#who-sends-a-token","grade":"named-only","row":22,"section":"Who sends a token","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":23,"section":"A command cut short","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#readings-usrcpusysgenip28bootmgrasamgras_inito","grade":"named-only","row":24,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":25,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
@@ -31,7 +31,7 @@
 {"doc":"","grade":"named-only","row":30,"section":"","state":"To do"}
 {"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":31,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
 {"doc":"software/kernel/microcode-download.md#sources-and-grades","grade":"named-only","row":32,"section":"Sources and grades","state":"To do"}
-{"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":33,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
+{"doc":"devices/ge11/geometry-tokens.md#who-sends-a-token","grade":"named-only","row":33,"section":"Who sends a token","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":34,"section":"A command cut short","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":35,"section":"2.2 First make-current","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":36,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
@@ -57,7 +57,7 @@
 {"doc":"software/kernel/microcode-download.md#starting-it-established","grade":"named-only","row":56,"section":"Starting it, established","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":57,"section":"A command cut short","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":58,"section":"A command cut short","state":"To do"}
-{"doc":"software/kernel/hq4-host-interface.md#context-switch-transaction","grade":"named-only","row":62,"section":"Context-switch transaction","state":"To do"}
+{"doc":"devices/ge11/geometry-tokens.md#who-sends-a-token","grade":"named-only","row":62,"section":"Who sends a token","state":"To do"}
 {"doc":"devices/mgras/indigo2-second-board.md#interrupts","grade":"named-only","row":63,"section":"Interrupts","state":"To do"}
 {"doc":"","grade":"named-only","row":64,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":65,"section":"","state":"To do"}
@@ -162,7 +162,7 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":168,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":169,"section":"","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_retrace.o.md#readings-usrcpusysgenip28bootmgrasamgras_retraceo","grade":"named-only","row":170,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_retrace.o)`","state":"To do"}
-{"doc":"software/kernel/hq4-host-interface.md#buffer-swap-command","grade":"named-only","row":171,"section":"Buffer swap command","state":"To do"}
+{"doc":"devices/ge11/geometry-tokens.md#kernel-tokens-and-the-geometry-engine-addresses-they-reach","grade":"named-only","row":171,"section":"Kernel tokens and the geometry-engine addresses they reach","state":"To do"}
 {"doc":"questions/README.md#15-display-read-buffer-pointer-word-register-0x16d","grade":"named-only","row":172,"section":"15. Display read buffer pointer word (register 0x16D)","state":"To do"}
 {"doc":"","grade":"named-only","row":173,"section":"","state":"To do"}
 {"doc":"software/kernel/timing-readback-and-derivation.md#read-paths-that-exist-in-the-kernel-established","grade":"named-only","row":174,"section":"Read paths that exist in the kernel (established)","state":"To do"}
@@ -280,9 +280,9 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":308,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
 {"doc":"software/opengl/icd-sequences.md#82-in-the-kernel","grade":"named-only","row":309,"section":"8.2 In the kernel","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":310,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
-{"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":311,"section":"A command cut short","state":"To do"}
+{"doc":"devices/ge11/geometry-tokens.md#who-sends-a-token","grade":"named-only","row":311,"section":"Who sends a token","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#82-in-the-kernel","grade":"named-only","row":312,"section":"8.2 In the kernel","state":"To do"}
-{"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":313,"section":"A command cut short","state":"To do"}
+{"doc":"devices/ge11/geometry-tokens.md#who-sends-a-token","grade":"named-only","row":313,"section":"Who sends a token","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":314,"section":"A command cut short","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#readings-usrcpusysgenip28bootmgrasamgras_inito","grade":"named-only","row":315,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":316,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
@@ -293,7 +293,7 @@
 {"doc":"","grade":"named-only","row":321,"section":"","state":"To do"}
 {"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":322,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
 {"doc":"software/kernel/microcode-download.md#sources-and-grades","grade":"named-only","row":323,"section":"Sources and grades","state":"To do"}
-{"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":324,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
+{"doc":"devices/ge11/geometry-tokens.md#who-sends-a-token","grade":"named-only","row":324,"section":"Who sends a token","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":325,"section":"A command cut short","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":326,"section":"2.2 First make-current","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":327,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
@@ -319,7 +319,7 @@
 {"doc":"software/kernel/microcode-download.md#starting-it-established","grade":"named-only","row":347,"section":"Starting it, established","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":348,"section":"A command cut short","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":349,"section":"A command cut short","state":"To do"}
-{"doc":"software/kernel/hq4-host-interface.md#context-switch-transaction","grade":"named-only","row":350,"section":"Context-switch transaction","state":"To do"}
+{"doc":"devices/ge11/geometry-tokens.md#who-sends-a-token","grade":"named-only","row":350,"section":"Who sends a token","state":"To do"}
 {"doc":"devices/mgras/indigo2-second-board.md#interrupts","grade":"named-only","row":351,"section":"Interrupts","state":"To do"}
 {"doc":"devices/mgras/indigo2-second-board.md#interrupts","grade":"named-only","row":352,"section":"Interrupts","state":"To do"}
 {"doc":"","grade":"named-only","row":353,"section":"","state":"To do"}
@@ -428,7 +428,7 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":456,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":457,"section":"","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_retrace.o.md#readings-usrcpusysgenip28bootmgrasamgras_retraceo","grade":"named-only","row":458,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_retrace.o)`","state":"To do"}
-{"doc":"software/kernel/hq4-host-interface.md#buffer-swap-command","grade":"named-only","row":459,"section":"Buffer swap command","state":"To do"}
+{"doc":"devices/ge11/geometry-tokens.md#kernel-tokens-and-the-geometry-engine-addresses-they-reach","grade":"named-only","row":459,"section":"Kernel tokens and the geometry-engine addresses they reach","state":"To do"}
 {"doc":"questions/README.md#15-display-read-buffer-pointer-word-register-0x16d","grade":"named-only","row":460,"section":"15. Display read buffer pointer word (register 0x16D)","state":"To do"}
 {"doc":"","grade":"named-only","row":461,"section":"","state":"To do"}
 {"doc":"software/kernel/timing-readback-and-derivation.md#read-paths-that-exist-in-the-kernel-established","grade":"named-only","row":462,"section":"Read paths that exist in the kernel (established)","state":"To do"}
@@ -542,9 +542,9 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":572,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#82-in-the-kernel","grade":"named-only","row":573,"section":"8.2 In the kernel","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":574,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
-{"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":575,"section":"A command cut short","state":"To do"}
+{"doc":"devices/ge11/geometry-tokens.md#who-sends-a-token","grade":"named-only","row":575,"section":"Who sends a token","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#82-in-the-kernel","grade":"named-only","row":576,"section":"8.2 In the kernel","state":"To do"}
-{"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":577,"section":"A command cut short","state":"To do"}
+{"doc":"devices/ge11/geometry-tokens.md#who-sends-a-token","grade":"named-only","row":577,"section":"Who sends a token","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":578,"section":"A command cut short","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#readings-usrcpusysgenip28bootmgrasamgras_inito","grade":"named-only","row":579,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":580,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
@@ -555,7 +555,7 @@
 {"doc":"","grade":"named-only","row":585,"section":"","state":"To do"}
 {"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":586,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
 {"doc":"software/kernel/microcode-download.md#sources-and-grades","grade":"named-only","row":587,"section":"Sources and grades","state":"To do"}
-{"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":588,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
+{"doc":"devices/ge11/geometry-tokens.md#who-sends-a-token","grade":"named-only","row":588,"section":"Who sends a token","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":589,"section":"A command cut short","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":590,"section":"2.2 First make-current","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":591,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
@@ -581,7 +581,7 @@
 {"doc":"software/kernel/microcode-download.md#starting-it-established","grade":"named-only","row":611,"section":"Starting it, established","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":612,"section":"A command cut short","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":613,"section":"A command cut short","state":"To do"}
-{"doc":"software/kernel/hq4-host-interface.md#context-switch-transaction","grade":"named-only","row":617,"section":"Context-switch transaction","state":"To do"}
+{"doc":"devices/ge11/geometry-tokens.md#who-sends-a-token","grade":"named-only","row":617,"section":"Who sends a token","state":"To do"}
 {"doc":"devices/mgras/indigo2-second-board.md#interrupts","grade":"named-only","row":618,"section":"Interrupts","state":"To do"}
 {"doc":"","grade":"named-only","row":619,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":620,"section":"","state":"To do"}
@@ -690,7 +690,7 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":727,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":728,"section":"","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_retrace.o.md#readings-usrcpusysgenip28bootmgrasamgras_retraceo","grade":"named-only","row":729,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_retrace.o)`","state":"To do"}
-{"doc":"software/kernel/hq4-host-interface.md#buffer-swap-command","grade":"named-only","row":730,"section":"Buffer swap command","state":"To do"}
+{"doc":"devices/ge11/geometry-tokens.md#kernel-tokens-and-the-geometry-engine-addresses-they-reach","grade":"named-only","row":730,"section":"Kernel tokens and the geometry-engine addresses they reach","state":"To do"}
 {"doc":"questions/README.md#15-display-read-buffer-pointer-word-register-0x16d","grade":"named-only","row":731,"section":"15. Display read buffer pointer word (register 0x16D)","state":"To do"}
 {"doc":"","grade":"named-only","row":732,"section":"","state":"To do"}
 {"doc":"software/kernel/timing-readback-and-derivation.md#read-paths-that-exist-in-the-kernel-established","grade":"named-only","row":733,"section":"Read paths that exist in the kernel (established)","state":"To do"}
@@ -809,9 +809,9 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1094,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#82-in-the-kernel","grade":"named-only","row":1095,"section":"8.2 In the kernel","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1096,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
-{"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":1097,"section":"A command cut short","state":"To do"}
+{"doc":"devices/ge11/geometry-tokens.md#who-sends-a-token","grade":"named-only","row":1097,"section":"Who sends a token","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#82-in-the-kernel","grade":"named-only","row":1098,"section":"8.2 In the kernel","state":"To do"}
-{"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":1099,"section":"A command cut short","state":"To do"}
+{"doc":"devices/ge11/geometry-tokens.md#who-sends-a-token","grade":"named-only","row":1099,"section":"Who sends a token","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":1100,"section":"A command cut short","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#readings-usrcpusysgenip28bootmgrasamgras_inito","grade":"named-only","row":1101,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1102,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
@@ -822,7 +822,7 @@
 {"doc":"","grade":"named-only","row":1107,"section":"","state":"To do"}
 {"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":1108,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
 {"doc":"software/kernel/microcode-download.md#sources-and-grades","grade":"named-only","row":1109,"section":"Sources and grades","state":"To do"}
-{"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":1110,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
+{"doc":"devices/ge11/geometry-tokens.md#who-sends-a-token","grade":"named-only","row":1110,"section":"Who sends a token","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":1111,"section":"A command cut short","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":1112,"section":"2.2 First make-current","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1113,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
@@ -848,7 +848,7 @@
 {"doc":"software/kernel/microcode-download.md#starting-it-established","grade":"named-only","row":1133,"section":"Starting it, established","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":1134,"section":"A command cut short","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":1135,"section":"A command cut short","state":"To do"}
-{"doc":"software/kernel/hq4-host-interface.md#context-switch-transaction","grade":"named-only","row":1139,"section":"Context-switch transaction","state":"To do"}
+{"doc":"devices/ge11/geometry-tokens.md#who-sends-a-token","grade":"named-only","row":1139,"section":"Who sends a token","state":"To do"}
 {"doc":"devices/mgras/indigo2-second-board.md#interrupts","grade":"named-only","row":1140,"section":"Interrupts","state":"To do"}
 {"doc":"","grade":"named-only","row":1141,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":1142,"section":"","state":"To do"}
@@ -953,7 +953,7 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1245,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":1246,"section":"","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_retrace.o.md#readings-usrcpusysgenip28bootmgrasamgras_retraceo","grade":"named-only","row":1247,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_retrace.o)`","state":"To do"}
-{"doc":"software/kernel/hq4-host-interface.md#buffer-swap-command","grade":"named-only","row":1248,"section":"Buffer swap command","state":"To do"}
+{"doc":"devices/ge11/geometry-tokens.md#kernel-tokens-and-the-geometry-engine-addresses-they-reach","grade":"named-only","row":1248,"section":"Kernel tokens and the geometry-engine addresses they reach","state":"To do"}
 {"doc":"questions/README.md#15-display-read-buffer-pointer-word-register-0x16d","grade":"named-only","row":1249,"section":"15. Display read buffer pointer word (register 0x16D)","state":"To do"}
 {"doc":"","grade":"named-only","row":1250,"section":"","state":"To do"}
 {"doc":"software/kernel/timing-readback-and-derivation.md#read-paths-that-exist-in-the-kernel-established","grade":"named-only","row":1251,"section":"Read paths that exist in the kernel (established)","state":"To do"}
@@ -1071,9 +1071,9 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1385,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#82-in-the-kernel","grade":"named-only","row":1386,"section":"8.2 In the kernel","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1387,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
-{"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":1388,"section":"A command cut short","state":"To do"}
+{"doc":"devices/ge11/geometry-tokens.md#who-sends-a-token","grade":"named-only","row":1388,"section":"Who sends a token","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#82-in-the-kernel","grade":"named-only","row":1389,"section":"8.2 In the kernel","state":"To do"}
-{"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":1390,"section":"A command cut short","state":"To do"}
+{"doc":"devices/ge11/geometry-tokens.md#who-sends-a-token","grade":"named-only","row":1390,"section":"Who sends a token","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":1391,"section":"A command cut short","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#readings-usrcpusysgenip28bootmgrasamgras_inito","grade":"named-only","row":1392,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1393,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
@@ -1084,7 +1084,7 @@
 {"doc":"","grade":"named-only","row":1398,"section":"","state":"To do"}
 {"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":1399,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
 {"doc":"software/kernel/microcode-download.md#sources-and-grades","grade":"named-only","row":1400,"section":"Sources and grades","state":"To do"}
-{"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":1401,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
+{"doc":"devices/ge11/geometry-tokens.md#who-sends-a-token","grade":"named-only","row":1401,"section":"Who sends a token","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":1402,"section":"A command cut short","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":1403,"section":"2.2 First make-current","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1404,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
@@ -1110,7 +1110,7 @@
 {"doc":"software/kernel/microcode-download.md#starting-it-established","grade":"named-only","row":1424,"section":"Starting it, established","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":1425,"section":"A command cut short","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":1426,"section":"A command cut short","state":"To do"}
-{"doc":"software/kernel/hq4-host-interface.md#context-switch-transaction","grade":"named-only","row":1430,"section":"Context-switch transaction","state":"To do"}
+{"doc":"devices/ge11/geometry-tokens.md#who-sends-a-token","grade":"named-only","row":1430,"section":"Who sends a token","state":"To do"}
 {"doc":"devices/mgras/indigo2-second-board.md#interrupts","grade":"named-only","row":1431,"section":"Interrupts","state":"To do"}
 {"doc":"","grade":"named-only","row":1432,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":1433,"section":"","state":"To do"}
@@ -1219,7 +1219,7 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1540,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":1541,"section":"","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_retrace.o.md#readings-usrcpusysgenip28bootmgrasamgras_retraceo","grade":"named-only","row":1542,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_retrace.o)`","state":"To do"}
-{"doc":"software/kernel/hq4-host-interface.md#buffer-swap-command","grade":"named-only","row":1543,"section":"Buffer swap command","state":"To do"}
+{"doc":"devices/ge11/geometry-tokens.md#kernel-tokens-and-the-geometry-engine-addresses-they-reach","grade":"named-only","row":1543,"section":"Kernel tokens and the geometry-engine addresses they reach","state":"To do"}
 {"doc":"questions/README.md#15-display-read-buffer-pointer-word-register-0x16d","grade":"named-only","row":1544,"section":"15. Display read buffer pointer word (register 0x16D)","state":"To do"}
 {"doc":"","grade":"named-only","row":1545,"section":"","state":"To do"}
 {"doc":"software/kernel/timing-readback-and-derivation.md#read-paths-that-exist-in-the-kernel-established","grade":"named-only","row":1546,"section":"Read paths that exist in the kernel (established)","state":"To do"}
@@ -1677,7 +1677,9 @@
 {"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":2326,"section":"gr4 ioctl request statements","state":"To do"}
 {"doc":"devices/ge11/readings/usr-gfx-MGRAS-HQ3-ge11dump.HQ3.md#hw_release_pipe-in-usrgfxmgrashq3ge11dumphq3-at-0x409114","grade":"located","row":2331,"section":"`hw_release_pipe` in `usr/gfx/MGRAS/HQ3/ge11dump.HQ3` at 0x409114","state":"Partial"}
 {"doc":"devices/ge11/readings/usr-gfx-MGRAS-HQ3-ge11dump.HQ3.md#hw_acquire_pipe-in-usrgfxmgrashq3ge11dumphq3-at-0x4091b0","grade":"located","row":2332,"section":"`hw_acquire_pipe` in `usr/gfx/MGRAS/HQ3/ge11dump.HQ3` at 0x4091b0","state":"Partial"}
+{"doc":"","grade":"named-only","row":3744,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":3962,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":4288,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":4376,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":4410,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":4554,"section":"","state":"To do"}
@@ -1764,7 +1766,7 @@
 {"doc":"software/opengl/gl-commands.md#the-0x00009d10-header-and-what-does-not-use-it","grade":"named-only","row":6968,"section":"The `0x00009d10` header, and what does not use it","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#__glmgrasinitdefaultvalues-in-usrgfxarchip28gr432libglcoreso-at-0xda719b8","grade":"understood","row":6969,"section":"`__glMgrasInitDefaultValues` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xda719b8","state":"Done"}
 {"doc":"devices/hq3/HQ3.h:981","grade":"named-only","row":6970,"section":"","state":"To do"}
-{"doc":"devices/ge11/GE11.h:541","grade":"named-only","row":6971,"section":"","state":"To do"}
+{"doc":"devices/ge11/GE11.h:542","grade":"named-only","row":6971,"section":"","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#__glmgrasinitdefaultvalues-in-usrgfxarchip28gr432libglcoreso-at-0xda719b8","grade":"understood","row":6972,"section":"`__glMgrasInitDefaultValues` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xda719b8","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_dotexread-in-usrgfxarchip28gr432libglcoreso-at-0xdac0444","grade":"named-only","row":6973,"section":"`mgrTM_DoTexRead` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdac0444","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#__glmgrasinitdefaultvalues-in-usrgfxarchip28gr432libglcoreso-at-0xda719b8","grade":"understood","row":6976,"section":"`__glMgrasInitDefaultValues` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xda719b8","state":"Done"}
@@ -1967,7 +1969,7 @@
 {"doc":"devices/hq3/HQ3.h:979","grade":"named-only","row":7514,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:976","grade":"named-only","row":7515,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:976","grade":"named-only","row":7517,"section":"","state":"To do"}
-{"doc":"devices/ge11/GE11.h:543","grade":"named-only","row":7559,"section":"","state":"To do"}
+{"doc":"devices/ge11/GE11.h:544","grade":"named-only","row":7559,"section":"","state":"To do"}
 {"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":7608,"section":"gr4 ioctl request statements","state":"To do"}
 {"doc":"devices/te1/TE1.h:154","grade":"named-only","row":7620,"section":"","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_dotexread-in-usrgfxarchip28gr432libglcoreso-at-0xdac0444","grade":"understood","row":7624,"section":"`mgrTM_DoTexRead` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdac0444","state":"Done"}
@@ -1982,6 +1984,7 @@
 {"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":8329,"section":"2.2 First make-current","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":8331,"section":"2.2 First make-current","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#81-in-the-client","grade":"named-only","row":8332,"section":"8.1 In the client","state":"To do"}
+{"doc":"devices/ge11/geometry-tokens.md#how-the-host-interface-program-dispatches-a-token","grade":"named-only","row":8452,"section":"How the host-interface program dispatches a token","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":9295,"section":"2.2 First make-current","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":9366,"section":"2.2 First make-current","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#the-0x00009d10-header-and-what-does-not-use-it","grade":"named-only","row":10720,"section":"The `0x00009d10` header, and what does not use it","state":"To do"}
@@ -1998,6 +2001,7 @@
 {"doc":"software/opengl/gl-commands.md#attribute-headers","grade":"named-only","row":10911,"section":"Attribute headers","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#attribute-headers","grade":"named-only","row":10913,"section":"Attribute headers","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#attribute-headers","grade":"named-only","row":10915,"section":"Attribute headers","state":"To do"}
+{"doc":"devices/ge11/geometry-tokens.md#how-the-host-interface-program-dispatches-a-token","grade":"named-only","row":10921,"section":"How the host-interface program dispatches a token","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:1164","grade":"named-only","row":10927,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":10933,"section":"Lighting, materials and further state","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#attribute-headers","grade":"named-only","row":10935,"section":"Attribute headers","state":"To do"}
@@ -2019,6 +2023,7 @@
 {"doc":"software/opengl/gl-commands.md#attribute-headers","grade":"named-only","row":11022,"section":"Attribute headers","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#attribute-headers","grade":"named-only","row":11024,"section":"Attribute headers","state":"To do"}
 {"doc":"questions/README.md#18-two-component-vertex-control-word-hq-command-0x59000004","grade":"named-only","row":11025,"section":"18. Two-component vertex control word (HQ command 0x59000004)","state":"To do"}
+{"doc":"devices/ge11/geometry-tokens.md#how-the-host-interface-program-dispatches-a-token","grade":"named-only","row":11028,"section":"How the host-interface program dispatches a token","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#the-0x00009d10-header-and-what-does-not-use-it","grade":"named-only","row":11029,"section":"The `0x00009d10` header, and what does not use it","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:1164","grade":"named-only","row":11032,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:1165","grade":"named-only","row":11034,"section":"","state":"To do"}
@@ -2055,7 +2060,7 @@
 {"doc":"devices/hq3/HQ3.h:1000","grade":"named-only","row":11107,"section":"","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#status-bits-and-waits","grade":"named-only","row":11108,"section":"Status bits and waits","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":11109,"section":"Context setup and state","state":"To do"}
-{"doc":"devices/ge11/GE11.h:686","grade":"named-only","row":11111,"section":"","state":"To do"}
+{"doc":"devices/ge11/GE11.h:687","grade":"named-only","row":11111,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":11117,"section":"Context setup and state","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":11119,"section":"Context setup and state","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":11132,"section":"Context setup and state","state":"To do"}
@@ -2068,11 +2073,11 @@
 {"doc":"devices/re4/2d-transactions.md#copies","grade":"named-only","row":11147,"section":"Copies","state":"To do"}
 {"doc":"devices/mgras/raster-reference.md#4-depth-interpolation-store-rounding","grade":"named-only","row":11148,"section":"4. Depth interpolation, store, rounding","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#pixel-images","grade":"named-only","row":11149,"section":"Pixel images","state":"To do"}
-{"doc":"devices/ge11/GE11.h:752","grade":"named-only","row":11150,"section":"","state":"To do"}
-{"doc":"devices/ge11/GE11.h:684","grade":"named-only","row":11153,"section":"","state":"To do"}
+{"doc":"devices/ge11/GE11.h:753","grade":"named-only","row":11150,"section":"","state":"To do"}
+{"doc":"devices/ge11/GE11.h:685","grade":"named-only","row":11153,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":11156,"section":"Lighting, materials and further state","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":11161,"section":"Lighting, materials and further state","state":"To do"}
-{"doc":"devices/ge11/GE11.h:505","grade":"named-only","row":11173,"section":"","state":"To do"}
+{"doc":"devices/ge11/GE11.h:506","grade":"named-only","row":11173,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:661","grade":"named-only","row":11178,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":11180,"section":"Context setup and state","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":11181,"section":"Lighting, materials and further state","state":"To do"}
@@ -2086,7 +2091,7 @@
 {"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":11192,"section":"Context setup and state","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":11194,"section":"Context setup and state","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":11196,"section":"Context setup and state","state":"To do"}
-{"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":11197,"section":"Context setup and state","state":"To do"}
+{"doc":"devices/ge11/geometry-tokens.md#framing","grade":"named-only","row":11197,"section":"Framing","state":"To do"}
 {"doc":"","grade":"named-only","row":11199,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":11201,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":11202,"section":"Context setup and state","state":"To do"}

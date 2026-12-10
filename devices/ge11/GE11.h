@@ -308,7 +308,8 @@ extern "C" {
  * ============================================================================
  */
 
-/* Primitive Delimiters */
+/* Primitive Delimiters. Unsupported: at host level 0xE4 to 0xE9 are window clip, texture
+ * read-back, polygon offset and texture-mode commands; see devices/ge11/geometry-tokens.md. */
 #define GE11_TOKEN_BGNLINE              0xE9        /* Begin Line */
 #define GE11_TOKEN_LINEVERTEX           0xE8        /* Line Vertex */
 #define GE11_TOKEN_ENDLINE              0xE7        /* End Line */

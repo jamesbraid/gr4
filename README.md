@@ -11,12 +11,12 @@ Done is a role written, graded and cited; Partial is located but not yet explain
 | binaries | 136 | 135 | 0 | 1 | 0.7 | - |
 | functions | 13096 | 12725 | 286 | 85 | 0.6 | 13864 (96) |
 | mmio | 11 | 10 | 0 | 1 | 9.1 | - |
-| tokens | 6 | 0 | 3 | 3 | 50.0 | - |
+| tokens | 6 | 0 | 0 | 6 | 100.0 | - |
 | ioctls | 28 | 2 | 1 | 25 | 89.3 | - |
 | ucode | 0 | 0 | 0 | 0 | 0.0 | - |
 | spec-registers | 0 | 0 | 0 | 0 | 0.0 | - |
 
-Checklist key `880134bcdf1b` (136 files in scope); cross-workspace check: crime c7dde701b41d, kona 4f7b988ce39e, odsy 33759fbe9aeb, skipped gr2: no roles.json at 4877ad454bb4.
+Checklist key `71e486babe06` (136 files in scope); cross-workspace check: crime c7dde701b41d, kona 4f7b988ce39e, odsy 33759fbe9aeb, skipped gr2: no roles.json at 4877ad454bb4.
 <!-- re-status:end -->
 
 ## Start here
@@ -55,7 +55,7 @@ opening heading or first sentence.
 - [devices/te1/texture-path.md](devices/te1/texture-path.md): The texture engine and texture RAM: block sizes, the texel formats the client maps to, the filter, wrap and environment encodings, the save and restore words and the open questions, with grades.
 - [devices/re4/2d-transactions.md](devices/re4/2d-transactions.md): The write sequences the public OpenBSD driver uses for RE4 rectangle fills and console glyph rows, with grades and open questions.
 - [devices/ge11/program-format.md](devices/ge11/program-format.md): What the shipped GE11 microcode images show about the 72-bit instruction word, with grades and the conflicts with GE11.h.
-- [devices/ge11/geometry-tokens.md](devices/ge11/geometry-tokens.md): Each GE11 protocol token from the header, its value and what the repository states about its use.
+- [devices/ge11/geometry-tokens.md](devices/ge11/geometry-tokens.md): How a host command reaches the GE11: the framing, the host-interface program's dispatch slots, the engine addresses its handlers send, the kernel's tokens, and the six header names no shipped software supports.
 
 ### Software (`software/`)
 

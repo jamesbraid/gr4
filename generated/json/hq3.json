@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "305ae12797fb42415503208642573ad219c89a409d36890618a8177f65aff599",
+ "input_sha256": "6fc8dd86574956abb31776adf292d0b63ae889538faf5d4af4db198f258ea23c",
  "schema": "defs-flat/1",
  "source": "devices/hq3/registers.toml",
  "profile": "public",
@@ -2247,6 +2247,15 @@
    "kind": "constant",
    "name": "TOKEN_SECOND_TEXMODE",
    "value": 95,
+   "count": 1,
+   "grade": "established",
+   "from": "driver and diagnostic readings"
+  },
+  {
+   "unit": "hq3",
+   "kind": "constant",
+   "name": "TOKEN_START_GE_COUNT",
+   "value": 255,
    "count": 1,
    "grade": "established",
    "from": "driver and diagnostic readings"

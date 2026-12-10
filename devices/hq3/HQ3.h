@@ -876,7 +876,7 @@ extern "C" {
 #define CP_PASS_THROUGH_GE_WRAM_DELAYED 0xFC
 #define CP_PASS_THROUGH_GE_WRAM     0xFD    /* kernel GE init, 1 word, then pixel data */
 #define CP_PASS_THROUGH_GE_FIFO     0xFE
-#define CP_GE_SAVE_IDLE_HQ_STATE    0xFF    /* kernel, around context switches, 1 word */
+#define CP_GE_SAVE_IDLE_HQ_STATE    0xFF    /* kernel, around context switches, 1 word; MgrasStart also queues 0x0000ff04 + engine count before the stall clear */
 
 /*
  * Tokens the IRIX 6.5 kernel sends that no other source names yet.

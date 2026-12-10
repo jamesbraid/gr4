@@ -365,10 +365,14 @@ deep and the projection stack 2. That is the library's own value (**established*
 as software); the depth of the board's stack, and what happens past it, are
 unknown.
 
-No store of `0x0000ff04` is in the 6.5.30 client, in the 6.5.30 `mgras.a` kernel
-members or in the 6.5.0 kernel objects held here, so a name for it (an earlier
-tool labelled it "GE count") has no support in the shipped software: **unknown**,
-routes tried as listed. `0x0000fd04`, `0x0000fb08` and `0x0000fa00` are the kernel's
+No literal `0x0000ff04` is in the 6.5.30 client, in the 6.5.30 `mgras.a` kernel
+members or in the 6.5.0 kernel objects held here, but the kernel does send it:
+`MgrasStart` builds it by a shift (`0x3fc1 << 34`, 6.5.0 `mgras.o` `0x232c`, 6.5.30
+IP30 `mgras.o` `0x2134`) and stores it with the engine count byte as payload before
+it clears the stall bit ([microcode-files.md](../ucode/microcode-files.md#load-sequence)).
+The earlier tool label "GE count" is therefore supported by the payload; what the
+board does with it is in [geometry-tokens.md](../../devices/ge11/geometry-tokens.md#kernel-tokens-and-the-geometry-engine-addresses-they-reach).
+`0x0000fd04`, `0x0000fb08` and `0x0000fa00` are the kernel's
 geometry-engine memory write words, in [Kernel context image and
 eviction](#kernel-context-image-and-eviction).
 

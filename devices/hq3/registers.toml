@@ -586,7 +586,7 @@ CFIFO_CMD_CLEAR_COLOUR = { value = 0x15, grade = "inferred", doc = "colour-buffe
 CFIFO_CMD_CLEAR_DEPTH = { value = 0x4a, grade = "inferred", doc = "depth-buffer clear, no payload" }
 CFIFO_CMD_CLEAR_STENCIL = { value = 0x4c, grade = "inferred", doc = "stencil-buffer clear, no payload" }
 CFIFO_CMD_WINDOW_CLIP_PACKET = { value = 0xe4, grade = "inferred", doc = "kernel: the window clip-word packet of a loaded context, 60 payload bytes; see software/opengl/gl-commands.md. Formerly CFIFO_CMD_CLIP_BIND." }
-CFIFO_CMD_CONTEXT_CONFIG = { value = 0x8c, grade = "inferred", doc = "four payload bytes, one configuration int, sent after the context opener" }
+CFIFO_CMD_CONTEXT_CONFIG = { value = 0x8c, grade = "inferred", doc = "four payload bytes, one configuration int, sent after the context opener; MgrasStart also sends it with the raster-engine count shifted right by one, before it clears the stall bit" }
 CFIFO_CMD_CONTEXT_OPEN = { value = 0x6, grade = "inferred", doc = "zero-length; the first word of each GL context setup" }
 CFIFO_CMD_GE_MEMORY_READ = { value = 0xfc, grade = "inferred", doc = "kernel: reads a context out of geometry-engine memory, with the ERAM address and word count; a DMA read follows. Formerly CFIFO_CMD_ERAM_READ." }
 CFIFO_CMD_GE_MEMORY_WRITE_ADDR = { value = 0xfb, grade = "inferred", doc = "kernel: the ERAM address and word count for the write-back chunk that precedes it. Formerly CFIFO_CMD_ERAM_WRITE_ADDR." }
@@ -697,3 +697,4 @@ UCODE_VERIFY_FLAG_WAIT = { value = 0x40000, grade = "established", doc = "bit of
 UCODE_LISTING_CONTEXT_BASE_OFFSET = { value = 896, grade = "established", doc = "byte offset in the host-interface listing of the context-area base word, which the loader sends the kernel" }
 UCODE_LISTING_CONTEXT_SIZE_OFFSET = { value = 900, grade = "established", doc = "byte offset of the context size word" }
 UCODE_LISTING_READ_BYTES = { value = 2092, grade = "established", doc = "bytes the loader reads from the listing: 11 header words and 512 symbol words" }
+TOKEN_START_GE_COUNT = { value = 0xff, grade = "established", doc = "MgrasStart queues header 0x0000ff04 with the engine count byte before it clears the stall bit (the object builds it with a shift); the program forwards the word to the geometry engine's context routine (inferred); devices/ge11/geometry-tokens.md" }

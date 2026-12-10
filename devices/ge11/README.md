@@ -10,7 +10,7 @@ Source: driver and diagnostic readings.
 
 ## More in this directory
 
-- [gr4 geometry command token statements](geometry-tokens.md)
+- [GE11 geometry tokens: the path from the host to the geometry engine](geometry-tokens.md)
 - [IMPACT microcode files: names, hashes, formats and the load sequence](../../software/ucode/microcode-files.md)
 - [GE11 microcode word: what the shipped images show](program-format.md)
 

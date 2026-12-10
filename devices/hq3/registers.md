@@ -1,7 +1,7 @@
 <!-- generated from devices/hq3/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 305ae12797fb42415503208642573ad219c89a409d36890618a8177f65aff599 -->
+<!-- input sha256 6fc8dd86574956abb31776adf292d0b63ae889538faf5d4af4db198f258ea23c -->
 
 # host interface and command processor registers for the Impact graphics subsystem
 
@@ -326,7 +326,7 @@ own context at creation). Formerly CTX_W1.
 | `CFIFO_CMD_CLEAR_COLOUR` | 0x15 | inferred | driver and diagnostic readings | colour-buffer clear, no payload; the GL client sends one per clear bit |
 | `CFIFO_CMD_CLEAR_DEPTH` | 0x4a | inferred | driver and diagnostic readings | depth-buffer clear, no payload |
 | `CFIFO_CMD_CLEAR_STENCIL` | 0x4c | inferred | driver and diagnostic readings | stencil-buffer clear, no payload |
-| `CFIFO_CMD_CONTEXT_CONFIG` | 0x8c | inferred | driver and diagnostic readings | four payload bytes, one configuration int, sent after the context opener |
+| `CFIFO_CMD_CONTEXT_CONFIG` | 0x8c | inferred | driver and diagnostic readings | four payload bytes, one configuration int, sent after the context opener; MgrasStart also sends it with the raster-engine count shifted right by one, before it clears the stall bit |
 | `CFIFO_CMD_CONTEXT_OPEN` | 0x6 | inferred | driver and diagnostic readings | zero-length; the first word of each GL context setup |
 | `CFIFO_CMD_COPY_TILE` | 0x8e | inferred | driver and diagnostic readings | copies a tile; 112-byte payload. Role from the hand-written header, payload size unchecked. |
 | `CFIFO_CMD_DETAIL_TEXTURE_FUNC` | 0xec | inferred | driver and diagnostic readings | detail texture function; 16-byte payload. Role from the hand-written header, payload size unchecked. |
@@ -421,6 +421,7 @@ own context at creation). Formerly CTX_W1.
 | `TOKEN_READBACK_BEGIN` | 0x96 | established | driver and diagnostic readings |  |
 | `TOKEN_READBACK_END` | 0x97 | established | driver and diagnostic readings |  |
 | `TOKEN_SECOND_TEXMODE` | 0x5f | established | driver and diagnostic readings | operand, meaning inferred |
+| `TOKEN_START_GE_COUNT` | 0xff | established | driver and diagnostic readings | MgrasStart queues header 0x0000ff04 with the engine count byte before it clears the stall bit (the object builds it with a shift); the program forwards the word to the geometry engine's context routine (inferred); devices/ge11/geometry-tokens.md |
 | `TOKEN_TEX_BASE_WRITE` | 0xeb | established | driver and diagnostic readings | kernel texture base write: word 0x0000eb04 with the base in its low half, stored at the command window plus the base argument; the board's reading of it is not checked |
 | `TOKEN_TEX_READ_SETUP` | 0xe5 | established | driver and diagnostic readings | texture read-back set-up, sent by the kernel and the client: header 0x0000e50c with 12 payload bytes: a row count, a format word and one fixed third word; see software/opengl/gl-commands.md |
 | `TOKEN_TEX_RESTORE_PREP` | 0xe3 | established | driver and diagnostic readings | kernel texture restore, sent after the transfer register set-up and before the write set-up; payload not read |

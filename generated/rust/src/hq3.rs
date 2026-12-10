@@ -1,7 +1,7 @@
 // @generated from devices/hq3/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 305ae12797fb42415503208642573ad219c89a409d36890618a8177f65aff599
+// input sha256 6fc8dd86574956abb31776adf292d0b63ae889538faf5d4af4db198f258ea23c
 // host interface and command processor registers for the Impact graphics subsystem
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -1056,6 +1056,7 @@ pub const TOKEN_CLIENT_POLYGON_STIPPLE_LOAD: u32 = 0x4e; // inferred
 pub const TOKEN_READBACK_BEGIN: u32 = 0x96; // established
 pub const TOKEN_READBACK_END: u32 = 0x97; // established
 pub const TOKEN_SECOND_TEXMODE: u32 = 0x5f; // established
+pub const TOKEN_START_GE_COUNT: u32 = 0xff; // established
 pub const TOKEN_TEX_BASE_WRITE: u32 = 0xeb; // established
 pub const TOKEN_TEX_READ_SETUP: u32 = 0xe5; // established
 pub const TOKEN_TEX_RESTORE_PREP: u32 = 0xe3; // established
