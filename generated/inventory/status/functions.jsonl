@@ -163,7 +163,7 @@
 {"doc":"","grade":"named-only","row":169,"section":"","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_retrace.o.md#readings-usrcpusysgenip28bootmgrasamgras_retraceo","grade":"named-only","row":170,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_retrace.o)`","state":"To do"}
 {"doc":"devices/ge11/geometry-tokens.md#kernel-tokens-and-the-geometry-engine-addresses-they-reach","grade":"named-only","row":171,"section":"Kernel tokens and the geometry-engine addresses they reach","state":"To do"}
-{"doc":"questions/README.md#15-display-read-buffer-pointer-word-register-0x16d","grade":"named-only","row":172,"section":"15. Display read buffer pointer word (register 0x16D)","state":"To do"}
+{"doc":"software/kernel/hq4-host-interface.md#the-swap-finish-which-registers-it-writes-and-when","grade":"named-only","row":172,"section":"The swap finish: which registers it writes and when","state":"To do"}
 {"doc":"","grade":"named-only","row":173,"section":"","state":"To do"}
 {"doc":"software/kernel/timing-readback-and-derivation.md#read-paths-that-exist-in-the-kernel-established","grade":"named-only","row":174,"section":"Read paths that exist in the kernel (established)","state":"To do"}
 {"doc":"devices/vc3/cursor-and-did.md#sources-and-grades","grade":"named-only","row":175,"section":"Sources and grades","state":"To do"}
@@ -207,8 +207,8 @@
 {"doc":"","grade":"named-only","row":213,"section":"","state":"To do"}
 {"doc":"software/opengl/tram-corruption-analysis.md#hardware-tram-architecture-te1--tr1","grade":"named-only","row":214,"section":"Hardware TRAM Architecture (TE1 / TR1)","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"named-only","row":215,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"named-only","row":216,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"To do"}
-{"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":217,"section":"Lighting, materials and further state","state":"To do"}
+{"doc":"software/kernel/hq4-host-interface.md#status-bits-and-waits","grade":"named-only","row":216,"section":"Status bits and waits","state":"To do"}
+{"doc":"software/kernel/indigo2-host-startup.md#command-port-and-packet-framing","grade":"named-only","row":217,"section":"Command port and packet framing","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_texsr.o.md#readings-usrcpusysgenip28bootmgrasamgras_texsro","grade":"named-only","row":218,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_texsr.o)`","state":"To do"}
 {"doc":"software/opengl/tram-corruption-analysis.md#hardware-tram-architecture-te1--tr1","grade":"named-only","row":219,"section":"Hardware TRAM Architecture (TE1 / TR1)","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_tex.o.md#readings-usrcpusysgenip28bootmgrasamgras_texo","grade":"named-only","row":220,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex.o)`","state":"To do"}
@@ -429,7 +429,7 @@
 {"doc":"","grade":"named-only","row":457,"section":"","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_retrace.o.md#readings-usrcpusysgenip28bootmgrasamgras_retraceo","grade":"named-only","row":458,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_retrace.o)`","state":"To do"}
 {"doc":"devices/ge11/geometry-tokens.md#kernel-tokens-and-the-geometry-engine-addresses-they-reach","grade":"named-only","row":459,"section":"Kernel tokens and the geometry-engine addresses they reach","state":"To do"}
-{"doc":"questions/README.md#15-display-read-buffer-pointer-word-register-0x16d","grade":"named-only","row":460,"section":"15. Display read buffer pointer word (register 0x16D)","state":"To do"}
+{"doc":"software/kernel/hq4-host-interface.md#the-swap-finish-which-registers-it-writes-and-when","grade":"named-only","row":460,"section":"The swap finish: which registers it writes and when","state":"To do"}
 {"doc":"","grade":"named-only","row":461,"section":"","state":"To do"}
 {"doc":"software/kernel/timing-readback-and-derivation.md#read-paths-that-exist-in-the-kernel-established","grade":"named-only","row":462,"section":"Read paths that exist in the kernel (established)","state":"To do"}
 {"doc":"devices/vc3/cursor-and-did.md#sources-and-grades","grade":"named-only","row":463,"section":"Sources and grades","state":"To do"}
@@ -473,8 +473,8 @@
 {"doc":"","grade":"named-only","row":501,"section":"","state":"To do"}
 {"doc":"software/opengl/tram-corruption-analysis.md#hardware-tram-architecture-te1--tr1","grade":"named-only","row":502,"section":"Hardware TRAM Architecture (TE1 / TR1)","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"named-only","row":503,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"named-only","row":504,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"To do"}
-{"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":505,"section":"Lighting, materials and further state","state":"To do"}
+{"doc":"software/kernel/hq4-host-interface.md#status-bits-and-waits","grade":"named-only","row":504,"section":"Status bits and waits","state":"To do"}
+{"doc":"software/kernel/indigo2-host-startup.md#command-port-and-packet-framing","grade":"named-only","row":505,"section":"Command port and packet framing","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_texsr.o.md#readings-usrcpusysgenip28bootmgrasamgras_texsro","grade":"named-only","row":506,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_texsr.o)`","state":"To do"}
 {"doc":"software/opengl/tram-corruption-analysis.md#hardware-tram-architecture-te1--tr1","grade":"named-only","row":507,"section":"Hardware TRAM Architecture (TE1 / TR1)","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_tex.o.md#readings-usrcpusysgenip28bootmgrasamgras_texo","grade":"named-only","row":508,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex.o)`","state":"To do"}
@@ -691,7 +691,7 @@
 {"doc":"","grade":"named-only","row":728,"section":"","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_retrace.o.md#readings-usrcpusysgenip28bootmgrasamgras_retraceo","grade":"named-only","row":729,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_retrace.o)`","state":"To do"}
 {"doc":"devices/ge11/geometry-tokens.md#kernel-tokens-and-the-geometry-engine-addresses-they-reach","grade":"named-only","row":730,"section":"Kernel tokens and the geometry-engine addresses they reach","state":"To do"}
-{"doc":"questions/README.md#15-display-read-buffer-pointer-word-register-0x16d","grade":"named-only","row":731,"section":"15. Display read buffer pointer word (register 0x16D)","state":"To do"}
+{"doc":"software/kernel/hq4-host-interface.md#the-swap-finish-which-registers-it-writes-and-when","grade":"named-only","row":731,"section":"The swap finish: which registers it writes and when","state":"To do"}
 {"doc":"","grade":"named-only","row":732,"section":"","state":"To do"}
 {"doc":"software/kernel/timing-readback-and-derivation.md#read-paths-that-exist-in-the-kernel-established","grade":"named-only","row":733,"section":"Read paths that exist in the kernel (established)","state":"To do"}
 {"doc":"devices/vc3/cursor-and-did.md#sources-and-grades","grade":"named-only","row":734,"section":"Sources and grades","state":"To do"}
@@ -735,8 +735,8 @@
 {"doc":"","grade":"named-only","row":772,"section":"","state":"To do"}
 {"doc":"software/opengl/tram-corruption-analysis.md#hardware-tram-architecture-te1--tr1","grade":"named-only","row":773,"section":"Hardware TRAM Architecture (TE1 / TR1)","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"named-only","row":774,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"named-only","row":775,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"To do"}
-{"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":776,"section":"Lighting, materials and further state","state":"To do"}
+{"doc":"software/kernel/hq4-host-interface.md#status-bits-and-waits","grade":"named-only","row":775,"section":"Status bits and waits","state":"To do"}
+{"doc":"software/kernel/indigo2-host-startup.md#command-port-and-packet-framing","grade":"named-only","row":776,"section":"Command port and packet framing","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_texsr.o.md#readings-usrcpusysgenip28bootmgrasamgras_texsro","grade":"named-only","row":777,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_texsr.o)`","state":"To do"}
 {"doc":"software/opengl/tram-corruption-analysis.md#hardware-tram-architecture-te1--tr1","grade":"named-only","row":778,"section":"Hardware TRAM Architecture (TE1 / TR1)","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_tex.o.md#readings-usrcpusysgenip28bootmgrasamgras_texo","grade":"named-only","row":779,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex.o)`","state":"To do"}
@@ -954,7 +954,7 @@
 {"doc":"","grade":"named-only","row":1246,"section":"","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_retrace.o.md#readings-usrcpusysgenip28bootmgrasamgras_retraceo","grade":"named-only","row":1247,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_retrace.o)`","state":"To do"}
 {"doc":"devices/ge11/geometry-tokens.md#kernel-tokens-and-the-geometry-engine-addresses-they-reach","grade":"named-only","row":1248,"section":"Kernel tokens and the geometry-engine addresses they reach","state":"To do"}
-{"doc":"questions/README.md#15-display-read-buffer-pointer-word-register-0x16d","grade":"named-only","row":1249,"section":"15. Display read buffer pointer word (register 0x16D)","state":"To do"}
+{"doc":"software/kernel/hq4-host-interface.md#the-swap-finish-which-registers-it-writes-and-when","grade":"named-only","row":1249,"section":"The swap finish: which registers it writes and when","state":"To do"}
 {"doc":"","grade":"named-only","row":1250,"section":"","state":"To do"}
 {"doc":"software/kernel/timing-readback-and-derivation.md#read-paths-that-exist-in-the-kernel-established","grade":"named-only","row":1251,"section":"Read paths that exist in the kernel (established)","state":"To do"}
 {"doc":"devices/vc3/cursor-and-did.md#sources-and-grades","grade":"named-only","row":1252,"section":"Sources and grades","state":"To do"}
@@ -998,8 +998,8 @@
 {"doc":"","grade":"named-only","row":1290,"section":"","state":"To do"}
 {"doc":"software/opengl/tram-corruption-analysis.md#hardware-tram-architecture-te1--tr1","grade":"named-only","row":1291,"section":"Hardware TRAM Architecture (TE1 / TR1)","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"named-only","row":1292,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"named-only","row":1293,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"To do"}
-{"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":1294,"section":"Lighting, materials and further state","state":"To do"}
+{"doc":"software/kernel/hq4-host-interface.md#status-bits-and-waits","grade":"named-only","row":1293,"section":"Status bits and waits","state":"To do"}
+{"doc":"software/kernel/indigo2-host-startup.md#command-port-and-packet-framing","grade":"named-only","row":1294,"section":"Command port and packet framing","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_texsr.o.md#readings-usrcpusysgenip28bootmgrasamgras_texsro","grade":"named-only","row":1295,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_texsr.o)`","state":"To do"}
 {"doc":"software/opengl/tram-corruption-analysis.md#hardware-tram-architecture-te1--tr1","grade":"named-only","row":1296,"section":"Hardware TRAM Architecture (TE1 / TR1)","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_tex.o.md#readings-usrcpusysgenip28bootmgrasamgras_texo","grade":"named-only","row":1297,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex.o)`","state":"To do"}
@@ -1220,7 +1220,7 @@
 {"doc":"","grade":"named-only","row":1541,"section":"","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_retrace.o.md#readings-usrcpusysgenip28bootmgrasamgras_retraceo","grade":"named-only","row":1542,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_retrace.o)`","state":"To do"}
 {"doc":"devices/ge11/geometry-tokens.md#kernel-tokens-and-the-geometry-engine-addresses-they-reach","grade":"named-only","row":1543,"section":"Kernel tokens and the geometry-engine addresses they reach","state":"To do"}
-{"doc":"questions/README.md#15-display-read-buffer-pointer-word-register-0x16d","grade":"named-only","row":1544,"section":"15. Display read buffer pointer word (register 0x16D)","state":"To do"}
+{"doc":"software/kernel/hq4-host-interface.md#the-swap-finish-which-registers-it-writes-and-when","grade":"named-only","row":1544,"section":"The swap finish: which registers it writes and when","state":"To do"}
 {"doc":"","grade":"named-only","row":1545,"section":"","state":"To do"}
 {"doc":"software/kernel/timing-readback-and-derivation.md#read-paths-that-exist-in-the-kernel-established","grade":"named-only","row":1546,"section":"Read paths that exist in the kernel (established)","state":"To do"}
 {"doc":"devices/vc3/cursor-and-did.md#sources-and-grades","grade":"named-only","row":1547,"section":"Sources and grades","state":"To do"}
@@ -1264,8 +1264,8 @@
 {"doc":"","grade":"named-only","row":1585,"section":"","state":"To do"}
 {"doc":"software/opengl/tram-corruption-analysis.md#hardware-tram-architecture-te1--tr1","grade":"named-only","row":1586,"section":"Hardware TRAM Architecture (TE1 / TR1)","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"named-only","row":1587,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"named-only","row":1588,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"To do"}
-{"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":1589,"section":"Lighting, materials and further state","state":"To do"}
+{"doc":"software/kernel/hq4-host-interface.md#status-bits-and-waits","grade":"named-only","row":1588,"section":"Status bits and waits","state":"To do"}
+{"doc":"software/kernel/indigo2-host-startup.md#command-port-and-packet-framing","grade":"named-only","row":1589,"section":"Command port and packet framing","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_texsr.o.md#readings-usrcpusysgenip28bootmgrasamgras_texsro","grade":"named-only","row":1590,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_texsr.o)`","state":"To do"}
 {"doc":"software/opengl/tram-corruption-analysis.md#hardware-tram-architecture-te1--tr1","grade":"named-only","row":1591,"section":"Hardware TRAM Architecture (TE1 / TR1)","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_tex.o.md#readings-usrcpusysgenip28bootmgrasamgras_texo","grade":"named-only","row":1592,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex.o)`","state":"To do"}
@@ -1726,8 +1726,8 @@
 {"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":6804,"section":"3. State for a lit, textured triangle","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:903","grade":"named-only","row":6805,"section":"","state":"To do"}
 {"doc":"devices/ge11/geometry-tokens.md#the-six-names-in-ge11h","grade":"named-only","row":6885,"section":"The six names in GE11.h","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:938","grade":"named-only","row":6905,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:208","grade":"named-only","row":6906,"section":"","state":"To do"}
+{"doc":"software/kernel/indigo2-host-startup.md#command-port-and-packet-framing","grade":"named-only","row":6905,"section":"Command port and packet framing","state":"To do"}
+{"doc":"software/kernel/indigo2-host-startup.md#idle-wait-after-glfinish","grade":"named-only","row":6906,"section":"Idle wait after `glFinish`","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:941","grade":"named-only","row":6907,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:942","grade":"named-only","row":6908,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:943","grade":"named-only","row":6909,"section":"","state":"To do"}
@@ -1868,11 +1868,12 @@
 {"doc":"devices/hq3/HQ3.h:1196","grade":"named-only","row":7268,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:1196","grade":"named-only","row":7269,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:1195","grade":"named-only","row":7274,"section":"","state":"To do"}
-{"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":7275,"section":"Lighting, materials and further state","state":"To do"}
+{"doc":"software/kernel/indigo2-host-startup.md#command-port-and-packet-framing","grade":"named-only","row":7275,"section":"Command port and packet framing","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:1070","grade":"named-only","row":7276,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:989","grade":"named-only","row":7277,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#queries-fences-and-transfers","grade":"named-only","row":7279,"section":"Queries, fences and transfers","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:970","grade":"named-only","row":7282,"section":"","state":"To do"}
+{"doc":"software/kernel/indigo2-host-startup.md#idle-wait-after-glfinish","grade":"named-only","row":7285,"section":"Idle wait after `glFinish`","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":7287,"section":"Lighting, materials and further state","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:1272","grade":"named-only","row":7288,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":7289,"section":"Lighting, materials and further state","state":"To do"}

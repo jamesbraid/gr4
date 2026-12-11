@@ -230,17 +230,66 @@ it has drained, so the flip is ordered after the rendering. The XMAP buffer
 selection takes effect at the retrace, which the
 [raster and display notes](../../devices/mgras/two-re.md#scanout-and-window-select-bits) cover.
 
-Open: the kernel's swap-finish reading uses a second mask word under XMAP index 4
-for windows 32 and up. The Octane diagnostic's XMAP test disagrees with that
-reading, so which one the board follows is unknown.
+### The swap finish: which registers it writes and when
+
+Read in the 6.5.30 Octane `mgras_retrace.o` (`MgrasSchedSwapBufFinish`, `MgrasSchedSwapTask`,
+`MgrasRetraceHandler`) and in the 6.5.22 Indigo2 builds (IP22 and IP28 `mgras.a`; SHA-256 prefixes
+`188ae643e521` and `ce4cd9a23f54`), where the same code runs against the Indigo2 group. **Established** from the
+disassembly unless a line says otherwise.
+
+- **One register pair, no second address.** Every write the kernel makes to flip a window is a byte
+  store of an index to the XMAP index port (`+0x071c88` on an Octane) followed by a 32-bit store of a mask to the
+  buffer-select word (`+0x071d80`). Both mask words go to the same address; only the index byte differs. Index 0
+  carries a 32-bit mask for window IDs 0 to 31. Index 4 carries the mask for IDs 32 to 39, bit `ID - 32` (the
+  routine rejects IDs of 40 and above). On an Indigo2 the same two stores are at `+0x061c88` and `+0x061d80`: the
+  XMAP window sits at `+0x60000` from the board base there, not `+0x70000`.
+- **The earlier conflict was a misreading.** The diagnostic's XMAP test names index 4 of `+0x071d80` the overlay
+  buffer select and tests eight bits of it ([raster and display notes](../../devices/mgras/two-re.md#scanout-and-window-select-bits)).
+  The kernel's index-4 mask is exactly eight bits (IDs 32 to 39), so the two readings agree: the "second mask word"
+  is the overlay buffer select. What looked like a second address is the XMAP revision read, which uses index 4
+  with the other data port `+0x071d00` (`MgrasGatherInfo`). **Software expectation** for what the board does with
+  the bits; nothing in the kernel names a pixel bank.
+- **Not the PP1 register.** `PP1.h` lists main and overlay buffer select as PP1 registers `0x17e` and `0x17f`.
+  No shipped binary read for this writes them. Neither the 4-byte command header `0x00197e04` nor `0x00197f04`
+  occurs in the kernel members (the header `0x00196d04` for register `0x16d`, scanned as a control, occurs in the
+  6.5.22 IP28 and IP30 and the 6.5.30 IP27 and IP30 `mgras_init.o` members), and the immediates 382 and 383 occur
+  in no kernel member, in the IP28 client `libGLcore.so`, in `libGL.so`, in the X server module or in `glx.so`
+  (385, register `0x181`, occurs five times in the client and six in the server module). The IrisGL library
+  `libgl.so` stores the literals 382 and 383 into a command buffer at `0xf0b17f8` and `0xf0b1858`; those were not
+  read further. Grade: **unknown** whether the PP1 registers exist or alias the XMAP select; **established** that
+  the kernel, GL client and X server swap paths do not use them.
+- **When.** `MgrasSchedSwapBuf` (first half, above) stores the window ID, the bank-validation result and the swap
+  interval, sends `0x3700` and returns. The finish interrupt (bit 10) runs `MgrasSchedSwapBufFinish`, which calls
+  the swap task with request code `0x21` (change the select bit, pending), the bank-validation result as the
+  new bit value (nonzero sets the window's bit, 0 clears it) and the interval. The task computes a countdown for the
+  window: the interval plus a word of the window's swap structure (at `+1132` in the Octane build) less a device word
+  (at `+128`); the meaning of those two words is inferred to be the retrace count of the last swap and the current
+  retrace count. If the countdown is below 2 and a word of the swap structure (at `+1144`, meaning not decoded) is
+  nonzero, the task writes the select registers at once, inside the finish. Otherwise it records the request in the
+  window's 40-byte slot (flag `0x20`) and returns, and `MgrasRetraceHandler` (the retrace interrupt) walks the 40 slots,
+  applies each slot whose countdown is below 2 and decrements the others. So a swap of interval 1 flips from the finish
+  interrupt, and one of interval 2 or more flips from a later retrace interrupt.
+- **Flow control before the store.** Both writers first wait for room on the display bus: bits 4:0 of the word at
+  `+0x020100` (`+0x070100` on an Indigo2) must read low enough. On the Octane the limit is 13 in the swap task (`(bits + 1) >> 1`
+  below 7), 9 before the retrace handler's select writes and 13 before its window-mode writes; on the Indigo2 the swap
+  task proceeds when the field is below 5. The retrace handler also waits up to 10 microseconds for bit 19 of
+  `+0x020000` to clear. The swap task writes only the mask for its own window ID; the retrace handler, after applying at
+  least one slot, writes both masks (index 0, then index 4).
+- **Not a rendering barrier.** The retrace handler also applies queued window-mode words (`+0x071e00` main,
+  `+0x071e80` overlay, each under index byte `(ID & 0x1f) << 2`) in the same pass, ahead of the select writes. The
+  order against rendering comes only from the `0x3700` command and bit 10, as above.
+
+Inferred: the `0x3700` word makes the board raise bit 10 once the queue ahead of it has drained.
 
 ## Status bits and waits
 
 What the software waits for, and how long. All entries are software expectations,
 so they are inferred for the board.
 
-- `0x020000` bit 1 (pipe idle): the kernel's raster-idle wait gives up after about
-  3 s. The client's `glFinish` waits without a limit.
+- `0x020000` bit 1 (pipe idle), set when idle: the kernel's raster-idle wait
+  (`MgrasWaitForRSSIdle`) polls it once a microsecond for up to 3,000,000 passes (about 3 s), then logs an error and
+  returns. The client's `glFinish` waits without a limit. **Established** for both loops, in the IP22, IP28 and
+  IP30 builds; on an Indigo2 the word is at `+0x070000` ([the Indigo2 start-up page](indigo2-host-startup.md#idle-wait-after-glfinish)).
 - `0x020000` bit 0 (read-DMA set-up): the kernel's read-DMA set-up writes `0xf200`
   to the board and then waits about 2 s for bit 0, then reports an error
   and does not start the read. The client waits for bit 0 with no limit in all

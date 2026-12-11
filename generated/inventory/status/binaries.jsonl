@@ -1,8 +1,8 @@
 {"doc":"software/kernel/hq4-host-interface.md#taking-the-board-back-after-a-crash-or-a-lost-manager","grade":"named-only","row":77,"section":"Taking the board back after a crash or a lost manager","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#sources","grade":"named-only","row":92,"section":"Sources","state":"To do"}
 {"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":93,"section":"gr4 ioctl request statements","state":"To do"}
-{"doc":"references/irix-files.md#1-directory-structure-overview","grade":"named-only","row":94,"section":"1. Directory Structure Overview","state":"To do"}
-{"doc":"software/opengl/icd-sequences.md#9-unknowns-and-what-would-settle-each","grade":"named-only","row":95,"section":"9. Unknowns, and what would settle each","state":"To do"}
+{"doc":"software/kernel/hq4-host-interface.md#the-swap-finish-which-registers-it-writes-and-when","grade":"named-only","row":94,"section":"The swap finish: which registers it writes and when","state":"To do"}
+{"doc":"software/kernel/hq4-host-interface.md#the-swap-finish-which-registers-it-writes-and-when","grade":"named-only","row":95,"section":"The swap finish: which registers it writes and when","state":"To do"}
 {"doc":"devices/ge11/geometry-tokens.md#sources-and-grades","grade":"named-only","row":96,"section":"Sources and grades","state":"To do"}
 {"doc":"devices/ge11/program-format.md#ge11-microcode-word-what-the-shipped-images-show","grade":"named-only","row":97,"section":"GE11 microcode word: what the shipped images show","state":"To do"}
 {"doc":"software/ucode/microcode-files.md#source-side-files-not-loaded-by-the-loader-the-ge-sources-are-in-the-mg-directory","grade":"named-only","row":98,"section":"Source-side files (not loaded by the loader; the GE sources are in the `MG/` directory)","state":"To do"}

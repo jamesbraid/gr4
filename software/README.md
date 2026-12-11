@@ -10,6 +10,7 @@
 | [display-timing.md](kernel/display-timing.md) | MGRAS display timing | How the IRIX kernel programs the video timing of an MGRAS board, the clock arithmetic those settings imply, and the... |
 | [hq4-host-interface.md](kernel/hq4-host-interface.md) | MGRAS HQ4 host interface | How the host interface chip on an IMPACT board works as the IRIX software drives it: the interrupt block, the... |
 | [hq4-image-write.md](kernel/hq4-image-write.md) | HQ4 image writes: DMA and inline | How a host pushes pixels into an IMPACT board's raster engine: the page-list DMA sequence on an Origin (IP27) host... |
+| [indigo2-host-startup.md](kernel/indigo2-host-startup.md) | Indigo2 host-interface start-up, flow control and the context-switch trigger | What the IRIX kernel, the Indigo2 PROM and the OpenGL client do to bring up and drive the host interface (HQ3) of an... |
 | [interrupts-and-hq3-group.md](kernel/interrupts-and-hq3-group.md) | MGRAS interrupts on an Origin host, status bits, and the Indigo2 register group | Three leftovers of the host-interface interrupt block: what the IRIX kernel puts in the interrupt-destination words... |
 | [ioctl-requests.md](kernel/ioctl-requests.md) | gr4 ioctl request statements | Each entry gives one ioctl request number from the graphics device driver, as the code sends it. |
 | [microcode-download.md](kernel/microcode-download.md) | MGRAS microcode download: host interface and geometry engines | How IRIX puts the host-interface program and the GE11 program on an IMPACT board, in the order it does it, which... |
