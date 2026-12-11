@@ -115,7 +115,7 @@ Three handlers resolved with each image's own engine listing (line table of the 
 | `0x05f` second texture-mode word | `0xd68` in `hq3texture` (`0xd54`) | one word | `0x5386`, `attrib` (`0x5384` in the `_DB` engines), `op5a` |
 | `0x0eb` | `0xdd9` in `hq3texture` (`0xdc5`) | one word | `0x4f4e`, `texload` (`0x4f4d` in the `_DB` engines), `op5a` |
 
-The `0x082` handler starts with the shared conditional jump to `0x8c6` and two preface words, forwards the words in the order above with `mov r27 -> d5.0`, ends with `op59` naming the engine routine, `op02` and `op20 0x0200`, and has no instruction after its loop that reads the stream, so it does not consume the zero word the client writes after each load. What the engine routines do with the operand words is unknown (the decoded engine control records are not read here).
+The `0x082` handler starts with the shared conditional jump to `0x8c6` and two preface words, forwards the words in the order above with `mov r27 -> d5.0`, ends with `op59` naming the engine routine, `op02` and `op20 0x0200`, and has no instruction after its loop that reads the stream, so it does not consume the zero word the client writes after each load. What the engine routines do with the operand words is unknown. Senders and operands, read since: the kernel sends `0x0eb` (`_MgrasWriteTexBase`, the context's texture base block) and the client sends `0x05f` (a float or `0x000e0100`); see [the visual, texture and context words](../../software/opengl/visual-texture-and-context-words.md#the-second-texture-mode-word-0x5f-and-the-base-word-0xeb).
 
 ## What the geometry engine does with an address
 

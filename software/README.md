@@ -26,6 +26,7 @@
 | [icd-sequences.md](opengl/icd-sequences.md) | IMPACT (MGRAS): the command sequences a GL driver must emit, per operation | What the shipped IRIX OpenGL client writes to the IMPACT board for a fresh context, a lit and textured triangle, a... |
 | [pixel-texture.md](opengl/pixel-texture.md) | MGRAS pixel texture state | The words the IRIX OpenGL client writes when pixel texture is on, plus what its code says about the colour-table... |
 | [tram-corruption-analysis.md](opengl/tram-corruption-analysis.md) | SGI Impact Graphics (MGRAS / GR4): TRAM Page Desynchronization & Corruption Analysis | Author: Antigravity / Reverse Engineering Toolchain Date: October 14, 2026 Target: SGI IRIX `libGLcore.so` (Impact... |
+| [visual-texture-and-context-words.md](opengl/visual-texture-and-context-words.md) | IMPACT: the visual, texture and per-context words the software sends | What the shipped client and kernel send, and what the host-interface program does with it, for four groups of words... |
 
 ## ucode
 
