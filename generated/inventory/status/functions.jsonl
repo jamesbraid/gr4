@@ -1987,7 +1987,7 @@
 {"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":8329,"section":"2.2 First make-current","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":8331,"section":"2.2 First make-current","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#81-in-the-client","grade":"named-only","row":8332,"section":"8.1 In the client","state":"To do"}
-{"doc":"devices/ge11/geometry-tokens.md#how-the-host-interface-program-dispatches-a-token","grade":"named-only","row":8452,"section":"How the host-interface program dispatches a token","state":"To do"}
+{"doc":"devices/ge11/ge-to-re-stream.md#what-an-address-names","grade":"named-only","row":8452,"section":"What an address names","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":9295,"section":"2.2 First make-current","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":9366,"section":"2.2 First make-current","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#the-0x00009d10-header-and-what-does-not-use-it","grade":"named-only","row":10720,"section":"The `0x00009d10` header, and what does not use it","state":"To do"}
