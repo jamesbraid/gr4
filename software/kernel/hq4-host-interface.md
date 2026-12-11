@@ -237,16 +237,24 @@ Read in the 6.5.30 Octane `mgras_retrace.o` (`MgrasSchedSwapBufFinish`, `MgrasSc
 `188ae643e521` and `ce4cd9a23f54`), where the same code runs against the Indigo2 group. **Established** from the
 disassembly unless a line says otherwise.
 
-- **One register pair, no second address.** Every write the kernel makes to flip a window is a byte
+- **One register pair, no second address.** Every mask write the kernel makes to flip a window is a byte
   store of an index to the XMAP index port (`+0x071c88` on an Octane) followed by a 32-bit store of a mask to the
   buffer-select word (`+0x071d80`). Both mask words go to the same address; only the index byte differs. Index 0
   carries a 32-bit mask for window IDs 0 to 31. Index 4 carries the mask for IDs 32 to 39, bit `ID - 32` (the
   routine rejects IDs of 40 and above). On an Indigo2 the same two stores are at `+0x061c88` and `+0x061d80`: the
   XMAP window sits at `+0x60000` from the board base there, not `+0x70000`.
-- **The earlier conflict was a misreading.** The diagnostic's XMAP test names index 4 of `+0x071d80` the overlay
+- **A third index-port store restores a user-supplied byte.** After the mask stores, `MgrasSchedSwapTask` (IP30
+  `0xbdc` to `0xc40`, IP22 `0xd6c` to `0xd70`), `MgrasRetraceHandler` (IP30 `0x498` to `0x500`) and `MgrasCcvUpdate`
+  (IP30 `0x1dfc` to `0x1e60`) load the doubleword at `+224` of the device record and, when it is nonzero, store the byte
+  it points to into the index port (`lbu` then `sb`, after the same display-bus room wait). The byte is not 0 or 4.
+  `MgrasSetShadowRgn` (`mgras.o` `0x3dc` to `0x4dc`, IP30) sets the pointer to offset 2544 of the 2,552-byte user
+  region it checks with `useracc` and maps with `maputokv`. That the byte is the index the client last selected, so
+  the kernel puts back what it found, is **inferred**; the user-side writer of that byte was not located.
+- **The earlier conflict was a misreading (inferred).** The diagnostic's XMAP test names index 4 of `+0x071d80` the overlay
   buffer select and tests eight bits of it ([raster and display notes](../../devices/mgras/two-re.md#scanout-and-window-select-bits)).
-  The kernel's index-4 mask is exactly eight bits (IDs 32 to 39), so the two readings agree: the "second mask word"
-  is the overlay buffer select. What looked like a second address is the XMAP revision read, which uses index 4
+  The kernel's index-4 mask is exactly eight bits (IDs 32 to 39), so the two readings agree if the diagnostic's label is right: the "second mask word"
+  is then the overlay buffer select (**inferred**; the kernel names no such buffer, and the label is the diagnostic's own).
+  The eight-bit width and the index-4 mask are established from the kernel code. What looked like a second address is the XMAP revision read, which uses index 4
   with the other data port `+0x071d00` (`MgrasGatherInfo`). **Software expectation** for what the board does with
   the bits; nothing in the kernel names a pixel bank.
 - **Not the PP1 register.** `PP1.h` lists main and overlay buffer select as PP1 registers `0x17e` and `0x17f`.
