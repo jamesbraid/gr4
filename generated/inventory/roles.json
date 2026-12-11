@@ -13,6 +13,7 @@
 "CP_PASS_THROUGH_GE_WRAM":["eram write word count", "kernel ge init # word then pixel data"],
 "CP_PASS_THROUGH_GE_WRAM_4":["end of this ge s set", "kernel ge init no data"],
 "CP_PASS_THROUGH_GE_WRAM_DELAYED":["address count host dma"],
+"CTX_W1":["the kernel objects no mask the context switch module of the hq listing id words id onward whose conditional jumps the conservative disassembler does not decode to a bit"],
 "DAC_ADDR_CMD1":["command register # pixel port mode true color format"],
 "DAC_ADDR_CMD2":["command register # sync on green pedestal setup"],
 "DAC_ADDR_CMD3":["command register # pixel multiplexing # # mux"],

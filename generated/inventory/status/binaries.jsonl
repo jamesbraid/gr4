@@ -23,7 +23,7 @@
 {"doc":"software/ucode/microcode-files.md#source-side-files-not-loaded-by-the-loader-the-ge-sources-are-in-the-mg-directory","grade":"named-only","row":113,"section":"Source-side files (not loaded by the loader; the GE sources are in the `MG/` directory)","state":"To do"}
 {"doc":"software/ucode/microcode-files.md#source-side-files-not-loaded-by-the-loader-the-ge-sources-are-in-the-mg-directory","grade":"named-only","row":114,"section":"Source-side files (not loaded by the loader; the GE sources are in the `MG/` directory)","state":"To do"}
 {"doc":"software/kernel/microcode-download.md#which-file-established","grade":"named-only","row":115,"section":"Which file, established","state":"To do"}
-{"doc":"software/ucode/microcode-files.md#loaded-files-base-set-hashes","grade":"named-only","row":116,"section":"Loaded files (base set, hashes)","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#batched-register-blocks-and-table-loads","grade":"named-only","row":116,"section":"Batched register blocks and table loads","state":"To do"}
 {"doc":"software/kernel/microcode-download.md#which-file-established","grade":"named-only","row":117,"section":"Which file, established","state":"To do"}
 {"doc":"software/kernel/microcode-download.md#which-file-established","grade":"named-only","row":118,"section":"Which file, established","state":"To do"}
 {"doc":"devices/ge11/geometry-tokens.md#sources-and-grades","grade":"named-only","row":119,"section":"Sources and grades","state":"To do"}

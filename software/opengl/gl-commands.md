@@ -168,14 +168,25 @@ none of it says what the board does with the words.
   symbol table binds to the libm import `exp`, and the two multipliers are the
   doubles 0.0625 and 0.000244140625 in the literal pool. The 6.5.0 `IP28GR432`
   client has the same routine at `0xda6e488` with the same constants and loop
-  counts. The destination words are not constants of the file. They are loaded at run time from a global block (the pointer
-  comes from the global offset table slot at gp-17968, `lw s8,-17968(gp)` at `0xda6e4c4` in the `IP28GR432` file) at offsets 776,
-  780, 980, 984 and 988, which are `0xdbfb5d0`, `0xdbfb5d4`, `0xdbfb69c`, `0xdbfb6a0` and `0xdbfb6a4`, inside the zero-initialised
-  `.bss` that starts at `0xdbfb2c8`. A search of the disassembly for a `sw` or `sd` store with any of those five
-  displacements finds only stack stores, so the library has no direct store to them: something else (a copy into the block, or a store
-  through a computed address) fills them. Established for the location and the absence of a direct store; what writes them, and so
-  what the destinations are, is unknown. The route is to find the routine that fills the block among its 387 users, or the kernel call that
-  returns the values.
+  counts. The destination words come from the host-interface listing. `GetBoardInfo`
+  (`0xda6e020`, `IP28GR432`) opens the listing it selects (`hq3_revB_DB.u`, `hq3_revB.u`,
+  `hq3_DB.u` or `hq3.u` under `/usr/gfx/ucode/MGRAS/`), reads its first 2092 bytes and copies
+  2048 bytes from file offset 44 (the 512-entry symbol-value table of
+  [microcode-files.md](../ucode/microcode-files.md)) into the global block that the slot at
+  gp-17968 points to (`0xdbfb2c8`, `.bss`) in 128 passes of four words (`0xda6e350` to `0xda6e384`).
+  The five destinations are entries 194, 195, 245, 246 and 247 of that table, listing offsets 820,
+  824, 1024, 1028 and 1032, so they depend on the listing and are not constants of the library. Values
+  per listing are in [the table of destinations](../ucode/microcode-files.md#table-load-destinations).
+  Established for the copy, the offsets and the values. Each value is the word address of one
+  block in the geometry engines' external memory, **inferred**: the engine routine that token `0x082`
+  reaches is `ERAMBlockLoad`, the blocks follow each other (`0x634 + 0x80 = 0x6b4`, then three
+  `0x9c`-word blocks), and the last block ends `0x10` words below the context-area base that the same
+  table gives (entry 213) in all six listings. The 1,872-byte table of the 156-word blocks is at
+  `0xdbef9d0` to `0xdbf0120` in `IP28GR432` (file offset `0x1bf9d0`, SHA-256
+  `736203fa5b2641c4dcb00a461fddc669d5f158d5160b71284969dd09a8ddb801`), directly before
+  `__glMgrim_dispatchTable`. It is three blocks of 156 words; what the words encode is unknown. The host-interface handler for the token, in
+  [geometry-tokens.md](../../devices/ge11/geometry-tokens.md#table-load-and-two-texture-tokens), forwards the five
+  descriptor words and the data words without reading the zero word.
 
 ## Attribute headers
 
@@ -725,11 +736,11 @@ Facts below come from the kernel listing.
 - The board's answer to each query index. The client's use of the `0x0000a104`
   indices is above; settling the board's side takes the answer word read after
   each query on a board.
-- The meaning of the opcodes `0x82`, `0x8c`, `0x06` and `0x9a` on the board.
+- The meaning of the opcodes `0x8c`, `0x06` and `0x9a` on the board. Opcode `0x82` loads a block into the geometry engines' external memory (`ERAMBlockLoad`), inferred; what the blocks are for is unknown.
 - What registers `0x02`, `0x03`, `0x04` and `0x06` of the `0x000a` bank do on a
   read, and what selects the `0x000a0504` slot word.
 - Which bits of the DMA status word the `0x1eff` mask covers.
-- What the zero word after each table load does, if anything.
+- What the zero word after each table load does, if anything: the handler for `0x082` does not read it (so it is a header of its own, class 0, opcode 0), and whether the board treats that as a no-op is unknown.
 - Whether the board decodes the command field as bits 20:8 or as the client's
   class and opcode fields.
 - What bounds a window with five or more visible rectangles, and how the board

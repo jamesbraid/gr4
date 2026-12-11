@@ -1697,7 +1697,7 @@
 {"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":6764,"section":"Context setup and state","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#sources-and-grades","grade":"named-only","row":6765,"section":"Sources and grades","state":"To do"}
 {"doc":"devices/mgras/board-identity.md#the-gl_renderer-and-gl_version-text","grade":"named-only","row":6766,"section":"The GL_RENDERER and GL_VERSION text","state":"To do"}
-{"doc":"software/opengl/gl-commands.md#batched-register-blocks-and-table-loads","grade":"named-only","row":6767,"section":"Batched register blocks and table loads","state":"To do"}
+{"doc":"devices/ge11/geometry-tokens.md#table-load-and-two-texture-tokens","grade":"named-only","row":6767,"section":"Table load and two texture tokens","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#6-swap","grade":"named-only","row":6769,"section":"6. Swap","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#__glmgrim_rendermode-in-usrgfxarchip28gr432libglcoreso-at-0xda6e7e4","grade":"located","row":6770,"section":"`__glMgrim_RenderMode` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xda6e7e4","state":"Partial"}
 {"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":6772,"section":"2.2 First make-current","state":"To do"}

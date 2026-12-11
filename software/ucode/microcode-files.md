@@ -228,3 +228,16 @@ Words in the order the loader stores them (`gfxinit` 6.5.30 `0x10009730` to `0x1
 | 11 | screen-resolution word | listing `+1180` | `+0x68c` |
 
 The kernel handler is the `0x6d670009` case of `MgrasPrivate` (6.5.0 `mgras.o`, `0x5a94`): it copies 48 bytes into the board record at `+0x660` and then calls `MgrasGE11EramInit` (`0x62f4`, routine `0x5c8`). The count, base and size are used by `MgrasGlContextInit` (`0xe10`: a bit mask `(1 << count) - 1` at `+0x65c`, a reservation of `base + size * count` words and a table at `+0x690`), `MgrasGlContextAlloc` (`0xeb4`: the first free slot's address is `base + size * slot`) and the eviction routines. So words 0 to 2 are a per-context memory-slot allocator for the geometry engines' external memory. Words 3 to 11 are read by name-less offsets in routines that were not followed; their roles stay as the narrative page records. Software expectation for the field offsets and for the three consumers; the roles of words 3 to 11 are unknown.
+
+#### Table-load destinations
+
+The library copies the listing's 512 symbol values into a global block (offset 44 onward; [gl-commands.md](../opengl/gl-commands.md#batched-register-blocks-and-table-loads)) and takes the destination word of each geometry-engine table load from five of them. Entry `n` is at listing offset `44 + 4n`; values are 32-bit big-endian words read from the six listings under `usr/gfx/ucode/MGRAS/` of the IRIX 6.5.0 set. Established for the offsets and values. The `IP28GR432` library selects only the first four listings; the two HQ4 listings are read by the same rule, but no held library selects them.
+
+| Listing | 128-word table (entry 194, offset 820) | 256-word table (195, 824) | first 156-word block (245, 1024) | second (246, 1028) | third (247, 1032) | context base (213, 896) |
+|---|---|---|---|---|---|---|
+| `hq3.u`, `hq3_revB.u` | `0x634` | `0x6b4` | `0x8b7` | `0x953` | `0x9ef` | `0xa9b` |
+| `hq3_DB.u`, `hq3_revB_DB.u` | `0x634` | `0x6b4` | `0x9c1` | `0xa5d` | `0xaf9` | `0xba5` |
+| `hq3_revB_HQ4.u` | `0x6c0` | `0x740` | `0x943` | `0x9df` | `0xa7b` | `0xb27` |
+| `hq3_revB_HQ4_DB.u` | `0x6c0` | `0x740` | `0xa4d` | `0xae9` | `0xb85` | `0xc31` |
+
+The values are word addresses in the geometry engines' external memory (inferred, see the destination paragraph of the page above). In every listing the 256-word table starts `0x80` words after the 128-word table, the three blocks are `0x9c` words apart, and the third block ends `0x10` words below the context base. The listing's name strings are source-module names only, so the symbols these entries stand for are unknown.

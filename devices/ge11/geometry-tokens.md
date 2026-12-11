@@ -99,11 +99,23 @@ Worked examples, read in `hq3_revB_HQ4.bin` with `ge11_revB_HQ4.bin`. HQ address
 Evidence that a handler forwards its payload and then names an engine routine:
 
 1. Recomputed for this revision against both the HQ4 and the base images: of the 104 tokens (commands `0x00` to `0x100`) that [HQ3.h](../hq3/HQ3.h) gives a payload size for and whose handler reaches an `op5a`, the count of `mov ... -> d5.0` words in the handler's first block equals the payload size in words for 98 (both images). The six that do not are `0x11` material (24 bytes), `0x38` raster position (16), `0x9d` DMA set-up (16), `0xa1` spin-and-return (4) and `0xe4` window clip (60; the block form above), which forward through other forms, and `0x36` flush (0 bytes, 2 words forwarded).
-2. The `op5a` operand is an instruction address inside the engine program in all 234 uses (190 distinct). The modules are the engine program's state, attribute, lighting, evaluator, texture and primitive-entry modules (table above); the evaluator and map-grid tokens reach `ueval1D`, `ueval2D` and `uevalcoord`, three of them at the modules' first words (`0x53`, `0x18b`, `0x39b`).
+2. The `op5a` operand is an instruction address inside the engine program in all 234 uses (190 distinct); the `0x082` handler's `op59` operand is one too. The modules are the engine program's state, attribute, lighting, evaluator, texture and primitive-entry modules (table above); the evaluator and map-grid tokens reach `ueval1D`, `ueval2D` and `uevalcoord`, three of them at the modules' first words (`0x53`, `0x18b`, `0x39b`).
 3. For those 104, the engine routine reads the same number of operand words as the payload (highest `A = 0x1f` offset read, plus one, over the routine's first 120 words, stopping at the end-of-command wait) in 66 for the HQ4 pair and 67 for the base pair. That count misses operands read after a branch; the viewport row is one match.
 4. In the engine program, command words are read as source `A = 0x1f` with a word offset `D = k` ([GE11.h](GE11.h)).
 
 `op5a` is the form the token handlers use. Two other forms carry engine addresses in the context-switch code: `op5f` with `0x7a14` and `0x7a63` (`ctxSave`) and `0x6e98` (`sync`), and `op59` with `0x6e80` (`sync`), `0x94dd` (`select`) and, in the `0x8c` handler, `0x633f` (`miscl`). The roles of `op59 0x0001`, `op02` and `op20 0x0200` are **unknown**.
+
+## Table load and two texture tokens
+
+Three handlers resolved with each image's own engine listing (line table of the matching `mgras_ge*.u`), six image pairs. Software expectation for the words; the module is the listing's own name for the routine.
+
+| Token | Handler address in the two HQ4 images (in the other four) | Forwarded | Engine address and module |
+|---|---|---|---|
+| `0x082` table load (client routine `InitTables`) | `0x1161` in `hq3pixelpath` (`0x114d`) | five descriptor words, then the data words in a loop | `0x3b2b`, `ERAMBlockLoad` (`0x3b46` in the `_DB` engines), reached by `op59` |
+| `0x05f` second texture-mode word | `0xd68` in `hq3texture` (`0xd54`) | one word | `0x5386`, `attrib` (`0x5384` in the `_DB` engines), `op5a` |
+| `0x0eb` | `0xdd9` in `hq3texture` (`0xdc5`) | one word | `0x4f4e`, `texload` (`0x4f4d` in the `_DB` engines), `op5a` |
+
+The `0x082` handler starts with the shared conditional jump to `0x8c6` and two preface words, forwards the words in the order above with `mov r27 -> d5.0`, ends with `op59` naming the engine routine, `op02` and `op20 0x0200`, and has no instruction after its loop that reads the stream, so it does not consume the zero word the client writes after each load. What the engine routines do with the operand words is unknown (the decoded engine control records are not read here).
 
 ## What the geometry engine does with an address
 
