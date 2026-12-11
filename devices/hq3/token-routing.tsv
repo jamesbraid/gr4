@@ -1,0 +1,258 @@
+token	name	payload_bytes	slot_word0	slot_word1	class	handler	hq_module	fwd_words	fwd_sources	fwd_tagged	payload_match	dest_units	ge_addr	ge_module	ge_module_windows	alt_ge_addrs	cond_jumps	images_agree
+0x00	vertex4f	16	838268	000000	vector													6
+0x01			200000	000000	return	0x002	hq3main	0									0	6
+0x02	color4f	16	83836b	000000	vector													6
+0x03			838bf0	000000	ge	0xbf0	hq3copypixels	0					0x34ac	pipecontrol	2		1	6
+0x04			83840c	00000b	ge	0x40c	hq3ctxsw	0+loop					0x7a14	ctxSave	4		5	6
+0x05	sim_open_graphics	0	200000	000000	return	0x00a	hq3misc	0			yes						0	6
+0x06	make_current_read	0	8388fb	040000	ge	0x8fb	hq3misc	0			yes	d4	0x7b75	ge	37		0	6
+0x07			d62c83	200200	ge	0x00e	hq3modes	0		r22>d5.4:83		d5					0	6
+0x08	tex_coord4f	16	d62cb4	200200	ge	0x010	hq3modes	0		r22>d5.4:b4	no	d5					0	6
+0x09	init_rgb	0	8385e4	5305ef	ge	0x5e4	hq3modes	0			yes		0x4ac8	colormode	0		0	6
+0x0a			8385e9	5305f1	ge	0x5e9	hq3modes	1	r27			d5	0x4aab	colormode	0		0	6
+0x0b			838604	88c8c6	ge	0x604	hq3modes	0+loop					0x55e9	attrib	25		1	6
+0x0c			838611	88c8c6	ge	0x611	hq3modes	0					0x55e9	attrib	25		0	6
+0x0d	enable_lighting	0	8385f3	88c8c6	ge	0x5f3	hq3modes	0+loop					0xaeb5	lightenables	0		1	6
+0x0e	disable_lighting	0	8385fd	88c8c6	ge	0x5fd	hq3modes	0			yes		0xae18	lightenables	0		0	6
+0x0f			8385e2	4c01c0	ge	0x5e2	hq3modes	0				d12	0x4ac8	colormode	0		0	6
+0x10	edge_flag	0	8385e2	4d01c0	ge	0x5e2	hq3modes	0			yes	d12	0x4ac8	colormode	0		0	6
+0x11	materialf	24	838ee7	a48eef	hq	0xee7	hq3material	0+loop								0xafa6	2	6
+0x12	lightfv	20	838b6a	88c8c6	ge	0xb6a	hq3light	5	r27*5		yes	d5	0x9b60	lightsource	0		0	6
+0x13			838b74	88c8c6	ge	0xb74	hq3light	5	r27*5			d5	0x9b4b	lightsource	0		0	6
+0x14			838b7e	88c8c6	ge	0xb7e	hq3light	5	r27*5			d5	0x9b36	lightsource	0		0	6
+0x15	clear	0	8388e7	000000	ge	0x8e7	hq3misc	0+loop					0x5faa	clear	20		1	6
+0x16	begin_points	0	838dff	9ce8c2	hq	0xdff	hq3pnts	0			yes						0	6
+0x17	begin_lines	0	83878a	84e8c2	hq	0x78a	hq3line	0			yes						0	6
+0x18	begin_lstrip	0	8387a5	90e8c2	hq	0x7a5	hq3line	0			yes						1	6
+0x19	begin_lloop	0	8387c0	80e8c2	hq	0x7c0	hq3line	0			yes						1	6
+0x1a	begin_triangles	0	838297	8ce8c2	hq	0x297	hq3tris	0			yes						1	6
+0x1b	begin_tstrip	0	8382bf	ace8c2	hq	0x2bf	hq3tris	0			yes						1	6
+0x1c	begin_tfan	0	8382ec	b0e8c2	hq	0x2ec	hq3tris	0			yes						0	6
+0x1d	begin_quads	0	838ada	98e8c2	hq	0xada	hq3quads	0			yes						1	6
+0x1e	begin_qstrip	0	838b08	94e8c2	hq	0xb08	hq3quads	0			yes						1	6
+0x1f	begin_polygon	0	838c89	a0e8c2	hq	0xc89	hq3polys	0			yes						0	6
+0x20	end_points	0	838e1a	430600	hq	0xe1a	hq3pnts	0			yes					0x82ea	1	6
+0x21	end_lines	0	838803	434600	hq	0x803	hq3line	0			yes					0x83f0	3	6
+0x22	end_lstrip	0	838808	434600	hq	0x808	hq3line	0			yes					0x83f0	2	6
+0x23	end_lloop	0	83880c	434200	hq	0x80c	hq3line	0			yes	d4 d24				0x82fb 0x83f0	5	6
+0x24	end_triangles	0	838331	434600	hq	0x331	hq3tris	0			yes					0x8801	3	6
+0x25	end_tstrip	0	838336	520941	hq	0x336	hq3tris	0			yes					0x88b6	6	6
+0x26	end_tfan	0	838343	430200	hq	0x343	hq3tris	0			yes					0x86b7 0x8719	4	6
+0x27	end_quads	0	838b2a	434600	hq	0xb2a	hq3quads	0			yes					0x872a	4	6
+0x28	end_qstrip	0	838b30	000000	hq	0xb30	hq3quads	0			yes					0x87df	5	6
+0x29	end_polygon	0	838cf4	a88cfa	hq	0xcf4	hq3polys	0			yes					0x85e2	3	6
+0x2a	matrix_mode	4	83889f	88c8c6	ge	0x89f	hq3matrix	1	r27		yes	d5	0x92d6	matrixfunc	0		0	6
+0x2b	load_matrixd	64	83883f	88c8c6	ge	0x83f	hq3matrix	16	r28*16		yes	d5	0x65c2	miscl	23		0	6
+0x2c	load_identity	0	838855	88c8c6	ge	0x855	hq3matrix	0			yes		0x65ef	miscl	23		0	6
+0x2d	mult_matrixd	64	83887f	88c8c6	ge	0x87f	hq3matrix	16	r27*16		yes	d5	0x6595	miscl	23		0	6
+0x2e	pop_matrix	0	838861	88c8c6	ge	0x861	hq3matrix	0			yes		0x645a	miscl	23		0	6
+0x2f	push_matrix	0	83885b	88c8c6	ge	0x85b	hq3matrix	0			yes		0x6487	miscl	23		0	6
+0x30	rotated	16	8388af	88c8c6	ge	0x8af	hq3matrix	4	r27*4		yes	d5	0x6568	miscl	23		0	6
+0x31	scaled	12	8388b9	88c8c6	ge	0x8b9	hq3matrix	3	r27*3		yes	d5	0x653b	miscl	23		0	6
+0x32	translated	12	8388a6	88c8c6	ge	0x8a6	hq3matrix	3	r27*3		yes	d5	0x650e	miscl	23		0	6
+0x33	viewport	16	838895	88c8c6	ge	0x895	hq3matrix	4	r27*4		yes	d5	0xc311	glmodes	0		0	6
+0x34	frustum	24	838867	88c8c6	ge	0x867	hq3matrix	6	r28*6		yes	d5	0x64b4	miscl	23		0	6
+0x35	ortho	24	838873	88c8c6	ge	0x873	hq3matrix	6	r28*6		yes	d5	0x64e1	miscl	23		0	6
+0x36	flush	0	838946	000000	hq	0x946	hq3misc	0+loop									1	6
+0x37	schedule_swap		838a00	000000	ge	0xa00	hq3misc	0					0x6e19	sync	5		0	6
+0x38	raster_pos4f	16	838e24	88c8c6	ge	0xe24	hq3pnts	0		r22>d5.4:03 r22>d5.0:31	no	d5 d17	0x82a2	entry	0		0	6
+0x39	scissor	16	838ac1	88c8c6	ge	0xac1	hq3clip	4	r27*4		yes	d5	0x66bd	miscl	23		0	6
+0x3a	stencil_mask	4	838555	88c8c6	ge	0x555	hq3modes	1	r27		yes	d5	0x6d12	raster	12		0	6
+0x3b	color_mask	4	838543	88c8c6	ge	0x543	hq3modes	1	r27		yes	d5	0x6bc3	raster	12		0	6
+0x3c	depth_mask	4	83855e	88c8c6	ge	0x55e	hq3modes	1	r27		yes	d5	0x6ba1	raster	12		0	6
+0x3d	index_mask	4	83854c	88c8c6	ge	0x54c	hq3modes	1	r27		yes	d5	0x6b8b	raster	12		0	6
+0x3e	alpha_func	8	838567	88c8c6	ge	0x567	hq3modes	2	r27*2		yes	d5	0x6b76	raster	12		0	6
+0x3f	blend_func	8	838586	88c8c6	ge	0x586	hq3modes	2	r27*2		yes	d5	0x6a23	raster	12		0	6
+0x40	logic_op	4	838590	88c8c6	ge	0x590	hq3modes	1	r27		yes	d5	0x6a0a	raster	12		0	6
+0x41	stencil_func	12	838599	88c8c6	ge	0x599	hq3modes	3	r27*3		yes	d5	0x69e7	raster	12		0	6
+0x42	stencil_op	12	8385a4	88c8c6	ge	0x5a4	hq3modes	3	r27*3		yes	d5	0x69c4	raster	12		0	6
+0x43	depth_func	4	8385af	88c8c6	ge	0x5af	hq3modes	1	r27		yes	d5	0x69ab	raster	12		0	6
+0x44	read_buffer	12	8385d7	88c8c6	ge	0x5d7	hq3modes	3	r27*3		yes	d5	0x685d	raster	12		0	6
+0x45	line_width	4	8386f8	88c8c6	ge	0x6f8	hq3modes	1	r27		yes	d5	0x5c2b	geometryattribute	2		0	6
+0x46	line_stipple	8	83869f	88c8c6	ge	0x69f	hq3modes	2	r27*2		yes	d5	0x682e	raster	12		0	6
+0x47	shade_model	4	838531	88c8c6	ge	0x531	hq3modes	1	r27		yes	d5	0x6d2d	raster	12		0	6
+0x48	depth_range	8	8385b8	88c8c6	ge	0x5b8	hq3modes	2	r27*2		yes	d5	0xc2f8	glmodes	0		0	6
+0x49	draw_buffer	12	8385cc	88c8c6	ge	0x5cc	hq3modes	3	r27*3		yes	d5	0x6881	raster	12		0	6
+0x4a	clear_	0	8388ec	000000	ge	0x8ec	hq3misc	0+loop					0x5ef4	clear	20		1	6
+0x4b			8388f6	000000	ge	0x8f6	hq3misc	0+loop					0x5d7d	clear	20		1	6
+0x4c	clear__	0	8388f1	000000	ge	0x8f1	hq3misc	0+loop					0x5e43	clear	20		1	6
+0x4d	point_size	4	83853a	88c8c6	ge	0x53a	hq3modes	1	r27		yes	d5	0x5bcd	geometryattribute	2		0	6
+0x4e	load_polygon_stipple_ram	128	838762	88c8c6	ge	0x762	hq3modes	32	r27*32		yes	d5	0x5282	attrib	25		0	6
+0x4f			838b88	88c8c6	ge	0xb88	hq3light	5	r27*5			d5	0x9904	lightsource	0		0	6
+0x50			838b92	88c8c6	ge	0xb92	hq3light	4	r27*4			d5	0x99de	lightsource	0		0	6
+0x51			838bb0	88c8c6	ge	0xbb0	hq3light	2	r27*2			d5	0x9a3b	lightsource	0		0	6
+0x52			838bb7	88c8c6	ge	0xbb7	hq3light	2	r27*2			d5	0x9aac	lightsource	0		0	6
+0x53			838b9b	88c8c6	ge	0xb9b	hq3light	2	r27*2			d5	0x9b1d	lightsource	0		0	6
+0x54			838ba2	88c8c6	ge	0xba2	hq3light	2	r27*2			d5	0x9b04	lightsource	0		0	6
+0x55	lightf	8	838ba9	88c8c6	ge	0xba9	hq3light	2	r27*2		yes	d5	0x9aeb	lightsource	0		0	6
+0x56	front_face	4	838b50	88c8c6	ge	0xb50	hq3light	1	r27		yes	d5	0xc2e9	glmodes	0		0	6
+0x57	light_modeliv	12	838b56	88c8c6	ge	0xb56	hq3light	3	r27*3		yes	d5	0x9c37	lightmodel	0		0	6
+0x58			838b5e	88c8c6	ge	0xb5e	hq3light	1	r27			d5	0x9c49	lightmodel	0		0	6
+0x59	light_modelf	4	838b64	88c8c6	ge	0xb64	hq3light	1	r27		yes	d5	0x9c69	lightmodel	0		0	6
+0x5a	tex_geniv	12	838d97	88c8c6	ge	0xd97	hq3texture	3	r27*3		yes	d5	0x9f05	texgen	0		0	6
+0x5b			838dae	88c8c6	ge	0xdae	hq3texture	2	r27*2			d5					0	6
+0x5c			838da2	88c8c6	ge	0xda2	hq3texture	4	r27*4			d5	0x9f05	texgen	0		0	6
+0x5d	pass_through	4	8390e7	88c8c6	ge	0x10e7	hq3select	1	r27		yes	d5	0x88d8	feedback	1		0	6
+0x5e			8380bc	8380bd	halt													6
+0x5f	disable	4	838d68	88c8c6	ge	0xd68	hq3texture	1	r27		yes	d5	0x5386	attrib	25		0	6
+0x60	blend_equation_ext	4	83857d	88c8c6	ge	0x57d	hq3modes	1	r27		yes	d5	0x6a49	raster	12		0	6
+0x61	get_feedback_data	0	8390f8	5994dd	ge	0x10f8	hq3select	0			yes		0x94dd	select	1		0	6
+0x62			8390f0	88c8c6	ge	0x10f0	hq3select	0					0x94e6	select	1		0	6
+0x63	get_error	0	8389f2	000000	ge	0x9f2	hq3misc	0+loop					0xa5a9	err	0		1	6
+0x64			83861c	88c8c6	ge	0x61c	hq3modes	1	r27			d5	0x58be	attrib	25		0	6
+0x65			838625	88c8c6	ge	0x625	hq3modes	1	r27			d5	0x581a	attrib	25		0	6
+0x66	depth_test_enable		83862e	88c8c6	ge	0x62e	hq3modes	1	r27			d5	0x57e9	attrib	25		0	6
+0x67	dither_enable		838637	88c8c6	ge	0x637	hq3modes	1	r27			d5	0x57cd	attrib	25		0	6
+0x68			838640	88c8c6	ge	0x640	hq3modes	1	r27			d5	0x577e	attrib	25		0	6
+0x69			838649	88c8c6	ge	0x649	hq3modes	1	r27			d5	0x566f	attrib	25		0	6
+0x6a			838652	88c8c6	ge	0x652	hq3modes	1	r27			d5	0x5755	attrib	25		0	6
+0x6b			83865b	88c8c6	ge	0x65b	hq3modes	1	r27			d5	0x56e2	attrib	25		0	6
+0x6c			838664	88c8c6	ge	0x664	hq3modes	1	r27			d5	0x569a	attrib	25		0	6
+0x6d			83866d	88c8c6	ge	0x66d	hq3modes	1	r27			d5	0x563e	attrib	25		0	6
+0x6e	soft_disable	4	838676	88c8c6	ge	0x676	hq3modes	1	r27		yes	d5	0x5628	attrib	25		0	6
+0x6f			83867f	88c8c6	ge	0x67f	hq3modes	1	r27			d5	0x55f6	attrib	25		0	6
+0x70			8380e0	8380e1	halt													6
+0x71	enable_light_source	4	838bbe	88c8c6	ge	0xbbe	hq3light	1	r27		yes	d5	0xae46	lightenables	0		0	6
+0x72	cull_face_enable		83868f	88c8c6	ge	0x68f	hq3modes	0					0xc25f	glmodes	0		0	6
+0x73	cull_face_disable		838697	88c8c6	ge	0x697	hq3modes	0					0xc24d	glmodes	0		0	6
+0x74	cull_face	4	838688	88c8c6	ge	0x688	hq3modes	1	r27		yes	d5	0xc273	glmodes	0		0	6
+0x75			838d85	88c8c6	ge	0xd85	hq3texture	1	r27			d5	0x9f7c	texgen	0		0	6
+0x76			838d8e	88c8c6	ge	0xd8e	hq3texture	1	r27			d5	0x9f5c	texgen	0		0	6
+0x77			838d23	88c8c6	ge	0xd23	hq3texture	1	r27			d5	0x54ae	attrib	25		0	6
+0x78			838d19	88c8c6	ge	0xd19	hq3texture	2	r27*2			d5	0x551b	attrib	25		0	6
+0x79			838d0f	88c8c6	ge	0xd0f	hq3texture	2	r27*2			d5	0x55af	attrib	25		0	6
+0x7a			838d38	88c8c6	ge	0xd38	hq3texture	4	r27*4			d5	0x54ae	attrib	25		0	6
+0x7b			838d2c	88c8c6	ge	0xd2c	hq3texture	4	r27*4			d5	0x54ae	attrib	25		0	6
+0x7c	kern_7c	8	838d44	88c8c6	ge	0xd44	hq3texture	3+loop	r27 r4 r27			d4 d5	0x522b	texload	28		1	6
+0x7d			838d5c	040000	ge	0xd5c	hq3texture	1	r27			d5	0x521d	texload	28		0	6
+0x7e			838d63	db2801	ge	0xd63	hq3texture	2+blk	r27 r21 r27[blk]			d5	0x51b9	texload	28		0	6
+0x7f			838d52	88c8c6	ge	0xd52	hq3texture	3+loop	r27 r4 r27			d4 d5	0x5195	texload	28		1	6
+0x80			839113	000000	ge	0x1113	hq3pixelpath	8+loop	r27*5 r2 r16 r27			d2 d4 d5 d16	0x152f	CRAMBlockLoad	0		3	6
+0x81			839135	000000	ge	0x1135	hq3pixelpath	4+loop	r27*4			d5	0x3bfa	CRAMBlockFetch	0		1	6
+0x82	init_tables	4	839161	000000	ge	0x1161	hq3pixelpath	7+loop	r27*5 r16 r27			d4 d5 d16	0x3b2b	ERAMBlockLoad	0		2	6
+0x83	reset_histogram_memory	12	839184	000000	ge	0x1184	hq3pixelpath	3+loop	r27*3			d5	0x161d	ERAMBlockClear	0		1	6
+0x84			83918d	000000	ge	0x118d	hq3pixelpath	4+loop	r27*4			d5	0x3bb2	ERAMBlockFetch	0		1	6
+0x85	init_convolve2_dstate	12	8391e3	000000	ge	0x11e3	hq3pixelpath	3+loop	r27*3			d5	0x340e	pipecontrol	2		1	6
+0x86	fast_copy_pixels	0	8391ec	000000	ge	0x11ec	hq3pixelpath	0+loop					0x3440	pipecontrol	2		1	6
+0x87			839197	000000	ge	0x1197	hq3pixelpath	0+loop					0x49d0	copypixels	22		1	6
+0x88	new_init_fast_path	0	839201	000000	ge	0x1201	hq3pixelpath	12+loop	r27*12			d5	0x4500	copypixels	22		1	6
+0x89	init_color_table	4	839172	000000	ge	0x1172	hq3pixelpath	8+loop	r27*6 r16 r27			d4 d5 d16	0x3b64	ERAMBlockLoad	0		2	6
+0x8a			83825f	db2801	ge	0x25f	hq3main	3	r27*3			d5	0x784d	ctxMisc	4		0	6
+0x8b	__mgr_return_hist_pio	8	839089	88c8c6	ge	0x1089	hq3get	2	r27*2		yes	d5	0x6644	miscl	23		0	6
+0x8c	kern_8c	4	8389ec	88c8c6	ge	0x9ec	hq3misc	1	r27		yes	d5	0x633f	miscl	23		0	6
+0x8d			838e30	000000	ge	0xe30	hq3drawpixels	1+loop	r2	r22>d5.5:07		d2 d4 d5 d16 d22	0x50bf	texload	28	0x34ac	3	6
+0x8e	copy_tile	112	838bd0	4f0004	ge	0xbd0	hq3copypixels	22+loop	r2 r27*21	r22>d5.5:06		d2 d4 d5	0x6e89	sync	5		1	6
+0x8f			8390fa	000000	ge	0x10fa	hq3pixelpath	0+loop					0x6e98	sync	5		1	6
+0x90			839222	88c8c6	ge	0x1222	hq3pixelpath	3+loop	r4 r21 r27			d4 d5 d21 d22	0x3c5f	fastpix	15		1	6
+0x91	general_bitmap	20	839236	88c8c6	ge	0x1236	hq3pixelpath	5	r27*5		yes	d5	0x62cf	miscl	23		0	6
+0x92			839243	88c8c6	ge	0x1243	hq3pixelpath	2	r27*2			d5	0x6285	miscl	23		0	6
+0x93			8389f9	000000	ge	0x9f9	hq3misc	0					0x6271	miscl	23		0	6
+0x94	bitmap	32	83924d	88c8c6	ge	0x124d	hq3pixelpath	9+loop	r27*7 r4 r27			d4 d5	0x3d09	fastpix	15		1	6
+0x95			838d77	040000	ge	0xd77	hq3texture	0					0x5114	texload	28		0	6
+0x96	copy_color_table_sgi	0	838968	000000	ge	0x968	hq3misc	0+loop					0x52e2	attrib	25		1	6
+0x97			838971	000000	ge	0x971	hq3misc	0+loop					0x52bd	attrib	25		1	6
+0x98			8389c3	88c8c6	ge	0x9c3	hq3misc	2	r27*2			d5	0x6901	raster	12		0	6
+0x99			838df6	000000	ge	0xdf6	hq3texture	0+loop					0x4fa5	texload	28		1	6
+0x9a	init_format_values	8	8389cd	88c8c6	ge	0x9cd	hq3misc	2	r27*2		yes	d5	0x68d6	raster	12		0	6
+0x9b	mgr_tm_do_tex_load	0	838d7d	040000	ge	0xd7d	hq3texture	0			yes		0x50bf	texload	28		0	6
+0x9c			838d83	040000	ge	0xd83	hq3texture	0					0x50ab	texload	28		0	6
+0x9d	_write_dmagesetup	16	83897a	000000	ge	0x97a	hq3misc	4+blk+loop	r4*4 r27[blk]			d4 d5 d16 d22	0x3ad3	texrestore	1		3	6
+0x9e			838a08	000000	ge	0xa08	hq3misc	0+loop					0x721a	ctxSaveRE	17		1	6
+0x9f			8389d7	88c8c6	ge	0x9d7	hq3misc	1	r27			d5	0x68a5	raster	12		0	6
+0xa0	disable_light_source	4	838bc4	88c8c6	ge	0xbc4	hq3light	1	r27		yes	d5	0xadbe	lightenables	0		0	6
+0xa1	spin_and_return	4	839001	000000	ge	0x1001	hq3get	1+loop	r16			d5 d17	0x6679	miscl	23		14	6
+0xa2	__mgr_return_mode	12	839081	88c8c6	ge	0x1081	hq3get	3	r27*3		yes	d5	0x6688	miscl	23		0	6
+0xa3			838bca	88c8c6	ge	0xbca	hq3light	1	r27			d5	0x5617	attrib	25		0	6
+0xa4			83895a	000000	ge	0x95a	hq3misc	0					0x661c	miscl	23		0	6
+0xa5	clip_plane	20	838acd	88c8c6	ge	0xacd	hq3clip	5	r27*5		yes	d5	0xc2b2	glmodes	0		0	6
+0xa6			8386a9	88c8c6	ge	0x6a9	hq3modes	1	r27			d5	0xc29e	glmodes	0		0	6
+0xa7			8386b2	88c8c6	ge	0x6b2	hq3modes	1	r27			d5	0xc28a	glmodes	0		0	6
+0xa8	polygon_mode	8	8385c2	88c8c6	ge	0x5c2	hq3modes	2	r27*2		yes	d5	0x5b96	geometryattribute	2		0	6
+0xa9	eval_mesh1_dge11	12	838a81	88c8c6	ge	0xa81	hq3eval	3+loop	r27*3			d4 d5 d17	0x00e1	ueval1D	0		1	6
+0xaa	eval_mesh2_dge11	24	838a97	88c8c6	ge	0xa97	hq3eval	6+loop	r27*6			d4 d5 d17	0x0254	ueval2D	0		1	6
+0xab	eval_coord1_dge11	0	838ab8	422000	hq	0xab8	hq3eval	0			yes						0	6
+0xac	eval_coord2_dge11	0	838aba	422000	hq	0xaba	hq3eval	0			yes						0	6
+0xad			6d0600	000000	hq	0x15a	hq3eval	0									0	6
+0xae	map_grid1d	16	838a65	88c8c6	ge	0xa65	hq3eval	4	r27*4		yes	d5	0x00d1	ueval1D	0		0	6
+0xaf	map_grid2d	32	838a71	88c8c6	ge	0xa71	hq3eval	8	r27*8		yes	d5	0x023a	ueval2D	0		0	6
+0xb0	clean_up1_d	48	838a38	88c8c6	ge	0xa38	hq3eval	12	r27*12		yes	d5	0x0053	ueval1D	0		0	6
+0xb1	clean_up2_d	68	838a4c	88c8c6	ge	0xa4c	hq3eval	17	r27*17		yes	d5	0x018b	ueval2D	0		0	6
+0xb2	send_map_data1_d	24	838a11	88c8c6	ge	0xa11	hq3eval	7+loop	r27*5 r4 r27			d4 d5	0x009c	ueval1D	0		1	6
+0xb3	send_map_data2_d	36	838a23	88c8c6	ge	0xa23	hq3eval	10+loop	r27*8 r4 r27			d4 d5	0x0205	ueval2D	0		1	6
+0xb4			8386bb	88c8c6	ge	0x6bb	hq3modes	4	r27*4			d5	0x548a	attrib	25		0	6
+0xb5			8386c7	88c8c6	ge	0x6c7	hq3modes	1	r27			d5	0x545f	attrib	25		0	6
+0xb6			8386d0	88c8c6	ge	0x6d0	hq3modes	1	r27			d5	0x5434	attrib	25		0	6
+0xb7	fogiv	4	8386d9	88c8c6	ge	0x6d9	hq3modes	1	r27		yes	d5	0x5424	attrib	25		0	6
+0xb8			8386e2	88c8c6	ge	0x6e2	hq3modes	1	r27			d4 d5 d22	0x53ec	attrib	25		0	6
+0xb9	fogfv	4	8386ef	88c8c6	ge	0x6ef	hq3modes	1	r27		yes	d5	0x53c7	attrib	25		0	6
+0xba	clear_color	16	838701	88c8c6	ge	0x701	hq3modes	4	r27*4		yes	d5	0x5d6a	clear	20		0	6
+0xbb	clear_accum	16	83870d	88c8c6	ge	0x70d	hq3modes	4	r27*4		yes	d5	0x5d3d	clear	20		0	6
+0xbc	clear_depth	4	838719	88c8c6	ge	0x719	hq3modes	1	r27		yes	d5	0x5d30	clear	20		0	6
+0xbd	clear_index	4	838722	88c8c6	ge	0x722	hq3modes	1	r27		yes	d5	0x5d5d	clear	20		0	6
+0xbe	clear_stencil	4	83872b	88c8c6	ge	0x72b	hq3modes	1	r27		yes	d5	0x5d50	clear	20		0	6
+0xbf			838734	88c8c6	ge	0x734	hq3modes	1	r27			d5	0x9bfd	lightmodel	0		0	6
+0xc0			83873b	88c8c6	ge	0x73b	hq3modes	1	r27			d5	0x9bc3	lightmodel	0		0	6
+0xc1	color_material	4	838742	88c8c6	ge	0x742	hq3modes	1	r27		yes	d5	0x9b89	lightmodel	0		0	6
+0xc2			838749	88c8c6	ge	0x749	hq3modes	0					0xae33	lightenables	0		0	6
+0xc3			83874e	88c8c6	ge	0x74e	hq3modes	0					0xad9a	lightenables	0		0	6
+0xc4	init_names	0	8390a1	88c8c6	ge	0x10a1	hq3select	0			yes		0x94c7	select	1		0	6
+0xc5	load_name	4	8390a9	88c8c6	ge	0x10a9	hq3select	1	r27		yes	d5	0x941c	select	1		0	6
+0xc6	pop_name	0	8390b2	88c8c6	ge	0x10b2	hq3select	0			yes		0x9496	select	1		0	6
+0xc7	push_name	4	8390ba	88c8c6	ge	0x10ba	hq3select	1	r27		yes	d5	0x9459	select	1		0	6
+0xc8			8390df	88c8c6	ge	0x10df	hq3select	0					0x89d4	feedback	1		0	6
+0xc9	render_mode	0	8390cc	88c8c6	ge	0x10cc	hq3select	0			yes		0x93b7	select	1		0	6
+0xca			8390d4	88c8c6	ge	0x10d4	hq3select	2	r27*2			d5	0x8a09	feedback	1		0	6
+0xcb			8390c3	88c8c6	ge	0x10c3	hq3select	1	r27			d5	0x93f5	select	1		0	6
+0xcc	end_generic	0	8388d3	000000	ge	0x8d3	hq3misc	0+loop					0x5faa	clear	20		11	6
+0xcd			83913f	000000	ge	0x113f	hq3pixelpath	8+loop	r27*5 r2 r16 r27			d2 d4 d5 d16	0x3c26	ERAMParamLoad	0		3	6
+0xce			83819c	83819d	halt													6
+0xcf			83819e	83819f	halt													6
+0xd0			8381a0	8381a1	halt													6
+0xd1			8381a2	8381a3	halt													6
+0xd2	save_rss	20	8391a0	000000	ge	0x11a0	hq3pixelpath	5+loop	r27*5			d5	0x642c	miscl	23		1	6
+0xd3	restore_rss	0	8391ae	000000	ge	0x11ae	hq3pixelpath	0+loop					0x6403	miscl	23		1	6
+0xd4	send_histogram_fills	24	8391b7	000000	ge	0x11b7	hq3pixelpath	6+loop	r27*6			d5	0x1356	histogram	0		1	6
+0xd5	send_minmax_fills	36	8391c3	000000	ge	0x11c3	hq3pixelpath	9+loop	r27*9			d5	0x1511	minmax	0		1	6
+0xd6	update_raster_pos	8	8391db	000000	ge	0x11db	hq3pixelpath	2+loop	r27*2			d5	0x6385	miscl	23		1	6
+0xd7	load_raster_pos_info	0	8391d2	000000	ge	0x11d2	hq3pixelpath	0+loop					0x63c3	miscl	23		1	6
+0xd8			83898c	000000	ge	0x98c	hq3misc	3+blk+loop	r4*3 r27[blk]			d4 d5 d16 d22	0x3ad3	texrestore	1		3	6
+0xd9	blend_color_ext	16	838571	88c8c6	ge	0x571	hq3modes	4	r27*4		yes	d5	0x680a	raster	12		0	6
+0xda			8391fa	000000	ge	0x11fa	hq3pixelpath	0					0x3374	uout	0		0	6
+0xdb	get_pixels_bitmap_pio	4	8391f2	000000	ge	0x11f2	hq3pixelpath	1	r27		yes	d5	0x3339	uout	0		0	6
+0xdc	swaptmesh	0	838fc5	0000c0	hq	0xfc5	hq3irisgl	0			yes						1	6
+0xdd			838fe7	000000	ge	0xfe7	hq3irisgl	0+loop					0xc23e	glmodes	0		1	6
+0xde	lmcolor	0	838fee	438000	ge	0xfee	hq3irisgl	0			yes		0xc22f	glmodes	0		0	6
+0xdf			838ffa	000000	ge	0xffa	hq3irisgl	0		r22>d5.4:83		d5					1	6
+0xe0	draw_dumb_point	28	8389e0	88c8c6	ge	0x9e0	hq3misc	7	r27*7		yes	d5	0x6356	miscl	23		0	6
+0xe1			838954	d02801	ge	0x954	hq3misc	2	r16 r4			d5					1	6
+0xe2			8381c4	8381c5	halt													6
+0xe3			838d71	040000	ge	0xd71	hq3texture	0					0x515c	texload	28		0	6
+0xe4	kern_window	60	83895e	88c8c6	ge	0x95e	hq3misc	0+blk	r27[blk]			d5	0x5307	attrib	25		0	6
+0xe5			838db4	88c8c6	ge	0xdb4	hq3texture	3	r27*3			d5	0x326e	uout	0		0	6
+0xe6			8389b9	88c8c6	ge	0x9b9	hq3misc	2	r27*2			d5	0x6e2d	sync	5		0	6
+0xe7	polygon_offset	12	838754	88c8c6	ge	0x754	hq3modes	3	r27*3		yes	d5	0x824d	glExt	0		0	6
+0xe8			83875c	88c8c6	ge	0x75c	hq3modes	1	r27			d5	0x8223	glExt	0		0	6
+0xe9	save_texmode	16	838dc3	000000	ge	0xdc3	hq3texture	4+loop	r27*4			d5	0x4f79	texload	28		1	6
+0xea	restore_texmode	0	838dd0	000000	ge	0xdd0	hq3texture	0+loop					0x4f5f	texload	28		1	6
+0xeb			838dd9	88c8c6	ge	0xdd9	hq3texture	1	r27			d5	0x4f4e	texload	28		0	6
+0xec	detail_tex_func_sgis	16	838de2	88c8c6	ge	0xde2	hq3texture	4	r27*4		yes	d5	0x4f22	texload	28		0	6
+0xed	set_data	8	83894a	88c8c6	ge	0x94a	hq3misc	2	r27*2		yes	d5	0x6636	miscl	23		0	6
+0xee	get_materialfv	8	839098	88c8c6	ge	0x1098	hq3get	2	r27*2		yes	d5	0x95e4	getlight	0		0	6
+0xef	get_lightfv	8	839090	88c8c6	ge	0x1090	hq3get	2	r27*2		yes	d5	0x967d	getlight	0		0	6
+0xf0			838dba	88c8c6	ge	0xdba	hq3texture	6	r27*6			d5	0x32d2	uout	0		0	6
+0xf1			838dee	88c8c6	ge	0xdee	hq3texture	0					0x4fbf	texload	28		0	6
+0xf2	get_histogram_ext	0	838283	5f6e98	ge	0x283	hq3main	0			yes		0x6e98	sync	5		0	6
+0xf3			838264	db2801	ge	0x264	hq3main	2	r27*2			d5	0x7826	ctxMisc	4		0	6
+0xf4			4200ca	200200	hq	0x1e8	hq3ctxsw	0									0	6
+0xf5			8381ea	8381eb	halt													6
+0xf6			8381ec	8381ed	halt													6
+0xf7			8381ee	8381ef	halt													6
+0xf8			838243	c42801	ge	0x243	hq3main	1	r4			d5					1	6
+0xf9			838253	596e80	ge	0x253	hq3main	0					0x6e80	sync	5		0	6
+0xfa			008000	200200	hq	0x1f4	hq3main	0									0	6
+0xfb			838255	c42801	ge	0x255	hq3main	2	r4 r8			d5	0x78a4	ctxMisc	4		0	6
+0xfc			83825b	db2801	ge	0x25b	hq3main	2	r27*2			d5	0x7880	ctxMisc	4		0	6
+0xfd			838240	000000	ge	0x240	hq3main	1+blk	r21 r27[blk]			d5					0	6
+0xfe			040000	200200	hq	0x1fc	hq3main	0									0	6
+0xff			83824f	040000	ge	0x24f	hq3main	1	r27			d5	0x7928	ctxMisc	4		0	6
+0x100	copy_pixels	4	838a0c	000000	ge	0xa0c	hq3misc	1	r27		yes	d5	0x893c	feedback	1		0	6

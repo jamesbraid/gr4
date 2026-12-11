@@ -693,6 +693,7 @@
 "flushRegs":["inferred writes a word to a # at seven sites id at # # and # among others with a loop bounded by a id at # id at #"],
 "freeblock":["inferred stores a byte at a # sb at # and looks up its buddy with id call at #"],
 "freenode":["inferred stores at a # # and a # # and loads # then stores # the slot at id a # #"],
+"ge":["the engine module is named by the address the handler sends", "the routine reads state the engine already holds"],
 "ge11":["driver and diagnostic readings", "ge h is the commented c description of the chip", "geometry engine # ge vector floating point processor for sgi impact gr", "geometry engine control registers of the impact graphics subsystem"],
 "ge11.bin":["a line holds the # bit instruction word id as id id then id in the low byte of the third word", "the count of fill lines is # minus the two segments # in id"],
 "ge11dump.HQ3":["one entry per routine filed here from the reading batches by binary"],

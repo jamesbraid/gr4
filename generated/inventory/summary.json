@@ -2306,10 +2306,10 @@
       "done": 0,
       "grades": {
         "located": 0,
-        "named-only": 7,
+        "named-only": 8,
         "no-software-dependency": 0,
         "understood": 0,
-        "undocumented": 3803
+        "undocumented": 3802
       },
       "multi_unit": 0,
       "out_of_scope": 0,
@@ -2495,10 +2495,10 @@
       "done": 85,
       "grades": {
         "located": 286,
-        "named-only": 1145,
+        "named-only": 1146,
         "no-software-dependency": 0,
         "understood": 85,
-        "undocumented": 11580
+        "undocumented": 11579
       },
       "multi_unit": 24,
       "out_of_scope": 0,
@@ -2520,10 +2520,10 @@
       "done": 85,
       "grades": {
         "located": 282,
-        "named-only": 498,
+        "named-only": 499,
         "no-software-dependency": 0,
         "understood": 85,
-        "undocumented": 11358
+        "undocumented": 11357
       },
       "out_of_scope": 0,
       "partial": 282,

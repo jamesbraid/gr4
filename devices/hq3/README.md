@@ -14,6 +14,7 @@ Source: driver and diagnostic readings.
 - [MGRAS microcode download](../../software/kernel/microcode-download.md) (the host-interface and geometry-engine load, on both groups)
 - [IMPACT microcode files: names, hashes, formats and the load sequence](../../software/ucode/microcode-files.md) (file layouts and a step table with the address of each store)
 - [GE11 geometry tokens: the path from the host to the geometry engine](../ge11/geometry-tokens.md) (how the host-interface program dispatches a command)
+- [HQ token routing](token-routing.md) (what the program does with each token 0x00 to 0x100, with [the table](token-routing.tsv))
 
 ## Used by
 
