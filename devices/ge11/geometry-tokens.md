@@ -70,7 +70,7 @@ The image starts with a table of two-word slots: for token `t`, slot `t` is at w
 
 Software expectation for the table: each token's slot is read from the image, its jump target is resolved to a module by the listing's line table, and each `op5a` address by the engine listing's line table.
 
-**Tokens `0x00` to `0x08` are not dispatched like the rest.** Word 0 (token `0x00`) is the reset and initialisation entry (`0x838268`, a jump to `0x268`; [microcode-download.md](../../software/kernel/microcode-download.md#where-the-program-starts)); the slots of tokens `0x01` to `0x04` are a return word and jumps into the context-switch and copy-pixel code, token `0x05` is a return word and `0x06` a jump into `hq3misc`; tokens `0x07` and `0x08` have one `mov r22 -> d5.4` word and a return. Yet the client sends `glVertex*`, `glColor*`, `glNormal*` and `glTexCoord*` with command `0x00`, `0x02`, `0x07` and `0x08` ([attribute headers](../../software/opengl/gl-commands.md#attribute-headers)). Either the hardware assembles those words and hands them to the engine without running a handler, or the slots are entered some other way: **unknown**. What would settle it: a program-counter trace on a board, or a sequencer model, while a `glColor4f` and a `glVertex3f` are sent.
+**Tokens `0x00` to `0x08` are not dispatched like the rest.** Word 0 (token `0x00`) is the reset and initialisation entry (`0x838268`, a jump to `0x268`; [microcode-download.md](../../software/kernel/microcode-download.md#where-the-program-starts)); the slots of tokens `0x01` to `0x04` are a return word and jumps into the context-switch and copy-pixel code, token `0x05` is a return word and `0x06` a jump into `hq3misc`; tokens `0x07` and `0x08` have one `mov r22 -> d5.4` word and a return. Yet the client sends `glVertex*`, `glColor*`, `glNormal*` and `glTexCoord*` with command `0x00`, `0x02`, `0x07` and `0x08` ([attribute headers](../../software/opengl/gl-commands.md#attribute-headers)). Read since: tokens `0x00` and `0x02` run through two vector words that the primitive and colour-mode handlers load (`op52`, `op53`), and tokens `0x07` and `0x08` through their slots; the words reach the engine as tagged transfers. **Inferred**, with the evidence and the unknowns on [the vertex-path page](vertex-token-path.md); a program-counter trace, or a sequencer model, while a `glColor4f` and a `glVertex3f` are sent would settle it.
 
 ## What a handler does
 
@@ -189,7 +189,7 @@ Inside the engine program, immediates `0xe1` to `0xeb` in the `ge` module (`0x81
 
 | Unknown | What would settle it |
 |---|---|
-| How tokens `0x00` to `0x08` (vertex, colour, texture coordinate, normal) reach the engine | A sequencer trace, or a model that reproduces the host-interface program, while those tokens are sent. |
+| Whether tokens `0x00` and `0x02` really run through the `op52` and `op53` vectors, and which token the `op54` vector serves | A sequencer trace, or a model that reproduces the host-interface program, while those tokens are sent ([vertex-path page](vertex-token-path.md#unknown-and-what-would-settle-each)). |
 | What `mov rN -> d5.0` and `op5a` do on the board; why the matrix loads use `r28` | The host-interface chip's instruction set, or a trace of the engine's command input while one viewport command is sent. |
 | What `op59`, `op02`, `op20 0x0200` and the shared exit at `0x8c6` do | The same. |
 | Whether the engine's end-of-command wait takes the address the host-interface program sent, as the sibling notes show for the sibling's program | The same trace. |

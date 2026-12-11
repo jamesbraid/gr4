@@ -13,6 +13,7 @@ Source: driver and diagnostic readings.
 - [GE11 geometry tokens: the path from the host to the geometry engine](geometry-tokens.md)
 - [IMPACT microcode files: names, hashes, formats and the load sequence](../../software/ucode/microcode-files.md)
 - [GE11 microcode word: what the shipped images show](program-format.md)
+- [GE11 vertex, colour, normal and texture-coordinate tokens](vertex-token-path.md) (how tokens 0x00 to 0x08 reach the engine)
 
 ## Used by
 

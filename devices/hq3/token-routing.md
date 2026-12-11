@@ -1,6 +1,6 @@
 # HQ token routing: what the host-interface program does with each of the tokens 0x00 to 0x100
 
-For each host token from `0x00` to `0x100`: whether the host-interface program (HQ) consumes it, forwards it to the geometry engine (GE11) and with which engine routine and how many words, or leaves it to the raster engine. The table is [token-routing.tsv](token-routing.tsv), regenerated from the shipped images by `tools/impact-routing.py`. The vertex, colour, normal and texture-coordinate tokens (`0x00`, `0x02`, `0x07`, `0x08`) are on the vertex-path page; what the engine does with the words it is sent is on the GE-to-RE stream page. The word framing is in [the command stream page](../../software/opengl/gl-commands.md#word-framing) and the dispatch rule in [the geometry-token page](../ge11/geometry-tokens.md#how-the-host-interface-program-dispatches-a-token).
+For each host token from `0x00` to `0x100`: whether the host-interface program (HQ) consumes it, forwards it to the geometry engine (GE11) and with which engine routine and how many words, or leaves it to the raster engine. The table is [token-routing.tsv](token-routing.tsv), regenerated from the shipped images by `tools/impact-routing.py`. The vertex, colour, normal and texture-coordinate tokens (`0x00`, `0x02`, `0x07`, `0x08`) are on [the vertex-path page](../ge11/vertex-token-path.md); what the engine does with the words it is sent is on the GE-to-RE stream page. The word framing is in [the command stream page](../../software/opengl/gl-commands.md#word-framing) and the dispatch rule in [the geometry-token page](../ge11/geometry-tokens.md#how-the-host-interface-program-dispatches-a-token).
 
 ## Sources and grades
 
@@ -19,7 +19,7 @@ Checks, all from the committed table:
 
 | Check | Result | Grade |
 |---|---|---|
-| Tokens whose handler forwards a fixed number of words (no loop or block move) and whose payload size [HQ3.h](HQ3.h) gives | 109 of 111 forward exactly the payload in words. The two that do not are `0x08` and `0x38`, which send their words as tagged records (vertex page) | software expectation |
+| Tokens whose handler forwards a fixed number of words (no loop or block move) and whose payload size [HQ3.h](HQ3.h) gives | 109 of 111 forward exactly the payload in words. The two that do not are `0x08` and `0x38`, which send their words as tagged records ([vertex page](../ge11/vertex-token-path.md#tags)) | software expectation |
 | Agreement of the six images on handler module, forwarded word count and engine module | all 257 tokens agree | software expectation |
 | Engine address operands (`op5a`, `op59`, `op5f`) point inside the engine program | 207 tokens name an engine routine (197 distinct addresses); each address holds a program word and falls in a named module | software expectation |
 
@@ -28,14 +28,14 @@ Checks, all from the committed table:
 | Class | Tokens | What the program does | Grade |
 |---|---|---|---|
 | halt | `0x5e`, `0x70`, `0xce` to `0xd1`, `0xe2`, `0xf5` to `0xf7` | Both slot words jump to themselves. No shipped client or kernel routine sends them. Same ten in all six images. | software expectation |
-| vector | `0x00`, `0x02` | The slot is not what runs: the word is taken by a handler address the primitive and colour-mode handlers load. See the vertex page. | inferred |
+| vector | `0x00`, `0x02` | The slot is not what runs: the word is taken by a handler address the primitive and colour-mode handlers load. See the [vertex page](../ge11/vertex-token-path.md). | inferred |
 | return | `0x01`, `0x05` | The first slot word is `op20`: the command ends at once. | inferred |
 | hq | 29 tokens, below | Consumed by the HQ: no word goes to the engine input on the fall-through path. | inferred |
 | ge | 214 tokens | Words and/or an engine routine address go to the engine; see the next table. | inferred |
 
 The 29 `hq` tokens, and what the program does with each:
 
-- `0x16` to `0x1f` (the ten begin tokens): install the primitive's vertex routine (`op52`) and set the primitive condition byte the second slot word carries; no word is sent to the engine. The vertex routines run once per vertex (see vertex-vectors.tsv), so the engine routines the primitive modules name, such as `0x8801` for triangles, are sent at vertex time, not at the begin token. The earlier page's module table, which attributed those addresses to the begin tokens, is corrected in the [geometry-token page](../ge11/geometry-tokens.md).
+- `0x16` to `0x1f` (the ten begin tokens): install the primitive's vertex routine (`op52`) and set the primitive condition byte the second slot word carries; no word is sent to the engine. The vertex routines run once per vertex (see [vertex-vectors.tsv](vertex-vectors.tsv)), so the engine routines the primitive modules name, such as `0x8801` for triangles, are sent at vertex time, not at the begin token. The earlier page's module table, which attributed those addresses to the begin tokens, is corrected in the [geometry-token page](../ge11/geometry-tokens.md).
 - `0x20` to `0x29` (the ten end tokens): reset the vertex vector to the default forwarder (`op52 0x941`). On a conditional path they send the engine a primitive-completion routine (`0x82ea` points, `0x83f0` lines, `0x8801` triangles, `0x88b6` triangle strips, `0x86b7` and `0x8719` fans, `0x872a` quads, `0x87df` quad strips, `0x85e2` polygons; `alt_ge_addrs`). Inferred: the condition is "vertices are pending".
 - `0x11` (material): installs material-tracking vertex routines (the setters at `0xf08` to `0xfbd`), conditionally sends `0xafa6`.
 - `0x36` (flush), `0xab`, `0xac`, `0xad`, `0xdc`, `0xf4`, `0xfa`, `0xfe`: end at once or after a conditional jump to the shared exit; no word reaches the engine on the path walked. What flush and the pass-through token `0xfe` do on the board is **unknown** (see Unknown below).

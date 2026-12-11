@@ -1,0 +1,68 @@
+setter	setter_module	op	target	target_module	target_actions
+0x013	hq3modes	op53	0x5ef	hq3modes	r22>d5.4:44
+0x015	hq3modes	op53	0x5f1	hq3modes	r22>d5.0:41
+0x04b	hq3tris	op52	0x941	hq3misc	r22>d5.4:04
+0x297	hq3tris	op52	0x29f	hq3tris	r22>d12.1:f1 r22>d5.4:04
+0x2a2	hq3tris	op52	0x2a7	hq3tris	r22>d12.1:f1 r22>d5.4:04
+0x2aa	hq3tris	op52	0x2ac	hq3tris	r22>d12.1:f1 r22>d5.4:04
+0x2af	hq3tris	op52	0x29f	hq3tris	r22>d12.1:f1 r22>d5.4:04
+0x2b4	hq3tris	op52	0x2a7	hq3tris	r22>d12.1:f1 r22>d5.4:04
+0x2bf	hq3tris	op52	0x2c7	hq3tris	r22>d12.1:f1 r22>d5.4:04
+0x2cd	hq3tris	op52	0x2d0	hq3tris	r22>d12.1:f1 r22>d5.4:04
+0x2d3	hq3tris	op52	0x2c7	hq3tris	r22>d12.1:f1 r22>d5.4:04
+0x2dc	hq3tris	op52	0x2d0	hq3tris	r22>d12.1:f1 r22>d5.4:04
+0x2ec	hq3tris	op52	0x2ef	hq3tris	r22>d12.1:f1 r23>d12.1:f1 r4>d5.0:01 r4>d5.0:01 r4>d5.0:01 r4>d5.0:01
+0x2f3	hq3tris	op52	0x306	hq3tris	r22>d12.1:f1 r22>d5.4:04
+0x30c	hq3tris	op52	0x306	hq3tris	r22>d12.1:f1 r22>d5.4:04
+0x334	hq3tris	op52	0x941	hq3misc	r22>d5.4:04
+0x348	hq3tris	op52	0x941	hq3misc	r22>d5.4:04
+0x78a	hq3line	op52	0x78e	hq3line	r22>d12.1:f1 r22>d5.4:04
+0x791	hq3line	op52	0x796	hq3line	r22>d12.1:f1 r22>d5.4:04
+0x798	hq3line	op52	0x78e	hq3line	r22>d12.1:f1 r22>d5.4:04
+0x79d	hq3line	op52	0x796	hq3line	r22>d12.1:f1 r22>d5.4:04
+0x7a5	hq3line	op52	0x7ad	hq3line	r22>d12.1:f1 r22>d5.4:04
+0x7af	hq3line	op52	0x7b3	hq3line	r22>d12.1:f1 r22>d5.4:04
+0x7bb	hq3line	op52	0x7b3	hq3line	r22>d12.1:f1 r22>d5.4:04
+0x7c0	hq3line	op52	0x7c8	hq3line	r22>d12.1:f1 r23>d12.1:f1 r4>d5.0:01 r4>d5.0:01 r4>d5.0:01 r4>d5.0:01
+0x7cd	hq3line	op52	0x7e0	hq3line	r22>d12.1:f1 r22>d5.4:04
+0x7e6	hq3line	op52	0x7e0	hq3line	r22>d12.1:f1 r22>d5.4:04
+0x806	hq3line	op52	0x941	hq3misc	r22>d5.4:04
+0x80a	hq3line	op52	0x941	hq3misc	r22>d5.4:04
+0x819	hq3line	op52	0x941	hq3misc	r22>d5.4:04
+0x8fb	hq3misc	op52	0x941	hq3misc	r22>d5.4:04
+0x8fc	hq3misc	op53	0x5ef	hq3modes	r22>d5.4:44
+0x8fd	hq3misc	op54	0x944	hq3misc	
+0xada	hq3quads	op52	0xae2	hq3quads	r22>d12.1:f1 r22>d5.4:04
+0xae6	hq3quads	op52	0xaeb	hq3quads	r22>d12.1:f1 r22>d5.4:04
+0xaee	hq3quads	op52	0xaf0	hq3quads	r22>d12.1:f1 r22>d5.4:04
+0xaf3	hq3quads	op52	0xaf5	hq3quads	r22>d12.1:f1 r22>d5.4:04
+0xaf8	hq3quads	op52	0xae2	hq3quads	r22>d12.1:f1 r22>d5.4:04
+0xafd	hq3quads	op52	0xaeb	hq3quads	r22>d12.1:f1 r22>d5.4:04
+0xb08	hq3quads	op52	0xb10	hq3quads	r22>d12.1:f1 r22>d5.4:04
+0xb2e	hq3quads	op52	0x941	hq3misc	r22>d5.4:04
+0xb36	hq3quads	op52	0x941	hq3misc	r22>d5.4:04
+0xc89	hq3polys	op52	0xc8c	hq3polys	r22>d12.1:f1 r4>d5.0:01 r4>d5.0:01 r4>d5.0:01 r4>d5.0:01
+0xc8f	hq3polys	op52	0xca2	hq3polys	r22>d12.1:f1 r22>d5.4:04
+0xcaa	hq3polys	op52	0xca2	hq3polys	r22>d12.1:f1 r22>d5.4:04
+0xcf8	hq3polys	op52	0x941	hq3misc	r22>d5.4:04
+0xdff	hq3pnts	op52	0xe03	hq3pnts	r22>d12.1:f1 r22>d5.4:04
+0xe1b	hq3pnts	op52	0x941	hq3misc	r22>d5.4:04
+0xf08	hq3material	op52	0xf0b	hq3material	r22>d12.1:f1 r22>d5.4:04 ge:8885
+0xf10	hq3material	op52	0x2d0	hq3tris	r22>d12.1:f1 r22>d5.4:04
+0xf2b	hq3material	op52	0x30c	hq3tris	r22>d12.1:f1 r22>d5.4:04
+0xf3b	hq3material	op52	0x30c	hq3tris	r22>d12.1:f1 r22>d5.4:04
+0xf4c	hq3material	op52	0xf4f	hq3material	r22>d12.1:f1 r22>d5.4:04 ge:87ae
+0xf67	hq3material	op52	0xb10	hq3quads	r22>d12.1:f1 r22>d5.4:04
+0xf6f	hq3material	op52	0xf71	hq3material	r22>d12.1:f1 r22>d5.4:04 ge:877d
+0xf7d	hq3material	op52	0xb10	hq3quads	r22>d12.1:f1 r22>d5.4:04
+0xf83	hq3material	op52	0x7b9	hq3line	r22>d12.1:f1 r22>d5.4:04
+0xf8b	hq3material	op52	0x7e6	hq3line	r22>d12.1:f1 r22>d5.4:04
+0xf97	hq3material	op52	0x7e6	hq3line	r22>d12.1:f1 r22>d5.4:04
+0xfa3	hq3material	op52	0xcaa	hq3polys	r22>d12.1:f1 r22>d5.4:04
+0xfbd	hq3material	op52	0xcaa	hq3polys	r22>d12.1:f1 r22>d5.4:04
+0xfc7	hq3irisgl	op52	0xfcb	hq3irisgl	r22>d12.1:f1 r22>d5.4:04 ge:88b6
+0xfc9	hq3irisgl	op52	0xfda	hq3irisgl	ge:88b6 r22>d12.1:f1 r22>d5.4:04
+0xfd7	hq3irisgl	op52	0x2c7	hq3tris	r22>d12.1:f1 r22>d5.4:04
+0xfe4	hq3irisgl	op52	0x2d0	hq3tris	r22>d12.1:f1 r22>d5.4:04
+0xfe9	hq3irisgl	op53	0xff3	hq3irisgl	r22>d5.4:44
+0xff0	hq3irisgl	op53	0x5ef	hq3modes	r22>d5.4:44
