@@ -696,6 +696,7 @@
 "generated":["generated extraction tables and status not documents"],
 "getblock":["inferred calls logbase call # # it takes nodes from getnode call # # and call # # and links them with insertnode call # # and call # # fields of the new node are stored at # # # # and # # and a halfword at # # role from facts takes nodes from getnode call # # call # # sets their fields # # and links them into a list with insertnode call # # reviewed # # #", "inferred role from name the allocation half of a buddy allocator"],
 "getnode":["inferred loads the word at id a # # ld at # reads the word at # of what it loaded ld at # stores that second word back into the slot sd at # and returns the word it first loaded v at # not the second"],
+"gevers_ucode":["id is the id object of # bytes at id in id id in the # # # ip object", "software expectation for the words the immediates read from the decode table whose reading is a fit to the six shipped programs not an assembler and the fill", "the names of id id and id as the engine s diagnostic select cram trim and execution control registers source derived plus ge h the pin and flag remarks above and the library s division by four"],
 "gfx":["one entry per routine filed here from the reading batches by binary"],
 "gfx.o":["one entry per routine filed here from the reading batches by binary"],
 "gfx_conflict_scan":["inferred the callback that gfxopen passes to gthread scan at #"],

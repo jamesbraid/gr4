@@ -102,6 +102,32 @@ No program-counter write exists in the kernel objects read: the only reference t
 
 The revision probe uses the same routine with a 0x300-byte program (64 lines, `gevers_ucode`) and the trim word `0x9b61`, then reads the revision from the read-back words (on the XIO boards `0x028000` and `0x028004` after a 13 microsecond wait, [board-identity.md](../../devices/mgras/board-identity.md)); that result becomes the record's byte +0x38. It runs before any file is loaded, in `MgrasGatherInfo` at board attach.
 
+#### The revision-probe program, `gevers_ucode`
+
+`gevers_ucode` is the `.data` object of 0x300 bytes at `+0x108` in `mgras_init.o` (`+0x60` in the 6.5.22 IP28 object). It is 64 lines of three 32-bit words (bits 31:0, 63:32, then bits 71:64, the order of the `.bin` images), SHA-256 `cdc447a0c759065091a0d5f85ea027f472a1d5826b2803f6c78cea9709b1b0c1`, byte-identical in the 6.5.22 IP27, IP28 and IP30 objects and the 6.5.30 IP27 and IP30 objects. Established. The 72-bit words, written with the top byte first, with the engine decode table's reading of the one 32-bit immediate field each carries:
+
+| Lines | Word (bits 71:0) | Immediate |
+|---|---|---|
+| `0x00`, `0x01`, `0x06`, `0x07`, `0x0f` to `0x13`, `0x16` to `0x22`, `0x25` to `0x27`, `0x29` to `0x33` | `0x000000000000000000` | 0 |
+| `0x02` | `0x7039c007c88cf80000` | 0 |
+| `0x03` | `0x77fa41e7c881780000` | 0 |
+| `0x04` | `0x77fa41e7c881520018` | `0xfffe0018` |
+| `0x05` | `0x77fa41e7c881d80000` | 0 |
+| `0x08` | `0x78205fe7c240000000` | `0x40000000` |
+| `0x09` | `0x78205fe7c002200000` | `0x02200000` |
+| `0x0a` | `0x78205fe7c142202000` | `0x42202000` |
+| `0x0b`, `0x0c` | `0x7bc08007e000000000`, `0x7bc18007e000000000` | 0 |
+| `0x0d` | `0x77fa41e7c881200000` | 0 |
+| `0x0e` | `0x77fa41e7c8811b0000` | `0xffff0000` |
+| `0x14` | `0x77fa43bfc880f80000` | 0 |
+| `0x15` | `0x77fa43bfc880f80001` | 1 |
+| `0x23` | `0x62808647ea0027dd80` | 0 |
+| `0x24` | `0x63c28647aa0027dd80` | 0 |
+| `0x28` | `0x77f24007c880f80027` | `0x27` |
+| `0x34` to `0x3f` | `0xfebaadcafebaadcafe` | fill |
+
+Software expectation for the words, the immediates (read from the decode table, whose reading is a fit to the six shipped programs, not an assembler) and the fill. The immediate at line 4, `0xfffe0018`, is the address that [GE11.h](../../devices/ge11/GE11.h) gives for special register 6 (`CHIP_REV`); that is the only evidence in the object that the probe reads that register, and what the other lines do is unknown. Whether the read at `0x028000` has side effects is unknown: the kernel's only reads of the pair are the two after this program's wait, and nothing in the object says what the board does on the first.
+
 Grades. The word order, the verification, the two start-up steps and the delays are established (both objects). Resting on the source tree alone: the names of `0x40010`, `0x40018` and `0x40000` as the engine's diagnostic-select, cram-trim and execution-control registers (source-derived, plus [GE11.h](../../devices/ge11/GE11.h)), the pin and flag remarks above, and the library's division by four; no shipped binary shows any of them. The meaning of the trim values is unknown.
 
 ## A driver that is not IRIX: the sequence and its grades
