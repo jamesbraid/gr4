@@ -1,7 +1,7 @@
 {"doc":"software/kernel/interrupts-and-hq3-group.md#the-indigo2-hq3-group-against-the-octane-hq4-group","grade":"named-only","row":0,"section":"The Indigo2 (HQ3) group against the Octane (HQ4) group","state":"To do"}
 {"doc":"software/kernel/interrupts-and-hq3-group.md#the-indigo2-hq3-group-against-the-octane-hq4-group","grade":"named-only","row":1,"section":"The Indigo2 (HQ3) group against the Octane (HQ4) group","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#82-in-the-kernel","grade":"named-only","row":2,"section":"8.2 In the kernel","state":"To do"}
-{"doc":"software/opengl/visual-texture-and-context-words.md#per-context-image-words-18-to-62","grade":"named-only","row":3,"section":"Per-context image words 18 to 62","state":"To do"}
+{"doc":"software/kernel/hq4-host-interface.md#the-swap-finish-which-registers-it-writes-and-when","grade":"named-only","row":3,"section":"The swap finish: which registers it writes and when","state":"To do"}
 {"doc":"software/ucode/microcode-files.md#the-loader-record-0x6d670009","grade":"named-only","row":4,"section":"The loader record, `0x6d670009`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":5,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":6,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
@@ -263,7 +263,7 @@
 {"doc":"software/kernel/interrupts-and-hq3-group.md#the-indigo2-hq3-group-against-the-octane-hq4-group","grade":"named-only","row":291,"section":"The Indigo2 (HQ3) group against the Octane (HQ4) group","state":"To do"}
 {"doc":"software/kernel/interrupts-and-hq3-group.md#the-indigo2-hq3-group-against-the-octane-hq4-group","grade":"named-only","row":292,"section":"The Indigo2 (HQ3) group against the Octane (HQ4) group","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#82-in-the-kernel","grade":"named-only","row":293,"section":"8.2 In the kernel","state":"To do"}
-{"doc":"software/opengl/visual-texture-and-context-words.md#per-context-image-words-18-to-62","grade":"named-only","row":294,"section":"Per-context image words 18 to 62","state":"To do"}
+{"doc":"software/kernel/hq4-host-interface.md#the-swap-finish-which-registers-it-writes-and-when","grade":"named-only","row":294,"section":"The swap finish: which registers it writes and when","state":"To do"}
 {"doc":"software/ucode/microcode-files.md#the-loader-record-0x6d670009","grade":"named-only","row":295,"section":"The loader record, `0x6d670009`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":296,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":297,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
@@ -525,7 +525,7 @@
 {"doc":"software/kernel/interrupts-and-hq3-group.md#the-indigo2-hq3-group-against-the-octane-hq4-group","grade":"named-only","row":555,"section":"The Indigo2 (HQ3) group against the Octane (HQ4) group","state":"To do"}
 {"doc":"software/kernel/interrupts-and-hq3-group.md#the-indigo2-hq3-group-against-the-octane-hq4-group","grade":"named-only","row":556,"section":"The Indigo2 (HQ3) group against the Octane (HQ4) group","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#82-in-the-kernel","grade":"named-only","row":557,"section":"8.2 In the kernel","state":"To do"}
-{"doc":"software/opengl/visual-texture-and-context-words.md#per-context-image-words-18-to-62","grade":"named-only","row":558,"section":"Per-context image words 18 to 62","state":"To do"}
+{"doc":"software/kernel/hq4-host-interface.md#the-swap-finish-which-registers-it-writes-and-when","grade":"named-only","row":558,"section":"The swap finish: which registers it writes and when","state":"To do"}
 {"doc":"software/ucode/microcode-files.md#the-loader-record-0x6d670009","grade":"named-only","row":559,"section":"The loader record, `0x6d670009`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":560,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":561,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
@@ -792,7 +792,7 @@
 {"doc":"software/kernel/interrupts-and-hq3-group.md#the-indigo2-hq3-group-against-the-octane-hq4-group","grade":"named-only","row":1077,"section":"The Indigo2 (HQ3) group against the Octane (HQ4) group","state":"To do"}
 {"doc":"software/kernel/interrupts-and-hq3-group.md#the-indigo2-hq3-group-against-the-octane-hq4-group","grade":"named-only","row":1078,"section":"The Indigo2 (HQ3) group against the Octane (HQ4) group","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#82-in-the-kernel","grade":"named-only","row":1079,"section":"8.2 In the kernel","state":"To do"}
-{"doc":"software/opengl/visual-texture-and-context-words.md#per-context-image-words-18-to-62","grade":"named-only","row":1080,"section":"Per-context image words 18 to 62","state":"To do"}
+{"doc":"software/kernel/hq4-host-interface.md#the-swap-finish-which-registers-it-writes-and-when","grade":"named-only","row":1080,"section":"The swap finish: which registers it writes and when","state":"To do"}
 {"doc":"software/ucode/microcode-files.md#the-loader-record-0x6d670009","grade":"named-only","row":1081,"section":"The loader record, `0x6d670009`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1082,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1083,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
@@ -1054,7 +1054,7 @@
 {"doc":"software/kernel/interrupts-and-hq3-group.md#the-indigo2-hq3-group-against-the-octane-hq4-group","grade":"named-only","row":1368,"section":"The Indigo2 (HQ3) group against the Octane (HQ4) group","state":"To do"}
 {"doc":"software/kernel/interrupts-and-hq3-group.md#the-indigo2-hq3-group-against-the-octane-hq4-group","grade":"named-only","row":1369,"section":"The Indigo2 (HQ3) group against the Octane (HQ4) group","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#82-in-the-kernel","grade":"named-only","row":1370,"section":"8.2 In the kernel","state":"To do"}
-{"doc":"software/opengl/visual-texture-and-context-words.md#per-context-image-words-18-to-62","grade":"named-only","row":1371,"section":"Per-context image words 18 to 62","state":"To do"}
+{"doc":"software/kernel/hq4-host-interface.md#the-swap-finish-which-registers-it-writes-and-when","grade":"named-only","row":1371,"section":"The swap finish: which registers it writes and when","state":"To do"}
 {"doc":"software/ucode/microcode-files.md#the-loader-record-0x6d670009","grade":"named-only","row":1372,"section":"The loader record, `0x6d670009`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1373,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1374,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
