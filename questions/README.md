@@ -173,7 +173,7 @@ Still open, with what would settle each:
 
 - Setup snap in the geometry engine's ALU (host add is double then single in the FPU's mode). Operand trace of `trigeom`, or a vertex at n + 1/512.
 - Left, top and bottom edge ties; span end rules for points and aliased lines. Two triangles sharing an edge through a pixel centre; the `mg_lines` table needs its endpoints decoded (the 17 by 14 table at data offset `0x1800` is in hand).
-- Depth rounding, floating Z, stencil saturation, alpha-test width, blend arithmetic and which chip blends, logic-op width beyond the 24-bit compare mask. The expected arrays for `mg_points`, `mg_xblock`, `mg_logicop`, `mg_dither` and the polygon tests are passed from stack frames with no stored constants found, and the 15 Z-triangle records (`0x2081d530`) were not decoded: locate where those words come from, then replay.
+- Depth rounding, floating Z, stencil saturation, alpha-test width, blend arithmetic and which chip blends, logic-op width beyond the 24-bit compare mask. The expected arrays for `mg_points`, `mg_xblock`, `mg_dither` and `mg_logicop` are now located (see [the raster test page](../devices/mgras/ide-raster-tests.md#expected-arrays-of-the-small-tests)); the polygon tests' arrays and the 15 Z-triangle records (`0x2081d530`) are still not decoded: replay needs them.
 - Fog: decode the `fog` microcode module (index 0x043 of `mgras_geif.u`). The diagnostic has no fog scene that was found.
 - Texture: iterator widths, divide precision, LOD arithmetic, filter weights. Texture tests (`mg_tex_load`, `mg_tex_poly`) have stored tables from data offset `0x46d8` not yet decoded.
 - Which pixel types the dither applies to, and whether the test or the store enables it.

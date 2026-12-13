@@ -2,8 +2,9 @@
 
 What the shipped standalone diagnostic (`ide`, IP30 build) says about IMPACT raster arithmetic, test by test. Every
 statement is a **software expectation** unless marked otherwise: it is what the diagnostic stores, computes or compares,
-not a measurement of a board. Grades are the ones in [raster-reference.md](raster-reference.md). Nothing in
-the local IRIX source copy or the `irix-657m-src` submodule was opened, and no restricted search hit was seen.
+not a measurement of a board. Grades are the ones in [raster-reference.md](raster-reference.md). The IRIX source of the
+same diagnostic (6.5.7) was read for the small tests' expected arrays, the line test's endpoints and the dither test; those
+parts are marked as such and are in [the expected arrays section](#expected-arrays-of-the-small-tests).
 
 ## The binary
 
@@ -76,12 +77,11 @@ stored in the program.
 | characters | `0x21b8` | 16 by 40 | `mg_chars` (sum `0x920e01d2`) |
 | further runs | `0x46d8` to `0x5238` | not decoded | texture tests and others |
 
-- **Tests whose expected array is not in data.** `mg_points` (4 rows by 6 columns, sum `0xfd4fbe7c`), `mg_xblock` (sum
-  `0x3fffff40`), `mg_logicop` (3 by 16 words, sum `0x188eecb0`), `mg_dither` and the polygon tests pass the address of an array
-  in the caller's stack frame. A scan of each routine finds no store of a constant into that range, so where those words
-  come from is **unknown**; their stored sums were read from the call site. `mg_z_tri` (`0x2081d530`) builds a 15-entry
-  list on its stack (index, a 32-bit value such as `0x80403f80`, `0xc03fffc0`, `0xc07fbfc0`, a table pointer) and checks 16 by 16
-  words; the entries were not decoded.
+- **Tests whose expected array is not in data.** `mg_points`, `mg_xblock`, `mg_logicop`, `mg_dither` and the polygon tests build their
+  arrays in the caller's stack frame, which is why a scan of the shipped image finds no stored constant. For the first four the
+  arrays are in IRIX source and are listed under [the expected arrays](#expected-arrays-of-the-small-tests); the polygon tests'
+  arrays and `mg_z_tri` (`0x2081d530`), which builds a 15-entry list on its stack (index, a 32-bit value such as `0x80403f80`,
+  `0xc03fffc0`, `0xc07fbfc0`, a table pointer) and checks 16 by 16 words, are still not decoded.
 
 ## `mg_color_tri` (`0x2081c608`)
 
@@ -158,13 +158,60 @@ The diagnostic does its own triangle setup in floating point (`0x208671f4` and h
   mask `0xc3ffffff` and sets the operation there, matching [PP1.h](../pp1/PP1.h), and compares the read-back words under the mask
   `0x00ffffff`, so alpha is not part of the logic-op check.
 
+## Expected arrays of the small tests
+
+From the 6.5.7 IRIX source of the diagnostic (**established** as what the test stores and draws; **software expectation** as a
+statement about the board). Words are read back as `0xAABBGGRR` through the PIO path from (0, 0), compared in full except where
+noted. Every pixel write goes through one fill-mode write whose value has `0x0c000000` ORed in: bits 27:26 of the fill mode are the
+logic operation, and 3 is copy, so this is not a hidden mode.
+
+**`mg_dither`** (16 columns by 2 rows, sum `0x00d06000d06`). Row 0 is a line from (0, 0) black, alpha 0, to (15, 0) red, alpha 1 with
+dither on; row 1 is the same line at y = 1 with dither off. Red and alpha ramp together, so each word has the same byte in the low
+and top positions, and green and blue are zero. The line draws columns 1 to 14 and leaves columns 0 and 15 at zero (the end pixel
+is not drawn, as for the stipple lines above). Row 0 (dither on): `0x0, 0x09, 0x1a, 0x2a, 0x3c, 0x4d, 0x5e, 0x6e, 0x80, 0x90,
+0xa2, 0xb2, 0xc4, 0xd4, 0xe6, 0x0` in the red and alpha bytes. Row 1 (dither off): `0x0, 0x08, 0x19, 0x2a, 0x3b, 0x4c, 0x5d,
+0x6e, 0x80, 0x91, 0xa2, 0xb3, 0xc4, 0xd5, 0xe6, 0x0`. Check against the fitted 4 by 4 threshold matrix (**inferred**, see
+[raster-reference.md](raster-reference.md)): taking the ramp value at column c as `(c - 0.5) / 15`, the 12-bit value as its
+rounded product with 4095, the reduction `y = x - (x >> 8)`, and the output as `(y >> 4)` plus one when `y & 15` is strictly
+above the matrix entry for row 0 and column `c & 3` (0, 8, 2, 10), all 14 drawn columns of row 0 come out right. The dither-off
+row is the same ramp without the threshold but with a different final rounding: columns 1 to 7 equal `y >> 4` and columns 8 to 14 are
+one higher; that rounding is **unknown**.
+
+**`mg_xblock`** (24 columns by 16 rows, sum `0x17f3fffff40`). A block fill of colour (0.5, 0.5, 0.5, 1.0) over the whole region with
+dither on. The stored array is a checkerboard of `0xff7f7f7f` and `0xff808080`: even rows start with `0x80`, odd rows start with
+`0x7f`, and they alternate by column. With `y = 2040` for 0.5 (fraction 8) and the same matrix, a strict "greater than" compare
+gives exactly this checkerboard in all four matrix rows (an equal compare would not: the fraction 8 sits on the entries 8 in row 0),
+so the same matrix and a strict compare fit two independent tests.
+
+**`mg_points`** (6 columns by 4 rows, sum `0x2fd4fbe7c`). Three points through the point path: a plain point at (0, 0) colour
+(1.0, 0.5, 0.5, 1), an antialiased point at (2, 2) colour (0.5, 1.0, 0.2, 1) and an X-point at (4, 3) colour (0.5, 0.25, 1.0, 1).
+The array is `0xff8080ff` at (0, 0); at row 1, columns 2 and 3: `0x7e33ff7f` and `0x0033ff80`; at row 2, columns 2 and 3:
+`0x7f33ff80` and `0x0033ff7f`; and `0xffff3f7f` at row 3, column 4; all else zero. So the antialiased point at (2, 2) covers columns 2 and 3 of rows 1 and 2 (a two-by-two block, one row above its integer
+position) with alpha about one half in column 2 and zero in column 3 (colour still written), and the plain and X-points land on their own pixel. The same 0.5 gives `0x80` for the plain point's
+green and blue but `0x7f` for the X-point's red, and 0.25 gives `0x3f`; the rounding differences between the paths are not settled.
+
+**`mg_logicop`** (16 columns by 3 rows, compared under `0x00ffffff`, sum `0x188eecb0`). Pixels are written in 12-bit
+colour-index mode and read back as 8888, so each index maps to a colour (index `0x5f` to `0x88eecc`, `0x3f` to `0xcccccc`, `0x1f` to
+`0x88cccc`, `0x20` to `0x440000`, `0x40` to `0x002200`, `0x60` to `0x442200`, `0x7f` to `0xcceecc`, `0xfff` to `0xffffff`, `0`
+to `0`). For each of the 16 operations i: a copy-operation write of index `0x5f` at (i, 0) and (i, 2), then operation i writes index `0x3f`
+at (i, 1) and (i, 2). The expected rows are row 0 all `0x88eecc`; row 1 (operation i on zero): `0, 0, cc, cc, 0, 0, cc, cc, 33, 33, ff,
+ff, 33, 33, ff, ff` repeated per byte (`0xcccccc` and so on); row 2 (operation i of `0x3f` on `0x5f`): `0, 88cccc, 440000, cccccc, 2200,
+88eecc, 442200, cceecc, 331133, bbddff, 771133, ffddff, 333333, bbffff, 773333, ffffff`. A model that runs the 16 operations on the
+two inputs must reproduce these 48 words; the table can be used as the acceptance data.
+
+**`mg_lines`** (14 columns by 17 rows; the stored table is the one decoded above). The five lines, from the source:
+a red aliased line (0, 0) to (4, 16); a green antialiased line (5, 0) to (9, 16), drawn after the antialias tables are loaded and with
+source-alpha blending; two blue stippled aliased lines (0, 5) to (5, 5) and (5, 5) to (10, 5), pattern word `0xa9876543`, stipple
+length field `0xf` (the source comment calls it go-forever) and repeat field 0 (repeat once); and a purple line (0.5, 0, 0.5) from
+(12, 0) to (12, 10) through the integer-endpoint path. The antialias table load writes the coverage RAM (64 entries counting down
+from `0xff` in steps of 4) twice and then the angle RAM (32 entries of `0x100`), the same loop as read from the binary.
+
 ## What the tests do not settle
 
 Depth rounding, stencil saturation, alpha-test width, blend arithmetic and which chip blends, fog, texture LOD and filter
 weights, point footprints and line ownership rules are not settled by anything extracted here. Their expected tables or arrays
-were either not located (`mg_points`, `mg_logicop`, `mg_dither`, `mg_xblock`), not decoded (`mg_z_tri`, texture tests), or
-decoded without the primitive coordinates (`mg_lines`: a steep aliased red line that moves one column every four rows, a purple
-vertical line at column 12, and antialiased green segments with weights such as `0x3f`/`0x7f` and `0x8f`/`0xbf`).
+now located only as arrays without a derivation of the rounding (`mg_points`, `mg_logicop`, `mg_dither`, `mg_xblock`; see the
+section above), not decoded (`mg_z_tri`, texture tests), or settled only for the lines' coverage weights.
 
 ## Replay
 
@@ -427,10 +474,10 @@ expectation, all items below).
 | Test | What is missing |
 |---|---|
 | `mg_z_tri` (`0x2081d530`) | Fifteen records on its stack (index `0x11` to `0x1f`, a 32-bit value such as `0x80403f80`, a table pointer) were not decoded: vertices, depth state, depth function sequence, the 16 by 16 tables and their sums. |
-| `mg_points` | Primitives and state not decoded; expected 4 by 6 array is a stack array with no stored constants found, so its provenance is unknown. Sum `0xfd4fbe7c`. |
-| `mg_xblock` | Same: stack array, sum `0x3fffff40`, primitives not decoded. |
-| `mg_logicop` | 16 operations by 3 inputs, 48 words compared under `0x00ffffff`; draw values and expected array not found (stack array, sum `0x188eecb0`). |
-| `mg_dither` | Draw and expected array not found; sum not read reliably. |
+| `mg_points` | Expected array and primitives are in [the expected arrays](#expected-arrays-of-the-small-tests); register values the point path writes are not decoded. Sum `0x2fd4fbe7c` (the diagnostic holds the 64-bit form; the low 32 bits are `0xfd4fbe7c`). |
+| `mg_xblock` | Array and the block fill's colour are in [the expected arrays](#expected-arrays-of-the-small-tests); block register values not decoded. Sum `0x17f3fffff40` (low 32 bits `0x3fffff40`). |
+| `mg_logicop` | Draw sequence and 48 expected words are in [the expected arrays](#expected-arrays-of-the-small-tests); register values not decoded. |
+| `mg_dither` | Draw and both rows are in [the expected arrays](#expected-arrays-of-the-small-tests); sum `0x00d06000d06`. Register values not decoded. |
 | `mg_chars` | Table at `0x20955538` (16 by 40, sum `0x920e01d2`) is stored, glyph draw sequence not decoded. |
 | `mg_notex_line`, `mg_tex_poly`, `mg_notex_poly`, `mg_tex_load`, `mg_tex_lut4d`, `mg_tex_mddma` | Draw sequence, state and expected data not decoded; the stored tables from data offset `0x46d8` are unexamined. Sums read at call sites: `mg_tex_poly` `0xf6afae79`, `mg_notex_poly` `0x639c0` (not verified). |
 | Alpha-blend and per-pixel-processor scene tests the IDE guide describes | Not located; no string or table entry names them. |

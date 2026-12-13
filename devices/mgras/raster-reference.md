@@ -14,8 +14,8 @@ software, not the silicon. "Header" below means a comment in the named `devices/
 
 Scope. Indigo2 IMPACT and Octane MGRAS boards (RE4 raster engine, PP1 pixel processor, TE1 texture engine with TRAM).
 Facts about other families (InfiniteReality, VPro) do not transfer and none is used. No physical board was read.
-Nothing in the local IRIX source copy or the `irix-657m-src` submodule was opened for this page; the repository's own
-earlier pages and headers were taken as they stand, and their grades were not re-derived.
+The repository's own earlier pages and headers were taken as they stand, and their grades were not re-derived. The 6.5.7 IRIX
+source of the diagnostic was read only for the small tests' expected arrays and draw sequences; those rows say so.
 
 ## Sources
 
@@ -177,7 +177,7 @@ value is `0xbdfc48fc`, corrected there from a digit transposition).
 | The pixel processor performs dithering | established | Octane report p. 4-12 | n/a |
 | GL dither enable is state 0x1FC bit 0 in the geometry engine; the enable token carries 3 to enable and 0 to disable | software expectation | [GE11.h:697](../ge11/GE11.h), [HQ3.h:996](../hq3/HQ3.h), [gl-commands.md](../../software/opengl/gl-commands.md) | n/a |
 | No pixel-processor fill-mode bit for dither has been found | inferred | [PP1.h:194-197](../pp1/PP1.h) (header) | Library token handler for 0x067 and the registers it writes |
-| The dither pattern and size | inferred (fit to the diag's stored tables): 4 by 4 ordered, the classic Bayer matrix (rows 0 8 2 10, 12 4 14 6, 3 11 1 9, 15 7 13 5), unshifted, indexed by framebuffer row and column mod 4. The 8.4 value (`y = x - (x >> 8)` of the 12-bit iterated value, rounded to 12 bits) carries to the next level when its four fraction bits exceed the entry. All 516 channel samples of the three colour ramps and the lines table's purple column reproduce; the samples bound some cells to a few values, so the matrix is the canonical member of a small family | Diag `mg_color_tri` and `mg_lines` tables ([ide-raster-tests.md](ide-raster-tests.md)); `mg_dither` (`0x2086a15c`) expected array not located (a stack array with no stored constants) | `mg_dither`'s expected words, or a gradient readback at known coordinates |
+| The dither pattern and size | inferred (fit to the diag's stored tables): 4 by 4 ordered, the classic Bayer matrix (rows 0 8 2 10, 12 4 14 6, 3 11 1 9, 15 7 13 5), unshifted, indexed by framebuffer row and column mod 4. The 8.4 value (`y = x - (x >> 8)` of the 12-bit iterated value, rounded to 12 bits) carries to the next level when its four fraction bits exceed the entry. All 516 channel samples of the three colour ramps and the lines table's purple column reproduce; the samples bound some cells to a few values, so the matrix is the canonical member of a small family | Diag `mg_color_tri` and `mg_lines` tables ([ide-raster-tests.md](ide-raster-tests.md)); `mg_dither` (`0x2086a15c`) and `mg_xblock` expected arrays, from IRIX source ([ide-raster-tests.md](ide-raster-tests.md#expected-arrays-of-the-small-tests)): the matrix row 0 reproduces all 14 dithered ramp columns and a strict greater-than compare reproduces the 0.5 grey checkerboard in all four matrix rows (software expectation) | A gradient readback on a board at known coordinates |
 | Which pixel types the dither applies to (8-8-8-8, 12-bit, 4-4-4-4) | unknown. Only the 8-8-8-8 colour tables were fitted | Diag compare mask `0xfff0fff0` for a 4-4-4-4 style format gives no dither information | Same |
 
 ## What a model can and cannot take from this page
@@ -191,7 +191,7 @@ value is `0xbdfc48fc`, corrected there from a digit transposition).
   a dithered store with a fixed Bayer 4 by 4 threshold pattern after rounding the iterated value to 12 bits, and the setup bias and colour start scale are what
   the microcode reading said. Everything else (setup snap in the GE ALU, left, top and bottom ties, blend multiply, depth and
   stencil rounding, LOD and filter weights, fog, point and line ownership) is still unknown: the diagnostic holds no board model, and
-  the expected arrays for points, logic op, dither and the block and polygon tests were not located.
+  the expected arrays for points, logic op, dither and the block test are now in the test page; the polygon tests' arrays were not located.
 
 ## Questions asked about other graphics families
 
