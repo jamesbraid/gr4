@@ -34,7 +34,7 @@
 {"doc":"devices/ge11/geometry-tokens.md#who-sends-a-token","grade":"named-only","row":33,"section":"Who sends a token","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":34,"section":"A command cut short","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":35,"section":"2.2 First make-current","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":36,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
+{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":36,"section":"gr4 ioctl request statements","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":37,"section":"A command cut short","state":"To do"}
 {"doc":"questions/README.md#15-display-read-buffer-pointer-word-register-0x16d","grade":"named-only","row":38,"section":"15. Display read buffer pointer word (register 0x16D)","state":"To do"}
 {"doc":"devices/hq3/token-routing.md#where-the-shipped-code-writes-commands-0x124400-0x120400-and-0x020400","grade":"named-only","row":39,"section":"Where the shipped code writes commands: 0x124400, 0x120400 and 0x020400","state":"To do"}
@@ -50,7 +50,7 @@
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":49,"section":"A command cut short","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":50,"section":"A command cut short","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":51,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":52,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
+{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":52,"section":"gr4 ioctl request statements","state":"To do"}
 {"doc":"devices/mgras/indigo2-second-board.md#open-items","grade":"named-only","row":53,"section":"Open items","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#35-who-uses-it","grade":"named-only","row":54,"section":"3.5 Who uses it","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":55,"section":"A command cut short","state":"To do"}
@@ -69,7 +69,7 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":72,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":73,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":76,"section":"","state":"To do"}
-{"doc":"","grade":"named-only","row":77,"section":"","state":"To do"}
+{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":77,"section":"gr4 ioctl request statements","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_ccv.o.md#readings-usrcpusysgenip28bootmgrasamgras_ccvo","grade":"named-only","row":78,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_ccv.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_ccv.o.md#readings-usrcpusysgenip28bootmgrasamgras_ccvo","grade":"named-only","row":79,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_ccv.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_ccv.o.md#readings-usrcpusysgenip28bootmgrasamgras_ccvo","grade":"named-only","row":80,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_ccv.o)`","state":"To do"}
@@ -242,7 +242,7 @@
 {"doc":"software/kernel/hq4-host-interface.md#the-shortest-take-back-the-software-itself-uses-i3-answer","grade":"named-only","row":259,"section":"The shortest take-back the software itself uses (I3 answer)","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#2-external-status","grade":"named-only","row":269,"section":"2. External status","state":"To do"}
 {"doc":"","grade":"named-only","row":270,"section":"","state":"To do"}
-{"doc":"","grade":"named-only","row":271,"section":"","state":"To do"}
+{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":271,"section":"gr4 ioctl request statements","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_mco.o.md#readings-usrcpusysgenip28bootmgrasamgras_mcoo","grade":"named-only","row":272,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_mco.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_mco.o.md#readings-usrcpusysgenip28bootmgrasamgras_mcoo","grade":"named-only","row":273,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_mco.o)`","state":"To do"}
 {"doc":"questions/README.md#1-multi-channel-option-register-map","grade":"named-only","row":274,"section":"1. Multi-channel option register map","state":"To do"}
@@ -296,7 +296,7 @@
 {"doc":"devices/ge11/geometry-tokens.md#who-sends-a-token","grade":"named-only","row":324,"section":"Who sends a token","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":325,"section":"A command cut short","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":326,"section":"2.2 First make-current","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":327,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
+{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":327,"section":"gr4 ioctl request statements","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":328,"section":"A command cut short","state":"To do"}
 {"doc":"questions/README.md#15-display-read-buffer-pointer-word-register-0x16d","grade":"named-only","row":329,"section":"15. Display read buffer pointer word (register 0x16D)","state":"To do"}
 {"doc":"devices/hq3/token-routing.md#where-the-shipped-code-writes-commands-0x124400-0x120400-and-0x020400","grade":"named-only","row":330,"section":"Where the shipped code writes commands: 0x124400, 0x120400 and 0x020400","state":"To do"}
@@ -312,7 +312,7 @@
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":340,"section":"A command cut short","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":341,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":342,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":343,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
+{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":343,"section":"gr4 ioctl request statements","state":"To do"}
 {"doc":"devices/mgras/indigo2-second-board.md#open-items","grade":"named-only","row":344,"section":"Open items","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#35-who-uses-it","grade":"named-only","row":345,"section":"3.5 Who uses it","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":346,"section":"A command cut short","state":"To do"}
@@ -334,7 +334,7 @@
 {"doc":"","grade":"named-only","row":362,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":363,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":364,"section":"","state":"To do"}
-{"doc":"","grade":"named-only","row":365,"section":"","state":"To do"}
+{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":365,"section":"gr4 ioctl request statements","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_ccv.o.md#readings-usrcpusysgenip28bootmgrasamgras_ccvo","grade":"named-only","row":366,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_ccv.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_ccv.o.md#readings-usrcpusysgenip28bootmgrasamgras_ccvo","grade":"named-only","row":367,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_ccv.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_ccv.o.md#readings-usrcpusysgenip28bootmgrasamgras_ccvo","grade":"understood","row":368,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_ccv.o)`","state":"Done"}
@@ -504,7 +504,7 @@
 {"doc":"","grade":"named-only","row":532,"section":"","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#2-external-status","grade":"named-only","row":533,"section":"2. External status","state":"To do"}
 {"doc":"","grade":"named-only","row":534,"section":"","state":"To do"}
-{"doc":"","grade":"named-only","row":535,"section":"","state":"To do"}
+{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":535,"section":"gr4 ioctl request statements","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_mco.o.md#readings-usrcpusysgenip28bootmgrasamgras_mcoo","grade":"named-only","row":536,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_mco.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_mco.o.md#readings-usrcpusysgenip28bootmgrasamgras_mcoo","grade":"named-only","row":537,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_mco.o)`","state":"To do"}
 {"doc":"questions/README.md#1-multi-channel-option-register-map","grade":"named-only","row":538,"section":"1. Multi-channel option register map","state":"To do"}
@@ -558,7 +558,7 @@
 {"doc":"devices/ge11/geometry-tokens.md#who-sends-a-token","grade":"named-only","row":588,"section":"Who sends a token","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":589,"section":"A command cut short","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":590,"section":"2.2 First make-current","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":591,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
+{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":591,"section":"gr4 ioctl request statements","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":592,"section":"A command cut short","state":"To do"}
 {"doc":"questions/README.md#15-display-read-buffer-pointer-word-register-0x16d","grade":"named-only","row":593,"section":"15. Display read buffer pointer word (register 0x16D)","state":"To do"}
 {"doc":"devices/hq3/token-routing.md#where-the-shipped-code-writes-commands-0x124400-0x120400-and-0x020400","grade":"named-only","row":594,"section":"Where the shipped code writes commands: 0x124400, 0x120400 and 0x020400","state":"To do"}
@@ -574,7 +574,7 @@
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":604,"section":"A command cut short","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":605,"section":"A command cut short","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":606,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":607,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
+{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":607,"section":"gr4 ioctl request statements","state":"To do"}
 {"doc":"devices/mgras/indigo2-second-board.md#open-items","grade":"named-only","row":608,"section":"Open items","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#35-who-uses-it","grade":"named-only","row":609,"section":"3.5 Who uses it","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":610,"section":"A command cut short","state":"To do"}
@@ -595,7 +595,7 @@
 {"doc":"","grade":"named-only","row":629,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":630,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":633,"section":"","state":"To do"}
-{"doc":"","grade":"named-only","row":634,"section":"","state":"To do"}
+{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":634,"section":"gr4 ioctl request statements","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_ccv.o.md#readings-usrcpusysgenip28bootmgrasamgras_ccvo","grade":"named-only","row":635,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_ccv.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_ccv.o.md#readings-usrcpusysgenip28bootmgrasamgras_ccvo","grade":"named-only","row":636,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_ccv.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_ccv.o.md#readings-usrcpusysgenip28bootmgrasamgras_ccvo","grade":"named-only","row":637,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_ccv.o)`","state":"To do"}
@@ -770,7 +770,7 @@
 {"doc":"software/kernel/hq4-host-interface.md#the-shortest-take-back-the-software-itself-uses-i3-answer","grade":"named-only","row":818,"section":"The shortest take-back the software itself uses (I3 answer)","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#2-external-status","grade":"named-only","row":828,"section":"2. External status","state":"To do"}
 {"doc":"","grade":"named-only","row":829,"section":"","state":"To do"}
-{"doc":"","grade":"named-only","row":830,"section":"","state":"To do"}
+{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":830,"section":"gr4 ioctl request statements","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_mco.o.md#readings-usrcpusysgenip28bootmgrasamgras_mcoo","grade":"named-only","row":831,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_mco.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_mco.o.md#readings-usrcpusysgenip28bootmgrasamgras_mcoo","grade":"named-only","row":832,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_mco.o)`","state":"To do"}
 {"doc":"questions/README.md#1-multi-channel-option-register-map","grade":"named-only","row":833,"section":"1. Multi-channel option register map","state":"To do"}
@@ -825,7 +825,7 @@
 {"doc":"devices/ge11/geometry-tokens.md#who-sends-a-token","grade":"named-only","row":1110,"section":"Who sends a token","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":1111,"section":"A command cut short","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":1112,"section":"2.2 First make-current","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1113,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
+{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":1113,"section":"gr4 ioctl request statements","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":1114,"section":"A command cut short","state":"To do"}
 {"doc":"questions/README.md#15-display-read-buffer-pointer-word-register-0x16d","grade":"named-only","row":1115,"section":"15. Display read buffer pointer word (register 0x16D)","state":"To do"}
 {"doc":"devices/hq3/token-routing.md#where-the-shipped-code-writes-commands-0x124400-0x120400-and-0x020400","grade":"named-only","row":1116,"section":"Where the shipped code writes commands: 0x124400, 0x120400 and 0x020400","state":"To do"}
@@ -841,7 +841,7 @@
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":1126,"section":"A command cut short","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":1127,"section":"A command cut short","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1128,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1129,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
+{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":1129,"section":"gr4 ioctl request statements","state":"To do"}
 {"doc":"devices/mgras/indigo2-second-board.md#open-items","grade":"named-only","row":1130,"section":"Open items","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#35-who-uses-it","grade":"named-only","row":1131,"section":"3.5 Who uses it","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":1132,"section":"A command cut short","state":"To do"}
@@ -860,7 +860,7 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1149,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":1150,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":1153,"section":"","state":"To do"}
-{"doc":"","grade":"named-only","row":1154,"section":"","state":"To do"}
+{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":1154,"section":"gr4 ioctl request statements","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_ccv.o.md#readings-usrcpusysgenip28bootmgrasamgras_ccvo","grade":"named-only","row":1155,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_ccv.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_ccv.o.md#readings-usrcpusysgenip28bootmgrasamgras_ccvo","grade":"named-only","row":1156,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_ccv.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_ccv.o.md#readings-usrcpusysgenip28bootmgrasamgras_ccvo","grade":"named-only","row":1157,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_ccv.o)`","state":"To do"}
@@ -1033,7 +1033,7 @@
 {"doc":"software/kernel/hq4-host-interface.md#the-shortest-take-back-the-software-itself-uses-i3-answer","grade":"named-only","row":1336,"section":"The shortest take-back the software itself uses (I3 answer)","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#2-external-status","grade":"named-only","row":1346,"section":"2. External status","state":"To do"}
 {"doc":"","grade":"named-only","row":1347,"section":"","state":"To do"}
-{"doc":"","grade":"named-only","row":1348,"section":"","state":"To do"}
+{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":1348,"section":"gr4 ioctl request statements","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_mco.o.md#readings-usrcpusysgenip28bootmgrasamgras_mcoo","grade":"named-only","row":1349,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_mco.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_mco.o.md#readings-usrcpusysgenip28bootmgrasamgras_mcoo","grade":"named-only","row":1350,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_mco.o)`","state":"To do"}
 {"doc":"questions/README.md#1-multi-channel-option-register-map","grade":"named-only","row":1351,"section":"1. Multi-channel option register map","state":"To do"}
@@ -1087,7 +1087,7 @@
 {"doc":"devices/ge11/geometry-tokens.md#who-sends-a-token","grade":"named-only","row":1401,"section":"Who sends a token","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":1402,"section":"A command cut short","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":1403,"section":"2.2 First make-current","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1404,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
+{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":1404,"section":"gr4 ioctl request statements","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":1405,"section":"A command cut short","state":"To do"}
 {"doc":"questions/README.md#15-display-read-buffer-pointer-word-register-0x16d","grade":"named-only","row":1406,"section":"15. Display read buffer pointer word (register 0x16D)","state":"To do"}
 {"doc":"devices/hq3/token-routing.md#where-the-shipped-code-writes-commands-0x124400-0x120400-and-0x020400","grade":"named-only","row":1407,"section":"Where the shipped code writes commands: 0x124400, 0x120400 and 0x020400","state":"To do"}
@@ -1103,7 +1103,7 @@
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":1417,"section":"A command cut short","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":1418,"section":"A command cut short","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1419,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1420,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
+{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":1420,"section":"gr4 ioctl request statements","state":"To do"}
 {"doc":"devices/mgras/indigo2-second-board.md#open-items","grade":"named-only","row":1421,"section":"Open items","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#35-who-uses-it","grade":"named-only","row":1422,"section":"3.5 Who uses it","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":1423,"section":"A command cut short","state":"To do"}
@@ -1124,7 +1124,7 @@
 {"doc":"","grade":"named-only","row":1442,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":1443,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":1446,"section":"","state":"To do"}
-{"doc":"","grade":"named-only","row":1447,"section":"","state":"To do"}
+{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":1447,"section":"gr4 ioctl request statements","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_ccv.o.md#readings-usrcpusysgenip28bootmgrasamgras_ccvo","grade":"named-only","row":1448,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_ccv.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_ccv.o.md#readings-usrcpusysgenip28bootmgrasamgras_ccvo","grade":"named-only","row":1449,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_ccv.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_ccv.o.md#readings-usrcpusysgenip28bootmgrasamgras_ccvo","grade":"named-only","row":1450,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_ccv.o)`","state":"To do"}
@@ -1299,7 +1299,7 @@
 {"doc":"software/kernel/hq4-host-interface.md#the-shortest-take-back-the-software-itself-uses-i3-answer","grade":"named-only","row":1631,"section":"The shortest take-back the software itself uses (I3 answer)","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#2-external-status","grade":"named-only","row":1641,"section":"2. External status","state":"To do"}
 {"doc":"","grade":"named-only","row":1642,"section":"","state":"To do"}
-{"doc":"","grade":"named-only","row":1643,"section":"","state":"To do"}
+{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":1643,"section":"gr4 ioctl request statements","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_mco.o.md#readings-usrcpusysgenip28bootmgrasamgras_mcoo","grade":"named-only","row":1644,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_mco.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_mco.o.md#readings-usrcpusysgenip28bootmgrasamgras_mcoo","grade":"named-only","row":1645,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_mco.o)`","state":"To do"}
 {"doc":"questions/README.md#1-multi-channel-option-register-map","grade":"named-only","row":1646,"section":"1. Multi-channel option register map","state":"To do"}
@@ -1780,7 +1780,7 @@
 {"doc":"questions/README.md#9-pixel-transfer-zoom-registers","grade":"named-only","row":6998,"section":"9. Pixel transfer zoom registers","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":7001,"section":"Context setup and state","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:845","grade":"named-only","row":7049,"section":"","state":"To do"}
-{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":7050,"section":"gr4 ioctl request statements","state":"To do"}
+{"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":7050,"section":"2.2 First make-current","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:929","grade":"named-only","row":7078,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:930","grade":"named-only","row":7079,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:931","grade":"named-only","row":7080,"section":"","state":"To do"}
@@ -1863,7 +1863,7 @@
 {"doc":"devices/hq3/HQ3.h:1217","grade":"named-only","row":7243,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:1214","grade":"named-only","row":7244,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:1215","grade":"named-only","row":7245,"section":"","state":"To do"}
-{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":7246,"section":"gr4 ioctl request statements","state":"To do"}
+{"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":7246,"section":"2.2 First make-current","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:1218","grade":"named-only","row":7266,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:1218","grade":"named-only","row":7267,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:1219","grade":"named-only","row":7268,"section":"","state":"To do"}
@@ -1923,7 +1923,7 @@
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_dotexread-in-usrgfxarchip28gr432libglcoreso-at-0xdac0444","grade":"located","row":7368,"section":"`mgrTM_DoTexRead` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdac0444","state":"Partial"}
 {"doc":"software/opengl/gl-commands.md#the-0x00009d10-header-and-what-does-not-use-it","grade":"named-only","row":7370,"section":"The `0x00009d10` header, and what does not use it","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_dotexread-in-usrgfxarchip28gr432libglcoreso-at-0xdac0444","grade":"located","row":7371,"section":"`mgrTM_DoTexRead` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdac0444","state":"Partial"}
-{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":7372,"section":"gr4 ioctl request statements","state":"To do"}
+{"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":7372,"section":"2.2 First make-current","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:1007","grade":"named-only","row":7382,"section":"","state":"To do"}
 {"doc":"devices/mgras/two-re.md#unknowns","grade":"named-only","row":7387,"section":"Unknowns","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:998","grade":"named-only","row":7392,"section":"","state":"To do"}
@@ -1940,7 +1940,7 @@
 {"doc":"devices/hq3/HQ3.h:726","grade":"named-only","row":7434,"section":"","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_dotexread-in-usrgfxarchip28gr432libglcoreso-at-0xdac0444","grade":"named-only","row":7436,"section":"`mgrTM_DoTexRead` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdac0444","state":"To do"}
 {"doc":"software/opengl/tram-corruption-analysis.md#bug-4-blind-dma-streaming-in-mgrtm_dotexload","grade":"named-only","row":7441,"section":"Bug 4: Blind DMA Streaming in `mgrTM_DoTexLoad`","state":"To do"}
-{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":7442,"section":"gr4 ioctl request statements","state":"To do"}
+{"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":7442,"section":"2.2 First make-current","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:1005","grade":"named-only","row":7459,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":7460,"section":"Lighting, materials and further state","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":7461,"section":"Lighting, materials and further state","state":"To do"}
@@ -1973,7 +1973,7 @@
 {"doc":"devices/hq3/HQ3.h:999","grade":"named-only","row":7515,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:999","grade":"named-only","row":7517,"section":"","state":"To do"}
 {"doc":"devices/ge11/GE11.h:547","grade":"named-only","row":7559,"section":"","state":"To do"}
-{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":7608,"section":"gr4 ioctl request statements","state":"To do"}
+{"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":7608,"section":"2.2 First make-current","state":"To do"}
 {"doc":"devices/te1/TE1.h:154","grade":"named-only","row":7620,"section":"","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_dotexread-in-usrgfxarchip28gr432libglcoreso-at-0xdac0444","grade":"understood","row":7624,"section":"`mgrTM_DoTexRead` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdac0444","state":"Done"}
 {"doc":"devices/hq3/HQ3.h:958","grade":"named-only","row":7651,"section":"","state":"To do"}

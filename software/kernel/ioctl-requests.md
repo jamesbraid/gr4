@@ -40,7 +40,7 @@ the send. Where the sender does not settle a sub-fact, the entry marks it unknow
   `simTest` flag is set. On a negative return it prints a message, calls `ge11_diag_end` and exits, and on
   success it stores to `hw_pipe`. The send is conditional on `simTest`, as the acquire request is.
 
-- `0x6d670009`: **Established.** The geometry-engine configuration request, named `MGRAS_GE11_CONFIG` in the loader's own error text. `gfxinit` (`mgras_init` at `0x10009b00` in the 6.5.0 build) sends it once per board after the host-interface and geometry-engine downloads, with twelve 32-bit words built from the host-interface listing and printed as `config_args.*`: context base, size and maximum, the get-data token (162), and eight register-shadow offsets. The words and their values are in [microcode-download.md](microcode-download.md#what-the-loader-tells-the-kernel-afterwards-established). What the kernel does with them is not read.
+- `0x6d670009`: **Established.** The geometry-engine configuration request, named `MGRAS_GE11_CONFIG` in the loader's own error text. The loader gfxinit (its routine mgras_init at 0x10009b00 in the 6.5.0 build) sends it once per board after the host-interface and geometry-engine downloads, with twelve 32-bit words built from the host-interface listing and printed as config_args: context base, size and maximum, the get-data token (162), and eight register-shadow offsets. The words and their values are in [microcode-download.md](microcode-download.md#what-the-loader-tells-the-kernel-afterwards-established). What the kernel does with them is not read.
 
 - `0x6d67000a`: **Inferred.** A request with no argument buffer. `mgrasKernInit` in impactpc.so sends it
   at 0x5e3d5bac with a null third argument, after the single-slot request 0x6d67000b at 0x5e3d5b2c and
@@ -131,8 +131,17 @@ the send. Where the sender does not settle a sub-fact, the entry marks it unknow
   libGLcore.so sends it at 0xda71198, after a printf call at 0xda71180, and reports a failed call through
   perror and abort at 0xda711ac and 0xda711b8. The constant is the only argument fact shown.
 
-- `0x6d67001b`: **Inferred.** A request sent by an unnamed routine at 0x5e3dc1c0 in impactpc.so. The routine
-  has no symbol, so its role is unread; the send site is the only fact recorded.
+- `0x6d67001b`: **Established.** `MGRAS_LOAD_VIDEO_FORMAT_COMBINATION`, which hands one video-format
+  combination for the multi-channel option to the driver. The name is the failure message in impactpc.so:
+  the routine whose frame opens at 0x5e3dc490 sends the request at 0x5e3dd350 (`ori 0x1b` in the delay slot)
+  and, when the call returns a negative value, prints a message that starts `mgrasReadAndLoadICO:` and
+  names the request (string at 0x5e4f38c8, loaded at 0x5e3dd388). The routine has no symbol of its own, and
+  the inventory's "sender" at 0x5e3dc1c0 is an earlier routine of the same stripped stretch. In the
+  6.5.0 base-set kernel, `MgrasPrivate` (mgras.o, 0x56a8) takes the request at 0x6098: it allocates a
+  0xf728-byte block with `kern_malloc`, copies the caller's record in with `copyin_xlate` (0x63b8), runs
+  `mgras_copyin_vc2_tables` on the tables at +0xf6e8 (0x67d4), checks the fault state with
+  `RRM_CheckValidFault` (0x67e8), then takes a mutex and calls `mgras_mco_download` (0x683c). The kernel also
+  carries `irix5_to_mgras_load_video_format_combination_args_xlate` (0x8e44).
 
 - `0x6d67001c`: **Inferred.** The video-channel request, sent on the Xvc attach path. `mgrasAttachXvc` in
   impactpc.so at 0x5e3e0f44 sends it in the same routine that calls `mgrasLoadTimingTable` (0x5e3d7ee4)
@@ -155,11 +164,15 @@ the send. Where the sender does not settle a sub-fact, the entry marks it unknow
   and sends `0x6d67000d` to ask the device for pool space. The request is inferred to open the pool setup
   because it is the first device request in that routine.
 
-- `0x6d670027`: **Inferred.** A request sent late in `MakeCurrentRead` in libGLcore.so, at 0xda70f54, with
-  a stack buffer at sp-176. The send comes after the sub-state initialisers __glMgrInitEvaluators,
-  __glMgrInitPixels, __glMgrInitConvolutionState, __glMgrInitColorTableState and __glMgrInitDLDMA, and
-  before the `0x6d67001e` send at 0xda70fc8. The buffer layout is unknown, and this entry does not
-  establish what the request does.
+- `0x6d670027`: **Established.** Registers one user-memory region with the driver, once per board.
+  In the 6.5.0 base-set kernel `MgrasPrivate` (mgras.o, 0x56a8) copies in a 16-byte record at 0x5d00 and
+  calls `MgrasSetTgvRgn` (mgras.o, 0x2e88) at 0x6680. That routine returns 14 when the board's private
+  data already holds a region (the word at +0x450 is nonzero, tested at 0x2e94). Otherwise it checks the
+  range with `useracc` and flags 0x111 (0x2ec0), keeps the user address at +0x440, maps it into kernel
+  space with `maputokv` (0x2ef8), stores the result at +0x448 and +0x450 and the length at +0x458. The
+  sender is `MakeCurrentRead` in libGLcore.so (6.5.0 IP28 build, 0xda70048), which calls it at 0xda70f54
+  the first time a context is made current, with a record of two words: a pointer read from the per-board
+  data (0xda70f44) and the length 4 (0xda70f48). What the kernel keeps in the four bytes is not read.
 
 - `0x6d670029`: **Inferred.** The page-data request on both the restore path and the append path.
   `RestoreData` in libGLcore.so at 0xdabda38 sends it on one path with the caller's own a2 and a3, and
