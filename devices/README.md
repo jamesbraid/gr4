@@ -12,4 +12,5 @@
 | [re4/](re4/README.md) | re4 | Raster Engine 4 (RE4) and Raster Subsystem (RSS) Architecture for SGI Impact (GR4). |
 | [te1/](te1/README.md) | te1 | Texture Engine 1 (TE1), TETRAM Controller (TR1), and Texture Subsystem for SGI Impact (GR4). |
 | [vc3/](vc3/README.md) | vc3 | Video Controller 3 (VC3), Video Timing, Cursor, and DID Frame Composition for SGI Impact (GR4). |
+| [video-option/](video-option/README.md) | video-option | Octane Digital Video option (also OctaneVideo, IMPACT video, EVO, Galileo 1.5, GALILEO15 board, VGI1, srv, mgv... |
 | [xtalk/](xtalk/README.md) | xtalk | Expected power-up values of the crosstalk widget block on the Octane host interface. |

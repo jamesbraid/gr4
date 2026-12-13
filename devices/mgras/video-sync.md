@@ -4,8 +4,8 @@ What the IMPACT graphics side offers for swap and sync, external status, video i
 diagnostic checks. It is written for someone modelling the board so that SGI's own diagnostic and the shipped drivers run.
 Everything here is a **software expectation** (what shipped code writes, reads, waits for or prints) unless a line says
 otherwise; no board was read. Grades are the repository's: established, software expectation, inferred, unknown. The video
-board side (VGI1, the TMI and CSC paths, the Digital Video driver) is in chips `devices/octane-digital-video/` and is
-referred to, not repeated.
+board side (VGI1, the TMI and CSC paths, the Digital Video driver) is on [the video option page](../video-option/README.md)
+and in chips `devices/octane-digital-video/`, and is referred to, not repeated.
 
 ## Sources
 
