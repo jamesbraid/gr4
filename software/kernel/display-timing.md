@@ -91,7 +91,10 @@ this order:
 2. `MgrasSetDacTiming` writes the DAC PLL bytes to DAC registers `0x0c` (r),
    `0x0f` (v) and `0x09` (control).
 3. `mgras_pcd_write` (`0x1398`, called at `0x15c8`) shifts a seven-byte program
-   out to `0x070400`. The device behind that address is **unknown**.
+   out to `0x070400`. **Established** from the 6.5.7 IRIX library: the device is the ICS1562 pixel-clock doubler chip on the HQ4
+   board (display-bus device 1). The seven bytes are its 56-bit serial configuration, sent least significant bit first with the data
+   bit in bit 0 and, on the very last bit, bit 1 also set (a latch or strobe by position, **inferred**); the byte string is picked by
+   the first range whose limit is at least the record's pixel clock (the table is on the bring-up page).
 4. `0x60000000` goes to `0x072408` (`0x1614`).
 5. In the delay slot of the `MgrasSetVC3Timing` call (`0x1620`), VC3 index `0x1f`
    is written with `0x0100` (`0x1624`). `MgrasSetVC3Timing` then writes it again
@@ -197,8 +200,9 @@ requires 900 kHz < PLLREF < 40 MHz, 300 kHz < FPD < 10 MHz and
   two pixels. That matches the data sheet's 2:1 pixel multiplexing, where the
   pixel port runs at half the DAC clock. Nothing read derives the VC3 clock
   another way.
-- **Unknown**: whether the seven-byte program for `0x070400` changes the relation
-  between the two clocks.
+- **Inferred**: the seven-byte program for `0x070400` sets the doubler chip's multiplier and divider for the pixel clock range;
+  whether it changes the relation between the VC3 and pixel clocks is **unknown: would be settled by measuring the pixel
+  clock on a board before and after the program**.
 - **Unexplained**: every file carries `DACRateMaximum` 36 MHz, `DACRateMinimum`
   13 MHz, `SystemVideoClockRateMaximum` 35 MHz and minimum 12 MHz. They are below
   the VC3 clock of even the stock 60 Hz format (53.6 MHz), so they do not bound

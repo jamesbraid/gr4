@@ -1,7 +1,7 @@
 <!-- generated from devices/mgras/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 2a474d04a2a8efd1e72826e5e25ce040630907be7c43dcce5b5018447655afa0 -->
+<!-- input sha256 448085133857e48c3607592cac90d2e0a440c73a225eff274a4911f684633ec4 -->
 
 # board-level words of the Impact graphics subsystem
 
@@ -336,7 +336,7 @@ revision. Inferred from the kernel object.
 | `DAC_DATA_PORT` | 0x71910 | established |  | DAC data byte port; see software/kernel/default-video-bringup.md |
 | `DAC_GAMMA_PORT` | 0x71890 | established |  | halfword port the 256-entry ramp is written to, three stores per entry; see software/kernel/default-video-bringup.md |
 | `DCBCTRL_DEV15_VALUE` | 0x14a58 | established |  | device 15's word; role unknown; see software/kernel/default-video-bringup.md |
-| `DCBCTRL_DEV1_VALUE` | 0x1088 | established |  | device 1 display-bus control word; role unknown; see software/kernel/default-video-bringup.md |
+| `DCBCTRL_DEV1_VALUE` | 0x1088 | established |  | device 1 (pixel-clock doubler port) display-bus control word; see software/kernel/default-video-bringup.md |
 | `DCBCTRL_DEV3_VALUE` | 0x108c | established |  | device 3 (colormap broadcast) display-bus control word; see software/kernel/default-video-bringup.md |
 | `DCBCTRL_DEV4_VALUE` | 0x108c | established |  | device 4 (first colormap); see software/kernel/default-video-bringup.md |
 | `DCBCTRL_DEV5_VALUE` | 0x108c | established |  | device 5 (second colormap); see software/kernel/default-video-bringup.md |
@@ -344,9 +344,9 @@ revision. Inferred from the kernel object.
 | `DCBCTRL_DEV7_VALUE` | 0x318c | established |  | device 7 (XMAP); see software/kernel/default-video-bringup.md |
 | `DCBCTRL_DEV8_VALUE` | 0x210a | established |  | device 8 (VC3); see software/kernel/default-video-bringup.md |
 | `DCBCTRL_DEV9_VALUE` | 0x1090 | established |  | device 9 (board version); see software/kernel/default-video-bringup.md |
-| `DCBCTRL_EXTRA_A_OFFSET` | 0x11088 | established |  | stored 0x68f by the same routine; role unknown; see software/kernel/default-video-bringup.md |
+| `DCBCTRL_EXTRA_A_OFFSET` | 0x11088 | established |  | stored 0x68f (decimal 1679) by the same routine; the register is the kernel sync control (ksync_ctl) in IRIX source, function unknown; see software/kernel/default-video-bringup.md |
 | `DCBCTRL_EXTRA_A_VALUE` | 0x68f | established |  | value stored at DCBCTRL_EXTRA_A_OFFSET; see software/kernel/default-video-bringup.md |
-| `DCBCTRL_EXTRA_B_OFFSET` | 0x60008 | established |  | stored 2 by the same routine; role unknown; see software/kernel/default-video-bringup.md |
+| `DCBCTRL_EXTRA_B_OFFSET` | 0x60008 | established |  | stored 2 by the same routine; the board-bus FIFO low-water level (bfifo_lw) in IRIX source; see software/kernel/default-video-bringup.md |
 | `DCBCTRL_EXTRA_B_VALUE` | 0x2 | established |  | value stored at DCBCTRL_EXTRA_B_OFFSET; see software/kernel/default-video-bringup.md |
 | `DCBCTRL_OCTANE_BASE` | 0x61000 | established |  | display-bus control words of the Octane and Origin board: device n is the 32-bit word at this base + 8 * n. The Indigo2 map differs (0x068000 + 4 * n); see software/kernel/default-video-bringup.md |
 | `GE0_UPLOAD_PORT_A` | 0x58040 | established | driver and firmware readings | first of the two program upload ports for geometry engine 0 |
@@ -445,7 +445,7 @@ revision. Inferred from the kernel object.
 | `MCO_SEL_TIMING_REG` | 0x4 | established | driver and firmware readings |  |
 | `MGRAS_SET_GENLOCK_REQUEST` | 0x6d670014 | established |  | kernel request number of the set-genlock call; the X server's error text names it MGRAS_SET_GENLOCK |
 | `MGRAS_VIDEO_TEXTURE_XFER_REQUEST` | 0x6d670016 | established |  | kernel request number of the video-texture transfer, a 0x28-byte record |
-| `PCD_SERIAL_PORT` | 0x70400 | established |  | one-bit-per-byte serial port the seven-byte clock program is shifted to; the device behind it is unknown; see software/kernel/default-video-bringup.md |
+| `PCD_SERIAL_PORT` | 0x70400 | established |  | one-bit-per-byte serial port the seven-byte clock program is shifted to; the device behind it is the ICS1562 pixel-clock doubler per IRIX source; see software/kernel/default-video-bringup.md |
 | `PP1_SELECT_ADDR` | 0x71c08 | established | driver and firmware readings | pixel processor select: which pixel processors the XMAP registers reach |
 | `RDRAM_ADDR_PORT_ADDR` | 0x2c570 | inferred | driver and firmware readings | RDRAM address port in the raster window, as the diagnostic uses it |
 | `RDRAM_BUFFER_PORT_ADDR` | 0x2c5b4 | inferred | driver and firmware readings | buffer pointer for the RDRAM path, as the diagnostic uses it |

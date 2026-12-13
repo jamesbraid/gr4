@@ -55,8 +55,8 @@ The timing arithmetic, file layout and retrace behaviour are in [display-timing.
    | `0x061018` | `0x108c` | 3, CMAP broadcast | established store; device naming inferred |
    | `0x061030` | `0x1084` | 6, DAC | established store; device naming inferred |
    | `0x061038` | `0x318c` | 7, XMAP | established store; device naming inferred |
-   | `0x011088` | `0x068f` | not a display-bus slot | established store; role unknown |
-   | `0x060008` | `0x0002` | not a display-bus slot | established store; role unknown |
+   | `0x011088` | `0x068f` | not a display-bus slot | established store; the register is `ksync_ctl` in the 6.5.7 library (decimal 1679), function unknown |
+   | `0x060008` | `0x0002` | not a display-bus slot | established store; the board-bus FIFO low-water level (`bfifo_lw`) in the 6.5.7 library |
    | `0x061078` | `0x14a58` | 15 | established store; control word of the I2C master at `0x073c00` (inferred) |
 
    The slot is `(offset - 0x061000) / 8`. On the Origin and Octane the display-bus control words
@@ -157,7 +157,7 @@ two optional arguments 0 (so the unconditional forms below are the ones taken):
    107 MHz picks the 133 entry; 65 MHz the 100 entry.
 7. `mgras_pcd_write` (0x16e4): for each of the 7 program bytes, wait until fill is 0, then store 8
    bytes to `0x070400`, one per bit, least significant bit first: value = the bit, and the very last bit
-   of the seventh byte also has bit 1 set. What device sits behind `0x070400` is **unknown** (it is display-bus device 1, the one the `0x061008` store configures)
+   of the seventh byte also has bit 1 set. The device behind `0x070400` is the ICS1562 pixel-clock doubler chip (display-bus device 1, the one the `0x061008` store configures) per the 6.5.7 IRIX library, **established**
    (the routine's name suggests a programmable clock; an inference from a name only).
 8. wait fill < 7; `0x072408` = **`0xe8000000`**, or `(word | 0xe8) << 24` when the caller passes a
    per-board word (bit 0 of it is set from record flag bit 5, so `0xe9000000`). The same code
@@ -260,12 +260,12 @@ ffd3 00d5 053b 7fd3 12b3 0833 7bd3 0ba3 12b3 17b7 2f37 7fd3 0ebf 103f 7fdb 13bd
 
 ## Unknown
 
-- The roles of the stores at `0x011088`, `0x060008`, `0x071988` and the bit 0 of `0x070d88`;
-  `0x061008` and `0x061078` are the control words of the clock-program port and the I2C master by the
-  window addresses, and `0x070d88` bit 1 looks like a colormap output enable
+- The bit 0 of `0x070d88` and the I2C master's control word `0x061078`; `0x011088` (kernel sync control), `0x060008` (board-bus FIFO low
+  water), `0x071988` (DAC mode reset pulse) and `0x061008` (pixel-clock doubler port) are named by the 6.5.7 library and
+  `0x070d88` bit 1 looks like a colormap output enable
   ([the table](timing-readback-and-derivation.md#roles-of-the-six-stores)).
 - The widget control word's value: it is restored from a copy, never set from a constant.
-- The full XMAP word meanings, and what the clock-program device sets.
+- The full XMAP word meanings, and what each field of the doubler's 56-bit program sets.
 - What the PROM does on an Octane with `console=d`; the IO6 PROM's sequence is checked for presence only.
 - The values the Indigo2-era `MGRAS.h` offsets give on an Origin: that header's display-bus control
   offsets are the Indigo2 map, not this one.

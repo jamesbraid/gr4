@@ -25,8 +25,8 @@ and clock arithmetic are in [display timing](display-timing.md).
 - Device-window decode: an offset from the board base is `0x070000` plus the display-bus address
   (device in bits 14:10, register select in bits 9:7, access width in bits 4:3), as
   `DCB_ADDR` in `devices/mgras/registers.toml` has it (inferred there).
-- IRIX source: none read for this page. Exposure by device is listed at the end of the report that
-  accompanied it, not here.
+- IRIX source: the 6.5.7 PROM library for this board and the 6.5.7 diagnostic were read for the monitor-ID default, the
+  pixel-clock doubler program, the display-bus control stores and the DAC reset; the rest of the page rests on the shipped objects.
 
 Grades: **established** is an instruction or constant at a named object and address, or a document
 page; **software expectation** is what the shipped code assumes the hardware does; **inferred**
@@ -144,8 +144,9 @@ data sheet formula `FVCO = PLLREF * (4 * (V + 2) + S) / (R + 2)` and `FOUT = FVC
 `33 * 26 / 4 / 2 = 107.25` MHz for PLLREF = 33 MHz (formula **established**, data sheet page 18;
 33 MHz **inferred**, see [display timing](display-timing.md#clocks)). The seven-byte program that the
 kernel shifts to `0x070400` for a 107 MHz clock is the table's 133 MHz entry (existing
-[bring-up page](default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets)); what it
-sets is unknown, and nothing reads it back.
+[bring-up page](default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets)). **Established** from the
+6.5.7 IRIX library: it is the serial configuration of the ICS1562 pixel-clock doubler chip on the HQ4 board, chosen by the pixel
+clock range; nothing reads it back.
 
 ### Cross-check against 1280 x 1024 at 60 Hz in public sources
 
@@ -312,8 +313,11 @@ SRAM address `0x400`, then stores register 1 = `0x0400`, register 2 = `0x0280` a
 
 ### What a board with no monitor reads at `0x071308`
 
-**Unknown.** Nothing in the code, the PROM or the captures names the idle value of the four sense bits.
-What matters is the effect: the lookup only departs from record 0 for the values 1, 9 and 0x0b (record 1,
+**Software expectation: `0xf`** (all four sense bits high). The 6.5.7 IRIX PROM library's default-timing table gives
+type 15 the comment "default 1280x1024 at 60 Hz (or none)", and the diagnostic's board report prints a no-monitor-installed
+message for the same value; neither is a measurement of the pins, so a pull-up on the four sense lines is **inferred**.
+The library also skips adding a monitor component for type `0xf`, and picks the table entry by a loop that keeps the last match
+for the monitor type, so only IDs 1, 9 and 11 leave the 60 Hz record. The effect: the lookup only departs from record 0 for the values 1, 9 and 0x0b (record 1,
 72 Hz); the 4-bit field cannot reach 0x82 or 0x83. So a board that reads any other value, including
 all-ones or all-zeros, is timed 1280 x 1024 at 60 Hz. Decode: `0x1308` is device 4 (the first colormap
 chip) register select 6, one byte, by the display-bus address decode.
@@ -325,11 +329,11 @@ of the offset within `0x070000`.
 
 | Store | Value | What is established | Role |
 |---|---|---|---|
-| `0x061008` | `0x1088` | the control word for display-bus device 1 (slot = (offset - `0x061000`) / 8). The kernel's clock-program routine stores its seven bytes to `0x070400`, which is device 1's window | the control word of the clock-program port; **inferred** from the two addresses agreeing |
+| `0x061008` | `0x1088` | the control word for display-bus device 1 (slot = (offset - `0x061000`) / 8). The kernel's clock-program routine stores its seven bytes to `0x070400`, which is device 1's window | the control word of the pixel-clock doubler's serial port: **established**, the 6.5.7 library stores it as the doubler's control word and its comment sends the serial bits to display-bus device 1 with the asynchronous, no-acknowledge protocol |
 | `0x061078` | `0x14a58` | the control word for device 15. `mgras_i2c.o` loads `0x073c08` and `0x073c88`, device 15's window | the I2C master's control word; **inferred**. Its value has bits above bit 15 that no other word has; their meaning is unknown. The PROM does not store it |
-| `0x011088` | `0x068f` | written once in the same routine as the control words; never loaded in any object | **unknown**. It sits in the host-interface block (`0x011000` and up). No object reads it back |
-| `0x060008` | `2` | written once there; never loaded. The Indigo2 object stores `6`, `2`, `140` at `0x050108`, `0x05010c`, `0x050110` instead; the middle value equals this one | **unknown**. The correspondence with the Indigo2 `2` is by value and order only |
-| `0x071988` | bytes `3`, `2`, `3` | device 6 (the DAC), register select 3, one byte; first access of `MgrasInitDac` (0x262c), before any address register write; in both builds | **unknown**: some DAC control register, written as a three-step sequence. The sequence's role (reset, mode select or unlock) is not established |
+| `0x011088` | `0x068f` | written once in the same routine as the control words; never loaded in any object | `ksync_ctl`, **established** by value and place: the 6.5.7 library stores decimal 1679 (`0x068f`) to a register it calls `ksync_ctl` in the same routine, with a comment calling it a temporary hack to test ksync. What kernel sync does is **unknown: would be settled by the register's definition or by a board read after changing it**. No object reads it back |
+| `0x060008` | `2` | written once there; never loaded. The Indigo2 object stores `6`, `2`, `140` at `0x050108`, `0x05010c`, `0x050110` instead; the middle value equals this one | the board-bus FIFO low-water level (`bfifo_lw`): **established** by value and place, the library stores its low-water constant (2) there right after the control words. The Indigo2 object's middle value `2` is the same level; the high-water and delay stores (6 and 140 in the Indigo2 object) are absent on this board |
+| `0x071988` | bytes `3`, `2`, `3` | device 6 (the DAC), register select 3, one byte; first access of `MgrasInitDac` (0x262c), before any address register write; in both builds | the DAC's mode register (register select 3): **established**, the library writes its mode init value, then the same value with the reset bit cleared, then the init value again: a reset pulse, with the middle value `2` against `3` showing bit 0 as the reset bit |
 | `0x070d88` | `3` | device 3 (colormap broadcast), register select 3, one byte; stored once in `MgrasInitVC3`, and by the IP30 `MgrasBlankScreen` as `3` (unblank) or `1` (blank); the IO6 PROM stores `3` next to its cursor-on write | **inferred**: bit 1 enables the colormap output stage (set when the screen is on, clear when blanked on IP30). Bit 0's role is unknown |
 
 ## What remains unknown
@@ -338,8 +342,9 @@ of the offset within `0x070000`.
    by itself (the verify loop assumes it).
 2. The polarity of the sync outputs at the connector, and the reference clock behind the 107.25 MHz figure.
 3. The `TRQ_N` and related strobes' rules, and whether the board needs them for a picture.
-4. What the seven-byte clock program sets, and whether skipping it matters after the PROM has run.
-5. What a board with no monitor reads at `0x071308`.
+4. Whether skipping the seven-byte pixel-clock doubler program matters after the PROM has run (what the program is
+   is established: [display timing](display-timing.md#write-sequence)).
+5. The electrical level of the monitor sense pins with no monitor: `0xf` is the software expectation only.
 6. Whether the Octane PROM programs the board when `console=d`.
 7. The meaning of the extra high bits of the shipped files' `DRBpointers_main`, and of bits above 15 in the
    device 15 control word.
