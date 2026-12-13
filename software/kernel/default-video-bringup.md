@@ -38,7 +38,7 @@ The timing arithmetic, file layout and retrace behaviour are in [display-timing.
    what the board window read at offset 0x20 when the board was first found (`MgrasFindBoardAddr`,
    load at 0x328 on IP27 and 0x2b8 on IP30, stored to the record at +0x30). The code does not give it
    a value of its own: what it restores is whatever the board held when IRIX first looked at it
-   (value **unknown**; the diagnostic's expected value is 0x32f, see `devices/xtalk`). The access is at
+   (value **unknown**; the diagnostic's expected value is 0x32f, see `devices/xtalk`). IRIX source confirms the mechanism: the first-probe routine keeps the word it read from the widget's control register in the board record, and every later reset writes that copy back; no constant is involved, so the value restored is whatever the PROM left. The access is at
    offset 0x20, not 0x24: the board's own widget block is reached at the slot offset, unlike the
    Crossbow's registers at slot + 4 (the identification word is likewise read at offset 0,
    `MgrasGatherInfo` 0xd28).
@@ -47,14 +47,14 @@ The timing arithmetic, file layout and retrace behaviour are in [display-timing.
 
    | Offset | Value | Device (by slot) | Grade |
    |---|---|---|---|
-   | `0x061048` | `0x1090` | 9, board version | established store; device naming inferred |
+   | `0x061048` | `0x1090` | 9, board version | established store; the 6.5.7 library names this word (board-version, VC3, CMAP, DAC) and the slot follows from the distinct value |
    | `0x061008` | `0x1088` | 1 | established store; control word of the clock-program port at `0x070400` (inferred) |
-   | `0x061040` | `0x210a` | 8, VC3 | established store; device naming inferred |
-   | `0x061028` | `0x108c` | 5, CMAP1 | established store; device naming inferred |
-   | `0x061020` | `0x108c` | 4, CMAP0 | established store; device naming inferred |
-   | `0x061018` | `0x108c` | 3, CMAP broadcast | established store; device naming inferred |
-   | `0x061030` | `0x1084` | 6, DAC | established store; device naming inferred |
-   | `0x061038` | `0x318c` | 7, XMAP | established store; device naming inferred |
+   | `0x061040` | `0x210a` | 8, VC3 | established store; the 6.5.7 library names this word (board-version, VC3, CMAP, DAC) and the slot follows from the distinct value |
+   | `0x061028` | `0x108c` | 5, CMAP1 | established store; the 6.5.7 library names this word (board-version, VC3, CMAP, DAC) and the slot follows from the distinct value |
+   | `0x061020` | `0x108c` | 4, CMAP0 | established store; the 6.5.7 library names this word (board-version, VC3, CMAP, DAC) and the slot follows from the distinct value |
+   | `0x061018` | `0x108c` | 3, CMAP broadcast | established store; the 6.5.7 library names this word (board-version, VC3, CMAP, DAC) and the slot follows from the distinct value |
+   | `0x061030` | `0x1084` | 6, DAC | established store; the 6.5.7 library names this word (board-version, VC3, CMAP, DAC) and the slot follows from the distinct value |
+   | `0x061038` | `0x318c` | 7, PP1 (the XMAP sits inside it) | established store; the library calls this the PP1 control word |
    | `0x011088` | `0x068f` | not a display-bus slot | established store; the register is `ksync_ctl` in the 6.5.7 library (decimal 1679), function unknown |
    | `0x060008` | `0x0002` | not a display-bus slot | established store; the board-bus FIFO low-water level (`bfifo_lw`) in the 6.5.7 library |
    | `0x061078` | `0x14a58` | 15 | established store; control word of the I2C master at `0x073c00` (inferred) |

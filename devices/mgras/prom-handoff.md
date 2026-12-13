@@ -75,7 +75,7 @@ the library's header.
 | Item | Left by the PROM | Grade |
 | --- | --- | --- |
 | HQ and GE microcode | none loaded. The PROM library compiles its download routines out of the standalone build (`#ifndef _STANDALONE`) and calls the host-interface init with 0 geometry engines. On the Octane build the firmware reads the geometry engine revision from the board's serial record instead of from microcode; the Origin build leaves it unset | established (source) |
-| Video timing | the default table for the monitor ID read at probe: 1280 x 1024 at 60 Hz for most IDs and unknown, 1280 x 1024 at 72 Hz for the 19-inch and 21-inch multiscan IDs 1, 9 and 11, 1024 x 768 only for presenter ID 130 (ID 131 gets a 1280 x 1024 presenter table, also 107 MHz and DIB `0x1c0c8240`). Pixel clock 107 MHz for the 60 Hz table. The standalone build compiles the two-engine tables out and points the two-engine array at the one-engine tables, so a two-engine board is also timed from them | established (source) |
+| Video timing | the default table for the monitor ID read at probe: 1280 x 1024 at 60 Hz for most IDs and unknown (ID `0xf`, the no-monitor value, is an explicit row of the table, commented "default or none", and gets the 60 Hz table, so an Origin or Octane board with `0xf` is programmed with record 0), 1280 x 1024 at 72 Hz for the 19-inch and 21-inch multiscan IDs 1, 9 and 11, 1024 x 768 only for presenter ID 130 (ID 131 gets a 1280 x 1024 presenter table, also 107 MHz and DIB `0x1c0c8240`). Pixel clock 107 MHz for the 60 Hz table. The standalone build compiles the two-engine tables out and points the two-engine array at the one-engine tables, so a two-engine board is also timed from them | established (source) |
 | Scanout pointers | DIB pointers `0x1c0c8240` in the 1280 x 1024 tables (60 Hz, 72 Hz and the presenter table): main buffer page `0x240`, second page `0x320`, overlay page `0x1c0`. The raster side's `DRBpointers` is written with the table's main word, `0x240` (the table's overlay `0x1c0` and aux 0 words are recorded, not written there). The 1024 x 768 presenter table uses DIB `0x280002e0` instead | established (source) |
 | Pixel format of the displayed window | window ID 0: 8-bit colour index into colour-map block 0 (main mode 0). All other window IDs: the format the library names "12-bit RGB"; the kernel build of the same routine writes 8 into every main-mode word, so the constant is 8 (observed in the 6.5.30 IP27 `mgras_init.o`) | established (source; object for the value) |
 | Colour map | all 8,192 entries hold an identity ramp (entry value = index modulo 256 in each channel), then the text colours are written at the low entries when the console starts | established (source) |
@@ -110,6 +110,12 @@ VC3 cursor control. The thresholds, the colour masks and `DRBpointers` are alrea
 states are the same because the library is shared.
 
 ## `console=d`
+
+Answer to "does an Origin with IMPACT behave this way, or is it a model gap?": the Origin PROM does program an IMPACT board on a
+**graphics** console and skips it on a serial one. The install routine for board type `0x53` runs only when the console is not a
+serial one, and it then picks the pipe by the console-output selection (a `console=g` number selects among boards), resets,
+probes and times the board as above. A model that leaves an IMPACT board unprogrammed on `console=d` matches the PROM; one that does so on a graphics
+console is a gap (established for the source; the shipped IO6 image was checked for the serial test only).
 
 - **Origin (IO6 PROM).** `kl_graphics_install` returns before it looks for a board when the first character of `console` is `d`
   or `D`. `mgras_install`, and with it `mgrasInitBoard`, runs only from that function, so on a serial console the PROM does

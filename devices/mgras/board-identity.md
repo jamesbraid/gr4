@@ -51,6 +51,17 @@ relate to the widget identification word at 0x000004 is unknown.
 Between steps the kernel waits on the HQ status word and the FIFO level,
 which belong to the host interface, not to this page.
 
+### Is `0x00050190` the GIO ID of every IMPACT board
+
+For the Indigo2 (GIO64, HQ3) boards, yes as a software expectation: the 6.5.7 IRIX diagnostic's start-up reads the word at offset 0 as
+one full 32-bit load (all byte lanes enabled) and compares it with `0x00050190` for every board it tests, Solid, High and Maximum IMPACT
+alike. It has no per-product value, prints "GIO_ID read error" with the value it got on a mismatch, and records the word as the HQ3
+revision. The bits that vary by product are in the board-version words, not here. For the Octane and Origin (HQ4, crosstalk)
+boards the same diagnostic does not read the GIO ID at all: its HQ4 build skips the check and uses the crosstalk widget part number
+`0xc003` and the widget revision instead (see [the host widget](../xtalk/README.md)). So the constant applies to GIO boards
+only; no board read was made, so the grade stays a software expectation, not a measurement. The diagnostic's own check is full-word, so
+it says nothing about narrow reads (next section).
+
 ### Narrow reads of the GIO ID word
 
 Every shipped probe reads the ID word as one aligned 4-byte load (step 1 of [the probe](indigo2-second-board.md#probe-as-the-prom-and-the-kernel-make-it)), and the GIO specification says the
@@ -59,7 +70,8 @@ Product Identification Word must be read as a word, which keeps the read indepen
 byte-lane rules (sections 2.5 and 4.2.1) cover data transfers, not identification reads. So what a High IMPACT answers for
 a read at base+0 to +3 of one byte or two (the right byte lane, the word replicated on every lane, or a bus error) is **unknown**, and
 the same holds for Solid and Maximum IMPACT, which present the same word `0x00050190` in `MGRAS.h` and are told apart by the board-version
-words, not by this one. No shipped software performs a narrow read, so nothing depends on it. **What would settle it:** a bus
+words, not by this one (the diagnostic checks the same constant for all of them; it carries no per-product value, which is the only
+evidence that the three answer alike, and it concerns full-word reads only) No shipped software performs a narrow read, so nothing depends on it. **What would settle it:** a bus
 analyser or a narrow load from a real board's base; an emulator should answer a word read as above and make a narrow read
 observable instead of choosing a lane.
 
