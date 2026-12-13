@@ -14,7 +14,7 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras_mco.o.md#readings-usrcpusysgenip28bootmgrasamgras_mcoo","grade":"named-only","row":89,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_mco.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_share.o.md#readings-usrcpusysgenip28bootmgrasamgras_shareo","grade":"named-only","row":90,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_share.o)`","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#sources","grade":"named-only","row":92,"section":"Sources","state":"To do"}
-{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":93,"section":"gr4 ioctl request statements","state":"To do"}
+{"doc":"software/kernel/ioctl-requests.md#the-generic-graphics-device-queries-that-find-an-impact-board","grade":"named-only","row":93,"section":"The generic graphics-device queries that find an IMPACT board","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#the-swap-finish-which-registers-it-writes-and-when","grade":"named-only","row":94,"section":"The swap finish: which registers it writes and when","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#the-swap-finish-which-registers-it-writes-and-when","grade":"named-only","row":95,"section":"The swap finish: which registers it writes and when","state":"To do"}
 {"doc":"devices/ge11/geometry-tokens.md#sources-and-grades","grade":"named-only","row":96,"section":"Sources and grades","state":"To do"}

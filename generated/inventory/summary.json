@@ -2575,26 +2575,26 @@
       "understood_with_open": 0
     },
     {
-      "done": 28,
+      "done": 0,
       "grades": {
         "located": 0,
-        "named-only": 0,
+        "named-only": 26,
         "no-software-dependency": 0,
-        "understood": 28,
-        "undocumented": 0
+        "understood": 0,
+        "undocumented": 2
       },
       "out_of_scope": 0,
       "partial": 0,
-      "pct_done": "100.0",
-      "pct_mentioned": "100.0",
-      "pct_partial_or_done": "100.0",
+      "pct_done": "0.0",
+      "pct_mentioned": "92.9",
+      "pct_partial_or_done": "0.0",
       "reused": 0,
       "rows": 28,
       "table": "ioctls",
       "templated": 0,
-      "to_do": 0,
-      "understood_distinct": 28,
-      "understood_with_open": 12
+      "to_do": 28,
+      "understood_distinct": 0,
+      "understood_with_open": 0
     },
     {
       "computes": 0,

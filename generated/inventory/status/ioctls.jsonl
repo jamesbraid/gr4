@@ -1,28 +1,26 @@
-{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"understood","row":0,"section":"gr4 ioctl request statements","state":"Done"}
-{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"understood","row":1,"section":"gr4 ioctl request statements","state":"Done"}
-{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"understood","row":2,"section":"gr4 ioctl request statements","state":"Done"}
-{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"understood","row":3,"section":"gr4 ioctl request statements","state":"Done"}
-{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"understood","row":4,"section":"gr4 ioctl request statements","state":"Done"}
-{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"understood","row":5,"section":"gr4 ioctl request statements","state":"Done"}
-{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"understood","row":6,"section":"gr4 ioctl request statements","state":"Done"}
-{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"understood","row":7,"section":"gr4 ioctl request statements","state":"Done"}
-{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"understood","row":8,"section":"gr4 ioctl request statements","state":"Done"}
-{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"understood","row":9,"section":"gr4 ioctl request statements","state":"Done"}
-{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"understood","row":10,"section":"gr4 ioctl request statements","state":"Done"}
-{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"understood","row":11,"section":"gr4 ioctl request statements","state":"Done"}
-{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"understood","row":12,"section":"gr4 ioctl request statements","state":"Done"}
-{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"understood","row":13,"section":"gr4 ioctl request statements","state":"Done"}
-{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"understood","row":14,"section":"gr4 ioctl request statements","state":"Done"}
-{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"understood","row":15,"section":"gr4 ioctl request statements","state":"Done"}
-{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"understood","row":16,"section":"gr4 ioctl request statements","state":"Done"}
-{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"understood","row":17,"section":"gr4 ioctl request statements","state":"Done"}
-{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"understood","row":18,"section":"gr4 ioctl request statements","state":"Done"}
-{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"understood","row":19,"section":"gr4 ioctl request statements","state":"Done"}
-{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"understood","row":20,"section":"gr4 ioctl request statements","state":"Done"}
-{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"understood","row":21,"section":"gr4 ioctl request statements","state":"Done"}
-{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"understood","row":22,"section":"gr4 ioctl request statements","state":"Done"}
-{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"understood","row":23,"section":"gr4 ioctl request statements","state":"Done"}
-{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"understood","row":24,"section":"gr4 ioctl request statements","state":"Done"}
-{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"understood","row":25,"section":"gr4 ioctl request statements","state":"Done"}
-{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"understood","row":26,"section":"gr4 ioctl request statements","state":"Done"}
-{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"understood","row":27,"section":"gr4 ioctl request statements","state":"Done"}
+{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-impactpc.so.md#readings-usrlibx11dyddximpactpcso","grade":"named-only","row":0,"section":"Readings: `usr/lib/X11/dyDDX/impactpc.so`","state":"To do"}
+{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-impactpc.so.md#readings-usrlibx11dyddximpactpcso","grade":"named-only","row":1,"section":"Readings: `usr/lib/X11/dyDDX/impactpc.so`","state":"To do"}
+{"doc":"devices/mgras/visual-buffers.md#colour-chain-depth-colour-map-gamma-and-dac-mgras--impact-octane-and-indigo2","grade":"named-only","row":2,"section":"Colour chain: depth, colour map, gamma and DAC (MGRAS / IMPACT, Octane and Indigo2)","state":"To do"}
+{"doc":"devices/ge11/readings/usr-gfx-MGRAS-HQ3-ge11dump.HQ3.md#hw_acquire_pipe-in-usrgfxmgrashq3ge11dumphq3-at-0x4091b0","grade":"named-only","row":3,"section":"`hw_acquire_pipe` in `usr/gfx/MGRAS/HQ3/ge11dump.HQ3` at 0x4091b0","state":"To do"}
+{"doc":"devices/ge11/readings/usr-gfx-MGRAS-HQ3-ge11dump.HQ3.md#hw_release_pipe-in-usrgfxmgrashq3ge11dumphq3-at-0x409114","grade":"named-only","row":4,"section":"`hw_release_pipe` in `usr/gfx/MGRAS/HQ3/ge11dump.HQ3` at 0x409114","state":"To do"}
+{"doc":"software/kernel/microcode-download.md#the-loaders-order","grade":"named-only","row":5,"section":"The loader's order","state":"To do"}
+{"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":6,"section":"2.2 First make-current","state":"To do"}
+{"doc":"devices/video-option/README.md#6-interrupt-period-counters-and-the-preroll-stall","grade":"named-only","row":7,"section":"6. Interrupt period, counters and the preroll stall","state":"To do"}
+{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-impactpc.so.md#readings-usrlibx11dyddximpactpcso","grade":"named-only","row":8,"section":"Readings: `usr/lib/X11/dyDDX/impactpc.so`","state":"To do"}
+{"doc":"software/kernel/host-transfer-tables.md#who-programs-the-display-servers-slot-and-whether-it-restores-it","grade":"named-only","row":9,"section":"Who programs the display server's slot, and whether it restores it","state":"To do"}
+{"doc":"software/kernel/host-transfer-tables.md#who-programs-the-display-servers-slot-and-whether-it-restores-it","grade":"named-only","row":10,"section":"Who programs the display server's slot, and whether it restores it","state":"To do"}
+{"doc":"software/kernel/host-transfer-tables.md#who-programs-the-display-servers-slot-and-whether-it-restores-it","grade":"named-only","row":11,"section":"Who programs the display server's slot, and whether it restores it","state":"To do"}
+{"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":12,"section":"2.2 First make-current","state":"To do"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#__glmgrim_rendermode-in-usrgfxarchip28gr432libglcoreso-at-0xda6e7e4","grade":"named-only","row":14,"section":"`__glMgrim_RenderMode` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xda6e7e4","state":"To do"}
+{"doc":"devices/video-option/README.md#6-interrupt-period-counters-and-the-preroll-stall","grade":"named-only","row":15,"section":"6. Interrupt period, counters and the preroll stall","state":"To do"}
+{"doc":"devices/video-option/README.md#6-interrupt-period-counters-and-the-preroll-stall","grade":"named-only","row":16,"section":"6. Interrupt period, counters and the preroll stall","state":"To do"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_dotexread-in-usrgfxarchip28gr432libglcoreso-at-0xdac0444","grade":"named-only","row":17,"section":"`mgrTM_DoTexRead` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdac0444","state":"To do"}
+{"doc":"devices/mgras/video-sync.md#31-there-is-no-direct-video-to-framebuffer-path","grade":"named-only","row":18,"section":"3.1 There is no direct video-to-framebuffer path","state":"To do"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#__glmgrasinitdefaultvalues-in-usrgfxarchip28gr432libglcoreso-at-0xda719b8","grade":"named-only","row":19,"section":"`__glMgrasInitDefaultValues` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xda719b8","state":"To do"}
+{"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":20,"section":"2.2 First make-current","state":"To do"}
+{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-impactpc.so.md#readings-usrlibx11dyddximpactpcso","grade":"named-only","row":22,"section":"Readings: `usr/lib/X11/dyDDX/impactpc.so`","state":"To do"}
+{"doc":"software/kernel/host-transfer-tables.md#who-programs-the-display-servers-slot-and-whether-it-restores-it","grade":"named-only","row":23,"section":"Who programs the display server's slot, and whether it restores it","state":"To do"}
+{"doc":"software/kernel/host-transfer-tables.md#who-programs-the-display-servers-slot-and-whether-it-restores-it","grade":"named-only","row":24,"section":"Who programs the display server's slot, and whether it restores it","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#display-lists-vertex-arrays-and-element-arrays-what-the-head-fetches","grade":"named-only","row":25,"section":"Display lists, vertex arrays and element arrays: what the head fetches","state":"To do"}
+{"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":26,"section":"2.2 First make-current","state":"To do"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#restoredata-in-usrgfxarchip28gr432libglcoreso-at-0xdabda38","grade":"named-only","row":27,"section":"`RestoreData` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdabda38","state":"To do"}
