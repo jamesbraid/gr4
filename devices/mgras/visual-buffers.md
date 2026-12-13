@@ -68,6 +68,8 @@ Two footnotes qualify rows (p. 4-22 [PDF 89] and p. 4-23 [PDF 90]):
   available in patch 1105 for IRIX 5.3 and IRIX 6.2. **Established.**
 - Footnote 2, on rows marked with superscript 2 at 1280 by 1024: these visuals
   "can only be accessed by using `setmon 1280x1024_xx_32db`". **Established.**
+  The video format file that setmon selects, and where the second 32-bit colour buffer of the 8/8/8/8 double-buffered
+  visual sits on a one-engine board, are in [draw-buffer pointers](draw-buffer-pointers.md).
 
 ## Stereo
 
