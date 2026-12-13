@@ -603,6 +603,46 @@ typedef struct {
 } _mgrasbd;
 
 /*
+ * Display-bus offsets the IRIX 6.5.0 Indigo2 kernel driver touches, from the
+ * graphics archive of the base set (`mgras_init.o`, addresses are offsets in
+ * that object). Each is the device window plus a register select and a width,
+ * as decoded above. Other releases place the routines elsewhere.
+ */
+
+/* Established. Broadcast colormap command byte (device 3, register 3, one byte).
+ * `MgrasBlankScreen` at 0x4ee8 stores 1 here at 0x4f78 to blank and 3 at 0x4fd0 to
+ * unblank, after waiting for the low five bits of the status word at +0x70100 to fall below 4. */
+#define MGRAS_ACC_CMAP_ALL_CMD  0x60d88
+
+/* Established. Byte 1 of the RAMDAC address halfword (device 6, register 0), the
+ * low-order byte on this big-endian bus. `MgrasBlankScreen` stores 4 here at 0x4f6c and
+ * 0x4fc0 on both paths, selecting the RAMDAC register that the following byte store fills. */
+#define MGRAS_ACC_DAC_ADDR_LO   0x61811
+
+/* Established. RAMDAC register-2 window, one byte. `MgrasBlankScreen` stores 0 here at 0x4f70
+ * to blank and 0xff at 0x4fc8 to unblank, straight after storing 4 at +0x61811; by the
+ * ADV7162 data sheet register 4 is the pixel mask (inferred as the register selected). */
+#define MGRAS_ACC_DAC_PIXMASK   0x61910
+
+/* Established. VC3 index-and-data word (device 8, register 0, three bytes plus the
+ * register increment). The driver stores a word whose top byte is the VC3 register number
+ * and whose bytes 1 and 2 are the 16-bit value (`sw` at 0x3f04 in
+ * `MgrasLoadVC3SRAM`): register 7 takes the SRAM start address, registers 1, 2 and 3 take
+ * 0x0400, 0x0280 and 0x0200 in `MgrasClearCursor` (0x401c to 0x4028), and register 0x1e
+ * takes the display-control shadow kept at +0x2c of the board's table entry, with bit 0 set by
+ * `MgrasEnableRetraceInterrupts` (0x40c8), bit 1 by `MgrasBlackoutTiming` and
+ * all of it by `MgrasEnableVideoTiming` (0x4218; zero when turning timing off, 0x4228). */
+#define MGRAS_ACC_VC3_INDEXDATA 0x62038
+
+/* Established. VC3 SRAM data port (device 8, register 3, halfword). After a store of
+ * register 7 at +0x62038 gives the start address, `MgrasLoadVC3SRAM` (0x3eb4) stores the
+ * caller's halfwords here one by one (`sh` at 0x3f48, count in a3), and `MgrasVerifyVC3SRAM`
+ * (0x3c7c) reads them back (`lhu` at 0x3d70 and 0x3e14), comparing each with its source
+ * halfword and counting mismatches. That the SRAM address advances itself after each access is
+ * inferred: the load loop never rewrites it between halfwords. */
+#define MGRAS_ACC_VC3_RAM       0x62190
+
+/*
  * ============================================================================
  * RASTER SUBSYSTEM (RSS) REGISTER STRUCTS (Single, Paired, Extended)
  * ============================================================================

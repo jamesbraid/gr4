@@ -91,6 +91,10 @@ extern "C" {
 #define HQ3_RSS_DIAG                0x4C000     /* RSS Diagnostic Register */
 
 /* Privileged Control Registers (0x50000 - 0x5FFFF) */
+/* Established. Master configuration word. In the IRIX 6.5.0 Indigo2 kernel (`mgras_init.o` of
+ * the base-set graphics archive) `MgrasReset` at 0xee8 pulses the board reset line, then stores
+ * 0x7e8d here at 0xf8c, with bits 2 (host big endian) and 3 (microcode stall) set; `MgrasProbe`
+ * (0x770) tests the address with `badaddr` at 0x820. The driver does not write the default below. */
 #define HQ3_CONFIG                  0x50000     /* HQ3 Master Configuration */
 #define HQ3_FLAG_CTX                0x50004     /* Context Flag Register */
 #define HQ3_FLAG_SET_PRIV           0x50008     /* Privileged Flag Set Register */
@@ -123,6 +127,10 @@ extern "C" {
 #define HQ3_BFIFO_HW                0x50108     /* BFIFO High Watermark */
 #define HQ3_BFIFO_LW                0x5010C     /* BFIFO Low Watermark */
 #define HQ3_BFIFO_DELAY             0x50110     /* BFIFO Delay Count */
+/* Established. GIO interface configuration. `MgrasReset` (`mgras_init.o`, 6.5.0 base set) stores
+ * 0x765b900f here at 0xf94 straight after the 0x7e8d store to +0x50000, so bits 0 to 3 (GIO and
+ * display-bus big endian, external pipeline register, TLB update) are set; `MgrasProbe` tests
+ * the address with `badaddr` at 0x848. */
 #define HQ3_GIO_CONFIG              0x50114     /* GIO Bus Interface Config */
 
 /* Context Save/Restore RAMs (Internal SRAM blocks) */
@@ -143,8 +151,23 @@ extern "C" {
 #define HQ3_FLAG_CLR                0x7000C     /* User Flag Clear Register */
 #define HQ3_REBUS_READ_HI           0x70010     /* RE Bus Readback High 32 bits */
 #define HQ3_REBUS_READ_LO           0x70014     /* RE Bus Readback Low 32 bits */
+/* Established. User command-FIFO port, written with `sd` (two words, high word first). In the 6.5.0
+ * base-set kernel `MgrasInitCCR` (`mgras_ccv.o`, 0x54c) stores three command doublewords here:
+ * 0x0019610400004300 at 0x5b0, 0x0019120400000000 or-ed with the loop index (0 up to the
+ * count byte at +0x2c of its second argument) at 0x61c, and 0x0019120400000004 at 0x734. The
+ * helpers `writeCC` (0x0), `readCC` (0x98), `writeData` (0x128) and `readData` (0x160) store pairs at
+ * the same port, and the two read helpers read the answer back from +0x7c574. `MgrasInitRSS`
+ * (`mgras_init.o`, 0x31d8) has 109 doubleword stores to it. */
 #define HQ3_CFIFO_USER              0x70080     /* User CFIFO port (64-bit; word at +4) */
+/* Established. The word port libGLcore writes every command to (`lui 7; ori 0x4080`, then `sw`). In
+ * the 6.5.0 IP28 library `MakeCurrentRead` at 0xda70048 stores 0x600 (the context opener) at 0xda70f8c,
+ * 0x8c04 at 0xda70f94 and a per-board byte, shifted right by one, at 0xda70fa4. */
 #define HQ3_CFIFO_GL                0x74080     /* libGLcore immediate-mode command words */
+/* Established. Display-bus FIFO depth, in the low five bits. The 6.5.0 base-set kernel polls it around
+ * display-bus stores: `MgrasBlankScreen` (`mgras_init.o`, 0x4f0c) waits for a depth below 4,
+ * `MgrasLoadVC3SRAM` (0x3ebc) and `MgrasEnableVideoTiming` (0x41b0) wait for a depth below 6, and the
+ * load loop spins until it reads 0 after the address store (0x3f08 to 0x3f24) and again at some
+ * halfwords (0x3f60 to 0x3f7c). */
 #define HQ3_GIO_STATUS              0x70100     /* GIO Error & Arbitration Status (BFIFO depth) */
 #define HQ3_BUSY_DMA                0x70104     /* DMA Busy Status Register */
 

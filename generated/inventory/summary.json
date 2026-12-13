@@ -2530,25 +2530,25 @@
       "understood_with_open": 2
     },
     {
-      "done": 1,
+      "done": 11,
       "grades": {
         "located": 0,
-        "named-only": 7,
+        "named-only": 0,
         "no-software-dependency": 0,
-        "understood": 1,
-        "undocumented": 3
+        "understood": 11,
+        "undocumented": 0
       },
       "out_of_scope": 0,
       "partial": 0,
-      "pct_done": "9.1",
-      "pct_mentioned": "72.7",
-      "pct_partial_or_done": "9.1",
+      "pct_done": "100.0",
+      "pct_mentioned": "100.0",
+      "pct_partial_or_done": "100.0",
       "reused": 0,
       "rows": 11,
       "table": "mmio",
       "templated": 0,
-      "to_do": 10,
-      "understood_distinct": 1,
+      "to_do": 0,
+      "understood_distinct": 11,
       "understood_with_open": 0,
       "unresolved_sites": 0
     },
