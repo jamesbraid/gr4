@@ -5,7 +5,7 @@ Whether any IMPACT software copies pixels from one part of the frame buffer to a
 ## Sources and grades
 
 - X server `usr/lib/X11/dyDDX/impactpc.so`, IRIX 6.5.0 (SHA-256 prefix `e501c75dc120a7fe`), disassembly of the window and image modules under `software/xsgi/asm/`. Load addresses: `mgrasCopyRect8` 0x5e3a15a0, `mgrasCopyRect12` 0x5e3a180c, `mgrasCopyRect24` 0x5e3a1b7c, `mgrasCopyBigRect` 0x5e3a1e48, `mgrasCopyWindow` 0x5e3c70b0, `mgrasReadImage` 0x5e384250, `mgrasTileRects` 0x5e38274c, `mgrasWriteFBSubBlock` 0x5e49f3e8, `mgrasReadFBBlock` 0x5e49fec8.
-- The X driver's screen-to-screen routine `mgrasCopyPixels` of the 6.5.13f and 6.5.30m builds is not in the held root. It is cited from [questions/README.md](../../questions/README.md) entry 20 (kick words 0xB9 and 0xB1, no table request), not re-derived.
+- The X driver's screen-to-screen routine `mgrasCopyPixels` of the 6.5.13f and 6.5.30m builds is not in the held root. It is cited from [host transfer tables](../kernel/host-transfer-tables.md#who-programs-the-display-servers-slot-and-whether-it-restores-it) (kick words 0xB9 and 0xB1, no table request), not re-derived.
 - The diagnostic's register-test table, hardware header and its raster-engine-interface and DMA tests (6.5.7 source, read in our own words).
 - The text-port library (6.5.7 source and the kernel object `mgras_tport.o`), for the console path.
 
@@ -70,7 +70,7 @@ The X server's routines poll the same status the kernel's waits use; their exact
 
 1. Do not use a board-side copy. Copy in the host mirror and write the dirty rectangle (DMA write if the slot is set up, otherwise the rectangle runs of [text-and-8bit-modes.md](text-and-8bit-modes.md)).
 2. If a read-back is needed (a screen read, `CopyBits` from the screen): use the read sequence above, with the formatter at `0x200` for the transfer and `0xe00` after, XFRCONTROL 8 then 9, and wait for the DMA-busy and idle bits before touching the buffer.
-3. Strip the transfer to a pinned buffer of at most 1.25 MiB, as the X server does; the translation slot and the 16 KiB first table are covered in [questions/README.md](../../questions/README.md) entries 19 and 20.
+3. Strip the transfer to a pinned buffer of at most 1.25 MiB, as the X server does; the translation slot and the 16 KiB first table are covered in [host transfer tables](../kernel/host-transfer-tables.md).
 4. After a transfer restore: PixCmd 0, formatter `0xe00`, XFRCONTROL 0, WINMODE 0.
 
 ## Still unknown, and what would settle it
