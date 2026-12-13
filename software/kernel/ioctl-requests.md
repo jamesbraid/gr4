@@ -7,6 +7,27 @@ meaning of a request is taken from the kernel-side command map where the reposit
 established entries), and otherwise is inferred from the sender's argument pattern and the calls around
 the send. Where the sender does not settle a sub-fact, the entry marks it unknown.
 
+## The generic graphics-device queries that find an IMPACT board
+
+Separate from the `0x6d67xxxx` requests below: the kernel's generic graphics device (`/dev/graphics`) answers a small
+numbered set of requests that any graphics board registers into. Established from the installed `sys/gfx.h` header (request
+numbers as plain integers, not encoded words): `GFX_GETNUM_BOARDS` is 101 and `GFX_GETBOARDINFO` is 102 (the others are attach 103,
+detach 104, is-managed 105, initialize 106, start 107, download 108, blank screen 109, map all 110, label 111, re-attach 112 and
+set-diagnostic-flag 113; board-private commands start at 10000). `GFX_GETBOARDINFO` takes `{board, buf, len}`: a board number
+(contiguous from zero), a user buffer and its length, and on return the length is the size of the reply. The reply is the
+board's information record, whose first member is the generic `gfx_info`: a 16-byte unique graphics **name**, a 16-byte
+manager label, `xpmax` and `ypmax` (screen size in pixels) and `length` (size of the whole record for this board). An IMPACT
+board's name comes from `GFX_NAME_MGRAS`, which the board's information gatherer copies in; its literal is not in any header
+read, and the one exact-match lowercase `mgras` string in the 6.5.30 board object is **inferred** to be it. After the generic
+header the IMPACT record carries, by the field names the gatherer fills: host-interface revision, board revision, geometry
+engine count, product ID, TRAM counts (total and per raster engine), raster engine count, raster-back-end presence and
+revision, monitor type, colour-map and RA revisions, video-board presence, pixel-processor, raster-engine and geometry-engine
+revisions, the option-connector board's revision and presence, panel type, bitplane count, the monitor timing, and an
+abnormal-exit flag. The client therefore recognises IMPACT by the name, then reads the product ID and counts from the record.
+The record's layout offsets and the literal name were not extracted from a shipped file: **Unknown: the exact byte layout and
+name literal, would be settled by disassembling the board's information gatherer in the 6.5.30 board object or capturing the
+reply**.
+
 - `0x6d670001`: **Inferred.** The reserved display mode and device ID request. `vc3Init` sends it at
   0x5e367374, 0x5e3673f0 and 0x5e3674c4 in impactpc.so, and `mgrasValidateReservedMode` sends it at
   0x5e4a47e8. Each of the three `vc3Init` sends is followed by a call to rrmSetReservedDID (0x5e367394,
