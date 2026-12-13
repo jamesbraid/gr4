@@ -133,7 +133,7 @@
 "HAG_REG_MAX_IM2_PTR_OFFSET":["max pointer offset table #"],
 "HAG_REG_MAX_IM3_PTR_OFFSET":["max pointer offset table #"],
 "HBLANK_PP_N":["id high on id so back porch start sync width and front porch id end"],
-"HQ3":["established secondary inferred unknown", "hq differences that affect a model established from the ip routines", "hq packet framing for a gio host there is no second frame format", "one entry per routine filed here from the reading batches by binary", "open id id the image id with the record id the third word is the kind # is the host interface program the header calls the field the file s magic number", "what the two big endian bits in the host interface s gio configuration word do and what a # bit store and a # bit id from a little endian processor put on the wire to an impact board on an indigo hq gio slot and on an octane hq xio widget"],
+"HQ3":["established secondary inferred unknown", "hq differences that affect a model established from the ip routines", "one entry per routine filed here from the reading batches by binary", "open id id the image id with the record id the third word is the kind # is the host interface program the header calls the field the file s magic number", "what the two big endian bits in the host interface s gio configuration word do and what a # bit store and a # bit id from a little endian processor put on the wire to an impact board on an indigo hq gio slot and on an octane hq xio widget"],
 "HQ3_BFIFO_HW":["buffer fifo bus config bfifo high watermark"],
 "HQ3_BUSY_DMA":["dma busy status register"],
 "HQ3_CFIFO_DELAY_DEF":["clock delay cycles between checks"],
