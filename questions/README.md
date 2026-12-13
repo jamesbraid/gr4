@@ -422,7 +422,7 @@ bringing the user's systems online.
 
 ## Open after an audit of peer questions
 
-- **Which query indices `__Mgr_ReturnMode` uses and what selects the table.** An earlier note says 512 query words load from a host-interface microcode file chosen by the GE revision read at `0x028004`, and that every call site was enumerated. This repository confirms the call and poll sequence ([gl-commands.md](../software/opengl/gl-commands.md#queries-fences-and-transfers)) and, for the IP28 build held here, 123 call sites, but not the 512-word table, the revision selection or the per-site indices. Real answer values need a board. Tried: the poll and attribute-query routines, the IP28 call-site count. Next: read the index argument at each call site in the IP27 build (not held under the root) or in the IP28 build, and the microcode loader's file choice in `microcode-download.md`.
+- **What each query symbol addresses.** Settled in [gl-commands.md](../software/opengl/gl-commands.md#queries-fences-and-transfers): every `__Mgr_ReturnMode` call site (151 in the `IP28GR432` client) takes its first word from the symbol-value table of the host-interface listing, 101 distinct fixed entries plus 13 computed ones, grouped by routine there, so the addresses change with the listing. Still open: which geometry-engine or host-interface word each entry names, because the listing carries only source-module names. Tried: the call-site scan, the listing's table, the engine module the token reaches. Next: the host-interface program's instruction set to follow one `0xa2` query to its engine routine, or a board trace of the answers; the IP27 build is not held, so its sites were not counted.
 
 ## Indigo2 host interface: re-checked 2026-12-10
 

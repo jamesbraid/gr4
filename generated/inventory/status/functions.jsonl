@@ -1779,8 +1779,15 @@
 {"doc":"questions/README.md#9-pixel-transfer-zoom-registers","grade":"named-only","row":6995,"section":"9. Pixel transfer zoom registers","state":"To do"}
 {"doc":"questions/README.md#9-pixel-transfer-zoom-registers","grade":"named-only","row":6998,"section":"9. Pixel transfer zoom registers","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":7001,"section":"Context setup and state","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:848","grade":"named-only","row":7049,"section":"","state":"To do"}
-{"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":7050,"section":"2.2 First make-current","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#display-lists-vertex-arrays-and-element-arrays-what-the-head-fetches","grade":"named-only","row":7017,"section":"Display lists, vertex arrays and element arrays: what the head fetches","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#display-lists-vertex-arrays-and-element-arrays-what-the-head-fetches","grade":"named-only","row":7026,"section":"Display lists, vertex arrays and element arrays: what the head fetches","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#display-lists-vertex-arrays-and-element-arrays-what-the-head-fetches","grade":"named-only","row":7049,"section":"Display lists, vertex arrays and element arrays: what the head fetches","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#display-lists-vertex-arrays-and-element-arrays-what-the-head-fetches","grade":"named-only","row":7050,"section":"Display lists, vertex arrays and element arrays: what the head fetches","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#display-lists-vertex-arrays-and-element-arrays-what-the-head-fetches","grade":"named-only","row":7052,"section":"Display lists, vertex arrays and element arrays: what the head fetches","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#display-lists-vertex-arrays-and-element-arrays-what-the-head-fetches","grade":"named-only","row":7057,"section":"Display lists, vertex arrays and element arrays: what the head fetches","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#display-lists-vertex-arrays-and-element-arrays-what-the-head-fetches","grade":"named-only","row":7060,"section":"Display lists, vertex arrays and element arrays: what the head fetches","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#display-lists-vertex-arrays-and-element-arrays-what-the-head-fetches","grade":"named-only","row":7065,"section":"Display lists, vertex arrays and element arrays: what the head fetches","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#display-lists-vertex-arrays-and-element-arrays-what-the-head-fetches","grade":"named-only","row":7077,"section":"Display lists, vertex arrays and element arrays: what the head fetches","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#begin-routines-and-small-command-writers-irix-650-ip28-libglcore","grade":"understood","row":7078,"section":"Begin routines and small command writers (IRIX 6.5.0 IP28 libGLcore)","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#begin-routines-and-small-command-writers-irix-650-ip28-libglcore","grade":"understood","row":7079,"section":"Begin routines and small command writers (IRIX 6.5.0 IP28 libGLcore)","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#begin-routines-and-small-command-writers-irix-650-ip28-libglcore","grade":"understood","row":7080,"section":"Begin routines and small command writers (IRIX 6.5.0 IP28 libGLcore)","state":"Done"}
@@ -1873,6 +1880,7 @@
 {"doc":"devices/hq3/HQ3.h:1096","grade":"named-only","row":7276,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:1015","grade":"named-only","row":7277,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#queries-fences-and-transfers","grade":"named-only","row":7279,"section":"Queries, fences and transfers","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#queries-fences-and-transfers","grade":"named-only","row":7280,"section":"Queries, fences and transfers","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:996","grade":"named-only","row":7282,"section":"","state":"To do"}
 {"doc":"software/kernel/indigo2-host-startup.md#idle-wait-after-glfinish","grade":"named-only","row":7285,"section":"Idle wait after `glFinish`","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":7287,"section":"Lighting, materials and further state","state":"To do"}
@@ -1883,6 +1891,7 @@
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#global_tm_interface-in-usrgfxarchip28gr432libglcoreso-at-0xdab6974","grade":"located","row":7308,"section":"`Global_TM_Interface` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdab6974","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_setbasereg-in-usrgfxarchip28gr432libglcoreso-at-0xdab6d80","grade":"located","row":7310,"section":"`mgrTM_SetBasereg` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdab6d80","state":"Partial"}
 {"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":7312,"section":"2.2 First make-current","state":"To do"}
+{"doc":"software/opengl/visual-texture-and-context-words.md#the-second-texture-mode-word-0x5f-and-the-base-word-0xeb","grade":"named-only","row":7313,"section":"The second texture-mode word `0x5f` and the base word `0xeb`","state":"To do"}
 {"doc":"software/opengl/tram-corruption-analysis.md#bug-1-premature-fast-path-bypass-in-mgrtm_teximage2d_setup","grade":"named-only","row":7316,"section":"Bug 1: Premature Fast-Path Bypass in `mgrTM_TexImage2D_setup`","state":"To do"}
 {"doc":"software/opengl/tram-corruption-analysis.md#key-findings","grade":"named-only","row":7317,"section":"Key Findings","state":"To do"}
 {"doc":"software/opengl/tram-corruption-analysis.md#3-the-four-intersecting-bugs","grade":"named-only","row":7318,"section":"3. The Four Intersecting Bugs","state":"To do"}
@@ -1930,13 +1939,13 @@
 {"doc":"devices/hq3/HQ3.h:1006","grade":"named-only","row":7397,"section":"","state":"To do"}
 {"doc":"questions/README.md#20-who-programs-the-display-servers-table-slot-and-whether-it-ever-restores-it","grade":"named-only","row":7400,"section":"20. Who programs the display server's table slot, and whether it ever restores it","state":"To do"}
 {"doc":"questions/README.md#20-who-programs-the-display-servers-table-slot-and-whether-it-ever-restores-it","grade":"named-only","row":7409,"section":"20. Who programs the display server's table slot, and whether it ever restores it","state":"To do"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#__glmgrim_rendermode-in-usrgfxarchip28gr432libglcoreso-at-0xda6e7e4","grade":"named-only","row":7414,"section":"`__glMgrim_RenderMode` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xda6e7e4","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#queries-fences-and-transfers","grade":"named-only","row":7414,"section":"Queries, fences and transfers","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:1235","grade":"named-only","row":7418,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:1236","grade":"named-only","row":7419,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:1237","grade":"named-only","row":7420,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:1238","grade":"named-only","row":7421,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:992","grade":"named-only","row":7423,"section":"","state":"To do"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#__glmgrim_rendermode-in-usrgfxarchip28gr432libglcoreso-at-0xda6e7e4","grade":"named-only","row":7425,"section":"`__glMgrim_RenderMode` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xda6e7e4","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#queries-fences-and-transfers","grade":"named-only","row":7425,"section":"Queries, fences and transfers","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:729","grade":"named-only","row":7434,"section":"","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_dotexread-in-usrgfxarchip28gr432libglcoreso-at-0xdac0444","grade":"named-only","row":7436,"section":"`mgrTM_DoTexRead` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdac0444","state":"To do"}
 {"doc":"software/opengl/tram-corruption-analysis.md#bug-4-blind-dma-streaming-in-mgrtm_dotexload","grade":"named-only","row":7441,"section":"Bug 4: Blind DMA Streaming in `mgrTM_DoTexLoad`","state":"To do"}
@@ -1988,10 +1997,13 @@
 {"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":8331,"section":"2.2 First make-current","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#81-in-the-client","grade":"named-only","row":8332,"section":"8.1 In the client","state":"To do"}
 {"doc":"devices/ge11/ge-to-re-stream.md#what-an-address-names","grade":"named-only","row":8452,"section":"What an address names","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#display-lists-vertex-arrays-and-element-arrays-what-the-head-fetches","grade":"named-only","row":9238,"section":"Display lists, vertex arrays and element arrays: what the head fetches","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#display-lists-vertex-arrays-and-element-arrays-what-the-head-fetches","grade":"named-only","row":9246,"section":"Display lists, vertex arrays and element arrays: what the head fetches","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":9295,"section":"2.2 First make-current","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":9366,"section":"2.2 First make-current","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#the-0x00009d10-header-and-what-does-not-use-it","grade":"named-only","row":10720,"section":"The `0x00009d10` header, and what does not use it","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:517","grade":"named-only","row":10894,"section":"","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#display-lists-vertex-arrays-and-element-arrays-what-the-head-fetches","grade":"named-only","row":10890,"section":"Display lists, vertex arrays and element arrays: what the head fetches","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#display-lists-vertex-arrays-and-element-arrays-what-the-head-fetches","grade":"located","row":10894,"section":"Display lists, vertex arrays and element arrays: what the head fetches","state":"Partial"}
 {"doc":"devices/mgras/board-facts.md#software-limits","grade":"named-only","row":10895,"section":"Software limits","state":"To do"}
 {"doc":"devices/mgras/board-facts.md#software-limits","grade":"named-only","row":10898,"section":"Software limits","state":"To do"}
 {"doc":"devices/hq3/token-routing.md#what-each-class-means","grade":"named-only","row":10899,"section":"What each class means","state":"To do"}
@@ -2099,9 +2111,13 @@
 {"doc":"","grade":"named-only","row":11201,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":11202,"section":"Context setup and state","state":"To do"}
 {"doc":"","grade":"named-only","row":11205,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":11257,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":11260,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":11261,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":11271,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":11283,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":11287,"section":"","state":"To do"}
+{"doc":"software/opengl/gl-commands.md#display-lists-vertex-arrays-and-element-arrays-what-the-head-fetches","grade":"named-only","row":11293,"section":"Display lists, vertex arrays and element arrays: what the head fetches","state":"To do"}
 {"doc":"devices/mgras/raster-reference.md#4-depth-interpolation-store-rounding","grade":"named-only","row":11301,"section":"4. Depth interpolation, store, rounding","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#attribute-headers","grade":"named-only","row":11302,"section":"Attribute headers","state":"To do"}
 {"doc":"devices/te1/texture-path.md#detail-texture","grade":"named-only","row":11309,"section":"Detail texture","state":"To do"}
