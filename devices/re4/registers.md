@@ -1,7 +1,7 @@
 <!-- generated from devices/re4/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 7735b2b42d242db1d5b324503474b7e3c4041a7c31c806ca046a3c8ec3e8f76f -->
+<!-- input sha256 e3cd206ae89298226d6583468d27fcdb992e3573dd03ea867c608e27f74d6c2d -->
 
 # raster engine register contract for the Impact graphics
 
@@ -239,6 +239,12 @@ Software expectation.
 
 ### Register `depth_hi`
 
+Z at the first pixel, high part (11 bits). Register 0x268 (Z_HI_LOW) is the
+double-load address of this register and the next: one 64-bit write loads
+0x068 from the first word and 0x069 from the second (established, IRIX
+source). Its reset value, and what a four-byte write to 0x268 loads, are
+unknown; see software/opengl/gl-commands.md, register numbers from 0x200 up.
+
 ### Register `depth_lo`
 
 ### Register `depth_span_hi`
@@ -269,13 +275,20 @@ is inferred from the driver's packing.
 
 ### Register `xfer_control`
 
+Transfer control. Bit 0 starts a DMA transfer, bit 1 a programmed-I/O
+transfer, bit 2 picks the device (0 pixel processor, 1 texture memory), bit 3
+is the direction (1 read) and bit 4 is status (established: IRIX source
+declares these fields). Writing 8 arms a read and 9 starts it; which of the host
+kick and this start begins a read on a board is unknown, see
+software/opengl/gl-commands.md, raster DMA read start.
+
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 4 | `busy` | inferred |  | driver and traffic readings |  |
-| 3 | `read` | inferred |  | driver and traffic readings |  |
-| 2 | `device` | inferred | framebuffer=0, texture_memory=1 | driver and traffic readings |  |
-| 1 | `pio_start` | inferred |  | driver and traffic readings |  |
-| 0 | `dma_start` | inferred |  | driver and traffic readings |  |
+| 4 | `busy` | established |  | driver and traffic readings |  |
+| 3 | `read` | established |  | driver and traffic readings |  |
+| 2 | `device` | established | framebuffer=0, texture_memory=1 | driver and traffic readings |  |
+| 1 | `pio_start` | established |  | driver and traffic readings |  |
+| 0 | `dma_start` | established |  | driver and traffic readings |  |
 
 ### Register `fill_mode`
 

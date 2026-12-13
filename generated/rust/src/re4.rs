@@ -1,7 +1,7 @@
 // @generated from devices/re4/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 7735b2b42d242db1d5b324503474b7e3c4041a7c31c806ca046a3c8ec3e8f76f
+// input sha256 e3cd206ae89298226d6583468d27fcdb992e3573dd03ea867c608e27f74d6c2d
 // raster engine register contract for the Impact graphics
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -352,7 +352,7 @@ pub mod color_alpha_span {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xe067;
 }
-/// (inferred)
+/// Z at the first pixel, high part (11 bits). Register 0x268 (Z_HI_LOW) is the double-load address of this register and the next: one 64-bit write loads  (inferred)
 pub mod depth_hi {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xe068;
@@ -397,11 +397,11 @@ pub mod xfer_abort {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xe100;
 }
-/// (inferred)
+/// Transfer control. Bit 0 starts a DMA transfer, bit 1 a programmed-I/O transfer, bit 2 picks the device (0 pixel processor, 1 texture memory), bit 3 is (inferred)
 pub mod xfer_control {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xe102;
-    pub mod busy { // bits 4:4, inferred
+    pub mod busy { // bits 4:4, established
         pub const SHIFT: u32 = 4;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -411,7 +411,7 @@ pub mod xfer_control {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod read { // bits 3:3, inferred
+    pub mod read { // bits 3:3, established
         pub const SHIFT: u32 = 3;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -421,7 +421,7 @@ pub mod xfer_control {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod device { // bits 2:2, inferred
+    pub mod device { // bits 2:2, established
         pub const SHIFT: u32 = 2;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -430,8 +430,8 @@ pub mod xfer_control {
         pub const fn set(v: u32, x: u32) -> u32 {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
-        pub const FRAMEBUFFER: u32 = 0; // inferred
-        pub const TEXTURE_MEMORY: u32 = 1; // inferred
+        pub const FRAMEBUFFER: u32 = 0; // established
+        pub const TEXTURE_MEMORY: u32 = 1; // established
         #[derive(Debug, Clone, Copy, PartialEq, Eq)]
         pub enum Value {
             Framebuffer,
@@ -455,7 +455,7 @@ pub mod xfer_control {
             }
         }
     }
-    pub mod pio_start { // bits 1:1, inferred
+    pub mod pio_start { // bits 1:1, established
         pub const SHIFT: u32 = 1;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -465,7 +465,7 @@ pub mod xfer_control {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod dma_start { // bits 0:0, inferred
+    pub mod dma_start { // bits 0:0, established
         pub const SHIFT: u32 = 0;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {

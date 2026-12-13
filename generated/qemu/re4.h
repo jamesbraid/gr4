@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 7735b2b42d242db1d5b324503474b7e3c4041a7c31c806ca046a3c8ec3e8f76f */
+/* input sha256 e3cd206ae89298226d6583468d27fcdb992e3573dd03ea867c608e27f74d6c2d */
 /* raster engine register contract for the Impact graphics */
 /* Names are MGRAS_RE4_*; name source: ours. */
 /* A register-indexed space has _INDEX numbers, not byte offsets. */
@@ -131,13 +131,13 @@ FIELD(MGRAS_RE4_COLOR_PACKED, RED, 0, 8) /* inferred */
 #define MGRAS_RE4_XFER_ABORT_INDEX 57600 /* inferred */
 
 #define MGRAS_RE4_XFER_CONTROL_INDEX 57602 /* inferred */
-FIELD(MGRAS_RE4_XFER_CONTROL, BUSY, 4, 1) /* inferred */
-FIELD(MGRAS_RE4_XFER_CONTROL, READ, 3, 1) /* inferred */
-FIELD(MGRAS_RE4_XFER_CONTROL, DEVICE, 2, 1) /* inferred */
-#define MGRAS_RE4_XFER_CONTROL_DEVICE_FRAMEBUFFER 0 /* inferred */
-#define MGRAS_RE4_XFER_CONTROL_DEVICE_TEXTURE_MEMORY 1 /* inferred */
-FIELD(MGRAS_RE4_XFER_CONTROL, PIO_START, 1, 1) /* inferred */
-FIELD(MGRAS_RE4_XFER_CONTROL, DMA_START, 0, 1) /* inferred */
+FIELD(MGRAS_RE4_XFER_CONTROL, BUSY, 4, 1) /* established */
+FIELD(MGRAS_RE4_XFER_CONTROL, READ, 3, 1) /* established */
+FIELD(MGRAS_RE4_XFER_CONTROL, DEVICE, 2, 1) /* established */
+#define MGRAS_RE4_XFER_CONTROL_DEVICE_FRAMEBUFFER 0 /* established */
+#define MGRAS_RE4_XFER_CONTROL_DEVICE_TEXTURE_MEMORY 1 /* established */
+FIELD(MGRAS_RE4_XFER_CONTROL, PIO_START, 1, 1) /* established */
+FIELD(MGRAS_RE4_XFER_CONTROL, DMA_START, 0, 1) /* established */
 
 #define MGRAS_RE4_FILL_MODE_INDEX 57616 /* inferred */
 FIELD(MGRAS_RE4_FILL_MODE, BLOCK_TYPE, 22, 3) /* inferred */

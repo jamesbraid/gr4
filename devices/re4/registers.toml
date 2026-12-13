@@ -421,6 +421,13 @@ offset = 0xe068
 access = "w"
 width = 32
 grade = "inferred"
+doc = """
+Z at the first pixel, high part (11 bits). Register 0x268 (Z_HI_LOW) is the
+double-load address of this register and the next: one 64-bit write loads
+0x068 from the first word and 0x069 from the second (established, IRIX
+source). Its reset value, and what a four-byte write to 0x268 loads, are
+unknown; see software/opengl/gl-commands.md, register numbers from 0x200 up.
+"""
 space = "re4_regs"
 
 [registers.depth_lo]
@@ -508,21 +515,29 @@ offset = 0xe102
 access = "rw"
 width = 32
 grade = "inferred"
+doc = """
+Transfer control. Bit 0 starts a DMA transfer, bit 1 a programmed-I/O
+transfer, bit 2 picks the device (0 pixel processor, 1 texture memory), bit 3
+is the direction (1 read) and bit 4 is status (established: IRIX source
+declares these fields). Writing 8 arms a read and 9 starts it; which of the host
+kick and this start begins a read on a board is unknown, see
+software/opengl/gl-commands.md, raster DMA read start.
+"""
 space = "re4_regs"
 
 [registers.xfer_control.fields]
-busy = { bits = [4, 4], grade = "inferred" }
-read = { bits = [3, 3], grade = "inferred" }
-pio_start = { bits = [1, 1], grade = "inferred" }
-dma_start = { bits = [0, 0], grade = "inferred" }
+busy = { bits = [4, 4], grade = "established" }
+read = { bits = [3, 3], grade = "established" }
+pio_start = { bits = [1, 1], grade = "established" }
+dma_start = { bits = [0, 0], grade = "established" }
 
 [registers.xfer_control.fields.device]
 bits = [2, 2]
-grade = "inferred"
+grade = "established"
 
 [registers.xfer_control.fields.device.enums]
-framebuffer = { value = 0, grade = "inferred" }
-texture_memory = { value = 1, grade = "inferred" }
+framebuffer = { value = 0, grade = "established" }
+texture_memory = { value = 1, grade = "established" }
 
 [registers.fill_mode]
 # header CMD_FILLMODE (impactreg.h:92) matches, but the fields have no public source

@@ -1,7 +1,7 @@
 """generated from devices/re4/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 7735b2b42d242db1d5b324503474b7e3c4041a7c31c806ca046a3c8ec3e8f76f
+input sha256 e3cd206ae89298226d6583468d27fcdb992e3573dd03ea867c608e27f74d6c2d
 raster engine register contract for the Impact graphics"""
 
 UNIT = 're4'

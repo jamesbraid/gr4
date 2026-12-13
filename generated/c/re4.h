@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 7735b2b42d242db1d5b324503474b7e3c4041a7c31c806ca046a3c8ec3e8f76f */
+/* input sha256 e3cd206ae89298226d6583468d27fcdb992e3573dd03ea867c608e27f74d6c2d */
 /* raster engine register contract for the Impact graphics */
 #ifndef RE_GEN_H
 #define RE_GEN_H
@@ -234,6 +234,13 @@
  * readings */
 #define RE_COLOR_ALPHA_SPAN_OFFSET                   0xe067u /* inferred */
 
+/*
+ * Z at the first pixel, high part (11 bits). Register 0x268 (Z_HI_LOW) is the
+ * double-load address of this register and the next: one 64-bit write loads
+ * 0x068 from the first word and 0x069 from the second (established, IRIX
+ * source). Its reset value, and what a four-byte write to 0x268 loads, are
+ * unknown; see software/opengl/gl-commands.md, register numbers from 0x200 up.
+ */
 /* depth_hi: w32, space re4_regs, reset unknown; driver and traffic readings */
 #define RE_DEPTH_HI_OFFSET                           0xe068u /* inferred */
 
@@ -286,24 +293,33 @@
  */
 #define RE_XFER_ABORT_OFFSET                         0xe100u /* inferred */
 
+/*
+ * Transfer control. Bit 0 starts a DMA transfer, bit 1 a programmed-I/O
+ * transfer, bit 2 picks the device (0 pixel processor, 1 texture memory), bit 3
+ * is the direction (1 read) and bit 4 is status (established: IRIX source
+ * declares these fields). Writing 8 arms a read and 9 starts it; which of the
+ * host
+ * kick and this start begins a read on a board is unknown, see
+ * software/opengl/gl-commands.md, raster DMA read start.
+ */
 /* xfer_control: rw32, space re4_regs, reset unknown; driver and traffic
  * readings */
 #define RE_XFER_CONTROL_OFFSET                       0xe102u /* inferred */
-#define RE_XFER_CONTROL_BUSY_SHIFT                   4 /* inferred */
+#define RE_XFER_CONTROL_BUSY_SHIFT                   4 /* established */
 #define RE_XFER_CONTROL_BUSY_MASK                    0x1u
 #define RE_XFER_CONTROL_BUSY_INPLACE (RE_XFER_CONTROL_BUSY_MASK << RE_XFER_CONTROL_BUSY_SHIFT)
-#define RE_XFER_CONTROL_READ_SHIFT                   3 /* inferred */
+#define RE_XFER_CONTROL_READ_SHIFT                   3 /* established */
 #define RE_XFER_CONTROL_READ_MASK                    0x1u
 #define RE_XFER_CONTROL_READ_INPLACE (RE_XFER_CONTROL_READ_MASK << RE_XFER_CONTROL_READ_SHIFT)
-#define RE_XFER_CONTROL_DEVICE_SHIFT                 2 /* inferred */
+#define RE_XFER_CONTROL_DEVICE_SHIFT                 2 /* established */
 #define RE_XFER_CONTROL_DEVICE_MASK                  0x1u
 #define RE_XFER_CONTROL_DEVICE_INPLACE (RE_XFER_CONTROL_DEVICE_MASK << RE_XFER_CONTROL_DEVICE_SHIFT)
-#define RE_XFER_CONTROL_DEVICE_FRAMEBUFFER           0 /* inferred */
-#define RE_XFER_CONTROL_DEVICE_TEXTURE_MEMORY        1 /* inferred */
-#define RE_XFER_CONTROL_PIO_START_SHIFT              1 /* inferred */
+#define RE_XFER_CONTROL_DEVICE_FRAMEBUFFER           0 /* established */
+#define RE_XFER_CONTROL_DEVICE_TEXTURE_MEMORY        1 /* established */
+#define RE_XFER_CONTROL_PIO_START_SHIFT              1 /* established */
 #define RE_XFER_CONTROL_PIO_START_MASK               0x1u
 #define RE_XFER_CONTROL_PIO_START_INPLACE (RE_XFER_CONTROL_PIO_START_MASK << RE_XFER_CONTROL_PIO_START_SHIFT)
-#define RE_XFER_CONTROL_DMA_START_SHIFT              0 /* inferred */
+#define RE_XFER_CONTROL_DMA_START_SHIFT              0 /* established */
 #define RE_XFER_CONTROL_DMA_START_MASK               0x1u
 #define RE_XFER_CONTROL_DMA_START_INPLACE (RE_XFER_CONTROL_DMA_START_MASK << RE_XFER_CONTROL_DMA_START_SHIFT)
 

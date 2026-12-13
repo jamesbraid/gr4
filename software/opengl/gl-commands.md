@@ -104,26 +104,37 @@ Bits 15:13 give the component count, bits 12:8 the source type, and bit 7 marks
 byte-sized components. That reading is inferred from the table, not from a
 board.
 
-**Register numbers from 0x200 up.** The IDE diagnostic's register table names
-registers in the `0x200` to `0x2ca` range, in the groups below. Each entry sits `0x200` above the first register
-of a `0x0xx` pair and takes that register's mask. Entries exist at `0x200` to
-`0x210`, `0x242`, `0x244`, `0x25c`, `0x25e` and `0x260` to `0x26c` (raster
-engine), and at `0x280` to `0x28a` and `0x2c0` to `0x2ca` (texture engine).
-For example, `0x268` is named `Z_HI_LOW`, mask `0x7ff`, over `0x068` (`Z_HI`)
-and `0x069` (`Z_LOW`). The table is **established** as the diagnostic's
-content. Whether a write to a `0x2xx` register reaches the pair, and how wide
-that write is, is **unknown**.
+**Register numbers from 0x200 up (register `0x268`, `Z_HI_LOW`, the double-load
+alias).** Raster registers `0x200` to `0x210`, `0x242`, `0x244`, `0x25c`, `0x25e`
+and `0x260` to `0x26c` (raster engine), and `0x280` to `0x28a` and `0x2c0` to
+`0x2ca` (texture engine), are the double-load addresses: the register number of a
+single register with bit 9 (`0x200`) added. A write there is one 64-bit load: the
+first word goes to register `n` and the second to register `n + 1`
+(**established**, IRIX source: the IDE raster register test names each entry
+as its pair, writes the high word then the low word, and reads the pair back
+as `n & 0x1ff` and the next register). So `0x268`, named `Z_HI_LOW`, is the
+double-load address of `0x068` (`Z_HI`, 11 bits) and `0x069` (`Z_LOW`, 26 bits):
+the Z at the first pixel of a triangle. It holds no state of its own, so it has no
+reset value of its own; the reset values of `0x068` and `0x069` are **unknown**
+(see [the raster register contract](../../devices/re4/registers.md)). Asked as
+"is the register field 9 or 10 bits": ten. A state write is a control command:
+byte count in bits 7:0 and a 13-bit command in bits 20:8, the command being
+`0x1800` plus the register number, so register `0x268` needs bit 9 of the
+command's register part (**established** as the software's framing). The public
+drivers never pass `0x16d`, so their nine-bit view never meets it. Whether the
+board decodes bit 9 as a register bit or as a modifier selecting the paired
+64-bit view of `n & 0x1ff` cannot be told apart, because every `0x2xx` name is its
+`0x0xx` pair plus `0x200`: **unknown**.
 
 **The one-word packet `0x001a6804`.** The public framing for a one-word state write is
-`0x00180004 | register << 8`, with `0x400` added to execute, so `0x001a6804` is a write of one word, no execute, to
-register `0x268` (`0x180004 | 0x26800`). Software that sends it uses a ten-bit register field, bits 9:0 of the register number
-at bits 17:8 of the header, because `0x268` has bit 9 set, which no public driver's register ever does (they stop at
-`0x16d`): **established** as the software's use, **unknown** as the board's decode. Whether bit 9 is a register bit
-or a modifier selecting the 64-bit paired view of register `n & 0x1ff` cannot be told apart, since every `0x2xx`
-name is its `0x0xx` pair plus `0x200`. That `0x268` is the view of Z at the first pixel, `0x068` (`Z_HI`,
-mask `0x7ff`) with `0x069` (`Z_LOW`), is **inferred** from the diagnostic's labels and the header's register view; what a
-four-byte write to `0x268` does (the high word alone, or both words) and the reset value of `0x268`, `0x068`
-and `0x069` are **unknown**: no source states one. Guest traffic on the project's emulator, as its notes report it, shows the IP30 PROM and the kernel sending it with payload 0 as the last word of a run of raster-state writes; that shows what a guest sends, not what a board does, and no sender code was read for this page.
+`0x00180004 | register << 8`, with `0x400` added to execute, so `0x001a6804` is a write of
+four bytes, no execute, to register `0x268`. Every double-load write in the IDE diagnostic
+sends eight bytes (two words). A four-byte write to a double-load address, as the
+PROM and kernel send it with payload 0 as the last word of a run of raster-state
+writes, is not used by the diagnostic: whether the board loads only the high word
+or loads both with a zero low word is **unknown**, would be settled by writing
+`0x001a6804` with a nonzero payload to a board and reading back `0x068` and `0x069`.
+That the PROM and kernel send it shows what a guest sends, not what a board does.
 
 
 ## Batched register blocks and table loads
@@ -594,12 +605,25 @@ Register 6 is the DMA type word. The public driver writes `0xc` for a
 host-to-board transfer. The read paths above write `0xa`, and the listings
 write `0xc` for writes. What the bits select is **unknown**.
 
+**Established**, IRIX source (the IDE diagnostic's raster DMA read, which sets the order
+a board is exercised in): XFRCONTROL (`0x102`) bit 0 is the DMA start, bit 1 the
+programmed-I/O start, bit 2 the device (0 pixel processor, 1 texture memory),
+bit 3 the direction (1 read) and bit 4 status, so `8` is "read, not started"
+and `9` is "read, DMA start". For a pixel read the diagnostic first sets up the
+host side to accept the data (direction read), then writes XFRCONTROL with
+direction and device but no start bit, then the IR alias, then XFRCONTROL with
+the start bit, then sends a sync token and waits. Its author's note says the DMA
+starts after the last write, the one with the start bit. That is the same order
+as `impactpc.so` above (kick, `8`, execute, `9`).
+**Software expectation**: the raster side starts the read at XFRCONTROL with the
+start bit; a start bit written without an earlier kick is never exercised.
+
 **Inferred**, from those orders alone: the transfer runs once both the host kick
 and the raster-side start have happened, whichever comes last. A read ends on
 the XFRCONTROL `9` start, or on the GL client's register 5 write (see the
 client's read above). A write ends on the kick.
 
-**Unknown:** what XFRCONTROL `9` does when no kick came before it, or after a
+**Unknown:** whether the board starts at the kick when the direction-only `8` was written first, or only at the `9` (no software separates them); what XFRCONTROL `9` does when no kick came before it, or after a
 transfer has already run. The status bits the software tests (`0x162f` for the
 Indigo2 module's read, `0x1f` for done) have no stated meaning.
 

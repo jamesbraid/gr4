@@ -2,7 +2,7 @@
 <!-- generated from devices/re4/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 7735b2b42d242db1d5b324503474b7e3c4041a7c31c806ca046a3c8ec3e8f76f -->
+<!-- input sha256 e3cd206ae89298226d6583468d27fcdb992e3573dd03ea867c608e27f74d6c2d -->
 <genxml unit="re4" prefix="RE" title="raster engine register contract for the Impact graphics" from="driver and traffic readings">
   <doc>Raster engine registers of the Impact graphics subsystem.</doc>
   <space name="re4_regs" unit="reg"/>
@@ -15,8 +15,8 @@
     <value name="block" value="8" grade="established"/>
   </enum>
   <enum name="xfer_control_device">
-    <value name="framebuffer" value="0" grade="inferred"/>
-    <value name="texture_memory" value="1" grade="inferred"/>
+    <value name="framebuffer" value="0" grade="established"/>
+    <value name="texture_memory" value="1" grade="established"/>
   </enum>
   <enum name="fill_mode_block_type">
     <value name="glyph_data" value="0" grade="inferred"/>
@@ -174,6 +174,12 @@ Software expectation.</doc>
   <struct name="COLOR_ALPHA_SPAN" size="4" grade="inferred" from="driver and traffic readings" register="yes" offset="0xe067" access="w" space="re4_regs" reset="unknown">
   </struct>
   <struct name="DEPTH_HI" size="4" grade="inferred" from="driver and traffic readings" register="yes" offset="0xe068" access="w" space="re4_regs" reset="unknown">
+    <doc>Z at the first pixel, high part (11 bits). Register 0x268 (Z_HI_LOW) is the
+double-load address of this register and the next: one 64-bit write loads
+0x068 from the first word and 0x069 from the second (established, IRIX
+source). Its reset value, and what a four-byte write to 0x268 loads, are
+unknown; see software/opengl/gl-commands.md, register numbers from 0x200 up.
+</doc>
   </struct>
   <struct name="DEPTH_LO" size="4" grade="inferred" from="driver and traffic readings" register="yes" offset="0xe069" access="w" space="re4_regs" reset="unknown">
   </struct>
@@ -202,11 +208,18 @@ is inferred from the driver's packing.</doc>
   <struct name="XFER_ABORT" size="4" grade="inferred" from="driver and traffic readings" register="yes" offset="0xe100" access="w" space="re4_regs" reset="unknown">
   </struct>
   <struct name="XFER_CONTROL" size="4" grade="inferred" from="driver and traffic readings" register="yes" offset="0xe102" access="rw" space="re4_regs" reset="unknown">
-    <field name="busy" start="4" size="1" type="uint" grade="inferred"/>
-    <field name="read" start="3" size="1" type="uint" grade="inferred"/>
-    <field name="device" start="2" size="1" type="xfer_control_device" grade="inferred"/>
-    <field name="pio_start" start="1" size="1" type="uint" grade="inferred"/>
-    <field name="dma_start" start="0" size="1" type="uint" grade="inferred"/>
+    <doc>Transfer control. Bit 0 starts a DMA transfer, bit 1 a programmed-I/O
+transfer, bit 2 picks the device (0 pixel processor, 1 texture memory), bit 3
+is the direction (1 read) and bit 4 is status (established: IRIX source
+declares these fields). Writing 8 arms a read and 9 starts it; which of the host
+kick and this start begins a read on a board is unknown, see
+software/opengl/gl-commands.md, raster DMA read start.
+</doc>
+    <field name="busy" start="4" size="1" type="uint" grade="established"/>
+    <field name="read" start="3" size="1" type="uint" grade="established"/>
+    <field name="device" start="2" size="1" type="xfer_control_device" grade="established"/>
+    <field name="pio_start" start="1" size="1" type="uint" grade="established"/>
+    <field name="dma_start" start="0" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="FILL_MODE" size="4" grade="inferred" from="driver and traffic readings" register="yes" offset="0xe110" access="rw" space="re4_regs" reset="unknown">
     <doc>Fill mode. Bits 3, 4, 5, 6, 7 and 10 and the block type are placed from

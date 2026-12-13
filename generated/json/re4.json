@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "7735b2b42d242db1d5b324503474b7e3c4041a7c31c806ca046a3c8ec3e8f76f",
+ "input_sha256": "e3cd206ae89298226d6583468d27fcdb992e3573dd03ea867c608e27f74d6c2d",
  "schema": "defs-flat/1",
  "source": "devices/re4/registers.toml",
  "profile": "public",
@@ -883,7 +883,7 @@
    "name": "xfer_control.busy",
    "hi": 4,
    "lo": 4,
-   "grade": "inferred",
+   "grade": "established",
    "from": "driver and traffic readings"
   },
   {
@@ -892,7 +892,7 @@
    "name": "xfer_control.read",
    "hi": 3,
    "lo": 3,
-   "grade": "inferred",
+   "grade": "established",
    "from": "driver and traffic readings"
   },
   {
@@ -901,7 +901,7 @@
    "name": "xfer_control.device",
    "hi": 2,
    "lo": 2,
-   "grade": "inferred",
+   "grade": "established",
    "from": "driver and traffic readings"
   },
   {
@@ -909,7 +909,7 @@
    "kind": "enum_value",
    "name": "xfer_control.device.framebuffer",
    "value": 0,
-   "grade": "inferred",
+   "grade": "established",
    "from": "driver and traffic readings"
   },
   {
@@ -917,7 +917,7 @@
    "kind": "enum_value",
    "name": "xfer_control.device.texture_memory",
    "value": 1,
-   "grade": "inferred",
+   "grade": "established",
    "from": "driver and traffic readings"
   },
   {
@@ -926,7 +926,7 @@
    "name": "xfer_control.pio_start",
    "hi": 1,
    "lo": 1,
-   "grade": "inferred",
+   "grade": "established",
    "from": "driver and traffic readings"
   },
   {
@@ -935,7 +935,7 @@
    "name": "xfer_control.dma_start",
    "hi": 0,
    "lo": 0,
-   "grade": "inferred",
+   "grade": "established",
    "from": "driver and traffic readings"
   },
   {
