@@ -9,6 +9,9 @@ Answer: once per frame, inferred. The line table of every shipped format drives 
 lines, and the kernel counts swap intervals in interrupts without looking at a field
 bit. The evidence is in [display timing](../software/kernel/display-timing.md#signals-the-line-table-drives).
 
+IRIX source for the board's diagnostic was read for this question (2026-12-13): it names a vertical-interrupt enable and an
+interlaced bit in the VC3 display control but never counts interrupts against fields, so it does not change the answer.
+
 ## Still open
 
 | Question | What would settle it |

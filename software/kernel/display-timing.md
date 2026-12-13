@@ -176,9 +176,13 @@ requires 900 kHz < PLLREF < 40 MHz, 300 kHz < FPD < 10 MHz and
 - **Established**: the formula, the register numbers and the bit positions above
   (data sheet), and that the kernel writes the record's three bytes to those
   registers.
-- **Inferred**: PLLREF is 33 MHz. No binary names it. It is the value for which
+- **Inferred, now with an independent cross-check**: PLLREF is 33 MHz. No binary names it. It is the value for which
   the files' `AchievedFrequency` fields agree with the formula, and for which
-  every VSEL-clear file lies inside the data sheet's limits.
+  every VSEL-clear file lies inside the data sheet's limits. The IRIX diagnostic's DAC clock set-up programs R = 11, V = 13, control
+  `0xc1` (S = 3, PSEL = 0) for 1600 x 1200 at 60 Hz and its comment names a DAC frequency of 159.9 MHz; the formula gives
+  33 * 63 / 13 = 159.92 MHz, and a second entry (R = 7, V = 8, control `0x41`, comment 150.0) gives 150.33. Two source values
+  written independently of the files agree with 33 MHz, which is as far as software can take it: **Unknown: the crystal itself,
+  would be settled by reading the reference oscillator on the board.**
 - **Inferred**: for the 41 files with VSEL clear, the formula with PLLREF = 33 MHz
   reproduces `AchievedFrequency` exactly (41 of 41). FVCO is 127.3 to 220.0 MHz
   and FPD 1.94 to 8.25 MHz. The stock 1280 by 1024 at 60 Hz file is R = 2,
@@ -420,6 +424,13 @@ documented.
   HQ4 data sheet is held. The question
   [retrace interrupt source](../../questions/mgras-retrace-field.md) lists what
   would settle it.
+- **Software expectation** (IRIX source for the diagnostic): the display control has a vertical-interrupt enable the diagnostic
+  names (its comment says "enable vertical interrupts"), and it sets and clears an interlaced bit by timing token. The numbers of
+  those two constants are not in the tree; the kernel's retrace-enable routine sets bit 0 and its interlaced flag sets bit 7,
+  which fits both names (**inferred**). Neither the diagnostic nor the kernel says whether the vertical interrupt fires per frame
+  or per field in an interlaced or two-field format: **Unknown: once per frame or per field, would be settled by counting
+  interrupts against the line counter in a two-field format on a board, or by the VC3 data sheet**; the per-frame reading stays
+  inferred.
 - **Unknown**: the retrace period before any table is loaded.
 
 ## Stock timing selection

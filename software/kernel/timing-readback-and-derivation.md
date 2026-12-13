@@ -148,6 +148,13 @@ kernel shifts to `0x070400` for a 107 MHz clock is the table's 133 MHz entry (ex
 6.5.7 IRIX library: it is the serial configuration of the ICS1562 pixel-clock doubler chip on the HQ4 board, chosen by the pixel
 clock range; nothing reads it back.
 
+**Frame period from the guest-written tables** (q: can the true retrace period be decoded?). Yes, to the accuracy of the
+reference clock: the line and frame tables give 1065 lines and 894,600 VC3 clocks per frame, each VC3 clock is two pixels
+(the table's own `VideoClockRatio` 0.5), so a frame is 1,789,200 pixel clocks; at 107.25 MHz that is 16.683 ms, 59.94 Hz. The
+PLL bytes the guest writes fix the clock only with the reference frequency, which is the inferred 33 MHz
+([display timing](display-timing.md#clocks)). The IRIX library's own copy of the record carries the rounded figures 107 MHz and
+60 Hz, which is why software that compares against the record sees 60, not 59.94.
+
 ### Cross-check against 1280 x 1024 at 60 Hz in public sources
 
 Linux `modedb.c`, `vesa_modes[20]` (established, public source; VESA's own text was not in the
