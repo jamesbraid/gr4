@@ -196,6 +196,8 @@ carries a revision). That reading explains why the diagnostic's own messages nev
 still probes the option. It is **inferred** from the code only; the other reading (one line, one of the two routines wrong for
 some board revision) cannot be excluded, and no board value is held. Unknown, with no IMPACT capture possible on James's systems.
 
+IRIX source for the standalone diagnostic confirms the bit-6 half: it reads the second colour map's revision register (`cmap1.rev`, the byte at `0x071708`), stores bit 6 as the hardware-inventory field `VidBdPresent` and prints "video board not installed" when it is set; it also prints bits 6:4 as the RA board version, so the diagnostic itself reuses bit 6. No source states the kernel's bit-7 reading; that is the shipped object only. The byte is a read-only status register (no software writes it), so there is no initialiser value to read: its idle value is whatever the board straps give. Unknown: whether a base board without the video board reads bit 6 or bit 7 set, would be settled by reading `0x071708` on an IMPACT board with and without the video board.
+
 So the byte at `0x071708` bit 7 is a hint the kernel confirms by probing; a model that always reports "no option" with an
 unanswered probe (reads back unequal) gets a plain single-monitor board.
 
