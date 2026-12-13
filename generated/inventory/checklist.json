@@ -2,9 +2,9 @@
   "elf_images": 100,
   "families": {},
   "images": 136,
-  "key": "8229ae9f7c388cc266af7c7455a86f4722c9f1e852118478f9e22afb65f54eb1",
+  "key": "4c5dbc2196e8044c7b460be84842da3d153e8324c177804c5f4d8c006d4c38e7",
   "parts": {
-    "config": "9e9e87b5f4e978c0869a83f6bca833608d6740628d12acedd2bd8aaefd4c7d96",
+    "config": "04e6d57d211f30b65d34fd73171ead843130298fc8f677658d68e7d2b9d139d3",
     "families": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "inputs": "6212e80f08a7c444d2f18fa5ece7561a4a1fd79ae0217acf2a5a434b579adcd9",
     "manifest": "aed88752039dc2208bad5fce5d7c740d1cf26e7c0985ea283347ec82e5484b0f",
@@ -24,11 +24,48 @@
     "ucode": 0
   },
   "schema": 2,
-  "scope_report": [],
+  "scope_report": [
+    {
+      "binaries": "usr/lib32/libfm.so",
+      "reason": "IRIX font-manager library shared by every IrisGL board: it builds glyph bitmaps in host memory and draws through libgl, and no routine of it reaches a register window, a command token or an ioctl",
+      "rows": 788,
+      "rule": 1
+    },
+    {
+      "binaries": "usr/gfx/arch/IGLOO32/libgl.so",
+      "reason": "IrisGL compatibility layer shared by every board: it maps IrisGL calls onto OpenGL entry points, and no routine of it reaches a register window, a command token or an ioctl",
+      "rows": 3810,
+      "rule": 2
+    },
+    {
+      "binaries": "usr/lib/X11/dyDDX/glx.so",
+      "reason": "GLX extension module of the shared X server: protocol decoding and context bookkeeping common to every board, and no routine of it reaches a register window, a command token or an ioctl",
+      "rows": 875,
+      "rule": 3
+    },
+    {
+      "binaries": "usr/gfx/arch/IP28GR432/libGLcore.so",
+      "reason": "OpenGL API entry points, each a 12-byte stub (load a handler from a fixed dispatch table, jump to it) that does no board work itself",
+      "rows": 561,
+      "rule": 4
+    },
+    {
+      "binaries": "usr/gfx/arch/IP28GR432/libGLcore.so",
+      "reason": "generic OpenGL display-list compile, save and execute handlers; none reaches a register window, a command token or an ioctl, and the board's own variants carry Mgr in the name",
+      "rows": 1462,
+      "rule": 5
+    },
+    {
+      "binaries": "usr/gfx/arch/IP28GR432/libGLcore.so",
+      "reason": "generic span and pixel conversion routines that work on host memory; none reaches a register window, a command token or an ioctl",
+      "rows": 209,
+      "rule": 6
+    }
+  ],
   "sha256": {
     "binaries.jsonl": "b2c9a5d49e001a9150a917c24f56b98c29b0eefa0886b41df2639119e3232849",
     "families-check.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "functions.jsonl": "70ce18cedcb663a3354b42c991302c436e5604cfd8924bf6e5d22b7154782684",
+    "functions.jsonl": "01589f7bd4c80c9c20349a0b326ecf03884e929b152ae7ccf1bc6d297ca30d2e",
     "ioctls.jsonl": "2c985f56964c1e571b0dbec93ba2a177e48449d4d1c50e0984f8f97e42e8d6ed",
     "mmio.jsonl": "1b7e1a21ee5e396193a64d7f7a75a0021ce79b6329d64dc3932da07d1a00255e",
     "spec-registers.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",

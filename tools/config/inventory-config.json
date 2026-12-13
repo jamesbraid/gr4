@@ -316,5 +316,65 @@
       "questions/*.md",
       "README.md"
     ]
-  }
+  },
+  "scope": [
+    {
+      "binaries": [
+        "usr/lib32/libfm.so"
+      ],
+      "patterns": [
+        ".*"
+      ],
+      "reason": "IRIX font-manager library shared by every IrisGL board: it builds glyph bitmaps in host memory and draws through libgl, and no routine of it reaches a register window, a command token or an ioctl"
+    },
+    {
+      "binaries": [
+        "usr/gfx/arch/IGLOO32/libgl.so"
+      ],
+      "patterns": [
+        ".*"
+      ],
+      "reason": "IrisGL compatibility layer shared by every board: it maps IrisGL calls onto OpenGL entry points, and no routine of it reaches a register window, a command token or an ioctl"
+    },
+    {
+      "binaries": [
+        "usr/lib/X11/dyDDX/glx.so"
+      ],
+      "patterns": [
+        ".*"
+      ],
+      "reason": "GLX extension module of the shared X server: protocol decoding and context bookkeeping common to every board, and no routine of it reaches a register window, a command token or an ioctl"
+    },
+    {
+      "binaries": [
+        "usr/gfx/arch/IP28GR432/libGLcore.so"
+      ],
+      "patterns": [
+        "gl[A-Z]\\w*"
+      ],
+      "reason": "OpenGL API entry points, each a 12-byte stub (load a handler from a fixed dispatch table, jump to it) that does no board work itself"
+    },
+    {
+      "binaries": [
+        "usr/gfx/arch/IP28GR432/libGLcore.so"
+      ],
+      "patterns": [
+        "__glce_\\w+",
+        "__gllc_\\w+",
+        "__glle_\\w+",
+        "__glsplc_\\w+",
+        "__gllei_\\w+"
+      ],
+      "reason": "generic OpenGL display-list compile, save and execute handlers; none reaches a register window, a command token or an ioctl, and the board's own variants carry Mgr in the name"
+    },
+    {
+      "binaries": [
+        "usr/gfx/arch/IP28GR432/libGLcore.so"
+      ],
+      "patterns": [
+        "__glSpan\\w*"
+      ],
+      "reason": "generic span and pixel conversion routines that work on host memory; none reaches a register window, a command token or an ioctl"
+    }
+  ]
 }
