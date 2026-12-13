@@ -131,12 +131,14 @@ the send. Where the sender does not settle a sub-fact, the entry marks it unknow
   libGLcore.so sends it at 0xda71198, after a printf call at 0xda71180, and reports a failed call through
   perror and abort at 0xda711ac and 0xda711b8. The constant is the only argument fact shown.
 
-- `0x6d67001b`: **Established.** `MGRAS_LOAD_VIDEO_FORMAT_COMBINATION`, which hands one video-format
-  combination for the multi-channel option to the driver. The name is the failure message in impactpc.so:
-  the routine whose frame opens at 0x5e3dc490 sends the request at 0x5e3dd350 (`ori 0x1b` in the delay slot)
-  and, when the call returns a negative value, prints a message that starts `mgrasReadAndLoadICO:` and
-  names the request (string at 0x5e4f38c8, loaded at 0x5e3dd388). The routine has no symbol of its own, and
-  the inventory's "sender" at 0x5e3dc1c0 is an earlier routine of the same stripped stretch. In the
+- `0x6d67001b`: **Established** for the send site and the kernel path, **software expectation** for the
+  request's role. `MGRAS_LOAD_VIDEO_FORMAT_COMBINATION`, which hands one video-format combination for the
+  multi-channel option to the driver. The role rests on the sender's message, not on a statement from the
+  kernel. The name is the failure message in impactpc.so: the routine whose frame opens at 0x5e3dc490 sends
+  the request at 0x5e3dd350 (`ori 0x1b` in the delay slot) and, when the call returns a negative value,
+  prints a message that starts `mgrasReadAndLoadICO:` and names the request (string at 0x5e4f38c8, loaded
+  at 0x5e3dd388). The routine has no symbol of its own, and the inventory's "sender" at 0x5e3dc1c0 is an
+  earlier routine of the same stripped stretch. In the
   6.5.0 base-set kernel, `MgrasPrivate` (mgras.o, 0x56a8) takes the request at 0x6098: it allocates a
   0xf728-byte block with `kern_malloc`, copies the caller's record in with `copyin_xlate` (0x63b8), runs
   `mgras_copyin_vc2_tables` on the tables at +0xf6e8 (0x67d4), checks the fault state with
