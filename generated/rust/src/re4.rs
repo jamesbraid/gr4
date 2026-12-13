@@ -1,7 +1,7 @@
 // @generated from devices/re4/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 8308e551c6e380e579763c9d3334f1559073c65116975cb1f13edb6e7c5037f8
+// input sha256 7735b2b42d242db1d5b324503474b7e3c4041a7c31c806ca046a3c8ec3e8f76f
 // raster engine register contract for the Impact graphics
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -1124,7 +1124,7 @@ pub mod xfer_counters {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xe158;
 }
-/// Transfer mode. Placed from what the drivers write: component type in 3:0, pixel format in 7:4, begin skip bytes in 10:8, begin skip bits in 13:11, str (inferred)
+/// Transfer mode. Field names are the IRIX diagnostic's: component type 3:0 (PixelCompType), pixel format 7:4 (PixelFormat), begin skip bytes 10:8 (Begin (inferred)
 pub mod xfer_mode {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xe159;
@@ -1168,7 +1168,7 @@ pub mod xfer_mode {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod field_18 { // bits 18:18, inferred
+    pub mod read_mask_enable { // bits 18:18, inferred
         pub const SHIFT: u32 = 18;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -1178,7 +1178,7 @@ pub mod xfer_mode {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod field_17 { // bits 17:17, inferred
+    pub mod unpack_lsb_first { // bits 17:17, inferred
         pub const SHIFT: u32 = 17;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -1398,7 +1398,7 @@ mod tests {
     fn xfer_mode_40080() {
         assert_eq!(xfer_mode::comp_type::get(0x40080), 0);
         assert_eq!(xfer_mode::format::get(0x40080), 8);
-        assert_eq!(xfer_mode::field_18::get(0x40080), 1);
+        assert_eq!(xfer_mode::read_mask_enable::get(0x40080), 1);
         assert_eq!(xfer_mode::stride_skip_bytes::get(0x40080), 0);
     }
 
@@ -1408,7 +1408,7 @@ mod tests {
         assert_eq!(xfer_mode::format::get(0xc00080), 8);
         assert_eq!(xfer_mode::begin_skip_bytes::get(0xc00080), 0);
         assert_eq!(xfer_mode::stride_skip_bytes::get(0xc00080), 0);
-        assert_eq!(xfer_mode::field_18::get(0xc00080), 0);
+        assert_eq!(xfer_mode::read_mask_enable::get(0xc00080), 0);
         assert_eq!(xfer_mode::rgb_order::get(0xc00080), 1);
         assert_eq!(xfer_mode::opaque::get(0xc00080), 1);
     }
@@ -1419,7 +1419,7 @@ mod tests {
         assert_eq!(xfer_mode::format::get(0xc10080), 8);
         assert_eq!(xfer_mode::begin_skip_bytes::get(0xc10080), 0);
         assert_eq!(xfer_mode::stride_skip_bytes::get(0xc10080), 4);
-        assert_eq!(xfer_mode::field_18::get(0xc10080), 0);
+        assert_eq!(xfer_mode::read_mask_enable::get(0xc10080), 0);
         assert_eq!(xfer_mode::rgb_order::get(0xc10080), 1);
         assert_eq!(xfer_mode::opaque::get(0xc10080), 1);
     }
@@ -1430,7 +1430,7 @@ mod tests {
         assert_eq!(xfer_mode::format::get(0xc10480), 8);
         assert_eq!(xfer_mode::begin_skip_bytes::get(0xc10480), 4);
         assert_eq!(xfer_mode::stride_skip_bytes::get(0xc10480), 4);
-        assert_eq!(xfer_mode::field_18::get(0xc10480), 0);
+        assert_eq!(xfer_mode::read_mask_enable::get(0xc10480), 0);
         assert_eq!(xfer_mode::rgb_order::get(0xc10480), 1);
         assert_eq!(xfer_mode::opaque::get(0xc10480), 1);
     }

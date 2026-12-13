@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 8308e551c6e380e579763c9d3334f1559073c65116975cb1f13edb6e7c5037f8 */
+/* input sha256 7735b2b42d242db1d5b324503474b7e3c4041a7c31c806ca046a3c8ec3e8f76f */
 /* raster engine register contract for the Impact graphics */
 #ifndef RE_GEN_H
 #define RE_GEN_H
@@ -673,18 +673,31 @@
 #define RE_XFER_COUNTERS_OFFSET                      0xe158u /* inferred */
 
 /*
- * Transfer mode. Placed from what the drivers write: component type in 3:0,
- * pixel format in 7:4, begin skip bytes in 10:8, begin skip bits in 13:11,
- * stride skip bytes in 16:14 (three bits in every writer read), zoom in 19,
- * decimate in 20, RGB order in 22, and bit 23 set for every pixel draw.
+ * Transfer mode. Field names are the IRIX diagnostic's: component type 3:0
+ * (PixelCompType), pixel format 7:4 (PixelFormat), begin skip bytes 10:8
+ * (BeginSkipBytes), begin skip bits 13:11 (BeginSkipBits), stride skip bytes
+ * 16:14 (StrideSkipBytes, three bits in every writer read), unpack LSB first
+ * 17 (UnpackLSBfirst), read mask enable 18 (EnableReadMask), zoom 19
+ * (EnableZoom), decimate 20 (EnableDecimate), RGB order 22 (RGBorder) and
+ * bit-map opaque 23 (BitMapOpaque); bit 21 has no member. The names and
+ * their order are established from the diagnostic; the bit numbers of 3:0 to
+ * 16:14 and of 19, 20, 22 and 23 are fixed by the drivers' written words, and
+ * 17
+ * and 18 follow from the declaration order and from the one default state
+ * the diagnostic's start-up sets (EnableReadMask 1, all other flags 0; the
+ * client library's default word has bit 18 set and bit 17 clear), inferred.
+ * By their names, begin skip bytes counts bytes at the start of a row that are
+ * not pixel data and stride skip bytes counts pad bytes between rows; the
+ * words a split GL read sends (0xc10080 for a part ending at an 8-byte
+ * boundary, 0xc10480 for a part whose destination address ends in 4) fit
+ * begin skip bytes = destination address mod 8 (inferred). For a GL read the
+ * client clears 10:8, sets 16:14 from a
+ * per-context byte and clears bit 18 (so 0x10000 is a stride skip of 4 bytes).
  * Bit 19 is set by the client only for a whole-number x zoom above 1 and bit 20
  * for every other zoom except 1 (below 1, or non-whole above 1), neither at
  * zoom 1 (established, client library; see xfer_zoom_step), so bit 20 marks the
- * step form of the zoom words, not only a zoom below 1.
- * Bits 17 and 18 are one-bit flags the shipped library sets or clears (it
- * sets 18 in its default state and clears 17 to 20 in the copy paths); what
- * they do is not known, and the unpack-order and read-mask flags are among
- * bits 17, 18 and 21. Bit 21 is never written by software examined.
+ * step form of the zoom words, not only a zoom below 1. Where the client sets
+ * 10:8 for the unaligned part of a split read was not found (unknown).
  */
 /* xfer_mode: rw32, space re4_regs, reset unknown; driver and traffic readings
  */
@@ -701,12 +714,12 @@
 #define RE_XFER_MODE_ZOOM_SHIFT                      19 /* inferred */
 #define RE_XFER_MODE_ZOOM_MASK                       0x1u
 #define RE_XFER_MODE_ZOOM_INPLACE (RE_XFER_MODE_ZOOM_MASK << RE_XFER_MODE_ZOOM_SHIFT)
-#define RE_XFER_MODE_FIELD_18_SHIFT                  18 /* inferred */
-#define RE_XFER_MODE_FIELD_18_MASK                   0x1u
-#define RE_XFER_MODE_FIELD_18_INPLACE (RE_XFER_MODE_FIELD_18_MASK << RE_XFER_MODE_FIELD_18_SHIFT)
-#define RE_XFER_MODE_FIELD_17_SHIFT                  17 /* inferred */
-#define RE_XFER_MODE_FIELD_17_MASK                   0x1u
-#define RE_XFER_MODE_FIELD_17_INPLACE (RE_XFER_MODE_FIELD_17_MASK << RE_XFER_MODE_FIELD_17_SHIFT)
+#define RE_XFER_MODE_READ_MASK_ENABLE_SHIFT          18 /* inferred */
+#define RE_XFER_MODE_READ_MASK_ENABLE_MASK           0x1u
+#define RE_XFER_MODE_READ_MASK_ENABLE_INPLACE (RE_XFER_MODE_READ_MASK_ENABLE_MASK << RE_XFER_MODE_READ_MASK_ENABLE_SHIFT)
+#define RE_XFER_MODE_UNPACK_LSB_FIRST_SHIFT          17 /* inferred */
+#define RE_XFER_MODE_UNPACK_LSB_FIRST_MASK           0x1u
+#define RE_XFER_MODE_UNPACK_LSB_FIRST_INPLACE (RE_XFER_MODE_UNPACK_LSB_FIRST_MASK << RE_XFER_MODE_UNPACK_LSB_FIRST_SHIFT)
 #define RE_XFER_MODE_STRIDE_SKIP_BYTES_SHIFT         14 /* inferred */
 #define RE_XFER_MODE_STRIDE_SKIP_BYTES_MASK          0x7u
 #define RE_XFER_MODE_STRIDE_SKIP_BYTES_INPLACE (RE_XFER_MODE_STRIDE_SKIP_BYTES_MASK << RE_XFER_MODE_STRIDE_SKIP_BYTES_SHIFT)

@@ -11,6 +11,7 @@ Source: driver and traffic readings.
 ## More in this directory
 
 - [RE4 2D transactions in the public OpenBSD driver](2d-transactions.md)
+- [Transfer mode register (XFRMODE, raster register 0x159)](transfer-mode.md)
 
 ## Used by
 

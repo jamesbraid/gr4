@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 8308e551c6e380e579763c9d3334f1559073c65116975cb1f13edb6e7c5037f8 */
+/* input sha256 7735b2b42d242db1d5b324503474b7e3c4041a7c31c806ca046a3c8ec3e8f76f */
 /* raster engine register contract for the Impact graphics */
 /* Names are MGRAS_RE4_*; name source: ours. */
 /* A register-indexed space has _INDEX numbers, not byte offsets. */
@@ -257,8 +257,8 @@ FIELD(MGRAS_RE4_XFER_MODE, OPAQUE, 23, 1) /* inferred */
 FIELD(MGRAS_RE4_XFER_MODE, RGB_ORDER, 22, 1) /* inferred */
 FIELD(MGRAS_RE4_XFER_MODE, DECIMATE, 20, 1) /* inferred */
 FIELD(MGRAS_RE4_XFER_MODE, ZOOM, 19, 1) /* inferred */
-FIELD(MGRAS_RE4_XFER_MODE, FIELD_18, 18, 1) /* inferred */
-FIELD(MGRAS_RE4_XFER_MODE, FIELD_17, 17, 1) /* inferred */
+FIELD(MGRAS_RE4_XFER_MODE, READ_MASK_ENABLE, 18, 1) /* inferred */
+FIELD(MGRAS_RE4_XFER_MODE, UNPACK_LSB_FIRST, 17, 1) /* inferred */
 FIELD(MGRAS_RE4_XFER_MODE, STRIDE_SKIP_BYTES, 14, 3) /* inferred */
 FIELD(MGRAS_RE4_XFER_MODE, BEGIN_SKIP_BITS, 11, 3) /* inferred */
 FIELD(MGRAS_RE4_XFER_MODE, BEGIN_SKIP_BYTES, 8, 3) /* inferred */

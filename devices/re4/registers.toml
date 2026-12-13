@@ -995,18 +995,29 @@ access = "rw"
 width = 32
 grade = "inferred"
 doc = """
-Transfer mode. Placed from what the drivers write: component type in 3:0,
-pixel format in 7:4, begin skip bytes in 10:8, begin skip bits in 13:11,
-stride skip bytes in 16:14 (three bits in every writer read), zoom in 19,
-decimate in 20, RGB order in 22, and bit 23 set for every pixel draw.
+Transfer mode. Field names are the IRIX diagnostic's: component type 3:0
+(PixelCompType), pixel format 7:4 (PixelFormat), begin skip bytes 10:8
+(BeginSkipBytes), begin skip bits 13:11 (BeginSkipBits), stride skip bytes
+16:14 (StrideSkipBytes, three bits in every writer read), unpack LSB first
+17 (UnpackLSBfirst), read mask enable 18 (EnableReadMask), zoom 19
+(EnableZoom), decimate 20 (EnableDecimate), RGB order 22 (RGBorder) and
+bit-map opaque 23 (BitMapOpaque); bit 21 has no member. The names and
+their order are established from the diagnostic; the bit numbers of 3:0 to
+16:14 and of 19, 20, 22 and 23 are fixed by the drivers' written words, and 17
+and 18 follow from the declaration order and from the one default state
+the diagnostic's start-up sets (EnableReadMask 1, all other flags 0; the
+client library's default word has bit 18 set and bit 17 clear), inferred.
+By their names, begin skip bytes counts bytes at the start of a row that are
+not pixel data and stride skip bytes counts pad bytes between rows; the
+words a split GL read sends (0xc10080 for a part ending at an 8-byte
+boundary, 0xc10480 for a part whose destination address ends in 4) fit
+begin skip bytes = destination address mod 8 (inferred). For a GL read the client clears 10:8, sets 16:14 from a
+per-context byte and clears bit 18 (so 0x10000 is a stride skip of 4 bytes).
 Bit 19 is set by the client only for a whole-number x zoom above 1 and bit 20
 for every other zoom except 1 (below 1, or non-whole above 1), neither at
 zoom 1 (established, client library; see xfer_zoom_step), so bit 20 marks the
-step form of the zoom words, not only a zoom below 1.
-Bits 17 and 18 are one-bit flags the shipped library sets or clears (it
-sets 18 in its default state and clears 17 to 20 in the copy paths); what
-they do is not known, and the unpack-order and read-mask flags are among
-bits 17, 18 and 21. Bit 21 is never written by software examined."""
+step form of the zoom words, not only a zoom below 1. Where the client sets
+10:8 for the unaligned part of a split read was not found (unknown)."""
 space = "re4_regs"
 
 [registers.xfer_mode.fields]
@@ -1014,10 +1025,8 @@ opaque = { bits = [23, 23], grade = "inferred" }
 rgb_order = { bits = [22, 22], grade = "inferred" }
 decimate = { bits = [20, 20], grade = "inferred" }
 zoom = { bits = [19, 19], grade = "inferred" }
-# UNSURE: the description does not name this bit
-field_18 = { bits = [18, 18], grade = "inferred", doc = "Formerly flag18." }
-# UNSURE: the description does not name this bit
-field_17 = { bits = [17, 17], grade = "inferred", doc = "Formerly flag17." }
+read_mask_enable = { bits = [18, 18], grade = "inferred", doc = "EnableReadMask in the IRIX diagnostic; the diagnostic's start-up sets it, the client library's default word has it set and its read path clears it. What the board does with it is unknown." }
+unpack_lsb_first = { bits = [17, 17], grade = "inferred", doc = "UnpackLSBfirst in the IRIX diagnostic; clear in every word the software writes. What the board does with it is unknown." }
 stride_skip_bytes = { bits = [16, 14], grade = "inferred" }
 begin_skip_bits = { bits = [13, 11], grade = "inferred" }
 begin_skip_bytes = { bits = [10, 8], grade = "inferred" }
@@ -1036,19 +1045,19 @@ rgba = { value = 8, grade = "inferred" }
 
 [[registers.xfer_mode.tests]]
 value = 0x40080
-expect = { comp_type = 0, format = 8, field_18 = 1, stride_skip_bytes = 0 }
+expect = { comp_type = 0, format = 8, read_mask_enable = 1, stride_skip_bytes = 0 }
 
 [[registers.xfer_mode.tests]]
 value = 0xc00080
-expect = { comp_type = 0, format = 8, begin_skip_bytes = 0, stride_skip_bytes = 0, field_18 = 0, rgb_order = 1, opaque = 1 }
+expect = { comp_type = 0, format = 8, begin_skip_bytes = 0, stride_skip_bytes = 0, read_mask_enable = 0, rgb_order = 1, opaque = 1 }
 
 [[registers.xfer_mode.tests]]
 value = 0xc10080
-expect = { comp_type = 0, format = 8, begin_skip_bytes = 0, stride_skip_bytes = 4, field_18 = 0, rgb_order = 1, opaque = 1 }
+expect = { comp_type = 0, format = 8, begin_skip_bytes = 0, stride_skip_bytes = 4, read_mask_enable = 0, rgb_order = 1, opaque = 1 }
 
 [[registers.xfer_mode.tests]]
 value = 0xc10480
-expect = { comp_type = 0, format = 8, begin_skip_bytes = 4, stride_skip_bytes = 4, field_18 = 0, rgb_order = 1, opaque = 1 }
+expect = { comp_type = 0, format = 8, begin_skip_bytes = 4, stride_skip_bytes = 4, read_mask_enable = 0, rgb_order = 1, opaque = 1 }
 
 [registers.line_stipple_pattern]
 name_source = "ours"

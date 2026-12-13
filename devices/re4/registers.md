@@ -1,7 +1,7 @@
 <!-- generated from devices/re4/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 8308e551c6e380e579763c9d3334f1559073c65116975cb1f13edb6e7c5037f8 -->
+<!-- input sha256 7735b2b42d242db1d5b324503474b7e3c4041a7c31c806ca046a3c8ec3e8f76f -->
 
 # raster engine register contract for the Impact graphics
 
@@ -481,18 +481,29 @@ each word, are inferred.
 
 ### Register `xfer_mode`
 
-Transfer mode. Placed from what the drivers write: component type in 3:0,
-pixel format in 7:4, begin skip bytes in 10:8, begin skip bits in 13:11,
-stride skip bytes in 16:14 (three bits in every writer read), zoom in 19,
-decimate in 20, RGB order in 22, and bit 23 set for every pixel draw.
+Transfer mode. Field names are the IRIX diagnostic's: component type 3:0
+(PixelCompType), pixel format 7:4 (PixelFormat), begin skip bytes 10:8
+(BeginSkipBytes), begin skip bits 13:11 (BeginSkipBits), stride skip bytes
+16:14 (StrideSkipBytes, three bits in every writer read), unpack LSB first
+17 (UnpackLSBfirst), read mask enable 18 (EnableReadMask), zoom 19
+(EnableZoom), decimate 20 (EnableDecimate), RGB order 22 (RGBorder) and
+bit-map opaque 23 (BitMapOpaque); bit 21 has no member. The names and
+their order are established from the diagnostic; the bit numbers of 3:0 to
+16:14 and of 19, 20, 22 and 23 are fixed by the drivers' written words, and 17
+and 18 follow from the declaration order and from the one default state
+the diagnostic's start-up sets (EnableReadMask 1, all other flags 0; the
+client library's default word has bit 18 set and bit 17 clear), inferred.
+By their names, begin skip bytes counts bytes at the start of a row that are
+not pixel data and stride skip bytes counts pad bytes between rows; the
+words a split GL read sends (0xc10080 for a part ending at an 8-byte
+boundary, 0xc10480 for a part whose destination address ends in 4) fit
+begin skip bytes = destination address mod 8 (inferred). For a GL read the client clears 10:8, sets 16:14 from a
+per-context byte and clears bit 18 (so 0x10000 is a stride skip of 4 bytes).
 Bit 19 is set by the client only for a whole-number x zoom above 1 and bit 20
 for every other zoom except 1 (below 1, or non-whole above 1), neither at
 zoom 1 (established, client library; see xfer_zoom_step), so bit 20 marks the
-step form of the zoom words, not only a zoom below 1.
-Bits 17 and 18 are one-bit flags the shipped library sets or clears (it
-sets 18 in its default state and clears 17 to 20 in the copy paths); what
-they do is not known, and the unpack-order and read-mask flags are among
-bits 17, 18 and 21. Bit 21 is never written by software examined.
+step form of the zoom words, not only a zoom below 1. Where the client sets
+10:8 for the unaligned part of a split read was not found (unknown).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -500,8 +511,8 @@ bits 17, 18 and 21. Bit 21 is never written by software examined.
 | 22 | `rgb_order` | inferred |  | driver and traffic readings |  |
 | 20 | `decimate` | inferred |  | driver and traffic readings |  |
 | 19 | `zoom` | inferred |  | driver and traffic readings |  |
-| 18 | `field_18` | inferred |  | driver and traffic readings | Formerly flag18. |
-| 17 | `field_17` | inferred |  | driver and traffic readings | Formerly flag17. |
+| 18 | `read_mask_enable` | inferred |  | driver and traffic readings | EnableReadMask in the IRIX diagnostic; the diagnostic's start-up sets it, the client library's default word has it set and its read path clears it. What the board does with it is unknown. |
+| 17 | `unpack_lsb_first` | inferred |  | driver and traffic readings | UnpackLSBfirst in the IRIX diagnostic; clear in every word the software writes. What the board does with it is unknown. |
 | 16:14 | `stride_skip_bytes` | inferred |  | driver and traffic readings |  |
 | 13:11 | `begin_skip_bits` | inferred |  | driver and traffic readings |  |
 | 10:8 | `begin_skip_bytes` | inferred |  | driver and traffic readings |  |
@@ -563,7 +574,7 @@ A vector is a value recorded from a source. An example only shows the layout.
 | `instr` | 0x18 | vector | opcode=8, setup=1 |
 | `fill_mode` | 0x400018 | example | glyph_opaque=1, glyph_stipple=1, block_type=1 |
 | `fill_mode` | 0x418008 | vector | glyph_stipple=1, block_type=1 |
-| `xfer_mode` | 0x40080 | vector | comp_type=0, format=8, field_18=1, stride_skip_bytes=0 |
-| `xfer_mode` | 0xc00080 | vector | comp_type=0, format=8, begin_skip_bytes=0, stride_skip_bytes=0, field_18=0, rgb_order=1, opaque=1 |
-| `xfer_mode` | 0xc10080 | vector | comp_type=0, format=8, begin_skip_bytes=0, stride_skip_bytes=4, field_18=0, rgb_order=1, opaque=1 |
-| `xfer_mode` | 0xc10480 | vector | comp_type=0, format=8, begin_skip_bytes=4, stride_skip_bytes=4, field_18=0, rgb_order=1, opaque=1 |
+| `xfer_mode` | 0x40080 | vector | comp_type=0, format=8, read_mask_enable=1, stride_skip_bytes=0 |
+| `xfer_mode` | 0xc00080 | vector | comp_type=0, format=8, begin_skip_bytes=0, stride_skip_bytes=0, read_mask_enable=0, rgb_order=1, opaque=1 |
+| `xfer_mode` | 0xc10080 | vector | comp_type=0, format=8, begin_skip_bytes=0, stride_skip_bytes=4, read_mask_enable=0, rgb_order=1, opaque=1 |
+| `xfer_mode` | 0xc10480 | vector | comp_type=0, format=8, begin_skip_bytes=4, stride_skip_bytes=4, read_mask_enable=0, rgb_order=1, opaque=1 |
