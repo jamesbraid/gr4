@@ -46,6 +46,12 @@ unknown. No capture or run backs any claim here.
   power-on state, and its other expected word (host-interface config `0x89`, bit 2 clear) disagrees with what the
   Octane kernel and PROM write (`0x108c`, bit 2 set) and the Indigo2 kernel (`0x7E8C`). The shipped scripts ignore its result (the failure branch is
   commented out in the IP22 field script). The reset value of both bits stays unknown.
+- **Two other endian controls, from IRIX source.** The diagnostic's description of a display-bus device's control word has its own
+  swap-endian bit (bit 28), next to the chip-select width, hold and setup fields; no control word the kernel writes sets it
+  (the kernel's words are all below `0x40000`), so a display-bus device is read without a per-device swap in shipped use.
+  The diagnostic's initial GIO configuration is built from the two big-endian bits plus the other enables, in line with the
+  `0xf` default above. The bits' own effect is still **Unknown: would be settled by a little-endian host driving a board with each of bits 0
+  and 1 clear and watching the bytes of a register write, or by the HQ3 chip documentation**.
 - The host-interface config word has a third bit named for big-endian, bit 2 (`big_endian`, `HQ3_CONFIG_BIGENDIAN`). It is set
   in every shipped write, and no reader turned up in the source tree. Unknown.
 
