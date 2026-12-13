@@ -9,7 +9,7 @@ Done is a role written, graded and cited; Partial is located but not yet explain
 | Table | Rows | To do | Partial | Done | % Done | Copies |
 |---|---:|---:|---:|---:|---:|---:|
 | binaries | 136 | 135 | 0 | 1 | 0.7 | - |
-| functions | 5391 | 5021 | 285 | 85 | 1.6 | 6159 (96) |
+| functions | 5391 | 5014 | 284 | 93 | 1.7 | 6159 (104) |
 | mmio | 11 | 0 | 0 | 11 | 100.0 | - |
 | tokens | 6 | 0 | 0 | 6 | 100.0 | - |
 | ioctls | 28 | 0 | 0 | 28 | 100.0 | - |

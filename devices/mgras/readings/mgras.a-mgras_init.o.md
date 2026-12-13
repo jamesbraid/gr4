@@ -62,17 +62,8 @@ Reviewed: 2026-11-12
   **Inferred.** Appears to refresh runtime state in the board record. It reads an 8-byte pointer at its second argument +0xc8 and a flag byte at +0x49 of that pointer's target, writing a byte at +0x29 (0xe24 to 0xe48, 0xeb0). It reads two words at +0x70100 (0xe6c, 0xe88) and a byte at +0x61308 (0xea0). It takes mutex_lock at 0xed4 on the board mutex at +2280 with index 0x19, and releases it with mutex_unlock at 0xeb8. The return value is one of mutex_unlock's result and an unresolved value.
   Reviewed: 2026-11-12
 
-### `MgrasReset` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0xee8
-
-Grade: inferred.
-
-Role (from name): `MgrasReset` resets the board's register block. It finds the base index with `mgras_baseindex`, calls `flushbus` on either side of a `us_delay(10)`, and writes two words at `a0+0x50000` and `a0+0x50114`. It also reads and writes one byte around the delay (loads at 0xf30 and 0xf5c, stores at 0xf48 and 0xf64); the facts do not show that byte's address. The byte's role and the values written are not decoded, and the routine returns `a0+0x50000`.
-
-Reviewed: 2026-11-12
-
 - `MgrasReset` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0xee8
-  **Inferred.** Role (from name): resets the board's register state. It calls mgras_baseindex (0xef4), flushbus at 0xf44 and 0xf68, and us_delay with a0 = 10 at 0xf4c between them. It stores a byte at +0x0 (0xf48, 0xf64) of a base the facts do not resolve, writes words at +0x50000 and +0x50114 (0xf8c, 0xf94) and a word at 0xf98. It returns its first argument plus 0x50000 (0xfa4).
-  Reviewed: 2026-11-12
+  **Established.** Resets the board and reloads its two host-interface words (IRIX 6.5.0 base-set IP28 archive). It finds the board's table entry with mgras_baseindex (0xef4) and tests the word at entry+0x24 against 2 (0xf24): 2 selects reset bit 2 in the port-configuration byte, anything else bit 4. It clears that bit (and at 0xf40, sb at 0xf48), calls flushbus, waits 10 microseconds with us_delay (0xf4c), sets the bit again (0xf64) and calls flushbus. It then stores 0x7e8d to base+0x50000 (0xf8c) and 0x765b900f to base+0x50114 (0xf94), zeroes the word at entry+0x20 (0xf98) and returns 0.
 
 - `MgrasInitHQ` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0xfac
   **Inferred.** Role (from name): writes the initial values of the HQ register block at offset 0x50000 of its argument. It stores 32-bit words at 0x50000, 0x5000c, 0x50010, 0x50014, 0x5001c, 0x50020, 0x50024, 0x50028, 0x5002c, 0x50030, 0x50034, 0x50108, 0x5010c, 0x50110 and 0x50114 (0xfc0 to 0x1094). It stores an 8-byte value at +0x70080 (0x1048). It then calls MgrasInitDMA with a fixed block of arguments (0x1068) and MgrasInitDCBctrl (0x1070). The register names behind these offsets are not settled by the facts.
@@ -150,65 +141,23 @@ Reviewed: 2026-11-12
   **Inferred.** Zeroes a 0x6c0-byte stack buffer with bzero at 0x31f4, then has 109 sd store sites to a0+0x70080, with polls of a0+0x70004 under mask 0x7f in between. It loads 16-bit fields at +0x20 and +0x22 (lhu at 0x3624 to 0x3680) and a byte at +0x2e (lbu at 0x35a8); the base register is not shown, presumably the structure in a1. Role (from name): RSS initialisation; the table being written is unclear.
   Reviewed: 2026-11-12
 
-### `MgrasVerifyVC3SRAM` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x3c7c
-
-Grade: inferred.
-
-Role (from name): `MgrasVerifyVC3SRAM` reads back the VC3 SRAM after a load. It reads the word at `a0+0x70100` and compares a value against 6 before and between accesses, writes a word at `a0+0x62038`, and reads halfwords at `a0+0x62190`. It calls `us_delay` with 1000 as its first argument on one path and calls `cmn_err` with level 4 twice (calls 2 and 3). The second `cmn_err` call also passes the halfword read at `a0+401808` (the same offset as `a0+0x62190`) in a4 to a6. The "VC3 SRAM" label comes from the routine's name, and the offsets come from the binary rather than from a checked register map.
-
-Reviewed: 2026-11-12
-
-### `MgrasLoadVC3SRAM` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x3eb4
-
-Grade: inferred.
-
-Role (from name): `MgrasLoadVC3SRAM` writes a buffer into the VC3 SRAM through the same register pair as the verify routine: a word store at `a0+0x62038` and a halfword store at `a0+0x62190`, the halfword store guarded by a nonzero `a3`. It polls `a0+0x70100` against 6 before the writes. It then calls `MgrasVerifyVC3SRAM`, passing `a0+0x70000` and `a0+0x60000` in a6 and a7. `MgrasClearCursor` calls it with a zeroed 256-byte buffer, so that caller appears to load zeros, but the source data for other callers is not established.
-
-Reviewed: 2026-11-12
+- `MgrasVerifyVC3SRAM` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x3c7c
+  **Established.** Reads the VC3 SRAM back against the source array and returns the number of mismatching halfwords (IRIX 6.5.0 base-set IP28 archive). a1 is the array, a2 the SRAM start address, a3 the halfword count. After a status wait below 6 (0x3cb0) it stores the address word, 0x07000000 or-ed with a2 shifted left 8, to base+0x62038 (0x3cec) and loads each halfword from base+0x62190 (lhu at 0x3e14), comparing it with the array (0x3e1c). On a mismatch it adds one to the count (0x3e38), stores the address word again for that halfword (0x3d4c), reads the port a second time (0x3d70), waits 1000 microseconds with us_delay (0x3d78), repeats the address store (0x3d88) and reports the two reads through cmn_err at level 4 (0x3dbc, 0x3de0). The count is returned at 0x3ea0.
 
 - `MgrasLoadVC3SRAM` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x3eb4
-  **Inferred.** Polls the status word at a0+0x70100 (spinning while a derived value is at or above 6, and waiting for the low five bits to clear) and stores a word at a0+0x62038. When a3 is nonzero (the beq at 0x3f28 skips it otherwise) it stores a halfword at a0+0x62190 (sh at 0x3f48) inside a loop (bne at 0x3f58). It then calls MgrasVerifyVC3SRAM at 0x3f90 with a0 to a3 unchanged from entry, a6 = a0+0x70000 and a7 = a0+0x60000, and returns the verifier's result, so whether the load succeeded is inferred only from that pass-through.
-  Reviewed: 2026-11-12
-
-### `MgrasClearCursor` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x3fa4
-
-Grade: inferred.
-
-Role (from name): `MgrasClearCursor` clears the cursor image. It zeroes a 256-byte stack buffer with `bzero`, passes it to `MgrasLoadVC3SRAM` with a2 = 0x400 and a3 = 0x80, and then writes three words at `a0+0x62038`. It returns the constant 0x2028000 on its exit path. The meaning of the two arguments and of the three control writes is not decoded, so the constant's meaning is open.
-
-Reviewed: 2026-11-12
+  **Established.** Writes a halfword array into the VC3 SRAM (IRIX 6.5.0 base-set IP28 archive). a1 is the array, a2 the SRAM start address and a3 the halfword count. It waits until the low five bits of base+0x70100 are below 6 (0x3ed4 to 0x3ef4), stores the word 0x07000000 or-ed with a2 shifted left 8 to base+0x62038 (0x3f04, VC3 register 7), waits for the status to read 0 (0x3f08 to 0x3f24), then stores a3 halfwords from the array to base+0x62190 (sh at 0x3f48), re-polling the status at some of them (0x3f60 to 0x3f7c). It finishes by tail-calling MgrasVerifyVC3SRAM with its own arguments (0x3f90) and returns that result.
 
 - `MgrasClearCursor` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x3fa4
-  **Inferred.** Zeroes a 0x100-byte stack buffer with bzero at 0x3fb8, then calls MgrasLoadVC3SRAM once at 0x3fcc with a1 = that buffer, a2 = 0x400 and a3 = 0x80; what a2 and a3 mean is not shown (a2 exceeds the buffer size). It spins on a value derived from a0+0x70100 against 4, and writes three words at a0+0x62038. It returns the constant 0x2028000 at 0x4030. The cursor role comes from the name, and the constant's meaning is unclear.
-  Reviewed: 2026-11-12
-
-### `MgrasEnableRetraceInterrupts` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x4038
-
-Grade: inferred.
-
-`MgrasEnableRetraceInterrupts` appears to turn on the retrace interrupt. It finds the base index with `mgras_baseindex`, reads `a0+0x70100` twice, and compares a value against 6 in a loop. It stores a word at `a0+0x62038` at 0x40c8, after the return at 0x40c4 in address order. The bit it sets is not identified, and the name is the only evidence that the interrupt is the retrace one.
-
-Reviewed: 2026-11-12
+  **Established.** Clears the hardware cursor (IRIX 6.5.0 base-set IP28 archive). It zeroes a 0x100-byte stack buffer with bzero (0x3fb8) and loads it into the VC3 SRAM with MgrasLoadVC3SRAM at address 0x400 and count 0x80 (0x3fcc). After waiting for the status at base+0x70100 to drop below 4 (0x3fe4) it stores three words to base+0x62038 (0x401c, 0x4020, 0x4028): 0x01040000, 0x02028000 and 0x03020000, which set VC3 registers 1, 2 and 3 to 0x0400, 0x0280 and 0x0200 (cursor table pointer, then the X and Y position). The return value is the second word, 0x2028000 (0x4030).
 
 - `MgrasEnableRetraceInterrupts` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x4038
-  **Inferred.** Calls mgras_baseindex at 0x4044 and spins on the status word at a0+0x70100 while a derived value is at or above 6 (bne at 0x4070, beq at 0x4084). It then stores a word at a computed address (sw at 0x40b8, base not shown) and a word at a0+0x62038 (sw at 0x40c8). The return value is not resolved by the facts. Role (from name): enabling retrace interrupts; which bit is written is unclear.
-  Reviewed: 2026-11-12
+  **Established.** Sets the retrace-enable bit in the VC3 display-control register (IRIX 6.5.0 base-set IP28 archive). It calls mgras_baseindex (0x4044), waits until the low five bits of base+0x70100 are below 6 (0x405c to 0x4084), ors 1 into the shadow word at entry+0x2c of the board's table entry and stores it back (0x40b8), then stores the shadow in bits 8 to 23 under the register number 0x1e, as the word 0x1e000000 or-ed with the shadow shifted left 8, to base+0x62038 (0x40c8).
 
 - `MgrasBlackoutTiming` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x40cc
-  **Inferred.** Calls mgras_baseindex at 0x40e0, spins on the status word at a0+0x70100 while a derived value is at or above 6, and stores words at an address the facts do not resolve (sw at 0x4144 and 0x4188) and at a0+0x62038 (sw at 0x4174). The sw at 0x4144 is on the side where a1 is nonzero (beq at 0x4134 skips it when a1 is zero). It returns mgras_baseindex's result. Role (from name): blackout timing; the fields written are unclear.
-  Reviewed: 2026-11-12
-
-### `MgrasEnableVideoTiming` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x418c
-
-Grade: inferred.
-
-Role (from name): `MgrasEnableVideoTiming` programs video timing through the control word at `a0+0x62038`. It finds the base index with `mgras_baseindex`, reads `a0+0x70100` twice, and compares against 6. The routine has two stores to `a0+0x62038`, and a branch on the argument `a1` (zero or not, at 0x41e8) decides which one runs. On one path it returns the result of `mgras_baseindex`, and the timing values it writes are not decoded.
-
-Reviewed: 2026-11-12
+  **Established.** Sets or clears the blackout bit in the VC3 display-control register (IRIX 6.5.0 base-set IP28 archive). a1 nonzero ors 2 into the shadow word at entry+0x2c of the board's table entry (0x4140), zero ands it with -3 (0x4180); either way the shadow is stored back (0x4144, 0x4188). After the status wait below 6 (0x40f8 to 0x411c) it stores 0x1e000000 or-ed with the shadow shifted left 8 to base+0x62038 (0x4174).
 
 - `MgrasEnableVideoTiming` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x418c
-  **Inferred.** Calls mgras_baseindex at 0x41a0, checks the status word at a0+0x70100 against 6 (bne at 0x41c0), and stores words at a0+0x62038 (sw at 0x4218 and 0x4228). The beq at 0x41e8 tests a1: the store at 0x4218 is on the a1-nonzero side, and the branch taken when a1 is zero goes to 0x4224, where the store at 0x4228 sits; the code between 0x421c and 0x4224 is not in the facts, so which path each store is on is not fully established. It returns mgras_baseindex's result (return at 0x421c). The timing role comes from the name, and the bits written are unclear.
-  Reviewed: 2026-11-12
+  **Established.** Turns the video timing on or off through the VC3 display-control register (IRIX 6.5.0 base-set IP28 archive). After mgras_baseindex (0x41a0) and the status wait below 6 (0x41b8 to 0x41d4), a1 nonzero stores the shadow word at entry+0x2c of the board's table entry as 0x1e000000 or-ed with the shadow shifted left 8 to base+0x62038 (0x4218); a1 zero stores 0x1e000000 alone, which clears every bit of the register (0x4228) and leaves the shadow unchanged.
 
 - `MgrasSetGenlock` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x4238
   **Inferred.** Calls mgras_baseindex at 0x4254, then branches on a1 (s7) and a2 (s8) being nonzero (at 0x4278 and 0x428c) to pick one of several write paths. It stores a word at a0+0x62038 (sw at 0x42f0) and reads the status word at a0+0x70100. The genlock role comes from the name, and what the arguments select is unclear.
@@ -234,14 +183,33 @@ Reviewed: 2026-11-12
   **Inferred.** Role (from name): re-initialises the flat panel from the state block at a0. It reads the byte at [a0+200]+0x49 (lbu at 0x4df8) and calls mgras_fp_probe (0x4e14), mgras_fpi2cPanelID (0x4e34) and mgras_fpi2cPanelOn (0x4ea0). The beq at 0x4e08 skips the probe when that byte is zero. The beq at 0x4e28 tests the byte again after the probe and skips the mgras_fpi2cPanelID call when it is zero. The return at 0x4e78 gives -1 or 0.
   Reviewed: 2026-11-12
 
-### `MgrasBlankScreen` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x4ee8
-
-Grade: inferred.
-
-`MgrasBlankScreen` blanks the display by switching the panel power through two helpers, `mgras_fpi2cPanelOff` and `mgras_fpi2cPanelOn`. A branch on the argument `a1` (zero or not, at 0x4f5c) chooses between two paths, and the call to `mgras_fpi2cPanelOn` passes 0xff in a4. Each path stores bytes at `a0+0x61811` and `a0+0x61910`, and a further byte at `a0+0x60d88` only when a later check of `a1` (at 0x4f74 or 0x4fcc) is nonzero. On one path it returns 3. The byte offsets are not identified, and "panel" and "I2C" come from the helper names.
-
-Reviewed: 2026-11-12
-
 - `MgrasBlankScreen` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x4ee8
-  **Inferred.** Appears to blank the screen by switching the flat panel off and on again. It calls mgras_baseindex (0x4efc), mgras_fpi2cPanelOff (0x4fa0, with a2 = 1 and a3 = 4) and mgras_fpi2cPanelOn (0x4ff4, with a2 = 1, a3 = 4 and a4 = 0xff), each behind several branches that can skip it. It stores bytes at offsets 0x61811, 0x61910 and 0x60d88 (sb at 0x4f6c, 0x4f70, 0x4f78 and again at 0x4fc0, 0x4fc8, 0x4fd0); the facts do not show the stored value. The return at 0x4fb0 gives 0x3, the mgras_fpi2cPanelOff result or the mgras_fpi2cPanelOn result.
-  Reviewed: 2026-11-12
+  **Established.** Blanks or unblanks the display; a1 nonzero blanks (IRIX 6.5.0 base-set IP28 archive). It calls mgras_baseindex (0x4efc), waits until the low five bits of the word at base+0x70100 are below 4 (0x4f0c to 0x4f48), then makes three byte stores: 4 to base+0x61811 (0x4f6c, 0x4fc0), 0 to base+0x61910 when blanking (0x4f70) or 0xff when unblanking (0x4fc8), and 1 when blanking (0x4f78) or 3 when unblanking (0x4fd0) to base+0x60d88. When the board's table entry holds a panel record whose type byte at +0x49 is neither 0 nor 0xff (0x4f88, 0x4f94) it also calls mgras_fpi2cPanelOff when blanking (0x4fa0) or mgras_fpi2cPanelOn when unblanking (0x4ff4).
+
+## IRIX 6.5.22 IP28 archive
+
+The same routines in the 6.5.22 build, read separately because the code and addresses differ from the base set above; the stores and values are the ones the base-set entries give.
+
+- `MgrasReset` in `6.5.22/usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0xf7c
+  **Established.** Resets the board and reloads its two host-interface words (IRIX 6.5.22 IP28 archive). After mgras_baseindex (0xf88) it tests the word at entry+0x24 of the board's table entry against 2 (0xfbc): 2 picks reset bit 2 of the port-configuration byte, anything else bit 4. It clears the bit (and at 0xfd4, sb at 0xfdc), waits 10 microseconds with us_delay (0xfe0), sets the bit again (sb at 0x1008), stores 0x7e8d to base+0x50000 (0x1030) and 0x765b900f to base+0x50114 (0x1038), and zeroes the word at entry+0x20 (0x1044). The stores match the base-set build, which has this routine at 0xee8.
+
+- `MgrasLoadVC3SRAM` in `6.5.22/usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x4d28
+  **Established.** Writes a halfword array into the VC3 SRAM (IRIX 6.5.22 IP28 archive). a1 is the array, a2 the SRAM start address and a3 the halfword count. After a status wait on base+0x70100 (0x4d4c to 0x4d88) it stores the address word, 0x07000000 or-ed with a2 shifted left 8, to base+0x62038 (0x4da0, VC3 register 7), then stores a3 halfwords from the array to base+0x62190 (sh at 0x4e28) with extra status waits between some of them, and finishes by calling MgrasVerifyVC3SRAM (0x4eb0). The unrolled status waits are the one change from the base-set build, which has this routine at 0x3eb4.
+
+- `MgrasVerifyVC3SRAM` in `6.5.22/usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x497c
+  **Established.** Reads the VC3 SRAM back against the source array (IRIX 6.5.22 IP28 archive). It stores the address word, 0x07000000 or-ed with a2 shifted left 8, to base+0x62038 (0x4a20), then loads each halfword from base+0x62190 (lhu at 0x4b24) and compares it with the array. On a mismatch it stores the address word again (0x4b8c), reads the port a second time (0x4bf0), waits 1000 microseconds with us_delay (0x4bf8), repeats the address store (0x4c04), reports both reads through cmn_err_tag at level 4 (0x4ab4, 0x4adc) and adds one to its count (0x4aec). Its logic matches the base-set routine at 0x3c7c, which calls cmn_err without a tag.
+
+- `MgrasClearCursor` in `6.5.22/usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x4ed0
+  **Established.** Clears the hardware cursor (IRIX 6.5.22 IP28 archive). It zeroes a 0x100-byte stack buffer with bzero (0x4ee4) and loads it into the VC3 SRAM through MgrasLoadVC3SRAM at address 0x400 with count 0x80 (0x4ef8). After a status wait below 4 on base+0x70100 it stores three words to base+0x62038 (0x4f74, 0x4f78, 0x4f7c): 0x01040000, 0x02028000 and 0x03020000, which set VC3 registers 1, 2 and 3 to 0x0400, 0x0280 and 0x0200 (cursor table pointer, then the X and Y position).
+
+- `MgrasEnableRetraceInterrupts` in `6.5.22/usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x4f8c
+  **Established.** Sets the retrace-enable bit in the VC3 display-control register (IRIX 6.5.22 IP28 archive). It calls mgras_baseindex (0x4f98), waits until the low five bits of base+0x70100 are below 6 (0x4fb0 to 0x5004), ors 1 into the shadow word at entry+0x2c of the board's table entry and stores it back (0x5020, 0x5034), then stores 0x1e000000 or-ed with the shadow shifted left 8 to base+0x62038 (0x5044).
+
+- `MgrasBlackoutTiming` in `6.5.22/usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x5048
+  **Established.** Sets or clears the blackout bit in the VC3 display-control register (IRIX 6.5.22 IP28 archive). a1 nonzero ors 2 into the shadow word at entry+0x2c of the board's table entry (0x50e0, stored at 0x50e4); zero ands it with -3 (0x5120, stored at 0x5128). After the status wait below 6 (0x5074 to 0x50bc) it stores 0x1e000000 or-ed with the shadow shifted left 8 to base+0x62038 (0x5114).
+
+- `MgrasEnableVideoTiming` in `6.5.22/usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x512c
+  **Established.** Turns the video timing on or off through the VC3 display-control register (IRIX 6.5.22 IP28 archive). After mgras_baseindex (0x513c) and a status wait below 6 (0x5158 to 0x51a8), a nonzero a1 stores the shadow word at entry+0x2c as 0x1e000000 or-ed with the shadow shifted left 8 to base+0x62038 (0x51dc); a1 zero stores 0x1e000000 alone (0x51f0), which clears every bit of the register and leaves the shadow unchanged.
+
+- `MgrasBlankScreen` in `6.5.22/usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x6480
+  **Established.** Blanks or unblanks the display; a1 nonzero blanks (IRIX 6.5.22 IP28 archive). After mgras_baseindex (0x6494) and a wait for the low five bits of base+0x70100 to fall below 4 (0x64ac to 0x6514) it stores 4 to base+0x61811 (0x6528, 0x6578), 0 or 0xff to base+0x61910 (0x652c when blanking, 0x6580 when unblanking) and 1 or 3 to base+0x60d88 (0x6534, 0x658c). With a panel record whose type byte at +0x49 is neither 0 nor 0xff it also calls mgras_fpi2cPanelOff when blanking (0x6558) or mgras_fpi2cPanelOn when unblanking (0x65b0). The base-set build has this routine at 0x4ee8.

@@ -75,15 +75,5 @@ One entry per routine, filed here from the reading batches by binary.
   **Inferred.** Role (from facts): allocates a block with kern_calloc, passing a0 and 4 [call 1]. When the result is zero [@0x494 taken zero] it branches to 0x53c [@0x494 taken zero]. Otherwise, when a0 is above zero [@0x4a0 fall], it loops a0 times, calling PhaseOne [call 2] and then PhaseTwo [call 3] on its result and storing the PhaseTwo result in the block [@0x4d0]; the back edge is the branch at 0x4cc [@0x4cc taken]. After the loop it calls median [call 4, @0x494 fall] with the block and a0, then kern_free [call 5, @0x494 fall] on the block, and calls writeCC [call 6, @0x494 fall] with a1 = 1. The return at 0x534 gives -1 or a value the facts leave open [@0x534].
   Reviewed: 2026-11-12
 
-### `MgrasInitCCR` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_ccv.o)` at 0x54c
-
-Grade: inferred.
-
-Role (from name): `MgrasInitCCR` brings up a control block for a CC device. It raises the interrupt level with `splhi` and restores it with `splx` (calls 1 and 2, before the lock), checks a static flag (branch at 0x574) and calls `init_mutex` at 0x75c when the flag is zero, and takes a lock with `mutex_lock` (0x594) that `mutex_unlock` releases at 0x730. It calls `readData` with a buffer at `sp-128` and calls `CCInit(0x33)`. When `CCInit` returns a negative value (branch at 0x67c) it calls `writeCC(0x19, 1)` at 0x6f4. What "CC" stands for is not established by the facts.
-
-Reviewed: 2026-11-12
-
 - `MgrasInitCCR` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_ccv.o)` at 0x54c
-  **Inferred.** 548 bytes at 0x54c to 0x770. It calls splhi (0x568), then branches on a word in sym(.sdata) at 0x574. When that word is 0 it jumps to 0x750, where init_mutex is called on sym(.bss) with a1=0 (0x75c). Otherwise it calls splx on splhi's result (0x57c) and mutex_lock on sym(.bss) with a1=0x19 (0x594). Before the matching mutex_unlock (0x730) it makes a store at offset +0x70080 (0x5b0, 0x61c; base register not given), calls readData (0x668), CCInit with a0=0x33 (0x674), writeData (0x688) and writeCC with a0=0x19 and a1=1 (0x6f4). It also has two polling loops that re-read words at offsets +0x70100 and +0x70004 from a pointer loaded from sym(.sbss) until the masked value (& 0x1f, & 0x7f) is 0 (0x6b8, 0x6d8). It returns the result of mutex_unlock (0x748). The meaning of the constants 0x19 and 0x33 is not settled by these facts.
-  Role (from name): an initialization routine for the control block.
-  Reviewed: 2026-11-12
+  **Established.** Runs the board's CC setup sequence under a lock (IRIX 6.5.0 base-set IP28 archive). It takes mutex_lock (0x594), pushes the command doubleword 0x0019610400004300 to base+0x70080 (0x5b0), then for each count in the byte at +0x2c of its second argument pushes 0x0019120400000000 or-ed with the loop index (0x61c) and, three times with the pair of select bits changed, builds two words in static storage (0x660, 0x66c), calls readData (0x668), CCInit with 0x33 (0x674) and writeData (0x688), polling base+0x70100 and base+0x70004 until their low bits clear (0x6a8 to 0x6e4). A negative CCInit result makes it call writeCC with 0x19 and 1 (0x6f4). It ends with the doubleword 0x0019120400000004 (0x734) and mutex_unlock (0x730).
