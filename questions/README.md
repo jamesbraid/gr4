@@ -214,11 +214,11 @@ Added with [video and sync hooks](../devices/mgras/video-sync.md). Each entry na
 smallest test. None needs anyone contacted; the physical ones wait for the owner's agreement under the repository's rule for
 bringing the user's systems online.
 
-1. **Which writer of the board configuration word (`0x072408`) the board follows for genlock.** Unknown: the kernel's
-   `MgrasSetGenlock` writes `0x64000000` or `0x60000000` by its sync-output argument; the diagnostic's helper writes
-   `0x20000000` or `0x24000000` by its genlock argument. Evidence tried: both routines read in full, no read-back of the
-   word exists in either, and the word's top byte is read for board identity, so a read cannot show the written bits. Smallest
-   test (physical, IMPACT board; James's Octane2 is a VPro, so none is available to us): with a scope on the genlock BNC and a known reference, send one `MGRAS_SET_GENLOCK` request
+1. **Which writer of the board configuration word (`0x072408`) the board follows for genlock.** Narrowed: the diagnostic's
+   `0x20000000`/`0x24000000` pair is exactly what the 6.5.7 PROM library's genlock routine writes (VC3 reset, plus the
+   generated-sync select when genlock source is off); see [the board configuration word](../devices/mgras/video-sync.md#14-the-board-configuration-word-at-0x072408).
+   Still unknown: whether the shipped kernel's `0x64`/`0x60` (which keep bit 6 and key on sync-output) is a later redesign or a
+   different board polarity. Smallest test (physical, IMPACT board; James's Octane2 is a VPro, so none is available to us): with a scope on the genlock BNC and a known reference, send one `MGRAS_SET_GENLOCK` request
    (`0x6d670014`) with each of the four combinations of its two words and record the sync output and whether the screen locks.
    Four requests, no register reads.
 2. **Whether the VC3 display-control bits 5 and 6 have any status counterpart.** Unknown. Evidence tried: the kernel never
@@ -226,16 +226,14 @@ bringing the user's systems online.
    reference connected and then removed, read VC3 index `0x1e` and `0x1f` (index write to `0x072008`, 16-bit read at `0x0720b0`;
    neither has read side effects in any code seen) and see whether any bit other than the written ones changes.
 3. **The video-option bit.** The kernel reads bit 7 of the byte at `0x071708` clear as "option attached"; the diagnostic's
-   `RA Board version` routine (`ide` `0x20849f9c`) tests bit 6 for its "video board not installed" message. Both cannot name
+   `RA Board version` routine (`ide` `0x20849f9c`; IRIX source agrees: it shifts the second colour map's revision byte right six places and masks one bit) tests bit 6 for its "video board not installed" message. Both cannot name
    the same line unless bit 6 is also the top bit of the RA revision field. Evidence tried: both code paths read; no captured
    board value of the byte is held. Smallest test (physical, read-only, IMPACT only, not available on James's systems): one byte read at `0x071708` with no
    option, recorded verbatim. Reading the kernel and diagnostic again gave a consistent reading, bit 6 and bit 7 as separate absent lines (video board and option connector), recorded as inferred ([the option bit](../devices/mgras/video-sync.md#21-the-option-bit-and-what-it-selects)). A plan naming the register's side effects is needed first: none are known, it is a plain
    status byte in the DCB device window the kernel reads at every attach.
-4. **The DAC signature registers and the expected words.** Settled in part by the data sheet (see [the video-sync page, section 4.3](../devices/mgras/video-sync.md#43-the-signature-check)): the
-   algorithm, inputs, control bits and readout are decoded. Still unknown: the gate polarity after the NAND in the data sheet's
-   figure, the reset state and the exact displayed frame behind each of the 42 expected words, so the stored words are not
-   reproduced. Settled without hardware by emulating the diagnostic's generated expectation routine (`0x2084dc80`) for the
-   walking-one colours and comparing with the analyzer model. A physical read is not available (James's Octane2 is VPro).
+4. **The DAC signature registers and the expected words.** Settled except the frames: IRIX source gives the analyzer's gate (exclusive-or),
+   its reset (all zero), the clock count (one 1280 by 1024 frame) and the 42 stored triples with a name per index; see [the video-sync
+   page, section 4.3](../devices/mgras/video-sync.md#43-the-signature-check). Still unknown: the exact displayed frame behind each stored triple, settled by rendering that test's frame on the model and running the analyzer on it.
 
 ## Cut commands and taking the board back (2026-11-27)
 

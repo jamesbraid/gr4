@@ -89,11 +89,24 @@ The word read for the product ID (see [board identity](board-identity.md)) also 
 | diagnostic genlock helper (`ide` `0x208cbf30` to `0x208cbf44`) | `0x20` when its genlock argument is nonzero, `0x24` when zero | after the VC3 bit write | established as words |
 | diagnostic pixel-clock programming (`ide` `0x20864270` and neighbours) | `0x62` then `0x60`, each followed by a short delay call (argument 50) | strobes bit 25 around serial writes to the pixel-clock doubler | inferred |
 
-What each bit does is unknown except one: the diagnostic prints `Bit 3 is set to 1 -> DGTL_SYNC_OUT pulled up` in its DAC
-PLL set-up (`ide` `0x20861f08`), and the kernel's two timing-time values both have top-byte bit 3 set. Reading: bit 27 of the
-word is the digital sync output pull-up, **inferred** from the message text only. The kernel's and the diagnostic's genlock
-writes disagree on bit 30 and on which argument drives bit 26, and neither shows a reason; which of them the board follows
-is **unknown** (see the open questions below).
+The word is board control register 1 in IRIX source, and its bit names are **established** from the constants the diagnostic
+and the PROM library use, the numbers from where those constants are combined:
+
+| Bit (top byte) | Name in source | Evidence | Grade |
+|---|---|---|---|
+| 0 | pixel-clock oscillator select | the NTSC/PAL token path writes it with bit 3 (value `0x09`) | established name, role of the two oscillators unknown |
+| 1 | force DCB status | every GE11 diagnostic read writes the running value with this bit ORed in, then the running value alone (`0x62`, `0x60`) | established |
+| 2 | select generated sync | the library's genlock routine ORs it in when genlock source is off, with bit 5; the diagnostic's `0x24` is that pair | inferred from the value match (the constant's number is not in the tree) |
+| 3 | digital sync output | the constant is the bit position 3, and the diagnostic prints `DGTL_SYNC_OUT pulled up` for it | established |
+| 5 | VC3 reset | the constant is the bit position 5; timing set-up writes the running value with this bit XORed out to hold the VC3 in reset | established |
+| 6 (and 7) | RE/PP reset, and the running default | `0x40` alone is the first write of reset (RE and PP released) and the running default is `0x60`; the constants for these are not numbered in the tree | inferred |
+
+The IRIX PROM library's genlock routine (the one the diagnostic's helper calls, enable first, then source) sets or clears the VC3
+gensync bit from its first argument and the VC3 genlock bit from its second, then writes the board word from the **second**
+(source) argument: `0x20` (VC3 reset alone) when the source is on, `0x24` (VC3 reset and generated-sync select) when off. That
+matches the diagnostic's two values exactly, so the diagnostic writes what the 6.5.7 library writes. The shipped kernel's
+`0x64`/`0x60` differ in two ways: they keep the running default bit 6, and they key on the sync-output argument with the
+opposite sense. The library source cannot say which build the board was designed against; see the open question on bit 2 below.
 
 **Comparing the writers' values bit by bit** (top byte; every other byte of the word is zero in all writes seen):
 
@@ -112,8 +125,9 @@ the kernel drives bit 26 from its **sync-output** argument (set when on) while t
 (set when off). The first difference is not a different board revision in any evidence read here (both routines come from
 the same IP30 build family and neither tests a revision); the diagnostic is dated February 1997, the kernel archive 1998,
 so a change of the field's meaning between board generations is possible but unsupported. Neither write is masked (each
-stores the whole word). Verdict: **unknown**, graded so; settling it needs the register's behaviour on an IMPACT board, and
-James's Octane2 is a VPro, not IMPACT, so no capture is possible on his systems.
+stores the whole word). Verdict: **unknown**, graded so: **Unknown: whether bit 2 follows genlock-source or sync-output polarity on the board, would be settled by
+watching the sync output pin while the kernel and the diagnostic each toggle genlock on an IMPACT board**; James's Octane2 is a
+VPro, not IMPACT, so no capture is possible on his systems.
 
 ### 1.5 Interrupts and the X and kernel paths
 
@@ -363,8 +377,13 @@ decoders (page 40, Appendix 5, and the Command Register 4 description on page 29
   values, not the framebuffer bytes.
 - **Structure.** Each cell is the exclusive-or of its input with the NAND of the feedback enable and the previous cell (cell 0's
   previous cell is S32): a rotating chain with the single extra tap S19 into S0, so the feedback polynomial has taps at stages 33
-  and 20. The figure labels the enable `CR42` where the text says CR47; the text is used here. Whether the gate after the NAND is an
-  exclusive-or or its complement is not readable from the figure.
+  and 20. The figure labels the enable `CR42` where the text says CR47; the text is used here. The figure does not show whether the gate after the NAND is an
+  exclusive-or or its complement; IRIX source settles it (**established**): the diagnostic's own software model of the analyzer
+  writes the rule as new signature = old signature exclusive-or present word, and notes that the hardware's NOT-then-XNOR form is the
+  same thing. The model rotates the old signature by one place (old bits 31:0 become bits 32:1, old bit 32 becomes bit 0), takes
+  the extra tap from signature bit 19, packs red into bits 30:21, green into 20:11 and blue into 10:1, and holds bits 32 and 31 of
+  the present word at zero. Its reset clears all 33 bits to zero, and the model is clocked once per pixel over a 1280 by 1024
+  frame (1,310,720 clocks). That agrees with the data sheet's cell wiring above.
 - **Clocking.** It accumulates only during active display, while BLANK is high.
 - **Control, Command Register 4 (DAC register 8).** CR45 (`0x20`) enables the signature clock; CR46 (`0x40`) taken low and then high
   resets the analyzer; CR47 (`0x80`) high enables the feedback, low latches the pixel straight in. The data sheet's procedure: set
@@ -381,27 +400,80 @@ reads `0x13`. The three 10-bit values are stored into one host word as `(S30..S2
 (`0x2084d3b4` to `0x2084d478`), and `0x2084cf74` compares that word field by field against an expected word and returns the
 number of fields that differ.
 
-**What it compares against.** Not frame against frame, and not the stored table sums:
+**What it compares against.** Not frame against frame, and not the stored table sums (IRIX source, **established**):
 
-- The raster tests' `-d` option and `mg_crcwalk` each take their expected words from a table of 8-byte entries in host memory at
-  `0x20a17970` (entry word at +8), indexed by the test's sum index. That table is not in the file: it is filled at run time by
-  the routine at `0x2084b1f8` (called at `0x20848480` and `0x20849a78`), whose stores are immediate constants, so the expected
-  values are **fixed numbers carried in the code**, 42 entries, bit 31 and bit 0 clear in all of them. Several entries repeat
-  (in pairs and fours), which suggests the same displayed frame at different sum indexes. The values are not recorded here.
+- The raster tests' `-d` option take their expected values from a table of 42 fixed red, green and blue triples (10 bits each),
+  indexed by the test: the diagnostic fills the table with constants at start-up. The constants were captured from real boards: the
+  diagnostic has a build mode that stores the signature read from the hardware into the table in place of comparing, and a
+  routine that prints the table as source lines for pasting back. At run time a test resets the analyzer, takes a signature (the
+  sequence above), and compares the three fields with its triple. The host table at `0x20a17970` in the shipped diagnostic is this
+  table (entry word at +8; each triple packed as above, so bits 31 and 0 clear). The repeats in the table are tests that draw
+  the same frame: indices 4, 6, 12 and 16 share one triple (17, 702, 877); 5 and 7 share (519, 989, 105); 8 and 10 share (920,
+  383, 788); 9, 11, 15 and 19 share (398, 28, 16); 13 and 17 share (702, 784, 445); 14 and 18 share (801, 434, 704).
+
+| Index | Test | Red | Green | Blue |
+|---|---|---|---|---|
+| 0 | red triangle | 274 | 669 | 330 |
+| 1 | green triangle | 971 | 518 | 855 |
+| 2 | blue triangle | 781 | 693 | 393 |
+| 3 | alpha triangle | 5 | 217 | 282 |
+| 4 | z triangle S1 T0 | 17 | 702 | 877 |
+| 5 | z triangle S1 T1 | 519 | 989 | 105 |
+| 6 | z triangle S1 T2 | 17 | 702 | 877 |
+| 7 | z triangle S1 T3 | 519 | 989 | 105 |
+| 8 | z triangle S1 T4 | 920 | 383 | 788 |
+| 9 | z triangle S1 T5 | 398 | 28 | 16 |
+| 10 | z triangle S1 T6 | 920 | 383 | 788 |
+| 11 | z triangle S1 T7 | 398 | 28 | 16 |
+| 12 | z triangle S2 T0 | 17 | 702 | 877 |
+| 13 | z triangle S2 T1 | 702 | 784 | 445 |
+| 14 | z triangle S2 T2 | 801 | 434 | 704 |
+| 15 | z triangle S2 T3 | 398 | 28 | 16 |
+| 16 | z triangle S2 T4 | 17 | 702 | 877 |
+| 17 | z triangle S2 T5 | 702 | 784 | 445 |
+| 18 | z triangle S2 T6 | 801 | 434 | 704 |
+| 19 | z triangle S2 T7 | 398 | 28 | 16 |
+| 20 | points | 691 | 711 | 174 |
+| 21 | lines | 123 | 282 | 69 |
+| 22 | polygon stipple | 271 | 862 | 630 |
+| 23 | block fill | 716 | 71 | 840 |
+| 24 | characters | 653 | 111 | 45 |
+| 25 | TE1 textured polygon | 816 | 75 | 818 |
+| 26 | TE1 untextured polygon | 101 | 773 | 146 |
+| 27 | 3-D texture | 743 | 610 | 220 |
+| 28 | 1-D texture | 163 | 509 | 1014 |
+| 29 | texture load | 358 | 767 | 255 |
+| 30 | scissored textured triangle | 349 | 281 | 877 |
+| 31 | textured GL line | 436 | 585 | 183 |
+| 32 | perspective texture | 264 | 296 | 312 |
+| 33 | magnification | 735 | 722 | 873 |
+| 34 | tall border | 664 | 638 | 516 |
+| 35 | wide border | 50 | 849 | 736 |
+| 36 | 4-D lookup table | 91 | 678 | 963 |
+| 37 | multi-dimensional DMA | 800 | 311 | 827 |
+| 38 | logic op | 317 | 154 | 34 |
+| 39 | dither | 359 | 145 | 400 |
+| 40 | untextured line | 242 | 408 | 98 |
+| 41 | detail texture | 951 | 443 | 159 |
+
 - They are not the 32-bit sums that the tests pass as their first argument (`0xc584ed6b` for the lines table and so on): the passed
   word is only printed (`0x2082b5c0` shows its fields on a mismatch). The two numbers are unrelated by the arithmetic of the
   data sheet; the sums stay what [the raster page](ide-raster-tests.md) says: the plain wrapping sum of the expected table words.
-- `mg_crcwalk` is different: it builds a walking-one colour for each of red, green and blue (`(1 << k) & 0x3ff`, ORed with
-  `0x300c03`), sets it through the XMAP, and obtains its expected word by running a large generated routine
-  (`0x2084dc80` to `0x20852600`, about 19 kilobytes) before the same field comparison. That routine is the software model of the
-  analyzer for a whole frame, so its expectation is computed, not stored. It was not run here.
+- `mg_crcwalk` is different: it loads a linear ramp into the gamma table (each entry is the index shifted left two places with
+  both low bits set) and a matching colour-map ramp, then for each colour map (0, 1, and both) feeds a walking-one value through the
+  diagnostic scan register on the pixel path (XMAP display-mode bits 13:11 select the diagnostic-scan source; bit 11 is RGB, bit
+  12 graphics or video, bit 13 the diagnostic scan register) with the same value on the main-buffer select. Its expected triple comes from
+  one of two places: a fixed table of precomputed triples, one per walking-one pattern per colour-map choice (for colour map 0
+  and pattern `0x1`: red `0x3c0`, green `0xa8`, blue `0x10a`), or, without the shortcut, the software model above clocked over a
+  whole 1280 by 1024 frame. The `0x2084dc80` routine in the shipped image is that frame loop and the constant table.
 
-**Reproduction attempt (not reproduced).** The analyzer above, with the enable gate read both ways, both reset states (all zeros and
-all ones) and an all-black input, was clocked for every pixel count from 1 to 4,000,000 and the packed result compared with all 42
-stored words. One chance-level hit came out (a 1 in 2 to 3 expectation for that many tries), so nothing is reproduced. The
-displayed frames in the tests are not black and depend on XMAP, colour map and gamma state (the colour-map tests load a linear
-ramp) and the timing's active area; those inputs are not pinned, so a model should implement the data sheet's analyzer on the
-actual 10-bit pixel stream, not copy the stored words.
+**Reproduction attempt (not reproduced; superseded by the model).** The analyzer above, with the enable gate read both ways, both reset
+states (all zeros and all ones) and an all-black input, was clocked for every pixel count from 1 to 4,000,000 and the packed result compared with all 42
+stored words. One chance-level hit came out (a 1 in 2 to 3 expectation for that many tries), so nothing was reproduced. The source
+shows why: the stored triples are from the displayed test frames after XMAP, colour map and gamma, not from black, so a black-input
+search could not hit them. A model should implement the exclusive-or analyzer on the actual 10-bit pixel stream. The
+displayed frames behind individual triples remain **unknown** until each test's frame is rendered by the model and the analyzer
+is run on it; a hit against the stored triple would settle both the frame and the model.
 
 ### 4.4 The genlock helper
 
