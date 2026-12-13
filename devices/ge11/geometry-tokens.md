@@ -7,7 +7,7 @@ How a command the host writes to an IMPACT board reaches the GE11: who sends it,
 - **Host-interface program.** `usr/gfx/ucode/hq3_revB_HQ4.bin` and its listing `MGRAS/hq3_revB_HQ4.u` (6.5.0 base set; SHA-256 `2c73fecd8563fa31ed34a73bf97367af5b9763a38dede8498b1e533a2944d075` and `2d35e2ec932937e3456bfb76da153cd84ed4b3bdddef67580f0b2f5baa95557c`). The six host-interface images share the slot structure (same self-jump slots, same count of jump slots); the HQ4 image is the one quoted.
 - **Geometry-engine program.** `ge11_revB_HQ4.bin` and `MG/mgras_ge_revB_HQ4.u` (`ff465fb459d477bc81d135a72725522d3e7e0369a2fd1afe43311e6f6b0a8fb2`, `83d9bc68c0913463f0d6069c6169eddadebe5a757545450ca60844d8815bdc75`), listed with the field decoder of the sibling InfiniteReality notes, which reads the same 72-bit word ([GE11.h](GE11.h)). Module names are the bare names the shipped listing carries.
 - **Senders.** The 6.5.0 `libGLcore.so` for `IP28GR432` (SHA-256 `eca0027567a5ae885ca2a996349ef838c07364c6c2e7535ba65076eb359a5c2e`) and the kernel members `mgras.o` and `mgras_init.o` (hashes in [microcode-files.md](../../software/ucode/microcode-files.md#sources-and-grades)).
-- **No IRIX source was opened.** Everything is a reading of shipped binaries or of this workspace's other pages.
+- **IRIX source** was read only for the geometry engine's diagnostic: its test list and symbol names, used in [the README](README.md#where-the-chip-and-unit-names-come-from). Everything else here is a reading of shipped binaries or of this workspace's other pages.
 
 Grades use the QEMU manual-page ratings: a fact read from a shipped binary is a **software expectation** (what the software and the shipped programs do, not a measurement of the board); a reasoned step is **inferred**; the rest is **unknown**. Nothing here is established, observed or an approximation. The host-interface program's instruction set is not documented: the instruction forms below are named from where they sit and are **inferred**.
 
@@ -184,6 +184,47 @@ Dispatch slots and handlers for the six commands in the host-interface image (`h
 | `0xE9` | `0x1d2` | `hq3texture` | forwards its words |
 
 Inside the engine program, immediates `0xe1` to `0xeb` in the `ge` module (`0x8161` to `0x818d`) are control-memory addresses of stores (`r95 = 4`, `C = 0x1e`), not token values; the same run uses `0xe2` and `0xe3`, which `GE11.h` does not name. Whether any host-interface-to-engine or engine-to-raster word has the header's meaning for these values is unknown; the names stay in `GE11.h`, marked there as not matching the host commands. Only `0xE6` has no sender at all.
+
+## What the token path accepts after a microcode load
+
+Summary of what this page and [microcode-download.md](../../software/kernel/microcode-download.md) show for the loaded pair (engine program, then host-interface program, then the stall bit cleared). All **inferred** from the shipped images and the senders; none is a board trace.
+
+- **Accepted.** A control word whose command field (bits 20:8) is `0x00` to `0x100`, with its payload in whole words as the byte count in bits 7:0 says. Of the 256 slots for `0x00` to `0xff`, 248 jump to a handler; slot `0x100` jumps too. The handler forwards exactly the payload words, then names one engine routine, in 98 of the 104 sized tokens checked.
+- **Not accepted in any useful way.** The ten tokens `0x5e`, `0x70`, `0xce` to `0xd1`, `0xe2`, `0xf5`, `0xf6` and `0xf7` halt the sequencer (both slot words jump to themselves). No shipped software sends them. The six `GE11_TOKEN_*` names in the header are not host tokens of those names ([above](#the-six-names-in-ge11h)).
+- **First commands after the start.** The kernel's `0x0000ff04` (engine count byte) and then `0x00008c04` (raster-engine count), one payload word each ([kernel table](#kernel-tokens-and-the-geometry-engine-addresses-they-reach)).
+- **Above `0x100`.** Word `0x200` jumps to `hq3misc` and `0x202` to `0x23f` halt, with code resuming at `0x240`. Whether a command field above `0x100` is dispatched through those words is unknown.
+- **Token 0.** Unknown: whether a header with command `0x00` dispatches to program word 0 (the reset entry, `0x838268`) or runs through the vertex-path vectors; it would be settled by one read of the sequencer's counter after sending that token on a board ([vertex-path page](vertex-token-path.md)).
+- **Beyond the dispatch table.** What each engine routine accepts as operands is only known by count (the viewport routine reads offsets 0 to 3); the operand arithmetic is not decoded.
+
+## What the geometry program does for each class of GL command
+
+Class-level roles. The basis is the engine module each handler names (table above), the module names, and the public description of the engine: the OCTANE Technical Report (printed p. 4-7, section 4.2.2, and section 4.4.13, printed pp. 4-18 and 4-19) says the GE11 handles matrix manipulation, coordinate transformation, lighting, clipping, culling and the 3D-to-2D conversion, plus image processing (convolutions, colour look-ups, histograms), and that colour tables are implemented in GE11 microcode; the HQ4 text (p. 4-7) says the host interface parses the stream into primitives, tracks attributes and updates the engines, and balances load across engines by command FIFO fill. **Inferred**: a module name and a handler's forwarding are the evidence, not the arithmetic of the routine.
+
+| Class (tokens, handler module) | Engine modules | What the engine does (inferred) |
+|---|---|---|
+| Matrix mode, load, multiply, push, pop, frustum, ortho (`0x2a` to `0x35`, `hq3matrix`) | `matrixfunc`, `miscl`, `glmodes` | holds the matrix stacks and the transformed-vertex matrix; `0x2b` forwards 16 words |
+| Viewport, clip planes, window clip (`0x33`, `0xa5`, `0xe4`, `hq3clip`, `hq3misc`) | `glmodes`, `attrib` | state for clipping and the viewport transform; the clip planes forward 5 words each |
+| Lights, materials, light model (`0x11` to `0x14`, `0x4f` to `0x59`, `hq3light`, `hq3material`) | `lightsource`, `lightenables`, `lightmodel`, `entry` | lighting state; the per-vertex lighting runs in the primitive routines |
+| Vertex, colour, normal, texture coordinate, begin and end (`0x00`, `0x02`, `0x07`, `0x08`, `0x16` to `0x29`) | `entry`, per-primitive modules (`point`, `triflatz`, `trirgbz` and the line and polygon routines) | transform, light, clip and assemble primitives, then send raster set-up values to the raster engine as the stream in [ge-to-re-stream.md](ge-to-re-stream.md) |
+| Texture state and generation (`0x5a` to `0x5c`, `0x5f`, `0x75` to `0x7f`, `hq3texture`) | `texgen`, `texload`, `attrib`, `uout` | texture coordinate generation and texture load set-up |
+| Evaluators and map grids (`0xa9` to `0xb3`, `hq3eval`) | `ueval1D`, `ueval2D`, `uevalcoord` | polynomial and grid evaluation into vertices |
+| Pixel paths and pixel texture (`0x80` to `0x92`, `0xd2` to `0xdb`, `hq3pixelpath`) | `fastpix`, `uout`, `zoom`, `copypixels` | convert and zoom pixel data and feed the raster engine; imaging operations (convolution, colour tables, histogram, minmax) run in the engine's microcode with state in its external memory ([HQ3.h](../hq3/HQ3.h)) |
+| Selection, feedback, queries (`0x5d`, `0x61`, `0x62`, `0xc4` to `0xcb`, `0x8b`, `0xa1`, `0xa2`, `0xee`, `0xef`) | `select`, `selectmods`, `feedback`, `miscl`, `getlight` | build hit and feedback records and answer state queries ([results page below](#which-results-the-geometry-engine-produces-for-the-guest)) |
+| Context switch, save and restore (`0x02`, `0x04` in `hq3ctxsw`; `0xf2`, `0xf3`, `0xf8`, `0xf9`, `0xfb` to `0xfd`, `0xff` in `hq3main`) | `ctxSave`, `ctxSaveRE`, `ctxRestore`, `ctxMisc` | save and restore engine and raster context |
+| Swap and synchronisation (`0x37`, `hq3misc`) | `sync` | wait for the pipeline, then continue |
+
+Unknown: what each routine computes (its arithmetic and operand order), and which classes the engine handles by itself rather than by passing the operands through. It would be settled by decoding the engine instruction semantics, or by a trace of the engine's input and output FIFOs for a single command ([program-format.md](program-format.md)). The question of what an emulator may skip belongs to the emulator, not to this repository.
+
+## Which results the geometry engine produces for the guest
+
+Everything the guest reads back from the board that depends on geometry-engine state comes through one path: the guest sends a query token (`0xa2` for a word read, `0xa1` for a current attribute), the host interface hands the address to the engine routine in `miscl`, and the answer appears at `0x028004` with flag `0x020010` bit 17 set ([gl-commands.md](../../software/opengl/gl-commands.md#queries-fences-and-transfers)). By routine, in the `IP28GR432` client, the guest-visible results that the engine produces are:
+
+- `glGet*` state, clip planes, lights and materials, the current colour, normal, texture coordinate and edge flag, `glIsEnabled` (the 151-site table in the page above);
+- selection hit records (`select`, `selectmods`) and feedback records (`feedback`), read back by `__glMgrGetSelectData` and `__glMgrGetFeedbackData` through the same query ([client-selection-feedback.md](../../software/opengl/client-selection-feedback.md));
+- minmax results (`__glMgrim_GetMinmaxEXT` reads entry 118) and the clip-box and colour-matrix state, with histogram and colour-table state held in the engine's external memory (HQ3.h);
+- the kernel's finish: `__Mgr_ReturnMode` with the literal `0x1fa` and arguments 1 and 1, then a poll of the raster subsystem's idle bit.
+
+Not produced by the engine: pixel read-back data (read from the raster side through the data port and the DMA path, [gl-commands.md](../../software/opengl/gl-commands.md#pixel-images)), the write fence (`0x000e0400`, class `0x000e`, which the host interface itself answers by setting flag bit 16; whether it waits for the engine to drain is unknown), and the pipe-idle status bit 1 (its source is unknown). **Inferred** from the senders, the routing and the engine modules named; no board trace separates the engine's answers from the host interface's relay of them. It would be settled by a trace of the engine's output FIFO and the answer word for one `glGetFloatv` and one selection hit.
 
 ## Unknown, and what would settle each
 

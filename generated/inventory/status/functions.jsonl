@@ -208,7 +208,7 @@
 {"doc":"software/opengl/tram-corruption-analysis.md#hardware-tram-architecture-te1--tr1","grade":"named-only","row":214,"section":"Hardware TRAM Architecture (TE1 / TR1)","state":"To do"}
 {"doc":"devices/hq3/token-routing.md#the-user-status-word-bits-0-and-1","grade":"named-only","row":215,"section":"The user status word: bits 0 and 1","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#status-bits-and-waits","grade":"named-only","row":216,"section":"Status bits and waits","state":"To do"}
-{"doc":"devices/hq3/token-routing.md#where-the-shipped-code-writes-commands-0x124400-0x120400-and-0x020400","grade":"named-only","row":217,"section":"Where the shipped code writes commands: 0x124400, 0x120400 and 0x020400","state":"To do"}
+{"doc":"devices/ge11/geometry-tokens.md#which-results-the-geometry-engine-produces-for-the-guest","grade":"named-only","row":217,"section":"Which results the geometry engine produces for the guest","state":"To do"}
 {"doc":"software/opengl/visual-texture-and-context-words.md#the-second-texture-mode-word-0x5f-and-the-base-word-0xeb","grade":"named-only","row":218,"section":"The second texture-mode word `0x5f` and the base word `0xeb`","state":"To do"}
 {"doc":"software/opengl/tram-corruption-analysis.md#hardware-tram-architecture-te1--tr1","grade":"named-only","row":219,"section":"Hardware TRAM Architecture (TE1 / TR1)","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_tex.o.md#readings-usrcpusysgenip28bootmgrasamgras_texo","grade":"named-only","row":220,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex.o)`","state":"To do"}
@@ -474,7 +474,7 @@
 {"doc":"software/opengl/tram-corruption-analysis.md#hardware-tram-architecture-te1--tr1","grade":"named-only","row":502,"section":"Hardware TRAM Architecture (TE1 / TR1)","state":"To do"}
 {"doc":"devices/hq3/token-routing.md#the-user-status-word-bits-0-and-1","grade":"named-only","row":503,"section":"The user status word: bits 0 and 1","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#status-bits-and-waits","grade":"named-only","row":504,"section":"Status bits and waits","state":"To do"}
-{"doc":"devices/hq3/token-routing.md#where-the-shipped-code-writes-commands-0x124400-0x120400-and-0x020400","grade":"named-only","row":505,"section":"Where the shipped code writes commands: 0x124400, 0x120400 and 0x020400","state":"To do"}
+{"doc":"devices/ge11/geometry-tokens.md#which-results-the-geometry-engine-produces-for-the-guest","grade":"named-only","row":505,"section":"Which results the geometry engine produces for the guest","state":"To do"}
 {"doc":"software/opengl/visual-texture-and-context-words.md#the-second-texture-mode-word-0x5f-and-the-base-word-0xeb","grade":"named-only","row":506,"section":"The second texture-mode word `0x5f` and the base word `0xeb`","state":"To do"}
 {"doc":"software/opengl/tram-corruption-analysis.md#hardware-tram-architecture-te1--tr1","grade":"named-only","row":507,"section":"Hardware TRAM Architecture (TE1 / TR1)","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_tex.o.md#readings-usrcpusysgenip28bootmgrasamgras_texo","grade":"named-only","row":508,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex.o)`","state":"To do"}
@@ -736,7 +736,7 @@
 {"doc":"software/opengl/tram-corruption-analysis.md#hardware-tram-architecture-te1--tr1","grade":"named-only","row":773,"section":"Hardware TRAM Architecture (TE1 / TR1)","state":"To do"}
 {"doc":"devices/hq3/token-routing.md#the-user-status-word-bits-0-and-1","grade":"named-only","row":774,"section":"The user status word: bits 0 and 1","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#status-bits-and-waits","grade":"named-only","row":775,"section":"Status bits and waits","state":"To do"}
-{"doc":"devices/hq3/token-routing.md#where-the-shipped-code-writes-commands-0x124400-0x120400-and-0x020400","grade":"named-only","row":776,"section":"Where the shipped code writes commands: 0x124400, 0x120400 and 0x020400","state":"To do"}
+{"doc":"devices/ge11/geometry-tokens.md#which-results-the-geometry-engine-produces-for-the-guest","grade":"named-only","row":776,"section":"Which results the geometry engine produces for the guest","state":"To do"}
 {"doc":"software/opengl/visual-texture-and-context-words.md#the-second-texture-mode-word-0x5f-and-the-base-word-0xeb","grade":"named-only","row":777,"section":"The second texture-mode word `0x5f` and the base word `0xeb`","state":"To do"}
 {"doc":"software/opengl/tram-corruption-analysis.md#hardware-tram-architecture-te1--tr1","grade":"named-only","row":778,"section":"Hardware TRAM Architecture (TE1 / TR1)","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_tex.o.md#readings-usrcpusysgenip28bootmgrasamgras_texo","grade":"named-only","row":779,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex.o)`","state":"To do"}
@@ -999,7 +999,7 @@
 {"doc":"software/opengl/tram-corruption-analysis.md#hardware-tram-architecture-te1--tr1","grade":"named-only","row":1291,"section":"Hardware TRAM Architecture (TE1 / TR1)","state":"To do"}
 {"doc":"devices/hq3/token-routing.md#the-user-status-word-bits-0-and-1","grade":"named-only","row":1292,"section":"The user status word: bits 0 and 1","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#status-bits-and-waits","grade":"named-only","row":1293,"section":"Status bits and waits","state":"To do"}
-{"doc":"devices/hq3/token-routing.md#where-the-shipped-code-writes-commands-0x124400-0x120400-and-0x020400","grade":"named-only","row":1294,"section":"Where the shipped code writes commands: 0x124400, 0x120400 and 0x020400","state":"To do"}
+{"doc":"devices/ge11/geometry-tokens.md#which-results-the-geometry-engine-produces-for-the-guest","grade":"named-only","row":1294,"section":"Which results the geometry engine produces for the guest","state":"To do"}
 {"doc":"software/opengl/visual-texture-and-context-words.md#the-second-texture-mode-word-0x5f-and-the-base-word-0xeb","grade":"named-only","row":1295,"section":"The second texture-mode word `0x5f` and the base word `0xeb`","state":"To do"}
 {"doc":"software/opengl/tram-corruption-analysis.md#hardware-tram-architecture-te1--tr1","grade":"named-only","row":1296,"section":"Hardware TRAM Architecture (TE1 / TR1)","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_tex.o.md#readings-usrcpusysgenip28bootmgrasamgras_texo","grade":"named-only","row":1297,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex.o)`","state":"To do"}
@@ -1265,7 +1265,7 @@
 {"doc":"software/opengl/tram-corruption-analysis.md#hardware-tram-architecture-te1--tr1","grade":"named-only","row":1586,"section":"Hardware TRAM Architecture (TE1 / TR1)","state":"To do"}
 {"doc":"devices/hq3/token-routing.md#the-user-status-word-bits-0-and-1","grade":"named-only","row":1587,"section":"The user status word: bits 0 and 1","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#status-bits-and-waits","grade":"named-only","row":1588,"section":"Status bits and waits","state":"To do"}
-{"doc":"devices/hq3/token-routing.md#where-the-shipped-code-writes-commands-0x124400-0x120400-and-0x020400","grade":"named-only","row":1589,"section":"Where the shipped code writes commands: 0x124400, 0x120400 and 0x020400","state":"To do"}
+{"doc":"devices/ge11/geometry-tokens.md#which-results-the-geometry-engine-produces-for-the-guest","grade":"named-only","row":1589,"section":"Which results the geometry engine produces for the guest","state":"To do"}
 {"doc":"software/opengl/visual-texture-and-context-words.md#the-second-texture-mode-word-0x5f-and-the-base-word-0xeb","grade":"named-only","row":1590,"section":"The second texture-mode word `0x5f` and the base word `0xeb`","state":"To do"}
 {"doc":"software/opengl/tram-corruption-analysis.md#hardware-tram-architecture-te1--tr1","grade":"named-only","row":1591,"section":"Hardware TRAM Architecture (TE1 / TR1)","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_tex.o.md#readings-usrcpusysgenip28bootmgrasamgras_texo","grade":"named-only","row":1592,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex.o)`","state":"To do"}
@@ -1876,7 +1876,7 @@
 {"doc":"devices/hq3/HQ3.h:1222","grade":"named-only","row":7268,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:1222","grade":"named-only","row":7269,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:1221","grade":"named-only","row":7274,"section":"","state":"To do"}
-{"doc":"devices/hq3/token-routing.md#where-the-shipped-code-writes-commands-0x124400-0x120400-and-0x020400","grade":"named-only","row":7275,"section":"Where the shipped code writes commands: 0x124400, 0x120400 and 0x020400","state":"To do"}
+{"doc":"devices/ge11/geometry-tokens.md#which-results-the-geometry-engine-produces-for-the-guest","grade":"named-only","row":7275,"section":"Which results the geometry engine produces for the guest","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:1096","grade":"named-only","row":7276,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:1015","grade":"named-only","row":7277,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#queries-fences-and-transfers","grade":"named-only","row":7279,"section":"Queries, fences and transfers","state":"To do"}
@@ -1938,14 +1938,14 @@
 {"doc":"devices/hq3/HQ3.h:1001","grade":"named-only","row":7392,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:1006","grade":"named-only","row":7397,"section":"","state":"To do"}
 {"doc":"questions/README.md#20-who-programs-the-display-servers-table-slot-and-whether-it-ever-restores-it","grade":"named-only","row":7400,"section":"20. Who programs the display server's table slot, and whether it ever restores it","state":"To do"}
-{"doc":"questions/README.md#20-who-programs-the-display-servers-table-slot-and-whether-it-ever-restores-it","grade":"named-only","row":7409,"section":"20. Who programs the display server's table slot, and whether it ever restores it","state":"To do"}
-{"doc":"software/opengl/gl-commands.md#queries-fences-and-transfers","grade":"named-only","row":7414,"section":"Queries, fences and transfers","state":"To do"}
+{"doc":"devices/ge11/geometry-tokens.md#which-results-the-geometry-engine-produces-for-the-guest","grade":"named-only","row":7409,"section":"Which results the geometry engine produces for the guest","state":"To do"}
+{"doc":"devices/ge11/geometry-tokens.md#which-results-the-geometry-engine-produces-for-the-guest","grade":"named-only","row":7414,"section":"Which results the geometry engine produces for the guest","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:1235","grade":"named-only","row":7418,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:1236","grade":"named-only","row":7419,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:1237","grade":"named-only","row":7420,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:1238","grade":"named-only","row":7421,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:992","grade":"named-only","row":7423,"section":"","state":"To do"}
-{"doc":"software/opengl/gl-commands.md#queries-fences-and-transfers","grade":"named-only","row":7425,"section":"Queries, fences and transfers","state":"To do"}
+{"doc":"devices/ge11/geometry-tokens.md#which-results-the-geometry-engine-produces-for-the-guest","grade":"named-only","row":7425,"section":"Which results the geometry engine produces for the guest","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:729","grade":"named-only","row":7434,"section":"","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_dotexread-in-usrgfxarchip28gr432libglcoreso-at-0xdac0444","grade":"named-only","row":7436,"section":"`mgrTM_DoTexRead` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdac0444","state":"To do"}
 {"doc":"software/opengl/tram-corruption-analysis.md#bug-4-blind-dma-streaming-in-mgrtm_dotexload","grade":"named-only","row":7441,"section":"Bug 4: Blind DMA Streaming in `mgrTM_DoTexLoad`","state":"To do"}
@@ -1996,7 +1996,7 @@
 {"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":8329,"section":"2.2 First make-current","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":8331,"section":"2.2 First make-current","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#81-in-the-client","grade":"named-only","row":8332,"section":"8.1 In the client","state":"To do"}
-{"doc":"devices/ge11/ge-to-re-stream.md#what-an-address-names","grade":"named-only","row":8452,"section":"What an address names","state":"To do"}
+{"doc":"devices/ge11/README.md#where-the-chip-and-unit-names-come-from","grade":"named-only","row":8452,"section":"Where the chip and unit names come from","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#display-lists-vertex-arrays-and-element-arrays-what-the-head-fetches","grade":"named-only","row":9238,"section":"Display lists, vertex arrays and element arrays: what the head fetches","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#display-lists-vertex-arrays-and-element-arrays-what-the-head-fetches","grade":"named-only","row":9246,"section":"Display lists, vertex arrays and element arrays: what the head fetches","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":9295,"section":"2.2 First make-current","state":"To do"}
@@ -2090,10 +2090,11 @@
 {"doc":"software/opengl/gl-commands.md#pixel-images","grade":"named-only","row":11149,"section":"Pixel images","state":"To do"}
 {"doc":"devices/ge11/GE11.h:756","grade":"named-only","row":11150,"section":"","state":"To do"}
 {"doc":"devices/ge11/GE11.h:688","grade":"named-only","row":11153,"section":"","state":"To do"}
+{"doc":"devices/ge11/geometry-tokens.md#which-results-the-geometry-engine-produces-for-the-guest","grade":"named-only","row":11154,"section":"Which results the geometry engine produces for the guest","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":11156,"section":"Lighting, materials and further state","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":11161,"section":"Lighting, materials and further state","state":"To do"}
 {"doc":"devices/ge11/GE11.h:509","grade":"named-only","row":11173,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:687","grade":"named-only","row":11178,"section":"","state":"To do"}
+{"doc":"devices/ge11/geometry-tokens.md#which-results-the-geometry-engine-produces-for-the-guest","grade":"named-only","row":11178,"section":"Which results the geometry engine produces for the guest","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":11180,"section":"Context setup and state","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":11181,"section":"Lighting, materials and further state","state":"To do"}
 {"doc":"devices/mgras/board-facts.md#software-limits","grade":"named-only","row":11182,"section":"Software limits","state":"To do"}
