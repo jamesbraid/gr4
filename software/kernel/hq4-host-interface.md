@@ -205,8 +205,23 @@ Consequences, from the same code:
   does with each bit is unknown.
 - Whether the board counts the 63 words or its microcode does, and why bit 28
   follows the 63rd word rather than the selection, is unknown.
+- The switch does not save or restore the host address generator's table registers (`0x820` to `0x84f`) or the
+  raster-engine-interface registers: the kernel writes them only on a client request (slot 2 excepted), the
+  63 words carry none of them, and the microcode entry started at `0x4fc` has no index for them. See
+  [host transfer tables](host-transfer-tables.md#context-switches-requests-and-exit).
 
 ## Buffer swap command
+
+In short: a swap has two halves. The first half (`MgrasSchedSwapBuf`) is a command sequence to the board: the bank
+validation token, then `0x3700`, which makes the board raise status bit 10 once the work queued ahead of it has
+drained. The second half (`MgrasSchedSwapBufFinish`, run from that interrupt, and `MgrasRetraceHandler` for swap
+intervals above 1) is what puts the new frame on the screen: a byte store of the XMAP index (0 for window IDs 0 to 31,
+4 for 32 to 39) to `0x071c88`, then a 32-bit store of the window's buffer-select mask to `0x071d80`, taking effect at
+retrace. "Frame output" is not a name any shipped routine uses; the select-mask write is the step that changes what
+the display shows. The two addresses that look alike are `0x071d80` (the select mask, the swap's address) and
+`0x071d00` (the XMAP configuration and revision word, read with index 4 in `MgrasGatherInfo` and written with the
+engine-count field at set-up); only `0x071d80` is a swap address. Established from the kernel code; what the board
+does with the stores is inferred.
 
 `MgrasSchedSwapBuf` schedules a swap as follows. Established from the code.
 
