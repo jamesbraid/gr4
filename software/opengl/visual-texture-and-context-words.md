@@ -66,6 +66,31 @@ Unknown: what the first two words of an `0xec10` block are, and whether the boar
 - **`0xeb` sender.** The client never sends it, but the kernel does: `_MgrasWriteTexBase` (`mgras_tex.o` text offset `0x0`, in the IP22, IP28, IP27 and IP30 builds alike) builds the 64-bit word `(0x3ac1 << 34) | base` (`0x0000eb04` in the high half, `base` zero-extended in the low half) and stores it with one `sd` to the command window (`+0x070080` on an Indigo2, `+0x120400` on an Octane and Origin). It has four call sites in each of the five builds read: two in `MgrasAddTexSpace` (`mgras_tex.o` `0x108` with operand 0, then `0x13c` with the halfword at `+16` of the new texture-space record) and two in `MgrasRestoreOverlap`, which is in `mgras_texsr.o` and not in `mgras_tex.o` (after `MgrasFinish`). `MgrasPlaceBaseAddr` (`0x460`) chooses the base by scanning a 256-entry block table of the board, so the operand is a block number. **Established** for the sender, framing and source field; **inferred** that the number is the per-context base block in texture RAM, which agrees with [`texture_base`](../../devices/te1/registers.toml) (register `0x186`, 8 bits) and with the client's `mgrTM_SetBasereg` ioctl. This replaces the earlier note that no sender of `0xeb` had been found: the scan then covered immediate headers, and the kernel builds this one by a shift.
 - **Handler and engine.** Slot to `0xdd9` in `hq3texture` (`0xdc5`), one word forwarded, engine address `0x4f4e`, module `texload` (`0x4f4d` in `_DB`). The routine reads the word at its second word with source `0x1f`, offset 0. What `texload` writes with it is **unknown**, for the same reason as `attrib`.
 
+## The 63-word context image, word by word
+
+Searched as: context image, 63 words, per-context slot select, ERAM slot, which words are established. Grades are by
+what software shows; no board was read. The layout is also in [HQ3.h](../../devices/hq3/HQ3.h) and the flags word in
+[registers.toml](../../devices/hq3/registers.toml) (`CTX_FLAGS_WORD`).
+
+| Word | Content | Grade |
+| --- | --- | --- |
+| 0 | the context's geometry-engine memory (ERAM) slot address; `-1` in the kernel record when the context has no slot. Traced slots on 6.5.22 are `0x17C7` words apart starting at `0xA9B` (the kernel's own), so about ten contexts are resident | established that the kernel writes it and that eviction reads and writes ERAM at it; what the load does with it is inferred |
+| 1 | flags: 31 first load, 30 nothing saved yet, 29 window state in words 2 to 15 changed, 28 set only on the kernel's own image (reader unknown), 27 words 18 to 39 carry the X server's raster shadow, 26 bank words 16 and 17 changed | bits 26 and 27 established (kernel code); 29 to 31 inferred from traced values; 28 unknown |
+| 2 to 15 | window state: origin, window mode and enables, four screen-mask pairs ([clip words](gl-commands.md#kernel-context-image-and-eviction)) | established writer (`MgrasValidateClip`); the board's reading inferred |
+| 16, 17 | the bank pair: each is one field of a draw-surface descriptor exclusive-ORed with 1; a loaded context sends the same pair as the arguments of the bank-validation command | established writer; which bank each value names inferred |
+| 18 to 39 | 22 raster registers copied from the X server's shadow (register list below) | established |
+| 40 to 62 | no writer found; zero in every traced image | established that nothing writes them; use unknown |
+
+**Is the reading that a slot select picks board-held state confirmed?** For the geometry engine's state, yes as far as
+the kernel shows. The state of a GL context lives in the geometry engines' external memory, in a fixed-size slot per
+context. The kernel evicts a resident context by reading its `0x17C8`-word slot into a host buffer and frees the slot,
+and writes the saved words back into a (possibly different) slot when the context returns; an ordinary switch moves
+no geometry-engine state over the bus. Word 0 is the slot address. That is established from the kernel's eviction
+code and from traces of slot addresses and transfer sizes in a guest run; it is a software expectation of the board,
+not a read of the memory. For the raster side, nothing is board-held per context: the load writes the incoming
+context's window registers and, for GL, the X server's screen-wide registers (words 18 to 39), and nothing reads raster
+registers back. What the board's program does with each word is not decoded (see the unknown rows below).
+
 ## Per-context image words 18 to 62
 
 The kernel's 63-word image per context ([gl-commands.md](gl-commands.md#kernel-context-image-and-eviction)) is stored word 0 first at kernel record `+0x28` in the IP22 build (word `i` at `+0x28 + 4*i`). `MgrasPcxSwap` (IP22 `mgras.o` `0x3a50`) calls `MgrasThrowManagerRssShadow` (`0x2e8`; same routine in IP28, IP27 and IP30) with two images and the X server's raster-register shadow, registered by `MgrasSetShadowRgn` as a `0x9f8`-byte block indexed by register number times 4. The routine copies, **established** from the loads and stores:

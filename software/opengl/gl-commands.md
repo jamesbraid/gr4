@@ -462,7 +462,8 @@ board does with the token is unknown.
 ### Host-to-board DMA
 
 The client's DMA setup writes the bank `0x0008` descriptor, one word per
-register, then the kick, then the fence token. The routine clears flags bit 16
+register, then the kick, then the fence token. The `0x0008nn04` headers are control commands to the host address
+generator's registers `nn`; the names are in [host transfer tables](../kernel/host-transfer-tables.md#register-map). The routine clears flags bit 16
 right after the `0x00080b04` header.
 
 | Header | Payload |
@@ -479,6 +480,17 @@ Bit 4 of the kick byte is clear for transfers the geometry engine runs. Its
 meaning for the board is inferred from that split, not confirmed.
 
 ### The `0x00009d10` header, and what does not use it
+
+**What `0x9d10` is.** Not a register: a command word. Under the framing above it is class 0, opcode `0x9d`
+(`TOKEN_CLIENT_GE_DMA_SETUP`) and 16 payload bytes, so four payload words follow. The host-interface program's
+handler for token `0x9d` carries the listing's own label `_write_dmagesetup`: it forwards four words to the
+geometry engine, then runs a block move and a counted loop, writes to its units 4, 5, 16 and 22, and ends by naming
+the engine routine `texrestore` (address `0x3ad3`; [token routing](../../devices/hq3/token-routing.md), identical in
+all six images). That is what the board's program does with the word, a software expectation read from the shipped
+listing. Whether the data it announces is texture or pixel data for the engine's own use, and what the table word
+selects, is unknown; it would be settled by the engine's `texrestore` routine decoded with the geometry-engine
+processor model, or a trace of one restore. The DMA registers the words after it program are in
+[host transfer tables](../kernel/host-transfer-tables.md#register-map).
 
 `TOKEN_CLIENT_GE_DMA_SETUP` is emitted by one client routine, `__glMgr_WriteDMAGESetup`
 (6.5.0 `IP28GR432` N32 `libGLcore.so`, 0x0dade8dc, 108 bytes, read in full), which stores
