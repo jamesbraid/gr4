@@ -1,7 +1,7 @@
 <!-- generated from devices/re4/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 d826cf4cd23dad235f5abea2070ccd45e4af3d7b7f9eda4ae36f2df4ce9ffc1f -->
+<!-- input sha256 8308e551c6e380e579763c9d3334f1559073c65116975cb1f13edb6e7c5037f8 -->
 
 # raster engine register contract for the Impact graphics
 
@@ -509,6 +509,17 @@ bits 17, 18 and 21. Bit 21 is never written by software examined.
 | 3:0 | `comp_type` | inferred |  | driver and traffic readings |  |
 
 ### Register `line_stipple_pattern`
+
+Line stipple pattern (the IRIX hardware header calls it lspat). It is a full
+32-bit word, not 16 bits: IRIX source declares it as a plain 32-bit register,
+the board initialiser writes 0xffffffff to it, and the line diagnostic writes
+0xa9876543, which is not a repeated halfword (established). The glLineStipple
+token carries a 16-bit pattern (reversed), so the step from that to the
+32-bit register is done by the geometry engine; how it widens the pattern is
+unknown, as is how many pattern bits the length field in 0x15b (bits 19:16,
+written 0xf by both the initialiser and the diagnostic) selects. Unknown: the
+bit order and length meaning, would be settled by a stippled line drawn with a
+pattern that differs between its low and high halfwords.
 
 ### Register `line_stipple_repeat`
 

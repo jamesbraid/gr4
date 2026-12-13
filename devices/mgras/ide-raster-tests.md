@@ -272,7 +272,7 @@ Arguments, in the order the 64-bit calling convention passes them (eight in regi
 The stipple stores are made only when argument 3 is set, in the order `0x15b` then `0x15a`. So **the pattern lives in `0x15a`, the
 repeat and control word in `0x15b`**, which agrees with `line_stipple_pattern` and `line_stipple_repeat` in
 [registers.toml](../re4/registers.toml) and with a real IRIX 6.5.30 recording (a 32-bit pattern in `0x15a` and `0x000f0000` in
-`0x15b`, reported by the iris engine work). The earlier decode swapped arguments 4 and 5. The purple line also receives the
+`0x15b`, reported by the iris engine work). The pattern register is 32 bits wide (established: IRIX source declares it as a 32-bit word and the board initialiser writes `0xffffffff` to it); an older header comment calling it 16 bits was wrong. The earlier decode swapped arguments 4 and 5. The purple line also receives the
 pattern, but its stipple enable is off, so nothing is stored. Bits 19:16 are set to `0xf`; what the field means
 (repeat count less one is the natural reading, inferred from the client's repeat-minus-one encoding in [HQ3.h](../hq3/HQ3.h)) and what the
 other bits do is unknown.

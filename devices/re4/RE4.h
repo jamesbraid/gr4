@@ -196,7 +196,7 @@ extern "C" {
 #define RE4_REG_XFRMASKHIGH         0x0157      /* Transfer mask high word */
 #define RE4_REG_XFRCOUNTERS         0x0158      /* Current transfer line & pixel count */
 #define RE4_REG_XFRMODE             0x0159      /* Transfer format & byte skip */
-#define RE4_REG_LSPAT               0x015A      /* Line stipple pattern (16 bits) */
+#define RE4_REG_LSPAT               0x015A      /* Line stipple pattern (32 bits; see registers.toml) */
 #define RE4_REG_LSCRL               0x015B      /* Line stipple repeat count */
 #define RE4_REG_DEVICE_ADDR         0x015C      /* Indirect device register address */
 #define RE4_REG_DEVICE_DATA         0x015D      /* Indirect device register data */
