@@ -340,8 +340,13 @@ Order of writes per line, unchanged where the earlier run agreed:
 - **Fill mode.** The smooth path builds the fill-mode word by read-modify-write on a shadow: the routine copies six 32-bit
   shadow words from globals into its frame on entry (`0x2096d308` to `0x2096d330`), all zero in the image and filled at run time.
   It sets bits 1:0 and 3, clears bit 5, and ORs in `0x200` or `0x500` by a pixel-type global. So the earlier logged `0x0c00000b` is an
-  artefact of replaying from zero shadows: only the written bits are known, the rest come from the register's prior value. The
-  upper bits could not be derived from the routine. Software expectation for the written bits, unknown for the rest.
+  artefact of replaying from zero shadows. IRIX source names every written field, so the word is now known (software
+  expectation): dither enable and its alpha twin (bits 1:0) set, blend enable (bit 3) set, depth enable (bit 5) cleared, pixel type 2
+  (8-8-8-8, `0x200`) when drawing to buffer A or 5 (colour index 8, `0x500`) when drawing to the overlay-or-B combination, the draw
+  buffer in its field (bits from 14), and `0x0c000000` ORed into the whole word (the logic-operation field set to copy, which every
+  pixel-processor fill-mode write of the diagnostic carries). So `0x0c00000b` is the constant part plus the three low enables with
+  the pixel type and draw buffer still zero; the complete word is `0x0c00020b` plus the draw-buffer bits, or `0x0c00050b` plus them
+  for the overlay case.
 - Argument 5 on lines 1 and 2 is 0 and the unused stack argument 9 is 0 in every call.
 
 The five calls (start to end, flags), with the corrected roles:
@@ -367,8 +372,11 @@ What the stored lines table (17 by 14) shows, with the corrected roles:
   `y = x - (x >> 8)` and carried by the Bayer matrix. This reproduces every green-line word (alpha and green) except the one
   pixel the blue line overwrites. The earlier readings (interpolation, plain dither, `c` squared from a 255 scale) were close but
   miss the one-level differences; the `>> 8` scale, not `/ 255`, is what makes 255 exact and 127 land at `0x7e`/`0x7f`.
-  Which index the loader's table uses at a distance that is not a multiple of 1/64 (rounding) and the second 64-entry table's use
-  are **unknown**.
+  IRIX source confirms the loader: it sets the coverage device address once, writes the 64-step ramp, writes it again without
+  resetting the address, then sets the angle device address and writes 32 entries of `0x100`. So the second ramp lands in the next 64
+  coverage entries (the store is 128 deep if the device address advances, inferred) and the angle entries are all equal, so
+  coverage does not depend on line angle in this test. Which index the table uses at a distance that is not a multiple of 1/64
+  (rounding) is **unknown**.
 - **Blend factors and the blue overwrite (inferred, one pixel).** The blend state written by the smooth line stays on for the two
   stippled lines after it. At (5, 5) the blue stipple pixel lands on a green pixel of stored green `0x3f` and alpha `0x10`; the
   stored result is blue `0xff`, alpha `0xff` and green `0x3b`, which is `63 * (255 - 16) / 255` = 59: the destination factor
