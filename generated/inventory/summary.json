@@ -1,5 +1,5 @@
 {
-  "checklist_key": "bead9b9a496e185f5f585977b5c59e5f3e1e82ef87e99288b4cf5b49c4e97d07",
+  "checklist_key": "f47095c495d230f9a9795210a214aa29fb8d78bc41b5b66794a5e1574d91d444",
   "functions_in": [
     {
       "address_unknown": 0,
@@ -2350,27 +2350,27 @@
     },
     {
       "address_unknown": 0,
-      "done": 26,
+      "done": 125,
       "grades": {
         "located": 18,
-        "named-only": 268,
+        "named-only": 265,
         "no-software-dependency": 0,
-        "understood": 26,
-        "undocumented": 2289
+        "understood": 125,
+        "undocumented": 2193
       },
       "multi_unit": 23,
       "out_of_scope": 2232,
       "partial": 18,
-      "pct_done": "1.0",
-      "pct_mentioned": "12.0",
-      "pct_partial_or_done": "1.7",
+      "pct_done": "4.8",
+      "pct_mentioned": "15.7",
+      "pct_partial_or_done": "5.5",
       "reused": 0,
       "rows": 2601,
       "shared_address": 0,
       "table": "functions in usr/gfx/arch/IP28GR432/libGLcore.so",
       "templated": 0,
-      "to_do": 2557,
-      "understood_distinct": 16,
+      "to_do": 2458,
+      "understood_distinct": 17,
       "understood_with_open": 0
     },
     {
@@ -2482,51 +2482,51 @@
     {
       "address_unknown": 0,
       "copies": 6159,
-      "copies_done": 122,
-      "done": 111,
+      "copies_done": 221,
+      "done": 210,
       "grades": {
         "located": 284,
-        "named-only": 996,
+        "named-only": 993,
         "no-software-dependency": 0,
-        "understood": 111,
-        "undocumented": 4000
+        "understood": 210,
+        "undocumented": 3904
       },
       "multi_unit": 23,
       "out_of_scope": 7705,
       "partial": 284,
-      "pct_done": "2.1",
-      "pct_done_copies": "2.0",
-      "pct_mentioned": "25.8",
-      "pct_partial_or_done": "7.3",
+      "pct_done": "3.9",
+      "pct_done_copies": "3.6",
+      "pct_mentioned": "27.6",
+      "pct_partial_or_done": "9.2",
       "reused": 0,
       "rows": 5391,
       "shared_address": 0,
       "table": "functions",
       "templated": 0,
-      "to_do": 4996,
-      "understood_distinct": 97,
+      "to_do": 4897,
+      "understood_distinct": 98,
       "understood_with_open": 2
     },
     {
-      "done": 111,
+      "done": 210,
       "grades": {
         "located": 273,
-        "named-only": 357,
+        "named-only": 354,
         "no-software-dependency": 0,
-        "understood": 111,
-        "undocumented": 3779
+        "understood": 210,
+        "undocumented": 3683
       },
       "out_of_scope": 7703,
       "partial": 273,
-      "pct_done": "2.5",
-      "pct_mentioned": "16.4",
-      "pct_partial_or_done": "8.5",
+      "pct_done": "4.6",
+      "pct_mentioned": "18.5",
+      "pct_partial_or_done": "10.7",
       "reused": 0,
       "rows": 4520,
       "table": "functions (distinct names)",
       "templated": 0,
-      "to_do": 4136,
-      "understood_distinct": 97,
+      "to_do": 4037,
+      "understood_distinct": 98,
       "understood_with_open": 2
     },
     {

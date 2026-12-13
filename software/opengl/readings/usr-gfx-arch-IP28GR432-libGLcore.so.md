@@ -200,3 +200,241 @@ role: Established. Starts one primitive: stores the begin token for its mode (0x
 
 - `__glMgrLoadRasterPosInfo` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdae439c
   **Inferred.** Stores the single command word 0xd700 to the command port at 0x74080 (0xdae43a8) and returns; no argument or context field is read.
+
+## Immediate-mode attribute writers (IRIX 6.5.0 IP28 libGLcore)
+
+The small `__glMgrim_` routines for colour, normal, texture coordinate, index, raster position and vertex calls send one token and its operands to the command port at 0x74080. Routines with the same instructions apart from the token constant are grouped below, and each group's block is checked byte for byte against every member; each member's token halves are listed in generated/inventory/families.jsonl rather than repeated here. The token meanings are in [the vertex token path](../../../devices/ge11/vertex-token-path.md).
+
+```family
+binaries: usr/gfx/arch/IP28GR432/libGLcore.so
+members: __glMgrim_*
+match: 3c 0c .. ..  35 8c .. ..  3c 02 00 07  9c 8d 00 00  00 0c 60 3c  68 8e 00 04  6c 8e 00 0b  01 8d 60 25  fc 4c 40 80  03 e0 00 08  fc 4e 40 80
+field: tok0 = u16be@2
+field: tok1 = u16be@6
+shape: 11 instructions that form the command port address 0x74080, build the token from a lui and an ori and send it with its operands.
+varies: The tok0, the high half of the token constant (a lui or ori immediate). The tok1, the high half of the token constant (a lui or ori immediate).
+role: Established. Reads three 32-bit values through the pointer in a0 and sends four words with two doubleword stores: the token with the first value, then the other two. The operands are three 32-bit values, unconverted. The members are __glMgrim_Color3fv, __glMgrim_Color3iv, __glMgrim_Color3uiv, __glMgrim_Normal3iv, __glMgrim_RasterPos3fv, __glMgrim_RasterPos3iv, __glMgrim_TexCoord3fv, __glMgrim_TexCoord3iv, __glMgrim_Vertex3fv, __glMgrim_Vertex3iv, The first member is at 0xdbda14c in the 6.5.0 IP28 library and each member is 44 bytes long; each member's token halves are listed in generated/inventory/families.jsonl.
+```
+
+```family
+binaries: usr/gfx/arch/IP28GR432/libGLcore.so
+members: __glMgrim_*
+match: 00 04 20 3c  00 06 30 3c  3c 0c .. ..  35 8c .. ..  3c 02 00 07  00 05 28 3c  00 0c 60 3c  00 04 20 3e  00 06 30 3e  00 8c 60 25  00 a6 28 25  fc 4c 40 80  03 e0 00 08  fc 45 40 80
+field: tok2 = u16be@10
+field: tok3 = u16be@14
+shape: 14 instructions that form the command port address 0x74080, build the token from a lui and an ori and send it with its operands.
+varies: The tok2, the high half of the token constant (a lui or ori immediate). The tok3, the high half of the token constant (a lui or ori immediate).
+role: Established. Packs its three 32-bit arguments a0, a1 and a2 into two doublewords, the token with a0 and then a1 with a2, and sends them with two doubleword stores. The operands are three 32-bit register arguments. The members are __glMgrim_Color3i, __glMgrim_Color3ui, __glMgrim_Normal3i, __glMgrim_RasterPos3i, __glMgrim_TexCoord3i, __glMgrim_Vertex3i, The first member is at 0xdbda178 in the 6.5.0 IP28 library and each member is 56 bytes long; each member's token halves are listed in generated/inventory/families.jsonl.
+```
+
+```family
+binaries: usr/gfx/arch/IP28GR432/libGLcore.so
+members: __glMgrim_*
+match: 30 84 ff ff  30 c6 ff ff  30 a5 ff ff  00 04 64 38  00 06 34 38  01 85 68 25  3c 0c .. ..  35 8c .. ..  3c 02 00 07  00 0d 68 3c  ac 4c 40 80  01 a6 68 25  03 e0 00 08  fc 4d 40 80
+field: tok6 = u16be@26
+field: tok7 = u16be@30
+shape: 14 instructions that form the command port address 0x74080, build the token from a lui and an ori and send it with its operands.
+varies: The tok6, the high half of the token constant (a lui or ori immediate). The tok7, the high half of the token constant (a lui or ori immediate).
+role: Established. Masks its three arguments to 16 bits, stores the token as one word, then sends a doubleword that holds a0 and a1 as two halfwords followed by a2 in the high half of the second word. The operands are three 16-bit register arguments. The members are __glMgrim_Color3s, __glMgrim_Color3us, __glMgrim_Normal3s, __glMgrim_RasterPos3s, __glMgrim_TexCoord3s, __glMgrim_Vertex3s, The first member is at 0xdbda1dc in the 6.5.0 IP28 library and each member is 56 bytes long; each member's token halves are listed in generated/inventory/families.jsonl.
+```
+
+```family
+binaries: usr/gfx/arch/IP28GR432/libGLcore.so
+members: __glMgrim_*
+match: 88 8c 00 00  98 8c 00 03  94 8e 00 04  00 0c 60 3c  00 0e 74 38  3c 0d .. ..  35 ad .. ..  01 8e 60 25  3c 02 00 07  ac 4d 40 80  03 e0 00 08  fc 4c 40 80
+field: tok5 = u16be@22
+field: tok6 = u16be@26
+shape: 12 instructions that form the command port address 0x74080, build the token from a lui and an ori and send it with its operands.
+varies: The tok5, the high half of the token constant (a lui or ori immediate). The tok6, the high half of the token constant (a lui or ori immediate).
+role: Established. Reads two halfwords with an unaligned word load and a third halfword from the array at a0, stores the token as a word and sends the three halfwords in one doubleword store. The operands are three 16-bit values behind a0. The members are __glMgrim_Color3sv, __glMgrim_Color3usv, __glMgrim_Normal3sv, __glMgrim_RasterPos3sv, __glMgrim_TexCoord3sv, __glMgrim_Vertex3sv, The first member is at 0xdbda214 in the 6.5.0 IP28 library and each member is 48 bytes long; each member's token halves are listed in generated/inventory/families.jsonl.
+```
+
+```family
+binaries: usr/gfx/arch/IP28GR432/libGLcore.so
+members: __glMgrim_*
+match: 3c 0e .. ..  35 ce .. ..  3c 02 00 07  68 8c 00 00  6c 8c 00 07  ac 4e 40 80  03 e0 00 08  fc 4c 40 80
+field: tok0 = u16be@2
+field: tok1 = u16be@6
+shape: 8 instructions that form the command port address 0x74080, build the token from a lui and an ori and send it with its operands.
+varies: The tok0, the high half of the token constant (a lui or ori immediate). The tok1, the high half of the token constant (a lui or ori immediate).
+role: Established. Stores the token as one word, then loads an unaligned doubleword from the array at a0 and sends it unchanged, so two 32-bit values go out. The operands are two 32-bit values behind a0. The members are __glMgrim_RasterPos2fv, __glMgrim_RasterPos2iv, __glMgrim_TexCoord2fv, __glMgrim_TexCoord2iv, __glMgrim_Vertex2fv, __glMgrim_Vertex2iv, The first member is at 0xdbdaa28 in the 6.5.0 IP28 library and each member is 32 bytes long; each member's token halves are listed in generated/inventory/families.jsonl.
+```
+
+```family
+binaries: usr/gfx/arch/IP28GR432/libGLcore.so
+members: __glMgrim_*
+match: 3c 02 00 07  3c 0c .. ..  35 8c .. ..  ac 4c 40 80  f4 4c 40 80  f4 4d 40 80  03 e0 00 08  f4 4e 40 80
+field: tok1 = u16be@6
+field: tok2 = u16be@10
+shape: 8 instructions that form the command port address 0x74080, build the token from a lui and an ori and send it with its operands.
+varies: The tok1, the high half of the token constant (a lui or ori immediate). The tok2, the high half of the token constant (a lui or ori immediate).
+role: Established. Stores the token as one word, then sends its three double-precision arguments from f12, f13 and f14 with three coprocessor doubleword stores to the port. The operands are three doubles in f12 to f14. The members are __glMgrim_Color3d, __glMgrim_Normal3d, __glMgrim_RasterPos3d, __glMgrim_TexCoord3d, __glMgrim_Vertex3d, The first member is at 0xdbda0bc in the 6.5.0 IP28 library and each member is 32 bytes long; each member's token halves are listed in generated/inventory/families.jsonl.
+```
+
+```family
+binaries: usr/gfx/arch/IP28GR432/libGLcore.so
+members: __glMgrim_*
+match: 3c 02 00 07  3c 0c .. ..  35 8c .. ..  d4 84 00 00  d4 85 00 08  d4 86 00 10  ac 4c 40 80  f4 44 40 80  f4 45 40 80  03 e0 00 08  f4 46 40 80
+field: tok1 = u16be@6
+field: tok2 = u16be@10
+shape: 11 instructions that form the command port address 0x74080, build the token from a lui and an ori and send it with its operands.
+varies: The tok1, the high half of the token constant (a lui or ori immediate). The tok2, the high half of the token constant (a lui or ori immediate).
+role: Established. Loads three doubles from the array at a0 (offsets 0, 8 and 16), stores the token as one word and sends the doubles with three coprocessor doubleword stores. The operands are three doubles behind a0. The members are __glMgrim_Color3dv, __glMgrim_Normal3dv, __glMgrim_RasterPos3dv, __glMgrim_TexCoord3dv, __glMgrim_Vertex3dv, The first member is at 0xdbda0dc in the 6.5.0 IP28 library and each member is 44 bytes long; each member's token halves are listed in generated/inventory/families.jsonl.
+```
+
+```family
+binaries: usr/gfx/arch/IP28GR432/libGLcore.so
+members: __glMgrim_*
+match: 00 05 28 3c  00 07 38 3c  00 04 20 3c  00 06 30 3c  00 05 28 3e  00 07 38 3e  3c 02 00 07  3c 0c .. ..  35 8c .. ..  00 85 20 25  00 c7 30 25  ac 4c 40 80  fc 44 40 80  03 e0 00 08  fc 46 40 80
+field: tok7 = u16be@30
+field: tok8 = u16be@34
+shape: 15 instructions that form the command port address 0x74080, build the token from a lui and an ori and send it with its operands.
+varies: The tok7, the high half of the token constant (a lui or ori immediate). The tok8, the high half of the token constant (a lui or ori immediate).
+role: Established. Packs its four 32-bit arguments into two doublewords (a0 with a1, a2 with a3), stores the token as one word and sends the pair with two doubleword stores. The operands are four 32-bit register arguments. The members are __glMgrim_Color4i, __glMgrim_Color4ui, __glMgrim_RasterPos4i, __glMgrim_TexCoord4i, __glMgrim_Vertex4i, The first member is at 0xdbda4c0 in the 6.5.0 IP28 library and each member is 60 bytes long; each member's token halves are listed in generated/inventory/families.jsonl.
+```
+
+```family
+binaries: usr/gfx/arch/IP28GR432/libGLcore.so
+members: __glMgrim_*
+match: 3c 0e .. ..  35 ce .. ..  3c 02 00 07  68 8c 00 00  6c 8c 00 07  68 8d 00 08  6c 8d 00 0f  ac 4e 40 80  fc 4c 40 80  03 e0 00 08  fc 4d 40 80
+field: tok0 = u16be@2
+field: tok1 = u16be@6
+shape: 11 instructions that form the command port address 0x74080, build the token from a lui and an ori and send it with its operands.
+varies: The tok0, the high half of the token constant (a lui or ori immediate). The tok1, the high half of the token constant (a lui or ori immediate).
+role: Established. Loads two unaligned doublewords from a0 and a0+8, stores the token as one word and sends both unchanged, so four 32-bit values go out. The operands are four 32-bit values behind a0. The members are __glMgrim_Color4iv, __glMgrim_Color4uiv, __glMgrim_RasterPos4iv, __glMgrim_TexCoord4iv, __glMgrim_Vertex4iv, The first member is at 0xdbda4fc in the 6.5.0 IP28 library and each member is 44 bytes long; each member's token halves are listed in generated/inventory/families.jsonl.
+```
+
+```family
+binaries: usr/gfx/arch/IP28GR432/libGLcore.so
+members: __glMgrim_*
+match: 30 84 ff ff  30 c6 ff ff  30 a5 ff ff  30 e7 ff ff  00 04 64 38  00 06 6c 38  3c 18 .. ..  37 18 .. ..  01 85 70 25  01 a7 78 25  00 0e 68 3c  3c 02 00 07  01 af 60 25  ac 58 40 80  03 e0 00 08  fc 4c 40 80
+field: tok6 = u16be@26
+field: tok7 = u16be@30
+shape: 16 instructions that form the command port address 0x74080, build the token from a lui and an ori and send it with its operands.
+varies: The tok6, the high half of the token constant (a lui or ori immediate). The tok7, the high half of the token constant (a lui or ori immediate).
+role: Established. Masks four arguments to 16 bits, joins them in pairs into two words, stores the token as one word and sends the pair as a single doubleword. The operands are four 16-bit register arguments. The members are __glMgrim_Color4s, __glMgrim_Color4us, __glMgrim_RasterPos4s, __glMgrim_TexCoord4s, __glMgrim_Vertex4s, The first member is at 0xdbda528 in the 6.5.0 IP28 library and each member is 64 bytes long; each member's token halves are listed in generated/inventory/families.jsonl.
+```
+
+```family
+binaries: usr/gfx/arch/IP28GR432/libGLcore.so
+members: __glMgrim_*
+match: 3c 0d .. ..  35 ad .. ..  3c 02 00 07  68 8c 00 00  6c 8c 00 07  ac 4d 40 80  03 e0 00 08  fc 4c 40 80
+field: tok0 = u16be@2
+field: tok1 = u16be@6
+shape: 8 instructions that form the command port address 0x74080, build the token from a lui and an ori and send it with its operands.
+varies: The tok0, the high half of the token constant (a lui or ori immediate). The tok1, the high half of the token constant (a lui or ori immediate).
+role: Established. Loads one unaligned doubleword from a0, stores the token as one word and sends the doubleword unchanged, so four halfwords go out. The operands are four 16-bit values behind a0. The members are __glMgrim_Color4sv, __glMgrim_Color4usv, __glMgrim_RasterPos4sv, __glMgrim_TexCoord4sv, __glMgrim_Vertex4sv, The first member is at 0xdbda568 in the 6.5.0 IP28 library and each member is 32 bytes long; each member's token halves are listed in generated/inventory/families.jsonl.
+```
+
+```family
+binaries: usr/gfx/arch/IP28GR432/libGLcore.so
+members: __glMgrim_*
+match: 3c 02 00 07  3c 0c 12 00  35 8c .. ..  ac 4c 40 80  f4 4c 40 80  f4 4d 40 80  f4 4e 40 80  03 e0 00 08  f4 4f 40 80
+field: tok2 = u16be@10
+shape: 9 instructions that form the command port address 0x74080, build the token from a lui and an ori and send it with its operands.
+varies: The tok2, the high half of the token constant (a lui or ori immediate).
+role: Established. Stores the token as one word, then sends its four double-precision arguments from f12 to f15 with four coprocessor doubleword stores. The operands are four doubles in f12 to f15. The members are __glMgrim_Color4d, __glMgrim_RasterPos4d, __glMgrim_TexCoord4d, __glMgrim_Vertex4d, The first member is at 0xdbda3f8 in the 6.5.0 IP28 library and each member is 36 bytes long; each member's token halves are listed in generated/inventory/families.jsonl.
+```
+
+```family
+binaries: usr/gfx/arch/IP28GR432/libGLcore.so
+members: __glMgrim_*
+match: 3c 02 00 07  3c 0c 12 00  35 8c .. ..  d4 84 00 00  d4 85 00 08  d4 86 00 10  d4 87 00 18  ac 4c 40 80  f4 44 40 80  f4 45 40 80  f4 46 40 80  03 e0 00 08  f4 47 40 80
+field: tok2 = u16be@10
+shape: 13 instructions that form the command port address 0x74080, build the token from a lui and an ori and send it with its operands.
+varies: The tok2, the high half of the token constant (a lui or ori immediate).
+role: Established. Loads four doubles from the array at a0 (offsets 0 to 24), stores the token as one word and sends them with four coprocessor doubleword stores. The operands are four doubles behind a0. The members are __glMgrim_Color4dv, __glMgrim_RasterPos4dv, __glMgrim_TexCoord4dv, __glMgrim_Vertex4dv, The first member is at 0xdbda41c in the 6.5.0 IP28 library and each member is 52 bytes long; each member's token halves are listed in generated/inventory/families.jsonl.
+```
+
+```family
+binaries: usr/gfx/arch/IP28GR432/libGLcore.so
+members: __glMgrim_*
+match: 30 84 00 ff  30 a5 00 ff  30 c6 00 ff  00 04 66 38  00 05 6c 38  00 06 c2 38  01 8d 70 25  01 d8 78 25  3c 0c .. ..  35 8c .. ..  3c 02 00 07  00 0c 60 3c  01 ec 70 25  03 e0 00 08  fc 4e 40 80
+field: tok8 = u16be@34
+field: tok9 = u16be@38
+shape: 15 instructions that form the command port address 0x74080, build the token from a lui and an ori and send it with its operands.
+varies: The tok8, the high half of the token constant (a lui or ori immediate). The tok9, the high half of the token constant (a lui or ori immediate).
+role: Established. Masks three byte arguments, shifts them into bits 31 to 8 of a word, places the token above them and sends the pair as one doubleword; no separate token word is stored. The operands are three 8-bit register arguments. The members are __glMgrim_Color3b, __glMgrim_Color3ub, __glMgrim_Normal3b, The first member is at 0xdbda044 in the 6.5.0 IP28 library and each member is 60 bytes long; each member's token halves are listed in generated/inventory/families.jsonl.
+```
+
+```family
+binaries: usr/gfx/arch/IP28GR432/libGLcore.so
+members: __glMgrim_*
+match: 90 8d 00 00  90 8e 00 01  00 0d 6e 38  90 8f 00 02  00 0e 74 38  01 ae c0 25  00 0f 7a 38  3c 0c .. ..  35 8c .. ..  03 0f c0 25  00 0c 60 3c  01 98 60 25  3c 02 00 07  03 e0 00 08  fc 4c 40 80
+field: tok7 = u16be@30
+field: tok8 = u16be@34
+shape: 15 instructions that form the command port address 0x74080, build the token from a lui and an ori and send it with its operands.
+varies: The tok7, the high half of the token constant (a lui or ori immediate). The tok8, the high half of the token constant (a lui or ori immediate).
+role: Established. Loads three bytes from the array at a0, shifts them into bits 31 to 8 of a word, places the token above them and sends the pair as one doubleword. The operands are three 8-bit values behind a0. The members are __glMgrim_Color3bv, __glMgrim_Color3ubv, __glMgrim_Normal3bv, The first member is at 0xdbda080 in the 6.5.0 IP28 library and each member is 60 bytes long; each member's token halves are listed in generated/inventory/families.jsonl.
+```
+
+```family
+binaries: usr/gfx/arch/IP28GR432/libGLcore.so
+members: __glMgrim_*
+match: 9c 8c 00 00  3c 0d .. ..  35 ad .. ..  00 0d 68 3c  3c 02 00 07  01 8d 60 25  03 e0 00 08  fc 4c 40 80
+field: tok1 = u16be@6
+field: tok2 = u16be@10
+shape: 8 instructions that form the command port address 0x74080, build the token from a lui and an ori and send it with its operands.
+varies: The tok1, the high half of the token constant (a lui or ori immediate). The tok2, the high half of the token constant (a lui or ori immediate).
+role: Established. Loads one 32-bit value from a0, places the token above it and sends the pair as one doubleword; the token and the value share the single store. The operands are one 32-bit value behind a0. The members are __glMgrim_Indexiv, __glMgrim_TexCoord1fv, __glMgrim_TexCoord1iv, The first member is at 0xdbda758 in the 6.5.0 IP28 library and each member is 32 bytes long; each member's token halves are listed in generated/inventory/families.jsonl.
+```
+
+```family
+binaries: usr/gfx/arch/IP28GR432/libGLcore.so
+members: __glMgrim_*
+match: 3c 02 00 07  3c 0c 52 00  35 8c .. ..  ac 4c 40 80  f4 4c 40 80  03 e0 00 08  f4 4d 40 80
+field: tok2 = u16be@10
+shape: 7 instructions that form the command port address 0x74080, build the token from a lui and an ori and send it with its operands.
+varies: The tok2, the high half of the token constant (a lui or ori immediate).
+role: Established. Stores the token as one word, then sends the doubles in f12 and f13 with two coprocessor doubleword stores. The operands are two doubles in f12 and f13. The members are __glMgrim_RasterPos2d, __glMgrim_TexCoord2d, __glMgrim_Vertex2d, The first member is at 0xdbda9b8 in the 6.5.0 IP28 library and each member is 28 bytes long; each member's token halves are listed in generated/inventory/families.jsonl.
+```
+
+```family
+binaries: usr/gfx/arch/IP28GR432/libGLcore.so
+members: __glMgrim_*
+match: 3c 02 00 07  3c 0c 52 00  35 8c .. ..  d4 84 00 00  d4 85 00 08  ac 4c 40 80  f4 44 40 80  03 e0 00 08  f4 45 40 80
+field: tok2 = u16be@10
+shape: 9 instructions that form the command port address 0x74080, build the token from a lui and an ori and send it with its operands.
+varies: The tok2, the high half of the token constant (a lui or ori immediate).
+role: Established. Loads two doubles from a0 and a0+8, stores the token as one word and sends them with two coprocessor doubleword stores. The operands are two doubles behind a0. The members are __glMgrim_RasterPos2dv, __glMgrim_TexCoord2dv, __glMgrim_Vertex2dv, The first member is at 0xdbda9d4 in the 6.5.0 IP28 library and each member is 36 bytes long; each member's token halves are listed in generated/inventory/families.jsonl.
+```
+
+```family
+binaries: usr/gfx/arch/IP28GR432/libGLcore.so
+members: __glMgrim_*
+match: 44 0d 60 00  44 0e 68 00  00 0d 68 3c  00 0e 70 3c  3c 0c 40 00  35 8c .. ..  00 0e 70 3e  3c 02 00 07  01 ae 68 25  ac 4c 40 80  03 e0 00 08  fc 4d 40 80
+field: tok5 = u16be@22
+shape: 12 instructions that form the command port address 0x74080, build the token from a lui and an ori and send it with its operands.
+varies: The tok5, the high half of the token constant (a lui or ori immediate).
+role: Established. Moves the single-precision arguments f12 and f13 to integer registers, joins them into one doubleword, stores the token as a separate word and sends the doubleword. The operands are two floats in f12 and f13. The members are __glMgrim_RasterPos2f, __glMgrim_TexCoord2f, __glMgrim_Vertex2f, The first member is at 0xdbda9f8 in the 6.5.0 IP28 library and each member is 48 bytes long; each member's token halves are listed in generated/inventory/families.jsonl.
+```
+
+```family
+binaries: usr/gfx/arch/IP28GR432/libGLcore.so
+members: __glMgrim_*
+match: 00 05 28 3c  3c 0c 58 00  35 8c .. ..  3c 02 00 07  00 05 28 3e  00 04 20 3c  ac 4c 40 80  00 85 20 25  03 e0 00 08  fc 44 40 80
+field: tok2 = u16be@10
+shape: 10 instructions that form the command port address 0x74080, build the token from a lui and an ori and send it with its operands.
+varies: The tok2, the high half of the token constant (a lui or ori immediate).
+role: Established. Joins its two 32-bit arguments a0 and a1 into one doubleword, stores the token as a separate word and sends the doubleword. The operands are two 32-bit register arguments. The members are __glMgrim_RasterPos2i, __glMgrim_TexCoord2i, __glMgrim_Vertex2i, The first member is at 0xdbdaa48 in the 6.5.0 IP28 library and each member is 40 bytes long; each member's token halves are listed in generated/inventory/families.jsonl.
+```
+
+```family
+binaries: usr/gfx/arch/IP28GR432/libGLcore.so
+members: __glMgrim_*
+match: 30 84 ff ff  30 a5 ff ff  3c 0e 59 00  35 ce .. ..  00 04 7c 38  01 e5 c0 25  3c 02 00 07  00 0e 68 3c  01 b8 60 25  03 e0 00 08  fc 4c 40 80
+field: tok3 = u16be@14
+shape: 11 instructions that form the command port address 0x74080, build the token from a lui and an ori and send it with its operands.
+varies: The tok3, the high half of the token constant (a lui or ori immediate).
+role: Established. Masks its two arguments to 16 bits, joins them as two halfwords, places the token above them and sends the pair as one doubleword. The operands are two 16-bit register arguments. The members are __glMgrim_RasterPos2s, __glMgrim_TexCoord2s, __glMgrim_Vertex2s, The first member is at 0xdbdaa90 in the 6.5.0 IP28 library and each member is 44 bytes long; each member's token halves are listed in generated/inventory/families.jsonl.
+```
+
+```family
+binaries: usr/gfx/arch/IP28GR432/libGLcore.so
+members: __glMgrim_*
+match: 88 8c 00 00  98 8c 00 03  3c 0d 59 00  35 ad .. ..  3c 02 00 07  00 0c 60 3c  00 0d 68 3c  00 0c 60 3e  01 8d 60 25  03 e0 00 08  fc 4c 40 80
+field: tok3 = u16be@14
+shape: 11 instructions that form the command port address 0x74080, build the token from a lui and an ori and send it with its operands.
+varies: The tok3, the high half of the token constant (a lui or ori immediate).
+role: Established. Loads two halfwords with an unaligned word load from a0, places the token above them and sends the pair as one doubleword. The operands are two 16-bit values behind a0. The members are __glMgrim_RasterPos2sv, __glMgrim_TexCoord2sv, __glMgrim_Vertex2sv, The first member is at 0xdbdaabc in the 6.5.0 IP28 library and each member is 44 bytes long; each member's token halves are listed in generated/inventory/families.jsonl.
+```

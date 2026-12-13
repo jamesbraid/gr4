@@ -1,3 +1,94 @@
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"048710badad058e5","name":"__glMgrim_EdgeFlag","ok":false,"values":[],"why":"byte 1 is 0x06, the pattern wants 0x0c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"048710badad058e5","name":"__glMgrim_Color3dv","ok":false,"values":[],"why":"byte 1 is 0x02, the pattern wants 0x0c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"048710badad058e5","name":"__glMgrim_Color3fv","ok":true,"values":[["tok0","0x2000"],["tok1","0x20c"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"048710badad058e5","name":"__glMgrim_Color3iv","ok":true,"values":[["tok0","0x3c00"],["tok1","0x20c"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"048710badad058e5","name":"__glMgrim_Color3uiv","ok":true,"values":[["tok0","0x3400"],["tok1","0x20c"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"048710badad058e5","name":"__glMgrim_Color4bv","ok":false,"values":[],"why":"byte 0 is 0x88, the pattern wants 0x3c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"048710badad058e5","name":"__glMgrim_Color4iv","ok":false,"values":[],"why":"byte 1 is 0x0e, the pattern wants 0x0c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"048710badad058e5","name":"__glMgrim_Color4ubv","ok":false,"values":[],"why":"byte 0 is 0x88, the pattern wants 0x3c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"048710badad058e5","name":"__glMgrim_Color4uiv","ok":false,"values":[],"why":"byte 1 is 0x0e, the pattern wants 0x0c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"048710badad058e5","name":"__glMgrim_Normal3dv","ok":false,"values":[],"why":"byte 1 is 0x02, the pattern wants 0x0c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"048710badad058e5","name":"__glMgrim_Normal3iv","ok":true,"values":[["tok0","0x1c00"],["tok1","0x70c"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"048710badad058e5","name":"__glMgrim_RasterPos2s","ok":false,"values":[],"why":"byte 0 is 0x30, the pattern wants 0x3c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"048710badad058e5","name":"__glMgrim_RasterPos2sv","ok":false,"values":[],"why":"byte 0 is 0x88, the pattern wants 0x3c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"048710badad058e5","name":"__glMgrim_RasterPos3dv","ok":false,"values":[],"why":"byte 1 is 0x02, the pattern wants 0x0c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"048710badad058e5","name":"__glMgrim_RasterPos3fv","ok":true,"values":[["tok0","0x2000"],["tok1","0x380c"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"048710badad058e5","name":"__glMgrim_RasterPos3iv","ok":true,"values":[["tok0","0x3800"],["tok1","0x380c"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"048710badad058e5","name":"__glMgrim_RasterPos4iv","ok":false,"values":[],"why":"byte 1 is 0x0e, the pattern wants 0x0c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"048710badad058e5","name":"__glMgrim_TexCoord2s","ok":false,"values":[],"why":"byte 0 is 0x30, the pattern wants 0x3c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"048710badad058e5","name":"__glMgrim_TexCoord2sv","ok":false,"values":[],"why":"byte 0 is 0x88, the pattern wants 0x3c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"048710badad058e5","name":"__glMgrim_TexCoord3dv","ok":false,"values":[],"why":"byte 1 is 0x02, the pattern wants 0x0c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"048710badad058e5","name":"__glMgrim_TexCoord3fv","ok":true,"values":[["tok0","0x2000"],["tok1","0x80c"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"048710badad058e5","name":"__glMgrim_TexCoord3iv","ok":true,"values":[["tok0","0x3800"],["tok1","0x80c"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"048710badad058e5","name":"__glMgrim_TexCoord4iv","ok":false,"values":[],"why":"byte 1 is 0x0e, the pattern wants 0x0c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"048710badad058e5","name":"__glMgrim_Vertex2s","ok":false,"values":[],"why":"byte 0 is 0x30, the pattern wants 0x3c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"048710badad058e5","name":"__glMgrim_Vertex2sv","ok":false,"values":[],"why":"byte 0 is 0x88, the pattern wants 0x3c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"048710badad058e5","name":"__glMgrim_Vertex3dv","ok":false,"values":[],"why":"byte 1 is 0x02, the pattern wants 0x0c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"048710badad058e5","name":"__glMgrim_Vertex3fv","ok":true,"values":[["tok0","0x2000"],["tok1","0xc"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"048710badad058e5","name":"__glMgrim_Vertex3iv","ok":true,"values":[["tok0","0x3800"],["tok1","0xc"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"048710badad058e5","name":"__glMgrim_Vertex4iv","ok":false,"values":[],"why":"byte 1 is 0x0e, the pattern wants 0x0c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"1218f2864691f014","name":"__glMgrim_GetDoublev","ok":false,"values":[],"why":"byte 0 is 0x24, the pattern wants 0x00 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"1218f2864691f014","name":"__glMgrim_GetFloatv","ok":false,"values":[],"why":"byte 0 is 0x24, the pattern wants 0x00 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"1218f2864691f014","name":"__glMgrim_GetIntegerv","ok":false,"values":[],"why":"byte 0 is 0x24, the pattern wants 0x00 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"1218f2864691f014","name":"__glMgrim_GetBooleanv","ok":false,"values":[],"why":"byte 0 is 0x24, the pattern wants 0x00 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"1218f2864691f014","name":"__glMgrim_Color3b","ok":false,"values":[],"why":"byte 0 is 0x30, the pattern wants 0x00 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"1218f2864691f014","name":"__glMgrim_Color3bv","ok":false,"values":[],"why":"byte 0 is 0x90, the pattern wants 0x00 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"1218f2864691f014","name":"__glMgrim_Color3ub","ok":false,"values":[],"why":"byte 0 is 0x30, the pattern wants 0x00 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"1218f2864691f014","name":"__glMgrim_Color3ubv","ok":false,"values":[],"why":"byte 0 is 0x90, the pattern wants 0x00 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"1218f2864691f014","name":"__glMgrim_Color4i","ok":true,"values":[["tok7","0x1c00"],["tok8","0x210"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"1218f2864691f014","name":"__glMgrim_Color4ui","ok":true,"values":[["tok7","0x1400"],["tok8","0x210"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"1218f2864691f014","name":"__glMgrim_Normal3b","ok":false,"values":[],"why":"byte 0 is 0x30, the pattern wants 0x00 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"1218f2864691f014","name":"__glMgrim_Normal3bv","ok":false,"values":[],"why":"byte 0 is 0x90, the pattern wants 0x00 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"1218f2864691f014","name":"__glMgrim_RasterPos4i","ok":true,"values":[["tok7","0x1800"],["tok8","0x3810"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"1218f2864691f014","name":"__glMgrim_TexCoord4i","ok":true,"values":[["tok7","0x1800"],["tok8","0x810"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"1218f2864691f014","name":"__glMgrim_Vertex4i","ok":true,"values":[["tok7","0x1800"],["tok8","0x10"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"305e8a81cbb510ce","name":"__glMgrim_pipe","ok":false,"values":[],"why":"byte 0 is 0x00, the pattern wants 0x3c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"305e8a81cbb510ce","name":"__glMgrim_Color4d","ok":false,"values":[],"why":"byte 6 is 0x12, the pattern wants 0x52 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"305e8a81cbb510ce","name":"__glMgrim_Indexf","ok":false,"values":[],"why":"byte 0 is 0x44, the pattern wants 0x3c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"305e8a81cbb510ce","name":"__glMgrim_Indexi","ok":false,"values":[],"why":"byte 0 is 0x00, the pattern wants 0x3c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"305e8a81cbb510ce","name":"__glMgrim_Indexs","ok":false,"values":[],"why":"byte 0 is 0x30, the pattern wants 0x3c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"305e8a81cbb510ce","name":"__glMgrim_Indexsv","ok":false,"values":[],"why":"byte 1 is 0x0d, the pattern wants 0x02 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"305e8a81cbb510ce","name":"__glMgrim_RasterPos2dv","ok":true,"values":[["tok2","0x3810"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"305e8a81cbb510ce","name":"__glMgrim_RasterPos4d","ok":false,"values":[],"why":"byte 6 is 0x12, the pattern wants 0x52 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"305e8a81cbb510ce","name":"__glMgrim_TexCoord1i","ok":false,"values":[],"why":"byte 0 is 0x00, the pattern wants 0x3c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"305e8a81cbb510ce","name":"__glMgrim_TexCoord1s","ok":false,"values":[],"why":"byte 0 is 0x30, the pattern wants 0x3c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"305e8a81cbb510ce","name":"__glMgrim_TexCoord1sv","ok":false,"values":[],"why":"byte 1 is 0x0d, the pattern wants 0x02 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"305e8a81cbb510ce","name":"__glMgrim_TexCoord2dv","ok":true,"values":[["tok2","0x810"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"305e8a81cbb510ce","name":"__glMgrim_TexCoord4d","ok":false,"values":[],"why":"byte 6 is 0x12, the pattern wants 0x52 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"305e8a81cbb510ce","name":"__glMgrim_Vertex2dv","ok":true,"values":[["tok2","0x10"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"305e8a81cbb510ce","name":"__glMgrim_Vertex4d","ok":false,"values":[],"why":"byte 6 is 0x12, the pattern wants 0x52 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"305e8a81cbb510ce","name":"__glMgrim_Indexub","ok":false,"values":[],"why":"byte 0 is 0x30, the pattern wants 0x3c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"305e8a81cbb510ce","name":"__glMgrim_Indexubv","ok":false,"values":[],"why":"byte 1 is 0x0d, the pattern wants 0x02 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"3d49aa0dad53b9d4","name":"__glMgrim_EdgeFlagv","ok":false,"values":[],"why":"byte 0 is 0x90, the pattern wants 0x88 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"3d49aa0dad53b9d4","name":"__glMgrim_DrawDumbPoint","ok":false,"values":[],"why":"byte 0 is 0x34, the pattern wants 0x88 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"3d49aa0dad53b9d4","name":"__glMgrim_Color3sv","ok":true,"values":[["tok5","0x3d00"],["tok6","0x206"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"3d49aa0dad53b9d4","name":"__glMgrim_Color3usv","ok":true,"values":[["tok5","0x3500"],["tok6","0x206"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"3d49aa0dad53b9d4","name":"__glMgrim_Normal3sv","ok":true,"values":[["tok5","0x1d00"],["tok6","0x706"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"3d49aa0dad53b9d4","name":"__glMgrim_RasterPos2f","ok":false,"values":[],"why":"byte 0 is 0x44, the pattern wants 0x88 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"3d49aa0dad53b9d4","name":"__glMgrim_RasterPos3sv","ok":true,"values":[["tok5","0x3900"],["tok6","0x3806"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"3d49aa0dad53b9d4","name":"__glMgrim_TexCoord2f","ok":false,"values":[],"why":"byte 0 is 0x44, the pattern wants 0x88 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"3d49aa0dad53b9d4","name":"__glMgrim_TexCoord3sv","ok":true,"values":[["tok5","0x3900"],["tok6","0x806"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"3d49aa0dad53b9d4","name":"__glMgrim_Vertex2f","ok":false,"values":[],"why":"byte 0 is 0x44, the pattern wants 0x88 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"3d49aa0dad53b9d4","name":"__glMgrim_Vertex3sv","ok":true,"values":[["tok5","0x3900"],["tok6","0x6"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"47896c0e74726612","name":"__glMgrim_Color3d","ok":false,"values":[],"why":"byte 1 is 0x02, the pattern wants 0x0e under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"47896c0e74726612","name":"__glMgrim_Color4sv","ok":false,"values":[],"why":"byte 1 is 0x0d, the pattern wants 0x0e under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"47896c0e74726612","name":"__glMgrim_Color4usv","ok":false,"values":[],"why":"byte 1 is 0x0d, the pattern wants 0x0e under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"47896c0e74726612","name":"__glMgrim_Indexiv","ok":false,"values":[],"why":"byte 0 is 0x9c, the pattern wants 0x3c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"47896c0e74726612","name":"__glMgrim_Normal3d","ok":false,"values":[],"why":"byte 1 is 0x02, the pattern wants 0x0e under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"47896c0e74726612","name":"__glMgrim_RasterPos2fv","ok":true,"values":[["tok0","0x4000"],["tok1","0x3808"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"47896c0e74726612","name":"__glMgrim_RasterPos2iv","ok":true,"values":[["tok0","0x5800"],["tok1","0x3808"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"47896c0e74726612","name":"__glMgrim_RasterPos3d","ok":false,"values":[],"why":"byte 1 is 0x02, the pattern wants 0x0e under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"47896c0e74726612","name":"__glMgrim_RasterPos4sv","ok":false,"values":[],"why":"byte 1 is 0x0d, the pattern wants 0x0e under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"47896c0e74726612","name":"__glMgrim_TexCoord1fv","ok":false,"values":[],"why":"byte 0 is 0x9c, the pattern wants 0x3c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"47896c0e74726612","name":"__glMgrim_TexCoord1iv","ok":false,"values":[],"why":"byte 0 is 0x9c, the pattern wants 0x3c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"47896c0e74726612","name":"__glMgrim_TexCoord2fv","ok":true,"values":[["tok0","0x4000"],["tok1","0x808"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"47896c0e74726612","name":"__glMgrim_TexCoord2iv","ok":true,"values":[["tok0","0x5800"],["tok1","0x808"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"47896c0e74726612","name":"__glMgrim_TexCoord3d","ok":false,"values":[],"why":"byte 1 is 0x02, the pattern wants 0x0e under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"47896c0e74726612","name":"__glMgrim_TexCoord4sv","ok":false,"values":[],"why":"byte 1 is 0x0d, the pattern wants 0x0e under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"47896c0e74726612","name":"__glMgrim_Vertex2fv","ok":true,"values":[["tok0","0x4000"],["tok1","0x8"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"47896c0e74726612","name":"__glMgrim_Vertex2iv","ok":true,"values":[["tok0","0x5800"],["tok1","0x8"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"47896c0e74726612","name":"__glMgrim_Vertex3d","ok":false,"values":[],"why":"byte 1 is 0x02, the pattern wants 0x0e under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"47896c0e74726612","name":"__glMgrim_Vertex4sv","ok":false,"values":[],"why":"byte 1 is 0x0d, the pattern wants 0x0e under mask 0xff"}
 {"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"4acfb06c9b27dcc8","name":"__glMgrBeginPoints","ok":true,"values":[["token","0x1600"],["tablebase","0xe58c"],["slot","0x84e8"]],"why":""}
 {"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"4acfb06c9b27dcc8","name":"__glMgrBeginLines","ok":true,"values":[["token","0x1700"],["tablebase","0xe564"],["slot","0x84ec"]],"why":""}
 {"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"4acfb06c9b27dcc8","name":"__glMgrBeginLStrip","ok":true,"values":[["token","0x1800"],["tablebase","0xe53c"],["slot","0x84f0"]],"why":""}
@@ -8,3 +99,288 @@
 {"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"4acfb06c9b27dcc8","name":"__glMgrBeginQuads","ok":true,"values":[["token","0x1d00"],["tablebase","0xe474"],["slot","0x8504"]],"why":""}
 {"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"4acfb06c9b27dcc8","name":"__glMgrBeginQStrip","ok":true,"values":[["token","0x1e00"],["tablebase","0xe44c"],["slot","0x8508"]],"why":""}
 {"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"4acfb06c9b27dcc8","name":"__glMgrBeginPolygon","ok":true,"values":[["token","0x1f00"],["tablebase","0xe424"],["slot","0x850c"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"5caff3c3eb2b035a","name":"__glMgrim_Color4fv","ok":false,"values":[],"why":"byte 0 is 0x24, the pattern wants 0x00 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"5caff3c3eb2b035a","name":"__glMgrim_Normal3fv","ok":false,"values":[],"why":"byte 0 is 0x24, the pattern wants 0x00 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"5caff3c3eb2b035a","name":"__glMgrim_RasterPos2i","ok":true,"values":[["tok2","0x3808"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"5caff3c3eb2b035a","name":"__glMgrim_RasterPos4fv","ok":false,"values":[],"why":"byte 0 is 0x24, the pattern wants 0x00 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"5caff3c3eb2b035a","name":"__glMgrim_TexCoord1f","ok":false,"values":[],"why":"byte 0 is 0x44, the pattern wants 0x00 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"5caff3c3eb2b035a","name":"__glMgrim_TexCoord2i","ok":true,"values":[["tok2","0x808"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"5caff3c3eb2b035a","name":"__glMgrim_TexCoord4fv","ok":false,"values":[],"why":"byte 0 is 0x24, the pattern wants 0x00 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"5caff3c3eb2b035a","name":"__glMgrim_Vertex2i","ok":true,"values":[["tok2","0x8"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"5caff3c3eb2b035a","name":"__glMgrim_Vertex4fv","ok":false,"values":[],"why":"byte 0 is 0x24, the pattern wants 0x00 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"651ae070b2d7579d","name":"__glMgrim_Color4dv","ok":true,"values":[["tok2","0x220"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"651ae070b2d7579d","name":"__glMgrim_RasterPos4dv","ok":true,"values":[["tok2","0x3820"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"651ae070b2d7579d","name":"__glMgrim_TexCoord4dv","ok":true,"values":[["tok2","0x820"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"651ae070b2d7579d","name":"__glMgrim_Vertex4dv","ok":true,"values":[["tok2","0x20"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"6ffcb49f09645592","name":"__glMgrim_EdgeFlag","ok":false,"values":[],"why":"byte 1 is 0x06, the pattern wants 0x02 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"6ffcb49f09645592","name":"__glMgrim_Color3dv","ok":true,"values":[["tok1","0x3200"],["tok2","0x218"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"6ffcb49f09645592","name":"__glMgrim_Color3fv","ok":false,"values":[],"why":"byte 1 is 0x0c, the pattern wants 0x02 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"6ffcb49f09645592","name":"__glMgrim_Color3iv","ok":false,"values":[],"why":"byte 1 is 0x0c, the pattern wants 0x02 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"6ffcb49f09645592","name":"__glMgrim_Color3uiv","ok":false,"values":[],"why":"byte 1 is 0x0c, the pattern wants 0x02 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"6ffcb49f09645592","name":"__glMgrim_Color4bv","ok":false,"values":[],"why":"byte 0 is 0x88, the pattern wants 0x3c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"6ffcb49f09645592","name":"__glMgrim_Color4iv","ok":false,"values":[],"why":"byte 1 is 0x0e, the pattern wants 0x02 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"6ffcb49f09645592","name":"__glMgrim_Color4ubv","ok":false,"values":[],"why":"byte 0 is 0x88, the pattern wants 0x3c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"6ffcb49f09645592","name":"__glMgrim_Color4uiv","ok":false,"values":[],"why":"byte 1 is 0x0e, the pattern wants 0x02 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"6ffcb49f09645592","name":"__glMgrim_Normal3dv","ok":true,"values":[["tok1","0x1200"],["tok2","0x718"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"6ffcb49f09645592","name":"__glMgrim_Normal3iv","ok":false,"values":[],"why":"byte 1 is 0x0c, the pattern wants 0x02 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"6ffcb49f09645592","name":"__glMgrim_RasterPos2s","ok":false,"values":[],"why":"byte 0 is 0x30, the pattern wants 0x3c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"6ffcb49f09645592","name":"__glMgrim_RasterPos2sv","ok":false,"values":[],"why":"byte 0 is 0x88, the pattern wants 0x3c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"6ffcb49f09645592","name":"__glMgrim_RasterPos3dv","ok":true,"values":[["tok1","0x3200"],["tok2","0x3818"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"6ffcb49f09645592","name":"__glMgrim_RasterPos3fv","ok":false,"values":[],"why":"byte 1 is 0x0c, the pattern wants 0x02 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"6ffcb49f09645592","name":"__glMgrim_RasterPos3iv","ok":false,"values":[],"why":"byte 1 is 0x0c, the pattern wants 0x02 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"6ffcb49f09645592","name":"__glMgrim_RasterPos4iv","ok":false,"values":[],"why":"byte 1 is 0x0e, the pattern wants 0x02 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"6ffcb49f09645592","name":"__glMgrim_TexCoord2s","ok":false,"values":[],"why":"byte 0 is 0x30, the pattern wants 0x3c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"6ffcb49f09645592","name":"__glMgrim_TexCoord2sv","ok":false,"values":[],"why":"byte 0 is 0x88, the pattern wants 0x3c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"6ffcb49f09645592","name":"__glMgrim_TexCoord3dv","ok":true,"values":[["tok1","0x3200"],["tok2","0x818"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"6ffcb49f09645592","name":"__glMgrim_TexCoord3fv","ok":false,"values":[],"why":"byte 1 is 0x0c, the pattern wants 0x02 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"6ffcb49f09645592","name":"__glMgrim_TexCoord3iv","ok":false,"values":[],"why":"byte 1 is 0x0c, the pattern wants 0x02 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"6ffcb49f09645592","name":"__glMgrim_TexCoord4iv","ok":false,"values":[],"why":"byte 1 is 0x0e, the pattern wants 0x02 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"6ffcb49f09645592","name":"__glMgrim_Vertex2s","ok":false,"values":[],"why":"byte 0 is 0x30, the pattern wants 0x3c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"6ffcb49f09645592","name":"__glMgrim_Vertex2sv","ok":false,"values":[],"why":"byte 0 is 0x88, the pattern wants 0x3c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"6ffcb49f09645592","name":"__glMgrim_Vertex3dv","ok":true,"values":[["tok1","0x3200"],["tok2","0x18"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"6ffcb49f09645592","name":"__glMgrim_Vertex3fv","ok":false,"values":[],"why":"byte 1 is 0x0c, the pattern wants 0x02 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"6ffcb49f09645592","name":"__glMgrim_Vertex3iv","ok":false,"values":[],"why":"byte 1 is 0x0c, the pattern wants 0x02 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"6ffcb49f09645592","name":"__glMgrim_Vertex4iv","ok":false,"values":[],"why":"byte 1 is 0x0e, the pattern wants 0x02 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"8f8efc39517348ac","name":"__glMgrim_EdgeFlag","ok":false,"values":[],"why":"byte 0 is 0x3c, the pattern wants 0x88 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"8f8efc39517348ac","name":"__glMgrim_Color3dv","ok":false,"values":[],"why":"byte 0 is 0x3c, the pattern wants 0x88 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"8f8efc39517348ac","name":"__glMgrim_Color3fv","ok":false,"values":[],"why":"byte 0 is 0x3c, the pattern wants 0x88 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"8f8efc39517348ac","name":"__glMgrim_Color3iv","ok":false,"values":[],"why":"byte 0 is 0x3c, the pattern wants 0x88 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"8f8efc39517348ac","name":"__glMgrim_Color3uiv","ok":false,"values":[],"why":"byte 0 is 0x3c, the pattern wants 0x88 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"8f8efc39517348ac","name":"__glMgrim_Color4bv","ok":false,"values":[],"why":"byte 1 is 0x8d, the pattern wants 0x8c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"8f8efc39517348ac","name":"__glMgrim_Color4iv","ok":false,"values":[],"why":"byte 0 is 0x3c, the pattern wants 0x88 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"8f8efc39517348ac","name":"__glMgrim_Color4ubv","ok":false,"values":[],"why":"byte 1 is 0x8d, the pattern wants 0x8c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"8f8efc39517348ac","name":"__glMgrim_Color4uiv","ok":false,"values":[],"why":"byte 0 is 0x3c, the pattern wants 0x88 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"8f8efc39517348ac","name":"__glMgrim_Normal3dv","ok":false,"values":[],"why":"byte 0 is 0x3c, the pattern wants 0x88 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"8f8efc39517348ac","name":"__glMgrim_Normal3iv","ok":false,"values":[],"why":"byte 0 is 0x3c, the pattern wants 0x88 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"8f8efc39517348ac","name":"__glMgrim_RasterPos2s","ok":false,"values":[],"why":"byte 0 is 0x30, the pattern wants 0x88 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"8f8efc39517348ac","name":"__glMgrim_RasterPos2sv","ok":true,"values":[["tok3","0x3804"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"8f8efc39517348ac","name":"__glMgrim_RasterPos3dv","ok":false,"values":[],"why":"byte 0 is 0x3c, the pattern wants 0x88 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"8f8efc39517348ac","name":"__glMgrim_RasterPos3fv","ok":false,"values":[],"why":"byte 0 is 0x3c, the pattern wants 0x88 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"8f8efc39517348ac","name":"__glMgrim_RasterPos3iv","ok":false,"values":[],"why":"byte 0 is 0x3c, the pattern wants 0x88 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"8f8efc39517348ac","name":"__glMgrim_RasterPos4iv","ok":false,"values":[],"why":"byte 0 is 0x3c, the pattern wants 0x88 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"8f8efc39517348ac","name":"__glMgrim_TexCoord2s","ok":false,"values":[],"why":"byte 0 is 0x30, the pattern wants 0x88 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"8f8efc39517348ac","name":"__glMgrim_TexCoord2sv","ok":true,"values":[["tok3","0x804"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"8f8efc39517348ac","name":"__glMgrim_TexCoord3dv","ok":false,"values":[],"why":"byte 0 is 0x3c, the pattern wants 0x88 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"8f8efc39517348ac","name":"__glMgrim_TexCoord3fv","ok":false,"values":[],"why":"byte 0 is 0x3c, the pattern wants 0x88 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"8f8efc39517348ac","name":"__glMgrim_TexCoord3iv","ok":false,"values":[],"why":"byte 0 is 0x3c, the pattern wants 0x88 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"8f8efc39517348ac","name":"__glMgrim_TexCoord4iv","ok":false,"values":[],"why":"byte 0 is 0x3c, the pattern wants 0x88 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"8f8efc39517348ac","name":"__glMgrim_Vertex2s","ok":false,"values":[],"why":"byte 0 is 0x30, the pattern wants 0x88 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"8f8efc39517348ac","name":"__glMgrim_Vertex2sv","ok":true,"values":[["tok3","0x4"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"8f8efc39517348ac","name":"__glMgrim_Vertex3dv","ok":false,"values":[],"why":"byte 0 is 0x3c, the pattern wants 0x88 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"8f8efc39517348ac","name":"__glMgrim_Vertex3fv","ok":false,"values":[],"why":"byte 0 is 0x3c, the pattern wants 0x88 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"8f8efc39517348ac","name":"__glMgrim_Vertex3iv","ok":false,"values":[],"why":"byte 0 is 0x3c, the pattern wants 0x88 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"8f8efc39517348ac","name":"__glMgrim_Vertex4iv","ok":false,"values":[],"why":"byte 0 is 0x3c, the pattern wants 0x88 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"9b7dfd5348591159","name":"__glMgrim_Color3d","ok":false,"values":[],"why":"byte 1 is 0x02, the pattern wants 0x0d under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"9b7dfd5348591159","name":"__glMgrim_Color4sv","ok":true,"values":[["tok0","0x1d00"],["tok1","0x208"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"9b7dfd5348591159","name":"__glMgrim_Color4usv","ok":true,"values":[["tok0","0x1500"],["tok1","0x208"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"9b7dfd5348591159","name":"__glMgrim_Indexiv","ok":false,"values":[],"why":"byte 0 is 0x9c, the pattern wants 0x3c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"9b7dfd5348591159","name":"__glMgrim_Normal3d","ok":false,"values":[],"why":"byte 1 is 0x02, the pattern wants 0x0d under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"9b7dfd5348591159","name":"__glMgrim_RasterPos2fv","ok":false,"values":[],"why":"byte 1 is 0x0e, the pattern wants 0x0d under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"9b7dfd5348591159","name":"__glMgrim_RasterPos2iv","ok":false,"values":[],"why":"byte 1 is 0x0e, the pattern wants 0x0d under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"9b7dfd5348591159","name":"__glMgrim_RasterPos3d","ok":false,"values":[],"why":"byte 1 is 0x02, the pattern wants 0x0d under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"9b7dfd5348591159","name":"__glMgrim_RasterPos4sv","ok":true,"values":[["tok0","0x1900"],["tok1","0x3808"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"9b7dfd5348591159","name":"__glMgrim_TexCoord1fv","ok":false,"values":[],"why":"byte 0 is 0x9c, the pattern wants 0x3c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"9b7dfd5348591159","name":"__glMgrim_TexCoord1iv","ok":false,"values":[],"why":"byte 0 is 0x9c, the pattern wants 0x3c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"9b7dfd5348591159","name":"__glMgrim_TexCoord2fv","ok":false,"values":[],"why":"byte 1 is 0x0e, the pattern wants 0x0d under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"9b7dfd5348591159","name":"__glMgrim_TexCoord2iv","ok":false,"values":[],"why":"byte 1 is 0x0e, the pattern wants 0x0d under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"9b7dfd5348591159","name":"__glMgrim_TexCoord3d","ok":false,"values":[],"why":"byte 1 is 0x02, the pattern wants 0x0d under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"9b7dfd5348591159","name":"__glMgrim_TexCoord4sv","ok":true,"values":[["tok0","0x1900"],["tok1","0x808"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"9b7dfd5348591159","name":"__glMgrim_Vertex2fv","ok":false,"values":[],"why":"byte 1 is 0x0e, the pattern wants 0x0d under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"9b7dfd5348591159","name":"__glMgrim_Vertex2iv","ok":false,"values":[],"why":"byte 1 is 0x0e, the pattern wants 0x0d under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"9b7dfd5348591159","name":"__glMgrim_Vertex3d","ok":false,"values":[],"why":"byte 1 is 0x02, the pattern wants 0x0d under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"9b7dfd5348591159","name":"__glMgrim_Vertex4sv","ok":true,"values":[["tok0","0x1900"],["tok1","0x8"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"9d959e61ff41f132","name":"__glMgrim_GetDoublev","ok":false,"values":[],"why":"byte 0 is 0x24, the pattern wants 0x30 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"9d959e61ff41f132","name":"__glMgrim_GetFloatv","ok":false,"values":[],"why":"byte 0 is 0x24, the pattern wants 0x30 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"9d959e61ff41f132","name":"__glMgrim_GetIntegerv","ok":false,"values":[],"why":"byte 0 is 0x24, the pattern wants 0x30 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"9d959e61ff41f132","name":"__glMgrim_GetBooleanv","ok":false,"values":[],"why":"byte 0 is 0x24, the pattern wants 0x30 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"9d959e61ff41f132","name":"__glMgrim_Color3b","ok":true,"values":[["tok8","0x3c80"],["tok9","0x203"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"9d959e61ff41f132","name":"__glMgrim_Color3bv","ok":false,"values":[],"why":"byte 0 is 0x90, the pattern wants 0x30 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"9d959e61ff41f132","name":"__glMgrim_Color3ub","ok":true,"values":[["tok8","0x3480"],["tok9","0x203"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"9d959e61ff41f132","name":"__glMgrim_Color3ubv","ok":false,"values":[],"why":"byte 0 is 0x90, the pattern wants 0x30 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"9d959e61ff41f132","name":"__glMgrim_Color4i","ok":false,"values":[],"why":"byte 0 is 0x00, the pattern wants 0x30 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"9d959e61ff41f132","name":"__glMgrim_Color4ui","ok":false,"values":[],"why":"byte 0 is 0x00, the pattern wants 0x30 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"9d959e61ff41f132","name":"__glMgrim_Normal3b","ok":true,"values":[["tok8","0x1c80"],["tok9","0x703"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"9d959e61ff41f132","name":"__glMgrim_Normal3bv","ok":false,"values":[],"why":"byte 0 is 0x90, the pattern wants 0x30 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"9d959e61ff41f132","name":"__glMgrim_RasterPos4i","ok":false,"values":[],"why":"byte 0 is 0x00, the pattern wants 0x30 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"9d959e61ff41f132","name":"__glMgrim_TexCoord4i","ok":false,"values":[],"why":"byte 0 is 0x00, the pattern wants 0x30 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"9d959e61ff41f132","name":"__glMgrim_Vertex4i","ok":false,"values":[],"why":"byte 0 is 0x00, the pattern wants 0x30 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"a2ebdc72fc1aec37","name":"__glMgrim_Color3d","ok":true,"values":[["tok1","0x3200"],["tok2","0x218"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"a2ebdc72fc1aec37","name":"__glMgrim_Color4sv","ok":false,"values":[],"why":"byte 1 is 0x0d, the pattern wants 0x02 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"a2ebdc72fc1aec37","name":"__glMgrim_Color4usv","ok":false,"values":[],"why":"byte 1 is 0x0d, the pattern wants 0x02 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"a2ebdc72fc1aec37","name":"__glMgrim_Indexiv","ok":false,"values":[],"why":"byte 0 is 0x9c, the pattern wants 0x3c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"a2ebdc72fc1aec37","name":"__glMgrim_Normal3d","ok":true,"values":[["tok1","0x1200"],["tok2","0x718"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"a2ebdc72fc1aec37","name":"__glMgrim_RasterPos2fv","ok":false,"values":[],"why":"byte 1 is 0x0e, the pattern wants 0x02 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"a2ebdc72fc1aec37","name":"__glMgrim_RasterPos2iv","ok":false,"values":[],"why":"byte 1 is 0x0e, the pattern wants 0x02 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"a2ebdc72fc1aec37","name":"__glMgrim_RasterPos3d","ok":true,"values":[["tok1","0x3200"],["tok2","0x3818"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"a2ebdc72fc1aec37","name":"__glMgrim_RasterPos4sv","ok":false,"values":[],"why":"byte 1 is 0x0d, the pattern wants 0x02 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"a2ebdc72fc1aec37","name":"__glMgrim_TexCoord1fv","ok":false,"values":[],"why":"byte 0 is 0x9c, the pattern wants 0x3c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"a2ebdc72fc1aec37","name":"__glMgrim_TexCoord1iv","ok":false,"values":[],"why":"byte 0 is 0x9c, the pattern wants 0x3c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"a2ebdc72fc1aec37","name":"__glMgrim_TexCoord2fv","ok":false,"values":[],"why":"byte 1 is 0x0e, the pattern wants 0x02 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"a2ebdc72fc1aec37","name":"__glMgrim_TexCoord2iv","ok":false,"values":[],"why":"byte 1 is 0x0e, the pattern wants 0x02 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"a2ebdc72fc1aec37","name":"__glMgrim_TexCoord3d","ok":true,"values":[["tok1","0x3200"],["tok2","0x818"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"a2ebdc72fc1aec37","name":"__glMgrim_TexCoord4sv","ok":false,"values":[],"why":"byte 1 is 0x0d, the pattern wants 0x02 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"a2ebdc72fc1aec37","name":"__glMgrim_Vertex2fv","ok":false,"values":[],"why":"byte 1 is 0x0e, the pattern wants 0x02 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"a2ebdc72fc1aec37","name":"__glMgrim_Vertex2iv","ok":false,"values":[],"why":"byte 1 is 0x0e, the pattern wants 0x02 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"a2ebdc72fc1aec37","name":"__glMgrim_Vertex3d","ok":true,"values":[["tok1","0x3200"],["tok2","0x18"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"a2ebdc72fc1aec37","name":"__glMgrim_Vertex4sv","ok":false,"values":[],"why":"byte 1 is 0x0d, the pattern wants 0x02 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"abccaa2caf4b1875","name":"__glMgrim_PixelTransferi","ok":false,"values":[],"why":"byte 0 is 0x27, the pattern wants 0x00 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"abccaa2caf4b1875","name":"__glMgrim_ListParameterfSGIX","ok":false,"values":[],"why":"byte 0 is 0x27, the pattern wants 0x00 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"abccaa2caf4b1875","name":"__glMgrim_Color3i","ok":true,"values":[["tok2","0x3c00"],["tok3","0x20c"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"abccaa2caf4b1875","name":"__glMgrim_Color3s","ok":false,"values":[],"why":"byte 0 is 0x30, the pattern wants 0x00 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"abccaa2caf4b1875","name":"__glMgrim_Color3ui","ok":true,"values":[["tok2","0x3400"],["tok3","0x20c"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"abccaa2caf4b1875","name":"__glMgrim_Color3us","ok":false,"values":[],"why":"byte 0 is 0x30, the pattern wants 0x00 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"abccaa2caf4b1875","name":"__glMgrim_Normal3i","ok":true,"values":[["tok2","0x1c00"],["tok3","0x70c"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"abccaa2caf4b1875","name":"__glMgrim_Normal3s","ok":false,"values":[],"why":"byte 0 is 0x30, the pattern wants 0x00 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"abccaa2caf4b1875","name":"__glMgrim_RasterPos3i","ok":true,"values":[["tok2","0x3800"],["tok3","0x380c"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"abccaa2caf4b1875","name":"__glMgrim_RasterPos3s","ok":false,"values":[],"why":"byte 0 is 0x30, the pattern wants 0x00 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"abccaa2caf4b1875","name":"__glMgrim_TexCoord3i","ok":true,"values":[["tok2","0x3800"],["tok3","0x80c"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"abccaa2caf4b1875","name":"__glMgrim_TexCoord3s","ok":false,"values":[],"why":"byte 0 is 0x30, the pattern wants 0x00 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"abccaa2caf4b1875","name":"__glMgrim_Vertex3i","ok":true,"values":[["tok2","0x3800"],["tok3","0xc"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"abccaa2caf4b1875","name":"__glMgrim_Vertex3s","ok":false,"values":[],"why":"byte 0 is 0x30, the pattern wants 0x00 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"ac53b90409ef93c2","name":"__glMgrim_GetDoublev","ok":false,"values":[],"why":"byte 0 is 0x24, the pattern wants 0x90 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"ac53b90409ef93c2","name":"__glMgrim_GetFloatv","ok":false,"values":[],"why":"byte 0 is 0x24, the pattern wants 0x90 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"ac53b90409ef93c2","name":"__glMgrim_GetIntegerv","ok":false,"values":[],"why":"byte 0 is 0x24, the pattern wants 0x90 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"ac53b90409ef93c2","name":"__glMgrim_GetBooleanv","ok":false,"values":[],"why":"byte 0 is 0x24, the pattern wants 0x90 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"ac53b90409ef93c2","name":"__glMgrim_Color3b","ok":false,"values":[],"why":"byte 0 is 0x30, the pattern wants 0x90 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"ac53b90409ef93c2","name":"__glMgrim_Color3bv","ok":true,"values":[["tok7","0x3c80"],["tok8","0x203"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"ac53b90409ef93c2","name":"__glMgrim_Color3ub","ok":false,"values":[],"why":"byte 0 is 0x30, the pattern wants 0x90 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"ac53b90409ef93c2","name":"__glMgrim_Color3ubv","ok":true,"values":[["tok7","0x3480"],["tok8","0x203"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"ac53b90409ef93c2","name":"__glMgrim_Color4i","ok":false,"values":[],"why":"byte 0 is 0x00, the pattern wants 0x90 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"ac53b90409ef93c2","name":"__glMgrim_Color4ui","ok":false,"values":[],"why":"byte 0 is 0x00, the pattern wants 0x90 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"ac53b90409ef93c2","name":"__glMgrim_Normal3b","ok":false,"values":[],"why":"byte 0 is 0x30, the pattern wants 0x90 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"ac53b90409ef93c2","name":"__glMgrim_Normal3bv","ok":true,"values":[["tok7","0x1c80"],["tok8","0x703"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"ac53b90409ef93c2","name":"__glMgrim_RasterPos4i","ok":false,"values":[],"why":"byte 0 is 0x00, the pattern wants 0x90 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"ac53b90409ef93c2","name":"__glMgrim_TexCoord4i","ok":false,"values":[],"why":"byte 0 is 0x00, the pattern wants 0x90 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"ac53b90409ef93c2","name":"__glMgrim_Vertex4i","ok":false,"values":[],"why":"byte 0 is 0x00, the pattern wants 0x90 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"ba3187a0e7260d36","name":"__glMgrim_pipe","ok":false,"values":[],"why":"byte 0 is 0x00, the pattern wants 0x3c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"ba3187a0e7260d36","name":"__glMgrim_Color4d","ok":true,"values":[["tok2","0x220"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"ba3187a0e7260d36","name":"__glMgrim_Indexf","ok":false,"values":[],"why":"byte 0 is 0x44, the pattern wants 0x3c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"ba3187a0e7260d36","name":"__glMgrim_Indexi","ok":false,"values":[],"why":"byte 0 is 0x00, the pattern wants 0x3c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"ba3187a0e7260d36","name":"__glMgrim_Indexs","ok":false,"values":[],"why":"byte 0 is 0x30, the pattern wants 0x3c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"ba3187a0e7260d36","name":"__glMgrim_Indexsv","ok":false,"values":[],"why":"byte 1 is 0x0d, the pattern wants 0x02 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"ba3187a0e7260d36","name":"__glMgrim_RasterPos2dv","ok":false,"values":[],"why":"byte 6 is 0x52, the pattern wants 0x12 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"ba3187a0e7260d36","name":"__glMgrim_RasterPos4d","ok":true,"values":[["tok2","0x3820"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"ba3187a0e7260d36","name":"__glMgrim_TexCoord1i","ok":false,"values":[],"why":"byte 0 is 0x00, the pattern wants 0x3c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"ba3187a0e7260d36","name":"__glMgrim_TexCoord1s","ok":false,"values":[],"why":"byte 0 is 0x30, the pattern wants 0x3c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"ba3187a0e7260d36","name":"__glMgrim_TexCoord1sv","ok":false,"values":[],"why":"byte 1 is 0x0d, the pattern wants 0x02 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"ba3187a0e7260d36","name":"__glMgrim_TexCoord2dv","ok":false,"values":[],"why":"byte 6 is 0x52, the pattern wants 0x12 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"ba3187a0e7260d36","name":"__glMgrim_TexCoord4d","ok":true,"values":[["tok2","0x820"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"ba3187a0e7260d36","name":"__glMgrim_Vertex2dv","ok":false,"values":[],"why":"byte 6 is 0x52, the pattern wants 0x12 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"ba3187a0e7260d36","name":"__glMgrim_Vertex4d","ok":true,"values":[["tok2","0x20"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"ba3187a0e7260d36","name":"__glMgrim_Indexub","ok":false,"values":[],"why":"byte 0 is 0x30, the pattern wants 0x3c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"ba3187a0e7260d36","name":"__glMgrim_Indexubv","ok":false,"values":[],"why":"byte 1 is 0x0d, the pattern wants 0x02 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"c2cfbd6c7d2152d7","name":"__glMgrim_Color3d","ok":false,"values":[],"why":"byte 0 is 0x3c, the pattern wants 0x9c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"c2cfbd6c7d2152d7","name":"__glMgrim_Color4sv","ok":false,"values":[],"why":"byte 0 is 0x3c, the pattern wants 0x9c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"c2cfbd6c7d2152d7","name":"__glMgrim_Color4usv","ok":false,"values":[],"why":"byte 0 is 0x3c, the pattern wants 0x9c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"c2cfbd6c7d2152d7","name":"__glMgrim_Indexiv","ok":true,"values":[["tok1","0x1800"],["tok2","0x204"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"c2cfbd6c7d2152d7","name":"__glMgrim_Normal3d","ok":false,"values":[],"why":"byte 0 is 0x3c, the pattern wants 0x9c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"c2cfbd6c7d2152d7","name":"__glMgrim_RasterPos2fv","ok":false,"values":[],"why":"byte 0 is 0x3c, the pattern wants 0x9c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"c2cfbd6c7d2152d7","name":"__glMgrim_RasterPos2iv","ok":false,"values":[],"why":"byte 0 is 0x3c, the pattern wants 0x9c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"c2cfbd6c7d2152d7","name":"__glMgrim_RasterPos3d","ok":false,"values":[],"why":"byte 0 is 0x3c, the pattern wants 0x9c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"c2cfbd6c7d2152d7","name":"__glMgrim_RasterPos4sv","ok":false,"values":[],"why":"byte 0 is 0x3c, the pattern wants 0x9c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"c2cfbd6c7d2152d7","name":"__glMgrim_TexCoord1fv","ok":true,"values":[["tok1","0x6000"],["tok2","0x804"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"c2cfbd6c7d2152d7","name":"__glMgrim_TexCoord1iv","ok":true,"values":[["tok1","0x7800"],["tok2","0x804"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"c2cfbd6c7d2152d7","name":"__glMgrim_TexCoord2fv","ok":false,"values":[],"why":"byte 0 is 0x3c, the pattern wants 0x9c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"c2cfbd6c7d2152d7","name":"__glMgrim_TexCoord2iv","ok":false,"values":[],"why":"byte 0 is 0x3c, the pattern wants 0x9c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"c2cfbd6c7d2152d7","name":"__glMgrim_TexCoord3d","ok":false,"values":[],"why":"byte 0 is 0x3c, the pattern wants 0x9c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"c2cfbd6c7d2152d7","name":"__glMgrim_TexCoord4sv","ok":false,"values":[],"why":"byte 0 is 0x3c, the pattern wants 0x9c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"c2cfbd6c7d2152d7","name":"__glMgrim_Vertex2fv","ok":false,"values":[],"why":"byte 0 is 0x3c, the pattern wants 0x9c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"c2cfbd6c7d2152d7","name":"__glMgrim_Vertex2iv","ok":false,"values":[],"why":"byte 0 is 0x3c, the pattern wants 0x9c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"c2cfbd6c7d2152d7","name":"__glMgrim_Vertex3d","ok":false,"values":[],"why":"byte 0 is 0x3c, the pattern wants 0x9c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"c2cfbd6c7d2152d7","name":"__glMgrim_Vertex4sv","ok":false,"values":[],"why":"byte 0 is 0x3c, the pattern wants 0x9c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"d72e4bf5c657e66f","name":"__glMgrim_Indexdv","ok":false,"values":[],"why":"byte 6 is 0x12, the pattern wants 0x52 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"d72e4bf5c657e66f","name":"__glMgrim_Indexfv","ok":false,"values":[],"why":"byte 0 is 0x9c, the pattern wants 0x3c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"d72e4bf5c657e66f","name":"__glMgrim_RasterPos2d","ok":true,"values":[["tok2","0x3810"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"d72e4bf5c657e66f","name":"__glMgrim_TexCoord1dv","ok":false,"values":[],"why":"byte 6 is 0x72, the pattern wants 0x52 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"d72e4bf5c657e66f","name":"__glMgrim_TexCoord2d","ok":true,"values":[["tok2","0x810"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"d72e4bf5c657e66f","name":"__glMgrim_Vertex2d","ok":true,"values":[["tok2","0x10"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"d8a581592269d5ae","name":"__glMgrim_PixelTransferi","ok":false,"values":[],"why":"byte 0 is 0x27, the pattern wants 0x30 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"d8a581592269d5ae","name":"__glMgrim_ListParameterfSGIX","ok":false,"values":[],"why":"byte 0 is 0x27, the pattern wants 0x30 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"d8a581592269d5ae","name":"__glMgrim_Color3i","ok":false,"values":[],"why":"byte 0 is 0x00, the pattern wants 0x30 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"d8a581592269d5ae","name":"__glMgrim_Color3s","ok":true,"values":[["tok6","0x3d00"],["tok7","0x206"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"d8a581592269d5ae","name":"__glMgrim_Color3ui","ok":false,"values":[],"why":"byte 0 is 0x00, the pattern wants 0x30 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"d8a581592269d5ae","name":"__glMgrim_Color3us","ok":true,"values":[["tok6","0x3500"],["tok7","0x206"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"d8a581592269d5ae","name":"__glMgrim_Normal3i","ok":false,"values":[],"why":"byte 0 is 0x00, the pattern wants 0x30 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"d8a581592269d5ae","name":"__glMgrim_Normal3s","ok":true,"values":[["tok6","0x1d00"],["tok7","0x706"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"d8a581592269d5ae","name":"__glMgrim_RasterPos3i","ok":false,"values":[],"why":"byte 0 is 0x00, the pattern wants 0x30 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"d8a581592269d5ae","name":"__glMgrim_RasterPos3s","ok":true,"values":[["tok6","0x3900"],["tok7","0x3806"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"d8a581592269d5ae","name":"__glMgrim_TexCoord3i","ok":false,"values":[],"why":"byte 0 is 0x00, the pattern wants 0x30 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"d8a581592269d5ae","name":"__glMgrim_TexCoord3s","ok":true,"values":[["tok6","0x3900"],["tok7","0x806"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"d8a581592269d5ae","name":"__glMgrim_Vertex3i","ok":false,"values":[],"why":"byte 0 is 0x00, the pattern wants 0x30 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"d8a581592269d5ae","name":"__glMgrim_Vertex3s","ok":true,"values":[["tok6","0x3900"],["tok7","0x6"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"dbf15fddbbe60625","name":"__glMgrim_ListParameteriSGIX","ok":false,"values":[],"why":"byte 0 is 0x27, the pattern wants 0x30 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"dbf15fddbbe60625","name":"__glMgrim_Color4s","ok":true,"values":[["tok6","0x1d00"],["tok7","0x208"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"dbf15fddbbe60625","name":"__glMgrim_Color4us","ok":true,"values":[["tok6","0x1500"],["tok7","0x208"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"dbf15fddbbe60625","name":"__glMgrim_Normal3f","ok":false,"values":[],"why":"byte 0 is 0x24, the pattern wants 0x30 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"dbf15fddbbe60625","name":"__glMgrim_RasterPos4s","ok":true,"values":[["tok6","0x1900"],["tok7","0x3808"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"dbf15fddbbe60625","name":"__glMgrim_TexCoord4s","ok":true,"values":[["tok6","0x1900"],["tok7","0x808"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"dbf15fddbbe60625","name":"__glMgrim_Vertex4s","ok":true,"values":[["tok6","0x1900"],["tok7","0x8"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"f1be515661f005a5","name":"__glMgrim_EdgeFlagv","ok":false,"values":[],"why":"byte 0 is 0x90, the pattern wants 0x44 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"f1be515661f005a5","name":"__glMgrim_DrawDumbPoint","ok":false,"values":[],"why":"byte 0 is 0x34, the pattern wants 0x44 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"f1be515661f005a5","name":"__glMgrim_Color3sv","ok":false,"values":[],"why":"byte 0 is 0x88, the pattern wants 0x44 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"f1be515661f005a5","name":"__glMgrim_Color3usv","ok":false,"values":[],"why":"byte 0 is 0x88, the pattern wants 0x44 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"f1be515661f005a5","name":"__glMgrim_Normal3sv","ok":false,"values":[],"why":"byte 0 is 0x88, the pattern wants 0x44 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"f1be515661f005a5","name":"__glMgrim_RasterPos2f","ok":true,"values":[["tok5","0x3808"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"f1be515661f005a5","name":"__glMgrim_RasterPos3sv","ok":false,"values":[],"why":"byte 0 is 0x88, the pattern wants 0x44 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"f1be515661f005a5","name":"__glMgrim_TexCoord2f","ok":true,"values":[["tok5","0x808"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"f1be515661f005a5","name":"__glMgrim_TexCoord3sv","ok":false,"values":[],"why":"byte 0 is 0x88, the pattern wants 0x44 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"f1be515661f005a5","name":"__glMgrim_Vertex2f","ok":true,"values":[["tok5","0x8"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"f1be515661f005a5","name":"__glMgrim_Vertex3sv","ok":false,"values":[],"why":"byte 0 is 0x88, the pattern wants 0x44 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"fb4fca0e694fb637","name":"__glMgrim_EdgeFlag","ok":false,"values":[],"why":"byte 0 is 0x3c, the pattern wants 0x30 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"fb4fca0e694fb637","name":"__glMgrim_Color3dv","ok":false,"values":[],"why":"byte 0 is 0x3c, the pattern wants 0x30 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"fb4fca0e694fb637","name":"__glMgrim_Color3fv","ok":false,"values":[],"why":"byte 0 is 0x3c, the pattern wants 0x30 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"fb4fca0e694fb637","name":"__glMgrim_Color3iv","ok":false,"values":[],"why":"byte 0 is 0x3c, the pattern wants 0x30 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"fb4fca0e694fb637","name":"__glMgrim_Color3uiv","ok":false,"values":[],"why":"byte 0 is 0x3c, the pattern wants 0x30 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"fb4fca0e694fb637","name":"__glMgrim_Color4bv","ok":false,"values":[],"why":"byte 0 is 0x88, the pattern wants 0x30 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"fb4fca0e694fb637","name":"__glMgrim_Color4iv","ok":false,"values":[],"why":"byte 0 is 0x3c, the pattern wants 0x30 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"fb4fca0e694fb637","name":"__glMgrim_Color4ubv","ok":false,"values":[],"why":"byte 0 is 0x88, the pattern wants 0x30 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"fb4fca0e694fb637","name":"__glMgrim_Color4uiv","ok":false,"values":[],"why":"byte 0 is 0x3c, the pattern wants 0x30 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"fb4fca0e694fb637","name":"__glMgrim_Normal3dv","ok":false,"values":[],"why":"byte 0 is 0x3c, the pattern wants 0x30 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"fb4fca0e694fb637","name":"__glMgrim_Normal3iv","ok":false,"values":[],"why":"byte 0 is 0x3c, the pattern wants 0x30 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"fb4fca0e694fb637","name":"__glMgrim_RasterPos2s","ok":true,"values":[["tok3","0x3804"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"fb4fca0e694fb637","name":"__glMgrim_RasterPos2sv","ok":false,"values":[],"why":"byte 0 is 0x88, the pattern wants 0x30 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"fb4fca0e694fb637","name":"__glMgrim_RasterPos3dv","ok":false,"values":[],"why":"byte 0 is 0x3c, the pattern wants 0x30 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"fb4fca0e694fb637","name":"__glMgrim_RasterPos3fv","ok":false,"values":[],"why":"byte 0 is 0x3c, the pattern wants 0x30 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"fb4fca0e694fb637","name":"__glMgrim_RasterPos3iv","ok":false,"values":[],"why":"byte 0 is 0x3c, the pattern wants 0x30 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"fb4fca0e694fb637","name":"__glMgrim_RasterPos4iv","ok":false,"values":[],"why":"byte 0 is 0x3c, the pattern wants 0x30 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"fb4fca0e694fb637","name":"__glMgrim_TexCoord2s","ok":true,"values":[["tok3","0x804"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"fb4fca0e694fb637","name":"__glMgrim_TexCoord2sv","ok":false,"values":[],"why":"byte 0 is 0x88, the pattern wants 0x30 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"fb4fca0e694fb637","name":"__glMgrim_TexCoord3dv","ok":false,"values":[],"why":"byte 0 is 0x3c, the pattern wants 0x30 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"fb4fca0e694fb637","name":"__glMgrim_TexCoord3fv","ok":false,"values":[],"why":"byte 0 is 0x3c, the pattern wants 0x30 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"fb4fca0e694fb637","name":"__glMgrim_TexCoord3iv","ok":false,"values":[],"why":"byte 0 is 0x3c, the pattern wants 0x30 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"fb4fca0e694fb637","name":"__glMgrim_TexCoord4iv","ok":false,"values":[],"why":"byte 0 is 0x3c, the pattern wants 0x30 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"fb4fca0e694fb637","name":"__glMgrim_Vertex2s","ok":true,"values":[["tok3","0x4"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"fb4fca0e694fb637","name":"__glMgrim_Vertex2sv","ok":false,"values":[],"why":"byte 0 is 0x88, the pattern wants 0x30 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"fb4fca0e694fb637","name":"__glMgrim_Vertex3dv","ok":false,"values":[],"why":"byte 0 is 0x3c, the pattern wants 0x30 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"fb4fca0e694fb637","name":"__glMgrim_Vertex3fv","ok":false,"values":[],"why":"byte 0 is 0x3c, the pattern wants 0x30 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"fb4fca0e694fb637","name":"__glMgrim_Vertex3iv","ok":false,"values":[],"why":"byte 0 is 0x3c, the pattern wants 0x30 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"fb4fca0e694fb637","name":"__glMgrim_Vertex4iv","ok":false,"values":[],"why":"byte 0 is 0x3c, the pattern wants 0x30 under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"feb3f562b2c95430","name":"__glMgrim_EdgeFlag","ok":false,"values":[],"why":"byte 1 is 0x06, the pattern wants 0x0e under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"feb3f562b2c95430","name":"__glMgrim_Color3dv","ok":false,"values":[],"why":"byte 1 is 0x02, the pattern wants 0x0e under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"feb3f562b2c95430","name":"__glMgrim_Color3fv","ok":false,"values":[],"why":"byte 1 is 0x0c, the pattern wants 0x0e under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"feb3f562b2c95430","name":"__glMgrim_Color3iv","ok":false,"values":[],"why":"byte 1 is 0x0c, the pattern wants 0x0e under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"feb3f562b2c95430","name":"__glMgrim_Color3uiv","ok":false,"values":[],"why":"byte 1 is 0x0c, the pattern wants 0x0e under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"feb3f562b2c95430","name":"__glMgrim_Color4bv","ok":false,"values":[],"why":"byte 0 is 0x88, the pattern wants 0x3c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"feb3f562b2c95430","name":"__glMgrim_Color4iv","ok":true,"values":[["tok0","0x1c00"],["tok1","0x210"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"feb3f562b2c95430","name":"__glMgrim_Color4ubv","ok":false,"values":[],"why":"byte 0 is 0x88, the pattern wants 0x3c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"feb3f562b2c95430","name":"__glMgrim_Color4uiv","ok":true,"values":[["tok0","0x1400"],["tok1","0x210"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"feb3f562b2c95430","name":"__glMgrim_Normal3dv","ok":false,"values":[],"why":"byte 1 is 0x02, the pattern wants 0x0e under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"feb3f562b2c95430","name":"__glMgrim_Normal3iv","ok":false,"values":[],"why":"byte 1 is 0x0c, the pattern wants 0x0e under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"feb3f562b2c95430","name":"__glMgrim_RasterPos2s","ok":false,"values":[],"why":"byte 0 is 0x30, the pattern wants 0x3c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"feb3f562b2c95430","name":"__glMgrim_RasterPos2sv","ok":false,"values":[],"why":"byte 0 is 0x88, the pattern wants 0x3c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"feb3f562b2c95430","name":"__glMgrim_RasterPos3dv","ok":false,"values":[],"why":"byte 1 is 0x02, the pattern wants 0x0e under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"feb3f562b2c95430","name":"__glMgrim_RasterPos3fv","ok":false,"values":[],"why":"byte 1 is 0x0c, the pattern wants 0x0e under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"feb3f562b2c95430","name":"__glMgrim_RasterPos3iv","ok":false,"values":[],"why":"byte 1 is 0x0c, the pattern wants 0x0e under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"feb3f562b2c95430","name":"__glMgrim_RasterPos4iv","ok":true,"values":[["tok0","0x1800"],["tok1","0x3810"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"feb3f562b2c95430","name":"__glMgrim_TexCoord2s","ok":false,"values":[],"why":"byte 0 is 0x30, the pattern wants 0x3c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"feb3f562b2c95430","name":"__glMgrim_TexCoord2sv","ok":false,"values":[],"why":"byte 0 is 0x88, the pattern wants 0x3c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"feb3f562b2c95430","name":"__glMgrim_TexCoord3dv","ok":false,"values":[],"why":"byte 1 is 0x02, the pattern wants 0x0e under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"feb3f562b2c95430","name":"__glMgrim_TexCoord3fv","ok":false,"values":[],"why":"byte 1 is 0x0c, the pattern wants 0x0e under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"feb3f562b2c95430","name":"__glMgrim_TexCoord3iv","ok":false,"values":[],"why":"byte 1 is 0x0c, the pattern wants 0x0e under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"feb3f562b2c95430","name":"__glMgrim_TexCoord4iv","ok":true,"values":[["tok0","0x1800"],["tok1","0x810"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"feb3f562b2c95430","name":"__glMgrim_Vertex2s","ok":false,"values":[],"why":"byte 0 is 0x30, the pattern wants 0x3c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"feb3f562b2c95430","name":"__glMgrim_Vertex2sv","ok":false,"values":[],"why":"byte 0 is 0x88, the pattern wants 0x3c under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"feb3f562b2c95430","name":"__glMgrim_Vertex3dv","ok":false,"values":[],"why":"byte 1 is 0x02, the pattern wants 0x0e under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"feb3f562b2c95430","name":"__glMgrim_Vertex3fv","ok":false,"values":[],"why":"byte 1 is 0x0c, the pattern wants 0x0e under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"feb3f562b2c95430","name":"__glMgrim_Vertex3iv","ok":false,"values":[],"why":"byte 1 is 0x0c, the pattern wants 0x0e under mask 0xff"}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"feb3f562b2c95430","name":"__glMgrim_Vertex4iv","ok":true,"values":[["tok0","0x1800"],["tok1","0x10"]],"why":""}
