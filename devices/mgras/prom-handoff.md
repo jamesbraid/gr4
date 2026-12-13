@@ -49,6 +49,27 @@ or object says the code does it. Nothing was read from a board.
    then glyphs drawn with `CHAR_H`/`CHAR_L` stores and
    rectangles drawn with `BLOCK_XYSTARTI`/`BLOCK_XYENDI` and `IR`. The palette is the 8-bit colour map. Established.
 
+## Does the board need a context-switch handshake before it takes the PROM's commands?
+
+Searched as: HQ4 gate, command words ignored until the first context switch, PROM text console black.
+
+No. The PROM never performs a context switch, and nothing in its graphics library asks the board to. Evidence, all from
+the PROM graphics library (IRIX 6.5.7 source): the text port draws by plain stores of raster-engine registers
+(`CHAR_H`, `CHAR_L`, `BLOCK_XYSTARTI`, `BLOCK_XYENDI`, fill mode, `IR`), each batch preceded by a wait for command-FIFO
+room; the host interface is initialised for zero geometry engines; and the library contains no code that loads a
+program, selects a context or writes the program start register that the kernel's context switch uses
+([context-switch transaction](../../software/kernel/hq4-host-interface.md#context-switch-transaction)). The shipped
+boards therefore take raster-register writes from the stalled, program-less host interface with no handshake first
+(established for what the PROM does; inferred for the board, as no capture is held). A gate that discards command
+words until an IRIX-style first switch is a property of an emulator's input parser, not of the hardware as far as any
+shipped software shows. An emulator that drops the PROM's words until a switch reproduces a black PROM console;
+XMAP, DAC and VC3 set-up are written by the PROM library as listed below, and no source ties the black console to them.
+
+Unknown: the exact fill-mode words and execute values the PROM uses for backdrop fills and glyphs. The library names
+them with constants (`TP_RE4_CIBLOCK`, `TP_RE4_CICHAR`, `TP_RE4_CIMODE_INIT` and the block and point execute words)
+whose definitions are not in the source tree held; they would be settled by the PROM image's own command stream or
+the library's header.
+
 ## State left in the board
 
 | Item | Left by the PROM | Grade |
