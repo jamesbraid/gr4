@@ -48,6 +48,9 @@ value is `0xbdfc48fc`, corrected there from a digit transposition).
 | Window X, Y reach the RE4 as single-precision floats biased by +49151.5, so the 23-bit mantissa holds a 24.8 fixed-point position | software expectation (was inferred) | Diag `0x208673a0` to `0x208673c8` (the host setup adds the double 49151.5, converts to single and sends the bit pattern); [RE4.h:286-296](../re4/RE4.h), [GE11.h:459-462](../ge11/GE11.h) agree. Second shipped program, independent of the microcode reading | n/a |
 | The add of the bias rounds to the 1/256 grid in the float ALU; the ALU rounding mode (nearest, truncate) | unknown for the GE ALU. The diag's host add is a double add then `cvt.s.d` in the FPU's current mode, which the routine does not change (nearest unless set elsewhere, not checked) | Diag `0x208673b0` | Operand-level trace of the triangle setup module (`trigeom`, [GE11.h:299](../ge11/GE11.h)) with a vertex at an exact half step (n + 1/512) |
 | What the +0.5 of the bias means (pixel centre convention, or a rounding offset) | inferred: the bias is 49152 - 0.5, so the stored position is the diag's input coordinate minus half a pixel. The stored triangle images cover a pixel when its centre `col + 0.5` is inside, consistent with a centre convention | Diag `0x2081c608` tables ([ide-raster-tests.md](ide-raster-tests.md)); the y origin of the tables is not pinned | A primitive at a known sub-pixel position read back |
+| Rounding when the geometry stage snaps window X and Y (truncate, nearest or floor) | unknown, see the ALU rounding row above; the grid is 1/256 (the 12.8 style format of other boards is 24.8 here) | n/a | Same trace |
+| The geometry stage clips Z as well as X and Y: the six planes of the view volume (near and far included) plus up to six user planes | established (published statement); guard-band and exact clip arithmetic unknown | Octane report 4.4.11 p. 4-18 and 4.2.2 p. 4-7 | Clip-module trace with a primitive crossing the far plane |
+| Whether a vertex's 1/w reaches the raster engine: S/W, T/W and 1/W are iterated by the texture engine from per-vertex values the geometry stage sends; colour does not use it (section 3) | inferred | [TE1.h](../te1/TE1.h) register set; section 10 | Setup-write trace of one textured triangle |
 | Edge slopes are signed 64-bit s.24 values, computed by the GE as `(dx)/(dy)` with float division from a reciprocal seed | inferred | [RE4.h:296-299](../re4/RE4.h), [GE11.h:447, 455, 468](../ge11/GE11.h) | Microcode trace; reciprocal seed table accuracy needs the ROM, not held |
 | 2D integer lines and blocks take integer coordinates; a block's end register is the inclusive last column and row | software expectation | [2d-transactions.md:45](../re4/2d-transactions.md) (public OpenBSD driver) | n/a for the 2D path |
 
@@ -111,7 +114,7 @@ value is `0xbdfc48fc`, corrected there from a digit transposition).
 | Constant colour held in two registers (0x16B red and green, 0x16C blue and alpha); width per component | unknown | [PP1.h:76-77](../pp1/PP1.h) names them; width not placed | Library `glBlendColorEXT` token handling in the geometry microcode |
 | There are more 8-bit than 12-bit internal blenders, so 12-bit components blend at a lower rate; fog uses the same blenders | established | Octane report 4.2.3 p. 4-8 | n/a |
 | Which chip blends: the report says the RE4 does texture-environment, fog and alpha blending (4.2.4 p. 4-9) and the PP1 does blending (p. 4-12) | unknown (the two published statements disagree) | Octane report | A diag trace that shows which register set the alpha-blend test programs ([PP1.h](../pp1/PP1.h) places the factors in the PP1 range) |
-| Multiply width, rounding of `(a * b) / 255` or `/ 4095`, and clamp | unknown | none held | Diag alpha-blend CRC, replayed with each rounding; or a readback with source and destination values chosen to split the rounding rules |
+| Multiply width, rounding of `(a * b) / 255` or `/ 4095`, and clamp; whether the blended store dithers | unknown for the multiply; the store dithers, inferred: the diagnostic's stored blend table (`alphablend_array`) holds exact half-level results (0xe5 against 0xe6, 0xb2 against 0xb3, 0x7f against 0x80) that alternate between two neighbouring values pixel by pixel, and the alpha byte alternates 0x9f and 0xa0, so the intermediate is wider than 8 bits and the 8-bit store is dithered as in section 13 | IRIX source (the diagnostic's expected array); not a model of the board | Diag alpha-blend CRC, replayed with each rounding; or a readback with source and destination values chosen to split the rounding rules |
 
 ### 8. Logic ops
 
@@ -189,6 +192,21 @@ value is `0xbdfc48fc`, corrected there from a digit transposition).
   the microcode reading said. Everything else (setup snap in the GE ALU, left, top and bottom ties, blend multiply, depth and
   stencil rounding, LOD and filter weights, fog, point and line ownership) is still unknown: the diagnostic holds no board model, and
   the expected arrays for points, logic op, dither and the block and polygon tests were not located.
+
+## Questions asked about other graphics families
+
+Several questions reached this repository that concern a board it does not cover.
+IMPACT answers are in the sections above; the rest belong to the sibling repositories.
+
+- The vertex bus with 12.8 fixed-point window coordinates and a "geometry board"
+  (does 1/w cross the bus, is colour perspective-corrected, snapping rounding, Z
+  clipping) is the KONA family: see [kona](https://github.com/jamesbraid/kona). IMPACT's answers are in
+  section 1 (snap on a 24.8 grid, Z clipped by the geometry stage), section 3
+  (colour is linear in screen space) and section 10 (S/W, T/W, 1/W iterated).
+- The 0x1017 clear-select operand, the geometry-program words of the small 128 by 64
+  frames and the vendor-frame blend residue come from VPro (Odyssey) command
+  streams, not IMPACT: see [odsy](https://github.com/jamesbraid/odsy). This repository
+  holds no IMPACT meaning for a 0x1017 select; the IMPACT blend arithmetic is in section 7.
 
 ## Open items
 

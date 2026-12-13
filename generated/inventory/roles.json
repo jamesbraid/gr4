@@ -528,6 +528,7 @@
 "RE4_XFRMODE_FORMAT_RGBA16":["# bit rgba # or #"],
 "RE4_XFRMODE_FORMAT_RGBA32":["# bit rgba truecolor"],
 "RE4_XFR_DIR_READ":["graphics to host readback"],
+"RGB10_A2":["class # # planes red mask # green # blue # bit offsets # # and #", "id # records and id in the x server s id id and id # # base # and #", "irix # # # and later releases are outside the # # binaries held here"],
 "RRM_init":["inferred reads rrm maxrn first"],
 "RRM_init_panes":["inferred walks pane slots up to max pane blez at # beq at # and for a slot whose field loaded at # equals the doubleword at a # bne at # stores a halfword sh at # in the delay slot of the beq at # and when the halfword loaded at # is nonzero beq at # not taken stores an eight byte word sd at # calls vsema at # with a holding the max pane value and a not resolved by the facts and stores a halfword sh at #"],
 "ReturnDesc":["in id texture manager assembly line #", "it detaches the # byte tram descriptor id combines it into adjacent free space via id and calls id", "the dangling pointer id never clears id byte offset id", "the fatal omission id never invalidates id byte offset id", "the tram manager immediately reallocates pages id to # incoming wall textures", "under tram memory pressure static wall textures require room"],

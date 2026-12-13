@@ -100,8 +100,35 @@ Two footnotes qualify rows (p. 4-22 [PDF 89] and p. 4-23 [PDF 90]):
   footnote 1. The report does not resolve this. Do not add those rows to any
   board description without release-specific evidence. **Unresolved.**
 
-## No 10-bit visual
+## Colour chain: depth, colour map, gamma and DAC (MGRAS / IMPACT, Octane and Indigo2)
+
+One place for the numbers the colour path uses, for a model of the board. Each
+row says where it comes from.
+
+| Stage | Value | Grade | Source |
+|---|---|---|---|
+| Framebuffer component depth | 36-bit buffers (12 bits per component RGB), 32-bit buffers (8 bits per component RGBA), 12-bit and 8-bit colour index, 24-bit depth, 8-bit stencil, 8-bit overlay | established | Octane report section 4.1 (p. 4-1) and 4.4.14 (p. 4-20); the X server's visual table adds 4/4/4/4 and 5/5/5/1 (below) |
+| Colour map (CMAP0 and CMAP1) | 8192 entries each of 24-bit colour, used for colour-index and overlay pixels | established for 8192 (diagnostic range), inferred for the 24-bit width | [CMAP registers](../cmap/registers.md); [board facts](board-facts.md) fact 23 |
+| Gamma table | 256 entries per colour in the DAC, 10 bits each, after the colour map and the window (XMAP) stage; the board is initialised with a linear ramp, entry value = index x 4 + 2 | established (PROM and kernel initialiser) | [PROM hand-off](prom-handoff.md) table; the ramp is loaded with a three-write sequence per entry |
+| DAC | Triple 10-bit DAC with a PLL on an ADV7162-class part (the ADV7160 data sheet is the one held); 4:1 pixel multiplexing | established for 10 bits and 4:1 mux (initialiser), the part number is inferred | [AGENTS.md](../../AGENTS.md#2-hardware-subsystems--asics) and [PROM hand-off](prom-handoff.md) |
+| Gamma loader in IRIX | the X server's 8-bit and 16-bit gamma loaders send the per-screen table request (`0x6d670003`) | inferred | [ioctl requests](../../software/kernel/ioctl-requests.md) |
+| Default gamma exponent the X server loads | **Unknown**: only the PROM's linear ramp is read from source. Would be settled by decoding the caller of the server's 8-bit gamma loader, or a readback of the ramp on a booted board | unknown | none held |
+
+The other boards in the question (VPro, KONA, RAD4, R300, Newport, GR2 and GBE)
+are covered by their own repositories: [odsy](https://github.com/jamesbraid/odsy)
+for VPro, [kona](https://github.com/jamesbraid/kona) for KONA,
+[gr2](https://github.com/jamesbraid/gr2) for GR2 and Newport; this page covers
+IMPACT only.
+
+## No 10-bit visual (10/10/10/2, RGB10_A2, IRIX 6.7.5)
 
 Software expectation, graded established for the table contents: `mgrasAllVisuals` (29 records) and `mgrasAllCapabilityInfo` in the X server's `impact.so`, `impactsr.so` and `impactpc.so` (6.5 base 0x5e85b390 and 0x5e85b9f0; 6.5.30 `impact.so` 0x58acc0 and 0x589830) decode identically in both releases. Component sizes present are 4/4/4/4, 5/5/5/1, 8/8/8/8, 8/8/8 and 12/12/12; nothing at 10 bits, so IMPACT offers no 10/10/10/2 framebuffer visual.
+
+IRIX 6.7.5 and later releases are outside the 6.5 binaries held here. Which other
+boards offer 10/10/10/2 visuals, and whether the framebuffer or only video out
+carries them, is for the repositories of those boards ([odsy](https://github.com/jamesbraid/odsy),
+[kona](https://github.com/jamesbraid/kona)); on IMPACT the 6.5 tables hold no 10-bit
+framebuffer visual (established), and the Octane report lists 10-bit paths only
+for the video option's CCIR-601 streams (inferred to be video out only).
 
 The visual records (36 bytes each, 6.5.30 `impact.so` 0x58acc0) carry packed masks. Record 2 (0x58ad08) is the only 3/3/2 visual: class 2, 8 planes, red mask 0x07, green 0x38, blue 0xc0, bit offsets 0, 3 and 6. Records 11 to 14 are 4/4/4 (12 planes, masks 0x00f, 0x0f0, 0xf00), 15 to 18 are 5/5/5 (15 planes, masks 0x1f, 0x3e0, 0x7c00), 19 to 27 are 8/8/8 TrueColor (24 planes, masks 0xff, 0xff00, 0xff0000) and record 28 is the DirectColor form of the same masks; records 0 to 1, 3 to 10 are colour-index visuals with no masks. Established (read from the table).
