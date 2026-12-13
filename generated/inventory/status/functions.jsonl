@@ -1712,8 +1712,8 @@
 {"doc":"software/opengl/icd-sequences.md#21-create","grade":"understood","row":6787,"section":"2.1 Create","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#__glmgrasinitdefaultvalues-in-usrgfxarchip28gr432libglcoreso-at-0xda719b8","grade":"named-only","row":6788,"section":"`__glMgrasInitDefaultValues` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xda719b8","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#__glmgrasinitdefaultvalues-in-usrgfxarchip28gr432libglcoreso-at-0xda719b8","grade":"located","row":6789,"section":"`__glMgrasInitDefaultValues` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xda719b8","state":"Partial"}
-{"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":6791,"section":"3. State for a lit, textured triangle","state":"To do"}
-{"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":6792,"section":"3. State for a lit, textured triangle","state":"To do"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#begin-routines-and-small-command-writers-irix-650-ip28-libglcore","grade":"understood","row":6791,"section":"Begin routines and small command writers (IRIX 6.5.0 IP28 libGLcore)","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#begin-routines-and-small-command-writers-irix-650-ip28-libglcore","grade":"understood","row":6792,"section":"Begin routines and small command writers (IRIX 6.5.0 IP28 libGLcore)","state":"Done"}
 {"doc":"devices/hq3/HQ3.h:985","grade":"named-only","row":6794,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":6795,"section":"Lighting, materials and further state","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":6796,"section":"Lighting, materials and further state","state":"To do"}
@@ -1781,16 +1781,16 @@
 {"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":7001,"section":"Context setup and state","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:845","grade":"named-only","row":7049,"section":"","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":7050,"section":"2.2 First make-current","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:929","grade":"named-only","row":7078,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:930","grade":"named-only","row":7079,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:931","grade":"named-only","row":7080,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:932","grade":"named-only","row":7081,"section":"","state":"To do"}
-{"doc":"software/opengl/icd-sequences.md#4-the-primitive","grade":"named-only","row":7082,"section":"4. The primitive","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:934","grade":"named-only","row":7083,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:935","grade":"named-only","row":7084,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:936","grade":"named-only","row":7085,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:937","grade":"named-only","row":7086,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:938","grade":"named-only","row":7087,"section":"","state":"To do"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#begin-routines-and-small-command-writers-irix-650-ip28-libglcore","grade":"understood","row":7078,"section":"Begin routines and small command writers (IRIX 6.5.0 IP28 libGLcore)","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#begin-routines-and-small-command-writers-irix-650-ip28-libglcore","grade":"understood","row":7079,"section":"Begin routines and small command writers (IRIX 6.5.0 IP28 libGLcore)","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#begin-routines-and-small-command-writers-irix-650-ip28-libglcore","grade":"understood","row":7080,"section":"Begin routines and small command writers (IRIX 6.5.0 IP28 libGLcore)","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#begin-routines-and-small-command-writers-irix-650-ip28-libglcore","grade":"understood","row":7081,"section":"Begin routines and small command writers (IRIX 6.5.0 IP28 libGLcore)","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#begin-routines-and-small-command-writers-irix-650-ip28-libglcore","grade":"understood","row":7082,"section":"Begin routines and small command writers (IRIX 6.5.0 IP28 libGLcore)","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#begin-routines-and-small-command-writers-irix-650-ip28-libglcore","grade":"understood","row":7083,"section":"Begin routines and small command writers (IRIX 6.5.0 IP28 libGLcore)","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#begin-routines-and-small-command-writers-irix-650-ip28-libglcore","grade":"understood","row":7084,"section":"Begin routines and small command writers (IRIX 6.5.0 IP28 libGLcore)","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#begin-routines-and-small-command-writers-irix-650-ip28-libglcore","grade":"understood","row":7085,"section":"Begin routines and small command writers (IRIX 6.5.0 IP28 libGLcore)","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#begin-routines-and-small-command-writers-irix-650-ip28-libglcore","grade":"understood","row":7086,"section":"Begin routines and small command writers (IRIX 6.5.0 IP28 libGLcore)","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#begin-routines-and-small-command-writers-irix-650-ip28-libglcore","grade":"understood","row":7087,"section":"Begin routines and small command writers (IRIX 6.5.0 IP28 libGLcore)","state":"Done"}
 {"doc":"devices/hq3/HQ3.h:939","grade":"named-only","row":7088,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:940","grade":"named-only","row":7089,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:941","grade":"named-only","row":7090,"section":"","state":"To do"}
@@ -1844,10 +1844,10 @@
 {"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":7189,"section":"2.2 First make-current","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":7190,"section":"3. State for a lit, textured triangle","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:994","grade":"named-only","row":7191,"section":"","state":"To do"}
-{"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":7193,"section":"3. State for a lit, textured triangle","state":"To do"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#begin-routines-and-small-command-writers-irix-650-ip28-libglcore","grade":"understood","row":7193,"section":"Begin routines and small command writers (IRIX 6.5.0 IP28 libGLcore)","state":"Done"}
 {"doc":"devices/ge11/geometry-tokens.md#the-six-names-in-ge11h","grade":"named-only","row":7194,"section":"The six names in GE11.h","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:994","grade":"named-only","row":7195,"section":"","state":"To do"}
-{"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":7197,"section":"3. State for a lit, textured triangle","state":"To do"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#begin-routines-and-small-command-writers-irix-650-ip28-libglcore","grade":"understood","row":7197,"section":"Begin routines and small command writers (IRIX 6.5.0 IP28 libGLcore)","state":"Done"}
 {"doc":"devices/ge11/geometry-tokens.md#the-six-names-in-ge11h","grade":"named-only","row":7198,"section":"The six names in GE11.h","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:1226","grade":"named-only","row":7199,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:1227","grade":"named-only","row":7200,"section":"","state":"To do"}
@@ -1916,8 +1916,8 @@
 {"doc":"software/opengl/visual-texture-and-context-words.md#texture-register-records","grade":"named-only","row":7361,"section":"Texture register records","state":"To do"}
 {"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":7362,"section":"gr4 ioctl request statements","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#32-the-video-texture-request-0x6d670016","grade":"named-only","row":7363,"section":"3.2 The video-texture request (`0x6d670016`)","state":"To do"}
-{"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":7364,"section":"3. State for a lit, textured triangle","state":"To do"}
-{"doc":"software/opengl/visual-texture-and-context-words.md#texture-register-records","grade":"named-only","row":7365,"section":"Texture register records","state":"To do"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#begin-routines-and-small-command-writers-irix-650-ip28-libglcore","grade":"understood","row":7364,"section":"Begin routines and small command writers (IRIX 6.5.0 IP28 libGLcore)","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#begin-routines-and-small-command-writers-irix-650-ip28-libglcore","grade":"understood","row":7365,"section":"Begin routines and small command writers (IRIX 6.5.0 IP28 libGLcore)","state":"Done"}
 {"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":7366,"section":"3. State for a lit, textured triangle","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_dotexread-in-usrgfxarchip28gr432libglcoreso-at-0xdac0444","grade":"located","row":7367,"section":"`mgrTM_DoTexRead` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdac0444","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_dotexread-in-usrgfxarchip28gr432libglcoreso-at-0xdac0444","grade":"located","row":7368,"section":"`mgrTM_DoTexRead` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdac0444","state":"Partial"}
@@ -1961,10 +1961,10 @@
 {"doc":"devices/hq3/HQ3.h:1245","grade":"named-only","row":7488,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:1296","grade":"named-only","row":7492,"section":"","state":"To do"}
 {"doc":"devices/hq3/token-routing.md#where-the-shipped-code-writes-commands-0x124400-0x120400-and-0x020400","grade":"named-only","row":7493,"section":"Where the shipped code writes commands: 0x124400, 0x120400 and 0x020400","state":"To do"}
-{"doc":"software/kernel/ioctl-requests.md#gr4-ioctl-request-statements","grade":"named-only","row":7494,"section":"gr4 ioctl request statements","state":"To do"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#begin-routines-and-small-command-writers-irix-650-ip28-libglcore","grade":"understood","row":7494,"section":"Begin routines and small command writers (IRIX 6.5.0 IP28 libGLcore)","state":"Done"}
 {"doc":"devices/hq3/HQ3.h:1109","grade":"named-only","row":7495,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:1112","grade":"named-only","row":7496,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1243","grade":"named-only","row":7498,"section":"","state":"To do"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#begin-routines-and-small-command-writers-irix-650-ip28-libglcore","grade":"understood","row":7498,"section":"Begin routines and small command writers (IRIX 6.5.0 IP28 libGLcore)","state":"Done"}
 {"doc":"devices/hq3/HQ3.h:1242","grade":"named-only","row":7499,"section":"","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_dotexread-in-usrgfxarchip28gr432libglcoreso-at-0xdac0444","grade":"located","row":7501,"section":"`mgrTM_DoTexRead` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdac0444","state":"Partial"}
 {"doc":"devices/hq3/HQ3.h:1002","grade":"named-only","row":7512,"section":"","state":"To do"}

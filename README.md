@@ -9,14 +9,14 @@ Done is a role written, graded and cited; Partial is located but not yet explain
 | Table | Rows | To do | Partial | Done | % Done | Copies |
 |---|---:|---:|---:|---:|---:|---:|
 | binaries | 136 | 135 | 0 | 1 | 0.7 | - |
-| functions | 5391 | 5014 | 284 | 93 | 1.7 | 6159 (104) |
+| functions | 5391 | 4996 | 284 | 111 | 2.1 | 6159 (122) |
 | mmio | 11 | 0 | 0 | 11 | 100.0 | - |
 | tokens | 6 | 0 | 0 | 6 | 100.0 | - |
 | ioctls | 28 | 0 | 0 | 28 | 100.0 | - |
 | ucode | 0 | 0 | 0 | 0 | 0.0 | - |
 | spec-registers | 0 | 0 | 0 | 0 | 0.0 | - |
 
-Checklist key `4c5dbc2196e8` (136 files in scope); cross-workspace check: crime c7dde701b41d, kona 4f7b988ce39e, odsy 5d2837251a1c, skipped gr2: no roles.json at 4877ad454bb4.
+Checklist key `bead9b9a496e` (136 files in scope); cross-workspace check: crime c7dde701b41d, kona 4f7b988ce39e, odsy 5d2837251a1c, skipped gr2: no roles.json at 4877ad454bb4.
 <!-- re-status:end -->
 
 ## Start here

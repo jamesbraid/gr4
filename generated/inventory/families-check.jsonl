@@ -1,0 +1,10 @@
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"4acfb06c9b27dcc8","name":"__glMgrBeginPoints","ok":true,"values":[["token","0x1600"],["tablebase","0xe58c"],["slot","0x84e8"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"4acfb06c9b27dcc8","name":"__glMgrBeginLines","ok":true,"values":[["token","0x1700"],["tablebase","0xe564"],["slot","0x84ec"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"4acfb06c9b27dcc8","name":"__glMgrBeginLStrip","ok":true,"values":[["token","0x1800"],["tablebase","0xe53c"],["slot","0x84f0"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"4acfb06c9b27dcc8","name":"__glMgrBeginLLoop","ok":true,"values":[["token","0x1900"],["tablebase","0xe514"],["slot","0x84f4"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"4acfb06c9b27dcc8","name":"__glMgrBeginTriangles","ok":true,"values":[["token","0x1a00"],["tablebase","0xe4ec"],["slot","0x84f8"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"4acfb06c9b27dcc8","name":"__glMgrBeginTStrip","ok":true,"values":[["token","0x1b00"],["tablebase","0xe4c4"],["slot","0x84fc"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"4acfb06c9b27dcc8","name":"__glMgrBeginTFan","ok":true,"values":[["token","0x1c00"],["tablebase","0xe49c"],["slot","0x8500"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"4acfb06c9b27dcc8","name":"__glMgrBeginQuads","ok":true,"values":[["token","0x1d00"],["tablebase","0xe474"],["slot","0x8504"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"4acfb06c9b27dcc8","name":"__glMgrBeginQStrip","ok":true,"values":[["token","0x1e00"],["tablebase","0xe44c"],["slot","0x8508"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"4acfb06c9b27dcc8","name":"__glMgrBeginPolygon","ok":true,"values":[["token","0x1f00"],["tablebase","0xe424"],["slot","0x850c"]],"why":""}

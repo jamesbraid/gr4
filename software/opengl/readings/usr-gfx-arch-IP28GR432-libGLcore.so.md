@@ -160,3 +160,43 @@ Reviewed: 2026-11-12
 
 - `__glMgrMakePixelDesc` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdaf600c
   **Established.** Fills a pixel-transfer descriptor at its first argument. It stores the second argument, a transfer-kind selector, at offset 0x8c (store at 0xdaf619c) with the other arguments at offsets 0x10, 0x18, 0x20, 0x24, 0x28, 0x2c, 0x30 and 0x34 (stores at 0xdaf6184 to 0xdaf61a4). Selector values 3, 4, 8 and 9 branch past part of the work (beq at 0xdaf6060 to 0xdaf607c). It also marks the descriptor's cached state invalid by storing -1 at offset 0x1a4 (0xdaf617c) when any cached field differs from the new one.
+
+## Begin routines and small command writers (IRIX 6.5.0 IP28 libGLcore)
+
+The ten `__glMgrBegin` routines are one 40-byte routine with three values changed, so one block credits them (the per-member bytes are checked).
+
+```family
+binaries: usr/gfx/arch/IP28GR432/libGLcore.so
+members: __glMgrBegin*
+match: 24 03 .. ..  3c 05 00 07  34 a5 40 80  3c 06 00 17  24 c6 .. ..  03 26 08 21  8c 22 .. ..  ac a3 00 00  03 e0 00 08  ac 82 2f 6c
+field: token = u16be@2
+field: tablebase = u16be@18
+field: slot = u16be@26
+shape: Ten instructions: load the begin token into a word, form the command port address 0x74080, form a position-independent table address, load one word from that table, store the token to the port, return and store the table word at +0x2f6c of the context in a0.
+varies: The token, the begin token (0x1600 for points up to 0x1f00 for polygon, in steps of 0x100 in the order of the OpenGL mode numbers); the tablebase, the low half of the position-independent table base; and the slot, the offset of the loaded word within that table.
+role: Established. Starts one primitive: stores the begin token for its mode (0x1600 points, 0x1700 lines, 0x1800 line strip, 0x1900 line loop, 0x1a00 triangles, 0x1b00 triangle strip, 0x1c00 triangle fan, 0x1d00 quads, 0x1e00 quad strip, 0x1f00 polygon) to the command port at 0x74080 and installs the mode's handler word, read from a table at a fixed offset from the library's data, into the context field at +0x2f6c. The tokens are the begin tokens of gl-commands.md; the routines are at 0xda9010c to 0xda90274 in the 6.5.0 IP28 library.
+```
+
+- `__glMgrEnableLighting` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xda72264
+  **Inferred.** Turns lighting on in the board. It tests bit 0x40 of the context word at +0x6a0 (0xda72264 to 0xda7226c) and, only when that bit is set, stores the command word 0xd00 to the command port at 0x74080 (0xda7227c); otherwise it returns having written nothing.
+
+- `__glMgrDisableLighting` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xda72288
+  **Inferred.** Turns lighting off in the board by storing the command word 0xe00 to the command port at 0x74080 (0xda72294), with no condition and no other effect.
+
+- `__glMgrEnableLightSource` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xda9b874
+  **Inferred.** Switches one light on: stores the command word 0x7104 and then its second argument a1, the light selector, to the command port at 0x74080 (0xda9b880, 0xda9b888).
+
+- `__glMgrDisableLightSource` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xda9d644
+  **Inferred.** Switches one light off: stores the command word 0xa004 and then its second argument a1, the light selector, to the command port at 0x74080 (0xda9d650, 0xda9d658).
+
+- `__glMgrSaveTexmode` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdabf42c
+  **Established.** Pushes a five-word command: the word 0xe910 followed by its four arguments a0 to a3, each stored in turn to the command port at 0x74080 (0xdabf438 to 0xdabf448). It touches no other state.
+
+- `__glMgrRestoreTexmode` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdabf450
+  **Inferred.** Stores the single command word 0xea00 to the command port at 0x74080 (0xdabf45c), the counterpart of the save routine at 0xdabf42c that pushes 0xe910 and four arguments.
+
+- `__glMgrRestoreRSS` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdae415c
+  **Inferred.** Stores the single command word 0xd300 to the command port at 0x74080 (0xdae4168) and returns; no argument or context field is read.
+
+- `__glMgrLoadRasterPosInfo` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdae439c
+  **Inferred.** Stores the single command word 0xd700 to the command port at 0x74080 (0xdae43a8) and returns; no argument or context field is read.
