@@ -2,7 +2,7 @@
 
 <!-- keep -->
 
-The hardware headers mark what they do not know with "not known", "unknown" or an `UNKNOWN` label. This page is the ledger for those marks. Open questions are listed in the open sections, each with what would settle it. Answered ones are listed at the end of this file, each with a link to where its answer is. The numbered entries under "Settled in this pass" are answered in place.
+The hardware headers mark what they do not know with "not known", "unknown" or an `UNKNOWN` label. This page is the ledger for those marks. Each entry says whether the shipped software settled it, the evidence, and for what is still open, what would settle it.
 
 Grades are established, secondary, inferred or unknown; the legend is in [AGENTS.md section 7](../AGENTS.md#7-published-documents). None of these is a measurement of the silicon. Binary evidence is cited by object and text offset in the 6.5.22 kernel graphics objects (`mgras.o`, `mgras_init.o`, `mgras_mco.o`). The diagnostics are the 6.5.7 standalone graphics diagnostics and their option-board command registry.
 
@@ -441,12 +441,3 @@ bringing the user's systems online.
 
 - **Indigo2 host interface.** Settled in [the start-up page](../software/kernel/indigo2-host-startup.md): the high-water level (`36 - 2*A` on an IP22, `32 - 2*A` on an IP28, with `A` a kernel global whose value is unknown), the trigger `0x050050` (value `0x4fc`, with the full wait and interrupt sequence). Still unknown there: the endian bits' effect, the value of `A`, and what `0x4fc` selects on the board.
 - **Visual words `0x9f04` and `0x9e00`, texture records, `0x5f` and `0xeb`, image words 18 to 62.** Settled as far as software shows, in [the page](../software/opengl/visual-texture-and-context-words.md): senders, conditions and operands; the engine modules each handler reaches (`raster`, `ctxSaveRE`, `attrib`, `texload`); words 18 to 39 are 22 raster registers from the X server's shadow; words 40 to 62 have no writer. Still unknown: what the host-interface program and the engine do with each word, which needs the host-interface instruction set or the GE11 operand reads.
-
-## Answered
-
-Moved here from the open sections above. Each line gives the answer and the page that holds it.
-
-- **Where an Indigo2 board's revision comes from.** It is bits 15:8 of the word at the board base, which the start-up routine stores in the board record. Which revision values exist is still unknown, and the start-up page lists it as such. [Indigo2 start-up: board revision](../software/kernel/indigo2-host-startup.md#board-revision).
-- **HQ3 packet framing for a GIO host.** There is no second frame format. An Indigo2 sends the same words as an Octane, 32 bits at a time, to a different port. That the port takes the next word whichever half of the doubleword is addressed is inferred. [Indigo2 start-up: command port and packet framing](../software/kernel/indigo2-host-startup.md#command-port-and-packet-framing).
-- **Where the swap finish writes.** One XMAP index and select pair: index 0 for window IDs 0 to 31 and index 4 for overlay IDs 32 to 39, at `+0x071c88` and `+0x071d80` (`+0x061c88` and `+0x061d80` on an Indigo2). The PP1 registers `0x17e` and `0x17f` are never written. It runs from the finish interrupt when the swap interval is 1, otherwise from a later retrace interrupt. [The swap finish](../software/kernel/hq4-host-interface.md#the-swap-finish-which-registers-it-writes-and-when).
-- **Idle wait after `glFinish`.** Bit 1 of the user status word (`+0x070000` on an Indigo2, `+0x020000` on an Octane) is set when idle. The client polls it with no limit, and the kernel polls it for 3,000,000 microseconds. [Indigo2 start-up: idle wait after glFinish](../software/kernel/indigo2-host-startup.md#idle-wait-after-glfinish).
