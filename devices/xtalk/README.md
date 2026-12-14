@@ -8,7 +8,7 @@ Source: the diagnostic program's defaults table, plus the crosstalk widget heade
 
 The values are in [registers.toml](registers.toml), each graded and sourced, and the generated reference page is [registers.md](registers.md). The board's own registers, which start at `0x11000` in the same window, are in the [mgras register page](../mgras/registers.md); this page covers only the widget words below `0x58`.
 
-Grades follow the rest of the repository: established means read in the hardware-facing source (the widget header, the standalone library or the diagnostic); an expected power-up value is what the diagnostic compares against, not a measurement on a board.
+Grades follow the rest of the repository. The register offsets and field positions are established: the crosstalk widget header in the IRIX kernel sources and the published Linux MIPS copy of it (`arch/mips/include/asm/xtalk/xwidget.h`) give the same layout. What the board does with a word, and every expected value, is a software expectation: it is what the library or the diagnostic assumes or compares against, not a measurement on a board.
 
 ## Register map
 
@@ -46,11 +46,11 @@ The diagnostic's defaults table expects these values at power-up (established as
 | `LLP_CONFIG` | `0x3ff1810` | retry limit `0x3ff`, null timeout 6, maximum burst 16 |
 | target flush | 0 | |
 
-The constants are in [registers.toml](registers.toml). The control word is the one value software relies on: the standalone library saves what it reads from `WIDGET_CONTROL` the first time it finds the board and writes that copy back at every reset, so what is restored is whatever the PROM left, not the table value. See also [default video bring-up](../../software/kernel/default-video-bringup.md).
+The Octane Technical Report (section 4.2.1, HQ4 bus interface ASIC) describes the HQ4's role and gives no widget register values, so nothing held states a hardware reset value (searched the Library for HQ4, crosstalk widget and reset). The constants are in [registers.toml](registers.toml). The control word is the one value software relies on: the standalone library saves what it reads from `WIDGET_CONTROL` the first time it finds the board and writes that copy back at every reset, so what is restored is whatever the PROM left, not the table value. See also [default video bring-up](../../software/kernel/default-video-bringup.md).
 
 ## Bring-up sequence
 
-Read from the standalone graphics library's board probe and the diagnostic's probe (established; the library and the diagnostic are the hardware-facing code):
+Read from the standalone graphics library's board probe and the diagnostic's probe (software expectation: this is what that code does, not a board measurement):
 
 1. Walk the crossbar ports from the top (port `0xf`, or `0xe` in the Octane IDE guide's sample) down to `0x9`. For each, require that the crossbar link is alive and that a widget is present.
 2. Match the widget ID's manufacturer number (`0x2aa`) and part number (`0xc003`) by field extraction, not by comparing the whole word. A revision of 1 or lower prints a prototype-HQ4 warning.
@@ -60,6 +60,10 @@ Read from the standalone graphics library's board probe and the diagnostic's pro
 6. Program the interrupt destinations; see [interrupts](#interrupts).
 
 The library skips the probe on a host where HEART reports a direct connection (no crossbar in the path); the Octane case is the crossbar case. The crossbar is the generic crosstalk switch; its register layout is not in this repository.
+
+## DMA and transfers
+
+The widget block holds no descriptors and no transfer registers: it carries the link and the interrupt destination. Three of its words shape transfers on the link. `WIDGET_CONTROL` limits outstanding transactions (maximum transactions, expected 18) and `WIDGET_STATUS` reports how many are pending. The request timeout is named for a request that gets no response (inferred from the name; the header does not describe it). The error command word names a failed packet's type, transaction number, data size, coherent flag, bandwidth reservation and valid-byte-per-message flags, all fields from the widget header. The Octane Technical Report (section 4.2.1) says the HQ4 handles DMA of display lists and texture data and the pixel transfers between host, geometry engines and raster engines. The board's descriptor and table formats and the kick sequences are in [the image-write sequence](../../software/kernel/hq4-image-write.md#host-to-board-image-write-the-sequence) and [the transfer tables](../../software/kernel/host-transfer-tables.md#the-kick-byte-im_dma_cntl_stat). The packet formats on the link beyond those fields are **unknown** here; would be settled by the crosstalk interconnect specification.
 
 ## Interrupts
 
@@ -86,12 +90,12 @@ The widget block holds the interrupt destination words the kernel programs once 
 
 ## Revision differences
 
-The widget revision is the top nibble of `WIDGET_ID`. The probe treats revision 1 and below as a prototype HQ4 and warns but continues (established from the diagnostic's probe). What changes between HQ4 revisions beyond that: **Unknown: the behavioural differences between HQ4 revisions; would be settled by the HQ4 chip documentation or `WIDGET_ID` captures from boards of different dates**. The graphics-board revision codes are in [MGRAS board identity](../mgras/board-identity.md#revision-codes).
+The widget revision is the top nibble of `WIDGET_ID`. The probe treats revision 1 and below as a prototype HQ4 and warns but continues (software expectation, from the diagnostic's probe). What changes between HQ4 revisions beyond that: **Unknown: the behavioural differences between HQ4 revisions; would be settled by the HQ4 chip documentation or `WIDGET_ID` captures from boards of different dates**. The graphics-board revision codes are in [MGRAS board identity](../mgras/board-identity.md#revision-codes).
 
 ## Software expectations
 
-- The kernel and the standalone library locate the board by part and manufacturer number, never by the whole ID word.
-- The diagnostic's compare routine prints a line when a register differs from its table value but never counts it as a failure, so a passing diagnostic run does not show the register matched (established from reading the diagnostic: it cannot fail on a value mismatch).
+- The kernel and the standalone library locate the board by part and manufacturer number, not by comparing the whole ID word. Only the diagnostic's defaults table holds a whole-word value, and its compare never fails.
+- The diagnostic's compare routine prints a line when a register differs from its table value but never counts it as a failure, so a passing diagnostic run does not show the register matched (read from the diagnostic's code: it cannot fail on a value mismatch).
 - The library's reset writes back the control word saved at first probe, so software expects the PROM to have left it correct.
 - The kernel stores the HQ4's interrupt window pair at `0x30` and `0x38` rather than the generic `0x34` and `0x3c`; see the errata.
 - The record names the probe accepts in the board's serial-number record are GM10, GM20, MOT10 and MOT20 (see [Octane and Origin attachment](../mgras/board-identity.md#octane-and-origin-attachment)).
@@ -100,7 +104,7 @@ The widget revision is the top nibble of `WIDGET_ID`. The probe treats revision 
 
 - **The expected ID word does not decode to the probe's constants.** The diagnostic's identity default is built by a macro that packs the revision, part `0xc003` and manufacturer `0x2aa` in a layout that gives `0x0e001d55`. Decoded with the widget header's layout (manufacturer 11:1, part 27:12), that word reads manufacturer `0x6aa` and part `0xe001`, not `0x2aa` and `0xc003`; the same three fields packed by the header's layout give `0x0c003555` at revision 0 and `0x1c003555` at revision 1 (the diagnostic's macro uses revision 1). The probe extracts the fields with the header's macros and does match `0xc003` and `0x2aa`, and the compare routine never fails, so the table value was never checked against a real board by this software. Which value a real HQ4 returns is **unknown**; **would be settled by a capture of the widget ID word from a real board (the first read after the first word is the one to log)**. The header-layout word is the better-grounded choice for a model until such a capture exists; the macro's value is the only source for the other one.
 - **Interrupt window at `0x30` and `0x38`.** The kernel's stores for the board's window copy of the destination pair use offsets four bytes below the generic words at `0x34` and `0x3c`. Whether this is the board's register layout, or the doubleword-low-half convention seen from a 32-bit store, was not read (**unknown**; see [the interrupt page](../../software/kernel/hq4-host-interface.md#where-the-boards-interrupt-packets-go)).
-- **Response-error interrupt left disabled.** The library source compiles out the line that would enable it, under a flag whose name says it does not work (established from the library source).
+- **Response-error interrupt left disabled.** The library source compiles out the line that would enable it, under a flag whose name says it does not work (read from the library source).
 
 ## Board wiring
 
@@ -118,7 +122,7 @@ The board sits at a crosstalk widget number between `0x9` and `0xf` on the Octan
 | reset values | [Power-up values](#power-up-values) |
 | bring-up sequence | [Bring-up sequence](#bring-up-sequence) |
 | interrupts | [Interrupts](#interrupts) |
-| DMA and descriptor formats | Not applicable: the widget block holds identity, link and interrupt-destination words only and moves no data; the board's DMA is in the host-interface pages |
+| DMA and descriptor formats | [DMA and transfers](#dma-and-transfers) |
 | byte order | [Byte order](#byte-order) |
 | error behaviour | [Error behaviour](#error-behaviour) |
 | timing and ordering | [Timing and ordering](#timing-and-ordering) |
@@ -127,6 +131,6 @@ The board sits at a crosstalk widget number between `0x9` and `0xf` on the Octan
 | errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
 | board wiring | [Board wiring](#board-wiring) |
 
-Not applicable (algorithms, pixel formats and arithmetic): the widget block has no pixel data and no computed values.
+Not applicable (algorithms, pixel formats and arithmetic): the widget block is a set of plain registers with no pixel data, no arithmetic and no algorithm.
 
 Checklist: complete
