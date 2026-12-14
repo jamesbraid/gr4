@@ -127,6 +127,18 @@ The private query path above uses a different representation (binary32 words con
 walk indexes its backing words with a stride of `4 + name_count` while each emitted record holds `3 + name_count`
 words; keep the two layouts distinct.
 
+## Public selection behaviour the client follows
+
+The public OpenGL 1.2.1 specification (14 October 1998, printed pages 170 to 171) defines selection mode and hit
+records: the name stack, one record per hit batch, and the minimum and maximum window-space z of the post-clip
+vertices since the previous record, with names listed bottom to top. Primitives hit between two name-stack or
+render-mode commands share one record and widen its depth range; a name-stack command or a render-mode call flushes
+the pending hit, and leaving selection flushes the last one. Selection writes no colour, depth or stencil fragments,
+and a hit does not depend on framebuffer visibility. A culled polygon does not hit, and `PolygonMode` does not change
+which polygons select. A wholly clipped primitive records no hit. This is the public software contract the client
+library follows; the arithmetic the board's geometry engine uses for these bounds is **unknown**, settled by a
+captured positive-hit query answer from a board or a decoded GE program.
+
 ## Feedback
 
 A feedback probe (pass-through marker 17.25, a red point, a green line and a blue triangle through `GL_POLYGON`,

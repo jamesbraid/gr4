@@ -159,6 +159,29 @@ vertical origins are opposite (GL (4, 4) is X (4, 3) in an eight-row window). Th
 client, so they describe the model, not a board. The XImage read path is in
 [the pixel-read page](../../software/opengl/client-pixel-read.md#ximage-reads-the-x-servers-path).
 
+### Further client-visible facts on visuals
+
+- On the Octane (widget 11, stock 6.5.30) the offered visual numbers and queried component sizes matched the one-RE
+  Origin table above; RGB12 double, RGBA8 double and both stereo requests were unavailable (probe status 77). The
+  renderer string was `IMPACT/1/1/0`, direct GLX (**software expectation**: what the client selected given the
+  identity words presented).
+- An Origin 2000 ESI with texture option (XIO) was reported by the stock kernel as `Graphics board: ESI with texture
+  option`; the X server started and offered the same one-RE visual set (**software expectation**; a model run, not a
+  board).
+- The last buffer-select writes before the visual probe's clear set entries 0 and 4 to zero, and the draw-buffer triple
+  `1, 1, 0` for a front-left clear; the display setup and context words are in the next subsection.
+- A read of the accumulation buffer's source, in the stock client's staged load and return, is preceded by unbracketed
+  read kicks of width 8, height 1 with mode `0x00400083`, pitch 128 and 128 bytes per row (**observed** software words,
+  eight of them, context 2). No accumulation token was identified; the board's accumulation storage and arithmetic are
+  **unknown**, settled by a board trace of `glAccum` `LOAD` and `RETURN` on a visual that advertises accumulation bits
+  (a client on the SI-T one-RE profile advertised 16 bits per accumulation channel with RGB8/alpha8).
+- Public GL arithmetic the client probes check (OpenGL 1.2.1, 14 October 1998, not board arithmetic): colour masks cover
+  RGBA and apply to clears (sections 4.2.2 to 4.2.3 and 4.3.2, printed pages 152 to 154 and 159); blending with
+  `GL_DST_ALPHA` and `GL_ONE_MINUS_DST_ALPHA` gives each component `(source x A_dst + destination x (255 - A_dst)) / 255`
+  rounded to nearest (printed pages 146 to 149), and accumulation `LOAD`, `ACCUM`, `MULT`, `ADD` and `RETURN` follow
+  printed pages 153 to 156. Whether the board's alpha width, blend rounding and accumulation precision match is
+  **unknown**.
+
 ### Alpha behaviour the client expects
 
 The public GL rules the client follows: the colour mask covers RGBA and applies to clears, a colour read uses the selected

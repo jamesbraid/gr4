@@ -159,6 +159,24 @@ payloads of step 7; the raster registers are step 1 and 2.
   signature registers. No capture shows a read-out inside a bracket. A capture of a client preempted between
   `0x9600` and `0x9700`, recording the kick byte and registers, would settle whether the board distinguishes the two.
 
+### Further captured facts on reads
+
+- In the ordinary-pixel probe the window-origin query was index `0x31f` and answered `0x02fc0100` (**observed** as the
+  client's query; which shadow-block entry holds the index stays unknown, see the unknowns table). The same read
+  programmed raster endpoints `0x46 = 0x00010001`, `0x47 = 0x00020002` for a 2 x 2 rectangle, with a one-row descriptor
+  of 16 bytes and a 16-byte pitch.
+- A read as large as 64 x 32 (2,048 pixels) is described as one flattened descriptor row, which exceeds one
+  framebuffer row of pixels; a reader of the descriptor must check the logical rectangle, not the row length
+  (**observed** shape, **inferred** reason).
+- A bracketed read whose signature is not one the client is known to send must be treated as unsupported, never as
+  the X server's unbracketed raster read: the two paths pack pixels differently (the unbracketed one yields zero,
+  blue, green, red).
+- Public GL rules the client follows for these reads (OpenGL 1.2.1, 14 October 1998): an RGBA read of a drawable
+  with no alpha component returns 1.0 for alpha (printed page 159), and an unsigned-byte component converts as
+  `f / (2^8 - 1)` (table 4.7, printed page 161). These are API rules, not hardware transfer evidence.
+- XImage of a depth-24 visual in the rectangle probes: red, green, blue masks `0xff`, `0xff00`, `0xff0000`. Depth-15 images report the same orders with 16 bits per pixel; the masks are in
+  [visual buffers](../../devices/mgras/visual-buffers.md).
+
 ### Float output
 
 `GL_FLOAT` readback through the 8 x 1 and 8 x 8 byte-input and 8 x 1 float-input paths returned values that equal

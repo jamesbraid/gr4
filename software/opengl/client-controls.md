@@ -13,7 +13,8 @@ queries `0x28c` `0x28e`, raster registers `0x113` `0x114`, draw-pixels clip adju
 ## Polygon stipple upload
 
 The pattern sender at `0xd96d9b0` through `0xd96d9ec` emits header `0x00004e80` followed by 32 consecutive 32-bit
-words: a 128-byte payload sent in ascending memory order. **Established** (read from the binary). A public probe
+words: a 128-byte payload sent in ascending memory order. **Established** (read from the binary). The header
+decodes as class-zero opcode `0x4e` with a 128-byte (`0x80`) payload; the load loop sends each pair of words in ascending order. A public probe
 using `glPolygonStipple` with unpack alignment one and `GL_UNPACK_LSB_FIRST` true showed these complete packets in a
 model run:
 
@@ -78,6 +79,10 @@ shininess; two-sided lighting applies the same rule to the back material. The co
 - `d = 0.5`, `s = 0.25` with `(2, 6, 10)` gives 5.5;
 - a two-sided back face uses the back ambient index; a one-sided back face uses the front material; an unlit point
   or raster position keeps the current index;
+- the perpendicular-normal and reversed-normal controls use ambient indexes 2 (front) and 4 (back); a reversed normal
+  under two-sided lighting applies the same clamped direction product to the back material, so it yields 4;
+- the result is capped at `sm` (a public-equation property, also checked) and is
+  independent of the RGBA ambient material and light state;
 - per-vertex indices are masked by the visual's index width before interpolation: with 8-bit indices 256.5 becomes
   0.5 and 255.5 stays 255.5, and their interpolation at the chosen pixel gives 197.7265625 (index 197), where
   interpolating first would give 255.7265625 (index 255); the probe accepts a one-index interval because the
@@ -87,3 +92,10 @@ The probe requests a colour-index visual of at least eight bits, skips (exit 77)
 context reports fewer than eight or more than 21 index bits (the upper bound keeps quarter-index values exact in a
 `GLfloat` wrap test). Whether the board's geometry engine applies this equation, and how it rounds the index, is
 unknown; settled by pixels of a lit colour-index primitive on a real board, or the GE program.
+
+Public references for the probe: OpenGL 1.2.1 sections 2.13.1 (colour-index material and lighting state, printed pages
+45 to 48), 2.13.5 (printed pages 53 to 54) and 2.13.6 (raster position, printed page 54). The probe also keeps the
+window open for up to 300 seconds on request (`--hold-seconds N`); a missing display or visual, or an index width
+outside 8 to 21 bits, skips with exit 77, while context or window creation failure is an error. The checks read GL
+state and framebuffer contents of the selected server and visual: they do not measure the X colormap's displayed
+colours or index-buffer precision beyond the tested values.
