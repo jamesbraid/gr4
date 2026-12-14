@@ -425,6 +425,27 @@ carried from the earlier datasheet and were not re-decoded.
   extension strings by board-record byte `+0x2d`; the strings are in `.rodata` (`SGIS_texture_select` at file offset
   `0x1c9497`), but the code that chooses between them was not found, so which byte value picks which string is **unknown**,
   and would be settled by reading the extension-string query's caller in `libGLcore.so`.
+- **Extension strings.** Each of the three strings advertises these texture extensions
+  (**established** as the strings' text in the client library's `.rodata`; an earlier reading, not re-read for this
+  page):
+  - the string for a board with no texture RAM: `EXT_texture`, `EXT_texture3D`, `EXT_texture_object`, `EXT_subtexture`,
+    `EXT_copy_texture`, `SGI_texture_color_table`, `SGIS_texture_filter4` and `SGIX_texture_scale_bias`; texturing is done
+    in software;
+  - the string for a board with texture RAM: the first without `SGIX_texture_scale_bias`, plus `SGIS_detail_texture`,
+    `SGIS_texture_border_clamp`, `SGIS_texture_lod`, `SGIX_pixel_texture` and `SGIX_texture_multi_buffer`;
+  - the string for the four-TRAM board: the second plus `SGIS_texture_select`.
+
+  Which byte value selects which string stays **unknown**, as above, and so does where the kernel fills bytes `+0x2d` and
+  `+0x2e` (the routine that answers request `0x66`, not read); reading it would settle both. That the third string belongs
+  to the four-TRAM board is **inferred** from `SGIS_texture_select` being advertised only there. Beyond the strings
+  (**software expectation**, from the client's behaviour in the earlier reading, not re-read): the library holds
+  `SGIS_texture4D` without advertising it (**inferred** to be what pixel texture uses), and accepts and stores the
+  `SGIX_impact_pixel_texture` Q filters without advertising them. On the textured path it refuses `SGIS_sharpen_texture`
+  and `SGIS_texture_edge_clamp`, and `SGIS_texture_filter4` always takes the software renderer.
+- **What the guide recommends.** *OpenGL on Silicon Graphics Systems*, `007-2392-002`, chapter 16 ("Using Textures"),
+  lists "OCTANE SI with hardware textures" and MXI as the hardware-texturing configurations and recommends texture
+  objects, `SGIS_texture_lod`, subtextures, `GL_RGBA4`, `EXT_texture3D` and `SGIS_texture_select` for them. **Established**
+  as published guidance.
 - **What the OCTANE report says.** Section 4.4.9.2 (printed p. 4-16 [PDF 83]): perspective correction is done for one- and
   two-dimensional textures; perspective correction and mipmapping of volume textures was judged too expensive; all core
   OpenGL 1.0 filtering modes are supported, including trilinear mipmapping. Established as the report's statement.
