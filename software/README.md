@@ -22,7 +22,11 @@
 
 | Page | Title | Summary |
 |---|---|---|
+| [client-controls.md](opengl/client-controls.md) | MGRAS GL client: polygon stipple upload, clip queries and colour-index lighting | Small client behaviours of the stock IRIX 6.5.30 OpenGL client (`IP27GR532` `libGLcore.so`, SHA-256... |
+| [client-float-pixels.md](opengl/client-float-pixels.md) | MGRAS client float pixel input | What the stock IRIX 6.5.30 OpenGL client (`IP27GR532` `libGLcore.so`, SHA-256... |
+| [client-pixel-read.md](opengl/client-pixel-read.md) | MGRAS client pixel reads: glReadPixels, glCopyPixels and XImage reads | What the stock IRIX 6.5.30 OpenGL client (`IP27GR532` `libGLcore.so`, SHA-256... |
 | [client-selection-feedback.md](opengl/client-selection-feedback.md) | MGRAS client selection and feedback | How the IRIX GL client library runs selection mode on the IMPACT pipe and reads the hit records back. |
+| [gl-command-details.md](opengl/gl-command-details.md) | MGRAS GL client: per-call details, draw-buffer words and state words | What the IRIX 6.5.30 OpenGL client for the SI (`IP27GR532` `libGLcore.so`, SHA-256... |
 | [gl-commands.md](opengl/gl-commands.md) | MGRAS GL command stream | What the IRIX OpenGL client library writes to the Impact board's command port, what the kernel writes around it, and... |
 | [icd-sequences.md](opengl/icd-sequences.md) | IMPACT (MGRAS): the command sequences a GL driver must emit, per operation | What the shipped IRIX OpenGL client writes to the IMPACT board for a fresh context, a lit and textured triangle, a... |
 | [pixel-texture.md](opengl/pixel-texture.md) | MGRAS pixel texture state | The words the IRIX OpenGL client writes when pixel texture is on, plus what its code says about the colour-table... |
@@ -39,6 +43,7 @@
 
 | Page | Title | Summary |
 |---|---|---|
+| [captured-raster-writes.md](xsgi/captured-raster-writes.md) | What the stock X server writes to the raster engine: conventions seen in captured sessions | The register conventions of the IRIX 6.5.30 X server and kernel that the pages on text and 8-bit modes, clipping and... |
 | [clip-and-window-ids.md](xsgi/clip-and-window-ids.md) | MGRAS clipping: scissor masks, window modes and clip IDs | What bounds a draw on an IMPACT board when a window is not a single rectangle: the four screen masks and the... |
 | [default-video-format.md](xsgi/default-video-format.md) | MGRAS default video format | Which video format the IRIX X server loads on an IMPACT board when nothing has been configured, how a client such as... |
 | [screen-copy-and-image-transfer.md](xsgi/screen-copy-and-image-transfer.md) | MGRAS screen copy and host image transfer | Whether any IMPACT software copies pixels from one part of the frame buffer to another inside the board, what the... |
