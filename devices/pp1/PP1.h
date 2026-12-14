@@ -387,7 +387,8 @@ extern "C" {
  *              an uninitialised stack word (6.5 and 6.5.30 kernels; so the 0x90
  *              seen under 6.5.22 is a leftover, INFERRED). Whether the chip latches them is unknown.
  * Traced (6.5.22, IP28, 1024x768): High Impact 0x9000031A (6, 2, one
- * RSS, LCM 3); Maximum Impact 0x9000025A (6, 2, two RSS, LCM 2).
+ * RSS, LCM 3; low bits 0x31A); Maximum Impact 0x9000025A (6, 2, two RSS,
+ * LCM 2; low bits 0x25A).
  *
  * MAXIMUM IMPACT (two RE4s, each with its own two PP1s and 12MB): every
  * RE4 lays out ITS scanlines (y % 2 == RE4 number, row y / 2) exactly as
