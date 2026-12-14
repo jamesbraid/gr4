@@ -144,6 +144,13 @@ names, with the parts they were captured on (inferred from the dumps):
 | ESI | MOT10 | 030-1241-002 rev J | 11 |
 | ESI, ESI | MOT10, MOT10 | 030-1241-002 revs K and J | 12 and 10 |
 
+Source pages for these rows (owner `hinv` dumps): Nekonomicon forum threads 16972, 16728361 and 16719393 (the three MXI revisions),
+12262 (EMXI rev G, also in the cached Bukosek Octane page) and 16726610 (the two ESI boards); the single ESI rev J on widget 11 is
+in the cached Bukosek Octane page; an ESSI is described but its record not shown in irixnet forum thread 4549. These dumps put
+one `/hw/node/xtalk/N` location and one serial-number record on each IMPACT board whatever its width, so the double-slot MXI and
+EMXI present one widget and the slot they cover carries no second one (**established** for those two, **inferred** for SSI and ESSI,
+which share the GM20 and MOT20 boards).
+
 Plain SI, SI with texture and SSI, ESSI are inferred from the same
 records: GM10 for SI and SI with texture (030-0938), GM20 for SSI, MOT20 for
 ESSI. Plain SI rev U is approximated. Both Origin captures show a GM10 record

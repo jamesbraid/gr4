@@ -293,6 +293,43 @@ Each per-pixel-processor pass writes XMAP index 1 then `0x071d08` = 8, index 0 t
 = `0x50214` under index 0 and `0x653` under index `0x1c`, then reads `0x071f80` back (**observed** from a two-engine boot trace of
 the model: what software writes, not a board read).
 
+### Addresses of the select-register writers
+
+Offsets inside the members of the 6.5.30 IP27 `mgras.a` kernel archive and the shipped X server and client objects
+(**established** as code locations; a software expectation of the board):
+
+- `MgrasSyncREPP` and `MgrasSyncPPRDRAMs` load the value 4 from the literal pool of `mgras_init.o` (`.lit8+0x40`) at `0x51e4`,
+  `0x58b0`, `0x6f5c`, `0x6f9c`, `0x70ac` and `0x70ec`.
+- `MgrasSyncPPRDRAMs` runs a loop whose counter (at `0x18($sp)`) starts at 0 (`0x6990`) and ends at the board record's engine count
+  (`+0x2c`, compared at `0x6f24` to `0x6f34`); at `0x69e8` to `0x6a00` it loads `.lit8+0x100` (`(0x00191204, 0)`), ORs the counter
+  into the low word and stores it to the command FIFO. The RDRAM data reads at `0x6d10` and `0x6d6c` sit inside the same loop, and
+  one more at `0x7288`.
+- `MgrasInitCCR` counts `$s7` from 0 (`0xf24`) to the engine count (`0x10e8` to `0x10f8`); `0xf84` to `0xf98` loads `.lit8+0x18`
+  (`(0x00191204, 0)`), ORs in `$s7` and stores it, then calls `readData`, `CCInit` and `writeData` for that engine; after the loop
+  `0x1174` sends `.lit8+0x20` (4). In `mgras_ccv.o` the readers are `readCC` (`0x8a0`) and `readData` (`0xa48`).
+- `MgrasInitRSS` builds its shadow (bits 2:0 = 4, bits 12:3 cleared) at `0x7328` to `0x7350` and sends it twice with the
+  `.lit8+0x100` header: at `0x73a8` to `0x73c0` and at `0x9798` to `0x97a8` (the header still in `$t8`).
+- The X server module `impactsr.so` holds the three `(0x00191204, 0xcac)` pairs in `.rodata` at `0x2988`, `0x2af8` and `0x2ea8`.
+- The client's `__glMgrasInitDefaultValues` builds its shadow at `0xd953bd4` to `0xd953c20` and queues it with `__glMgrasWrite(ctx,
+  0x112, ...)` at `0xd953e6c`.
+- Client counts (the client keeps the board record at context `+0x9ec0`, stored at `0xd94ea48`): `func_d952298` (`0xd952df0`) sends
+  `0x00008c04` and the engine count shifted right once; `__glMgrDoReadPixels` (`0xd96890c`) calls `__glMgrim_Finish` (resolved through
+  the `.got` word at file offset `0x1d5348`) with two or more raster engines; `__glMgrGetSelectData` (`0xd9ae804`) and
+  `__glMgrGetFeedbackData` (`0xd9af3dc`) send `0x00006100` at `0xd9ae88c` and `0xd9af460` on a two-geometry-engine board;
+  `__glMgrSendPixels` (`0xd9669ec`) and `__glMgrFastCopyPixels` (`0xd967ffc`) mark the imaging tables for reload with two geometry
+  engines; `__glMgrim_DrawPixels` (`0xd96a17c`) calls `__glMgrSendPixels` once per raster engine for pixel texture, storing the pass
+  number at context `+0x7d48`; `__glMgrInitPixelTexture` (`0xd964ab8`), `__glMgrFastSendPixels` (`0xd9664b0`, `0xd966590`) and
+  `__glMgrSendPixels` (`0xd9666bc`) send `ceil((rows - start) / n)` rows each `n` source rows apart (**established** as
+  arithmetic; pixel texture needs texture memory, so it concerns MXI and EMXI, not SSI). `mgrTM_SR_TexRead` is at `0xd9a4a30`;
+  `__glMgrInitPixels` (`0xd9d7afc`, `0xd9d7b10`), `__glMgrInitPixelStateCRAM` and `ERAM`, `__glMgrMakeTiles`,
+  `__glMgrim_GetHistogramEXT`, `__glMgrim_GetMinmaxEXT` and `func_d9aa530` read an engine count that was not traced (**unknown**).
+  The read-back routines `__glMgrRE4DMARd` (`0xd9c8500`) and `__glMgrRE4PIORd` (`0xd9c8780`) never write register `0x112`.
+- Swap: the server's buffer-swap routine toggles bit 30 of the window ID's cached mode word at `0x486c60` and `0x4873c4` and calls
+  ioctl `0x3fc` at `0x48762c`; the server's reserved mode table (records of `(ID, aux, main mode word)`) is at `.sdata` `0x5c4694` (file
+  offset `0x1c4694`).
+- The kernel verifies each GE through the shared read-back ports `0x05822c` and `0x058230` after rewinding that GE's control port; on the SSI run (a model run, so what software did, not a board result) both ports took 356,568 data words and 713,094 reads each and the verification passed (`hinv` printed `SSI`; a failure makes the kernel record GE revision `0xff`, which prints `ESSI`).
+- On the SSI run, GE 0's control port was preceded by `0x011000 = 0x10ad` and GE 1's by `0x10bd`.
+
 ## What the client and the server change with two engines
 
 The OpenGL client keeps the kernel's board record in its context at `+0x9ec0` and reads the geometry-engine count at `+0x9eeb`
@@ -521,6 +558,83 @@ the stock client). That the geometry engine places row `i` of pass `k` on destin
 rounds a fractional zoom of a pixel-texture pass is **unknown**; **settled by** a trace of a real board or the geometry-engine
 program read. A 2 x 2 x 1 3-D texture is loaded slice by slice into a 4 x 2 slice-pair level at TXMIPMAP `0x100` and drawn with
 TXSIZE `0x1112` and mode `0x3c040045` (**observed** words).
+
+### Instruction addresses for the texture path (MXI and EMXI)
+
+Code locations in the stock IRIX 6.5.30 IP27 kernel members (`mgras_tex_io.o`, `mgras_texsr.o`, `mgras_init.o`), the client
+`libGLcore.so` for `IP27GR532` and the Octane IDE `ide.IP30`, where the facts above were read (**established** as locations;
+software expectations of the board):
+
+- Board record bytes: `+0x2d` (texture units, client context `+0x9eed`) is read at about forty-five sites in the enable, disable,
+  soft-enable, soft-disable, push and pop attribute, context creation, render-mode, get, soft-path, bitmap-proc, display-list
+  state and raster-position routines; render mode (`0xd952c9c`) also compares it with 4 and with 1. `+0x2e` (`+0x9eee`) is read
+  only by `mgrTM_Init` (`0xd999350`), which takes a small-TRAM path when it equals 1 (SI with texture and MXI both report 4);
+  `+0x2f` (`+0x9eef`) is read by nothing (**established negative**). The client's reads were found by displacement `-0x6115` to
+  `-0x6111` and by `ori` of `0x9eeb` to `0x9eef`.
+- Sizing: `mgras_tex_io.o` computes the save buffer as `units << 20` bytes (`0x11c8` to `0x11e8`), a 256-entry tracking array
+  scaled by `units` (`0x1210`) and a block size `units << 12` (`0x1e1c` to `0x1e2c`): 16 KiB blocks, 256 of them, 4 MiB, for 4 units.
+  `+0x2e` is compared with 4 in two places, one of them `MgrasInitBoardGfx` (`mgras_init.o` `0x7e4c`), which sets bit 6 of a word
+  it writes to the command FIFO. A texture load stores 0 in the pixel-pass word at context `+0x7d48` (six stores, `0xd9a1d30` to
+  `0xd9a2720`), so a texture load is one pass with no row decimation.
+- Kernel save and restore (`mgras_texsr.o`): `MgrasSaveOverlap` (`0x7f4`) walks the new context's block run and calls
+  `MgrasSaveTexData` (`0x1b1c`) for each block another context owns (`0x88c` to `0x8d0`); the save puts the block in TXMIPMAP
+  entry 0 (`0x1c50` to `0x1c60`), programs TXSIZE `0xd6d6`, TXLOD 0, TXCLAMPSIZE `0x80000`, TL_MODE, TEXMODE1, TEXMODE2 and TXADDR 0
+  as `0x7f08` pairs (`0x1b70` to `0x1c48`), sends `0xd214` with `-1, 0x1001000, 0x1fc0ff, 0, 0` (`0x1c68` to `0x1c88`), then `0xe50c`
+  with the block's row count from the save record (`+0xc`), a format word `0x400000 | table[byte +0x23] << 4 | (byte +0x24 & 0xf)` and
+  `0x400d` (`0x1d00` to `0x1d18`), and kicks a read through DMA-map slot 2 (`0x1d3c` to `0x1d48`; kick byte `(slot << 1) | 0xb9`,
+  `0xbd`, formed at `0xf6c` to `0xf88` and written after the page-list words at `0xfb0`); afterwards it sends `0xa0704` 0,
+  `0x000c0004` `0xe00`, `0xda00` and `0xd300` (`0x1d84` onward). `0x400d` is `0xe50c`'s third payload word, not a separate token:
+  the header's low byte gives 12 bytes and both senders write exactly three words after it.
+- Restore (`MgrasRestoreTexData` `0x15f0`): programs TL_MODE, TL_WBUFFER, TEXRBUFFER, TEXMODE2, TEXMODE1, TL_ADDR 0, TL_MIPMAP = the
+  block (`0x1788` to `0x17a0`) and TL_SPEC `0xd60` (`0x16c0` to `0x17b4`), sends `0xd214` with `-1, 0x1400000, 0, 0, 3`, TL_S_SIZE 64,
+  TL_T_SIZE = the record's rows, TL_S_LEFT 0, TL_T_BOTTOM 0, XFRMODE, and XFRSIZE and XFRCOUNTERS both `rows << 16 | 64` (`0x17bc`
+  to `0x18f4`); then `0xe300` (`0x191c`), `0xd80c` with the word count `(record +8) / 4 x rows` in three 9-bit parts (`0xdc4` to
+  `0xe00`), clears HQ flag 16, kicks slot 2 with `(slot << 1) | 0xa1`, `0xa5` (`0xc98` to `0xca4`, `0xd68`), writes the `0x000e0400`
+  fence and polls `0x020010` bit 16 (`0xc34` to `0xc40`), then XFRMASKLOW `-1` and `0xd300`. A block is 64 words wide and 64 rows
+  tall at 4 bytes a word, so 16 KiB (the traced kernel save: rows `0x40`, one 16 KiB DMA; an earlier reading of 32 rows at 8 bytes a
+  location is dropped, the `0x200` seen beside the client's read is the HQ pixel-format word sent with `0xc0004`, not a row size).
+- Diagnostic `mg_dma_tram` (`ide.IP30`): `-n` stores an RSS number (`0xa800000020820a74` to `0xa98`), printed as `RSS-%d, `
+  (`0xa800000020820144` to `0x14c`); with two or more engines and an RSS given the transfer routine prints `Setting config to %d`
+  and writes raster register `0x112` (PIO `+0x02c448`, mask `0xfff`) with the RSS number, bit 2 clear (`0xa8000000208216b4` to
+  `0x16e0`), then writes 4 (`0xa800000020821430` to `0x143c`); without an RSS a read writes `((last row) % engine count) | 4`
+  (`0xa800000020821328` to `0x1348`, sent at `0xa80000002082186c` to `0x187c`); with its engine-count variable at zero
+  `mg_dma_tram` prints `RE4Count is %d, allowed values are 1-%d` with 4 (`0xa800000020820254` to `0x25c`); the diagnostic accepts 1 to 4
+  and no routine read in the kernel, server module or client branches on a count of 4.
+- Client save in passes (`mgrTM_SR_TexRead`, `0xd9a4a30`): each pass writes TXADDR 0 (`0xd9a4ad4` to `0xd9a4af4`), a `0xec10`
+  TXMIPMAP entry holding the pass's first block (`0xd9a4afc` to `0xd9a4b40`), `0xd214` with `-1, 0x1001000, 0x1fc0ff, 0, 0`, a GE
+  parameter word `0x18d` and a context word, calls `__glMgrim_Finish`, then asks the kernel through `ioctl(fd, 0x6d670015, ...)`
+  (`0xd9a4bc4` to `0xd9a4be0`) to send `0xe50c`, the pass's rows, a format word and `0x400d` and start a read of the rows at 64
+  locations (`0xd9a4b70` to `0xd9a4bd0`); afterwards it sends `0xa0704` 0 and `0x000c0004` `0xe00`, polls HQ status bit 1 and sends
+  `0xda00`. The kernel side `MgrasUserSaveTexData` (`0x1044`) copies the request's words to the FIFO (`0x1084` to `0x10d4`) and calls
+  the same read set-up as the save (`0x10d8` to `0x1108`); the slot word the client passes is 0, so the kick is `0xb9`. The pass
+  limit is `table[engine count]` rows (`0x2000` for one, `0x1000` for two); each pass reads `min(remaining, limit)` rows
+  (`0xd9a4ae0` to `0xd9a4af8`) and the next pass's first block is the last one's plus `limit / (image +0x46 << record byte +0xb7)`
+  (`0xd9a4a50` to `0xd9a4a7c`, `0xd9a4ac0`; `0xd9a4a28` to `0xd9a4af8` for the block step). With 64-row blocks that makes a one-engine
+  save one 8,192-row pass over 128 blocks and a two-engine save two 4,096-row passes of 64 blocks, the second naming block 64
+  (**inferred**: the divisor at image `+0x46` was not read with a value). Why two engines halve the pass is **unknown**.
+- Client restore (`mgrTM_SR_TexLoad`, `0xd9a4390`) sends no `0xd80c`: it sends the GE DMA set-up `0x9d10` and four words
+  (`__glMgr_WriteDMAGESetup`, called at `0xd9a46e4` to `0xd9a46f0`), the page-list words `0x00080010` (four words), `0x00080504`,
+  `0x00080804`, `0x00080904` and `0x00080704` (`0xd9a471c` to `0xd9a476c`) and `0x00080b04`, then hands kick `0xa3` with the fence
+  `0x000e0400` and flag `0x10000` to `__glMgrim_pipe` (`0xd9a4770` to `0xd9a47a8`); slot 1 and a write to the GE are **inferred** from
+  the kick byte. `__glMgrFastSendPixels` also sends `0x9d10` before a kick (`0xd9662c0` to `0xd9662e0`); `__glMgr_WriteDMAGESetup` has
+  no other caller.
+- Pixel-texture passes: the pass word is the pixel descriptor's `+0x194`; `__glMgrim_DrawPixels` builds the descriptor at context
+  `+0x7bb4` (`0xd969f2c`) and stores the pass at `+0x7d48` (`0xd96a1b4`), looping when the pixel-texture flag at `0x488` of a global
+  record (`0xd96a154`) is set (`0xd96a1a0` to `0xd96a1bc`). `__glMgrInitPixelTexture` counts the pass's rows as
+  `trunc((rows + n - pass - 1) / n)` stored at descriptor `+0x198` (`0xd964abc` to `0xd964b1c`); `__glMgrFastSendPixels` starts the
+  source at `pass x` the row stride (`0xd9662a4` to `0xd9662e4`) and steps `n x` the stride for `+0x198` rows (`0xd9664b0` to
+  `0xd9664c8`), so pass `k` sends source rows `k`, `k + n`, ...; `__glMgrInitPixelTexture` appends the destination corners, a size
+  word (pass rows high, width product low; `0xd9651a8` to `0xd9651c4`), 1, x and y direction words of plus or minus 1 and then the pass
+  number (`0xd96512c` to `0xd96521c`); the corners are x0 = descriptor x (`+0x18`) plus an offset, y0 = descriptor y (`+0x1c`) plus an
+  offset, x1 = x0 + width - 1, y1 = y0 + rows x n + c with c 0 whenever rows x n is a multiple of n (`0xd964bc0` to `0xd964c38`,
+  `0xd964f14`), so every pass of a draw gets the same box (established for the unzoomed branch, descriptor `+0x8c` of 5, 6 or 7).
+  `__glMgrSendPixels` reads the pass at `0xd966ed8`, `0xd9670ec` and `0xd967170` (not traced). The client takes the pixel-texture
+  path only with pixel texgen enabled (context `+0x7d40`) and a bound texture whose class byte (image record `+0xb3`) is 4 or 6,
+  which also sets 3 or 4 coordinates (context `+0x7d44`) and `GL_RGB` or `GL_RGBA` (`0xd969f6c` to `0xd969fb8`, `0xd96a454` to
+  `0xd96a478`); that 4 and 6 are the 3-D and 4-D texture classes is **inferred**. With another class it draws the pixels unchanged
+  and sends no `0x18a` bit 0. A 2 x 2 RGBA draw with a 3-D texture sends, on one engine, one pass with box 0,0 to 1,2, size
+  `0x00020002` then 1, 1, 1 and pass 0, and on two engines two passes (both boxes 0,0 to 1,2, size `0x00010002`, numbered 0 and 1),
+  with `0x18a` holding `0x3c040045` (bit 0 set) around each (**observed** words in two model runs of a probe: what the client sent).
 
 ## Unknowns
 
