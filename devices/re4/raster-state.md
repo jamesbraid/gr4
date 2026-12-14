@@ -1,0 +1,198 @@
+# RE4 triangle set-up, pixel storage and the register 0x268 packet
+
+Also searched as: raster engine, Raster Engine 4, RSS, raster subsystem, RE4 set-up registers, area opcode,
+`0x1a6804`, `Z_HI_LOW`, pixel type word, RDRAM page, 36-bit pixel word, buffer layout register `0x16e`, 4,4,4,4
+visual, RGB12 pixel.
+
+What the geometry engine hands RE4 for a triangle, how pixels sit in the board's RDRAM, the pixel type words
+software sends, and the one-word packet to register `0x268`. The registers are listed in [registers.md](registers.md).
+Which engine takes which row is on [MGRAS two-engine boards](../mgras/two-re.md); the arithmetic reference is
+[MGRAS raster arithmetic](../mgras/raster-reference.md).
+
+## Sources and grades
+
+The register layout is from the public gr4 workspace (commit `494e4f78558ecdc06f4f43fa77d5c99fcd95b4a2`, `RE4.h`,
+`GE11.h`, `PP1.h`, `MGRAS.h`), which derived it from the diagnostic's host-side routines and traces of IRIX 6.5.22
+on its own Indigo2 emulator, so each row is **inferred** unless marked. Precisions come from the OCTANE Technical
+Report (PDF page 75, page 88) and are **established**. The 6.5.30 values come from the shipped kernel `mgras.a`
+member, the client `libGLcore.so` and the X server `impactsr.so`, read by disassembly: what the code writes is
+**established** as the software's expectation, what the board does with it is **inferred**.
+
+## Triangle set-up: what RE4 receives
+
+**Inferred.** The geometry engine does the set-up; RE4 has no divider (gr4's reason, not the report's). The engine
+computes edge slopes and attribute gradients, loads them into RE4's double-buffered registers and starts the area
+with one instruction-register write. RE4 then walks the triangle top to bottom, one span a clock. **Established**
+by the report: 8 bits of subpixel position, colour iterated in 12 bits, Z in 24. Vertices are sorted by window y:
+C top, B middle, A bottom.
+
+| Register | Contents |
+|---|---|
+| `0x000`, `0x001` | x of the major and upper minor edges at the first scanline, each an IEEE single plus 49151.5 |
+| `0x002` | x of the lower minor edge at the scanline of B, same encoding |
+| `0x003`, `0x004`, `0x005` | y of C, B and A, same encoding |
+| `0x006`/`0x007`, `0x008`/`0x009`, `0x00a`/`0x00b` | dx/dy of C to A, C to B and B to A, signed 64-bit with 24 fraction bits, high word first |
+| `0x05c` to `0x05f` | red, green, blue and alpha at the first pixel, 12.12 fixed point (value times `0xfff000`) |
+| `0x060` to `0x067` | per component, the step down the major edge and the step along a span |
+| `0x068`/`0x069`, `0x06a`/`0x06b`, `0x06c`/`0x06d` | Z at the first pixel, its step along a span and its step down the edge, 64-bit, value times `0x1000` |
+| `0x080` to `0x08c`, `0x0c0` to `0x0cb` | texture iterators (s/w, t/w, 1/w and steps) and texture scale; see [texture-path.md](../te1/texture-path.md) |
+
+- Adding 49151.5 puts any on-screen coordinate in [32768, 65536), where a single's 23-bit mantissa holds 15 integer
+  bits and 8 fraction bits; RE4 takes those bits as a fixed-point position with 8 subpixel bits. The same bias
+  appears in the client's raster-position encoding, which corroborates the bias but not these registers.
+- The first scanline is floor(y of C). Each edge's start x is its top vertex's x plus its slope times the distance
+  down to the scanline.
+- The engine compares the major edge's x at B's height with B's x. If it is not to the right, the opcode is area
+  left to right (0); otherwise right to left (1). The instruction write has set-up bit 4 clear, unlike blocks and
+  integer lines, whose set-up RE4 does itself.
+- The starting colour is the plane's value at ceil(x0) for left to right, floor(x0) for right to left. The span step
+  is negated for right to left. The edge step is the y gradient plus the truncated major slope times the span step,
+  less one span step when direction and slope sign disagree. Z follows the same rule.
+
+**Unknown.** The rounding RE4 applies to the fixed-point values, whether the engine program uses exactly the
+diagnostic's arithmetic, and the texture iterator formats. A trace of the register writes the engine program makes
+for one known triangle would settle the first two.
+
+## Pixel storage
+
+**Inferred** (gr4), except where the report is cited.
+
+- RDRAM bytes are 9 bits. Pixel memory is a set of whole-screen buffers of one 36-bit word a pixel (four 9-bit
+  bytes) and an overlay buffer of 9 bits a pixel. A buffer is a run of 2 KiB RDRAM pages, named by its first page.
+- One page per RDRAM holds a 192 by 16 tile of one raster engine's rows. A 36-bit buffer takes
+  `ceil(width / 192) * (height / REs / 16)` pages: 448 at 1280 by 1024 with one RE, 288 at 1024 by 768. An overlay
+  page holds 768 by 16 pixels, so an overlay buffer takes 128 pages at 1280 by 1024. Each 2 MB RDRAM has 1,024
+  pages, and two 36-bit buffers plus the overlay fill exactly 1,024, matching the report's buffer count for 12 MB of
+  pixel memory (two 36-bit and one 9-bit; **established**, PDF page 88).
+- At 1280 by 1024 with one RE the PROM timing table and the 6.5.22 X server put the depth-and-stencil buffer at page
+  0, the overlay at `0x1c0` and the main buffer at `0x240`. The draw-buffer pointer register `0x16d` takes a page in
+  bits 9:0 and a second buffer's in bits 19:10. The display interface's register 0 holds scanout pointers (main in
+  9:0, second in 19:10, overlay in 31:20; `0x1c0c8240` at 1280 by 1024); the second field's meaning is unconfirmed.
+- The buffer layout register `0x16e`: bits 1:0 overlay tiles across (`ceil(width / 768)`), bits 5:2 36-bit tiles
+  across (`ceil(width / 192)`), bits 7:6 the RE count less one, bits 9:8 a DMA line-count mask, bit 10 clear enabling
+  automatic flushing. IRIX 6.5.22 writes `0x9000031a` on a one-RE board and `0x9000025a` on a two-RE board at 1024 by
+  768. The top byte is **unknown**.
+- Two REs: each lays out its own rows (row y belongs to RE y mod 2) as one RE lays out all rows, so a buffer takes
+  half the pages per RE and one pointer names the same buffer on both. Writes broadcast to both, and each draws only
+  its own rows.
+
+## Pixel type words and plane masks
+
+The pixel-processor fill-mode pixel type field and masks that IRIX 6.5.22 sends (**inferred**, traces):
+
+| Visual | Pixel type word | Layout |
+|---|---|---|
+| RGBA 4,4,4,4, double-buffered | `0` | two 16-bit pixels a word: buffer A's RGB in 11:0 and alpha in 27:24, buffer B's in 23:12 and 31:28; red lowest. Masks `0x0f000fff` (A), `0xf0fff000` (B) |
+| RGBA 5,5,5,1, double-buffered | `0x100` | 15-bit RGB halves in 14:0 and 29:15, alpha bits 30 and 31; masks `0x40007fff`, `0xbfff8000`. Component order inside the 15 bits unknown |
+| RGBA 8,8,8,8 | `0x2200` | one buffer a page, masks all ones |
+| RGB 12,12,12 | `0x2300` | 36 bits: top 8 bits of each component in 7:0, 15:8, 23:16, low nibbles in 35:24; which nibble goes where is gr4's guess. The X server fills 24-bit windows with this type too |
+| 12-bit colour index | `0x400` | masks `0xfff` (A), `0xfff000` (B) |
+| 8-bit colour index | `0x600` (or `0x500`) | masks `0xff`, `0xff000` |
+
+The 12-bit pair formats double-buffer inside one word rather than on a second page, even where a second page fits.
+gr4 traced no dither bit in the fill mode although the client sends the dither enable. The plane-mask registers
+split as 31:0 for planes A and B (`0x163`, `0x164`) and 35:32 in `0x162`, which also masks the overlay index.
+
+**Depth and stencil.** The only layout IRIX 6.5.22 offers is 24-bit depth with 8-bit stencil in one 32-bit word,
+depth in 23:0 and stencil in 31:24. A depth `glReadPixels` returns `Z << 8 | Z >> 16` (full 32-bit scale) and a
+stencil read the top byte.
+
+**Overlay writes.** The 6.5.22 X server writes the overlay with pixel type 5 and draw field `0x4f`, low plane masks
+0, and `0x162` equal to `0xf0` for overlay visuals (values 0 to 15) or `0x70` for pop-up menus (0 to 3).
+
+**Unknown.** The nibble placement for the 12-bit and 4,4,4,4 layouts, and the component order of the 15-bit mode. A
+board read-back of a known 4,4,4,4 or RGB12 pattern would settle them.
+
+## Dither
+
+**Established** (negative, of the software): none of `mgras.a`, the client `libGLcore.so`, the X server
+`impactsr.so` or the IP30 diagnostic holds a board dither matrix. A search of every loaded byte for a 4 by 4 or
+8 by 8 threshold table (permutations of 0 to 15 or 0 to 63 as bytes, halves or words) found only the client's own
+software-renderer table (used by its generic span code, not the MGRAS path) and an X server table of 0 to 15 in
+transposed order. The diagnostic has a dither test but no table. The shipped host-interface and GE11 images hold no
+such permutation either, and neither they nor the host-interface listing contain the word "dither". The 6.5.30 tree
+ships no RE4 or pixel-processor microcode. **Unknown** whether the geometry engine or the pixel processor applies
+dither, and the pattern. A board read-back of a dithered ramp, or the diagnostic's dither test traced for its
+expected values, would settle it.
+
+## RE4 registers not covered elsewhere
+
+| Register | Reading | Grade |
+|---|---|---|
+| `0x140`, `0x141` | background colour for opaque stipples and glyphs; see [2d-transactions.md](2d-transactions.md) for the public driver's byte placement | inferred |
+| `0x147` to `0x14e`, `0x14f` | four screen masks (an x-range then a y-range register each) and the window mode that enables them; see [clipping](../../software/xsgi/clip-and-window-ids.md) | first mask established, masks 2 to 4 inferred |
+| `0x00c` to `0x012`, `0x146` | antialiased-line start, end, deltas, subpixel adjustment and configuration | roles inferred, formats unknown |
+| `0x040` to `0x044` | integer line start and end (y in 31:16, x in 15:0), two error increments, initial error with octant; RE4 computes these itself when set-up bit is set | inferred |
+| `0x048`, `0x049` | block move delta (dy, dx) and saved octant; block copy's grammar stays unknown | inferred |
+| `0x15a`, `0x15b` | line stipple pattern (16 bits) and repeat | inferred |
+| `0x15e`, `0x15f` | RE status and a context toggle strobe | inferred |
+
+The window mode: the kernel builds it from the mask enables in bits 3:0 (mask k sets bit k minus 1) OR `1 << 4`, so
+windows of one to four rectangles get `0x11`, `0x13`, `0x17`, `0x1f`; another path writes `0x23`. Masks combine as
+the union of the enabled rectangles (inferred); gr4's reading of bits 7:4 as one inside flag per mask contradicts the
+kernel's words, which set only bit 4 with four masks enabled.
+
+## The one-word packet to register 0x268
+
+The PROM and the kernel both send `0x001a6804` with payload 0 to the main port. The diagnostic's register table is at
+`0xa800000020933d68` in the shipped `ide.IP30`.
+
+| Fact | Grade | Basis |
+|---|---|---|
+| The header decodes by the public framing, `0x00180004 \| reg << 8` with execute adding `0x400`, as a state write of one word to register `0x268`: `0x1a68` is `0x1800 \| 0x268`, execute clear, count 4 | established as arithmetic | the two public drivers build the header this way for registers up to 9 bits |
+| Register `0x268` is named in the diagnostic's table as `Z_HI_LOW`, mask `0x7ff`; the other `0x2xx` entries are the `0x0xx` pair each plus `0x200` | established as a name | the diagnostic's table |
+| `0x268` is the 64-bit view of Z at the first pixel: `0x068` (`Z_HI`, mask `0x7ff`) and `0x069` (`Z_LOW`, mask `0x3ffffff`) | inferred | the diagnostic's labels, gr4's extended register view |
+| The register field of a header is bits 9:0, bit 10 is execute, bit 11 is set by every public driver | established as the software's use; the board's decode is unknown | the diagnostic's formula, PROM and kernel packets |
+| Whether bit 9 is a register-number bit or selects the paired view of `n & 0x1ff` | unknown, not observable | every defined register behaves identically under either reading |
+| Registers `0x2d0` to `0x3ff` exist | unknown | no source names one; the host window `0x02c000` to `0x02cfff` holds 1,024 slots, so it does not bound the count |
+| One boot sends the packet 10 times: 6 from the PROM (3 from payload offset `0x3f680`, 3 from `0x405f4`; the PROM ran more than once) and 4 from the kernel (two after a context switch has begun); always last in a run that resets raster state to defaults | observed in an emulator run, so inferred | the sender attribution is from guest traffic, not a board |
+| The run writes `0x069` but not `0x068`, so `0x268` plausibly supplies the high word | inferred | the run's register list |
+| What a four-byte write to `0x268` does (high word only, or both words with the low zero-extended) | unknown | the diagnostic's header formula always carries one data word |
+| The reset value of `0x268`, `0x068`, `0x069`; whether `0x268` reads back; what a write to an unimplemented register does; whether `0x268` broadcasts to both REs or follows the select in `0x112` bits 1:0 | unknown | no source states them |
+
+A board would answer these with a few single-register reads and writes (read `0x068`, `0x069`, `0x268` after a cold
+reset and after the PROM run; write `0x069` a known value, send the four-byte `0x268` write of 0 and read `0x069`;
+write one unnamed register and read the host-interface error status). That test needs an agreed proposal first.
+
+## Host reads through the data port
+
+**Established** as the software's order, from the 6.5.30 X server's pixel-read routine (`mgrasReadPixels` in
+`impactsr.so`). The server reads a small box, such as the pixel under the pointer, through RE4's data port rather than
+by DMA. Register names are those of the public OpenBSD `impactreg.h`.
+
+- It waits for the RE4 status word `0x02c578` bit 8, writes CONFIG (`0x112`) `0xca4`, XYWIN 0, PIXCMD (`0x160`) 2,
+  pixel-processor fill mode `0x500`, the colour masks, the draw-buffer pointers `0x90240`, the box in the block start and
+  end registers (hardware rows), XFRSIZE (`0x153`) and XFRCOUNTERS (`0x158`) as `height << 16 | width`, XFRMODE (`0x159`)
+  `0x8000`, FILLMODE `0x800000`, IR_ALIAS `0x18`, XFRCONTROL (`0x102`) `0xa` and GLINE_XSTARTF 1, executes IR_ALIAS,
+  reads the data, then writes XFRCONTROL 0 and restores CONFIG `0xcac` and XYWIN.
+- The data comes as 8-byte units, each read as `0x02d1c0` then `0x02c1c4`, the first word stored first; each row's
+  bytes are counted down by eight.
+- The server's DMA reads instead write XFRCONTROL `8`, XFRMODE `0x1c000` and FILLMODE `0x1000000` and kick through the
+  descriptors.
+
+**Inferred.** XFRCONTROL bit 1 selects the data port and bit 3 with it a read (`0xa` is a read through the port, `0x8` a
+DMA read, `0x2` alone a transfer to the screen that starts no read); a unit carries two 4-byte pixels in the DMA read's
+form (red in bits 7:0); rows run top first. **Unknown:** which of the two reads advances the transfer (software always
+reads in order), and the one-byte form and any XFRMODE other than `0x8000`. A trace of the server reading a box of
+one-byte pixels would settle them.
+
+## What starts a raster DMA read
+
+For a board-to-host read the guest arms the raster side with XFRCONTROL (`0x102`), kicks the host DMA (`0x00080b04`
+and a kick byte), writes XFRCONTROL again and polls the DMA status at `0x020200`. **Established** as orders:
+
+| Caller | Order |
+|---|---|
+| Octane X server, 6.5.22 | raster-interface register 6 (`0x000a0604`) = `0xa`; XFRCONTROL 8; kick header `0x00080b04` then kick word `0xb9`; XFRCONTROL 9; poll `0x020200` until 0; XFRCONTROL 0 |
+| Indigo2 X server, 6.5.0 module | descriptor and page-list words; kick `0xbf` before the arming (slot 3 read); FILLMODE `0x01000000`; register 6 = `0xa`; XFRCONTROL 8; GLINE_XSTARTF 1; IR_ALIAS execute `0x18`; XFRCONTROL 9 |
+| Indigo2 X server write | register 6 = `0xc`; GLINE_XSTARTF 1; IR_ALIAS execute `0x18`; XFRCONTROL 1; descriptor and page list; kick `0xb7` and the sync token `0x000e0400` |
+| GL client read, 6.5.30 | register 6 = `0xa`; kick `(slot << 1) \| 0xb9`; flag clear; register 5 (`0x000a0504`) = the slot; sync token. No XFRCONTROL write in the DMA form |
+
+Register 6 is a DMA type word of class `0x0a` (the public driver names it and writes `0xc` for host to board, `0xa` for
+reads); its bits are **unknown**. What starts the transfer is **unknown**: the one rule that fits every order is that it
+runs once both the host kick and the raster-side start (XFRCONTROL with bit 0, or the client's register 5 write) have
+happened. The Indigo2 module kicks a read before arming it, so "start at an armed kick" is not the whole rule; the write
+orders send XFRCONTROL 1 before the kick, so "start at the 9 alone" is not either. What the board does with a 9 after the
+transfer ran, or before any kick, is **unknown** (no traced caller sends either). The DMA-status masks software tests
+differ by caller (`0x162f` for an Indigo2 read, `0x1eff` before a client read and `0x1f` for done); the bits' meanings are
+**unknown**. A board would settle the start with one four-byte read in which a pixel is repainted between the kick and the 9.

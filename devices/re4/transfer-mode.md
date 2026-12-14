@@ -5,6 +5,8 @@ start and between rows, zoom, decimation, RGB order and the opaque flag. Also kn
 mode word", register `0x159`, command word `0x00195904`. The value table is in [registers.toml](registers.toml); this
 page says what each field is and what the shipped software puts in it.
 
+Also searched as: XFRMODE, `xfer_mode`, `0x159`, `0x00195904`, transfer mode word, pixel transfer mode, `PixelCompType`, `glReadPixels` mode.
+
 ## Field layout
 
 Grades: the member names and their order are **established** from the PROM graphics library's default-state routine and

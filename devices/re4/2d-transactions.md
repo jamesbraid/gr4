@@ -7,6 +7,8 @@ The register offsets, widths and fields are in
 [devices/re4/registers.toml](registers.toml), and the FIFO packet framing is in
 [devices/mgras/registers.toml](../mgras/registers.toml). Nothing here was measured on a board.
 
+Also searched as: RE4 fill, rectangle fill, glyph rows, console text, OpenBSD `impact(4)`, `impactreg.h`, X.Org IMPACT driver, background colour word, block copy.
+
 ## Sources and grades
 
 - OpenBSD `sys/arch/sgi/dev/impact.c`, `impactreg.h` and `gl.h`, public
