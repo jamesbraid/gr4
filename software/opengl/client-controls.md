@@ -51,14 +51,22 @@ matching-board query capture or a decoded GE program would settle the register-t
 
 ## Single-row XImage reads
 
-The client's read of a two-pixel, one-row XImage region writes to `XFRSIZE`, `XFRCOUNTERS`, `XFRMODE` and
-`XFRCONTROL` the values `0x00010002`, `0x00010002`, `0x00010080` and `0x0000000a`; the sequence written to the
-command window `0x120400` is `0x19530400010002`, `0x19580400010002`, `0x19590400010080`. The data-port reads at
-`0x2d1c0` and `0x2c1c4` that follow returned zero in a model run. Register meanings are not established by the
-guest's writes; the mode word, the corresponding 2 x 1 failing sequence and the 1 x 1 padded read are in
-[client pixel read](client-pixel-read.md#ximage-reads-the-x-servers-path). The single-buffered 1 x 2 and larger
-multirow XImage comparisons passed in the same probe, the double-buffered one failed across its tested sizes
-(model-run results).
+The words below are those of a one-pixel (1 x 1) XImage request, which the client widens to a two-pixel native unit. It
+writes to `XFRSIZE`, `XFRCOUNTERS`, `XFRMODE` and `XFRCONTROL` the values `0x00010002`, `0x00010002`, `0x00010080` and
+`0x0000000a`; the sequence written to the command window `0x120400` is `0x19530400010002`, `0x19580400010002`,
+`0x19590400010080`. The data-port reads at `0x2d1c0` and `0x2c1c4` that follow returned `0xff` and `0xff` in a successful
+model run and zero in a failed one.
+
+A genuine two-pixel (2 x 1) XImage request sends the same endpoint words, size and counters but the mode word `0x80`
+(`0x19590400000080`). So `0x00010080` belongs to the padded 1 x 1 read and `0x80` to the 2 x 1 read: bit 16 of the mode
+word is a stride skip of 4 bytes ([transfer mode](../../devices/re4/transfer-mode.md)), which fits a one-pixel row read as
+an eight-byte unit. An earlier version of this page attributed the `0x00010080` words to a two-pixel request; the primary
+traces of the two requests, taken in one probe run, settle it. Software expectation, from words the IRIX 6.5.30 client and
+X server sent in model runs, not from a board; what the board returns is unknown. The full 2 x 1 sequence and the
+single-buffered 1 x 2 and larger multirow comparisons are in
+[client pixel read](client-pixel-read.md#ximage-reads-the-x-servers-path). Would be settled on the X server side by the
+routine that writes register `0x159` for a small frame-buffer read (`mgrasReadImage12` and `mgrasReadImage24` in the
+server module), which gr4 holds only for the older Indigo2 module.
 
 ## Colour-index lighting
 
