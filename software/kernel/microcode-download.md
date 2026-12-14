@@ -153,7 +153,7 @@ Order and waits.
 
 ## What the loader tells the kernel afterwards, established
 
-The twelve words of `ioctl(0x6d670009)` (their order, and the kernel's copy of them into the board record and its three consumers, are in [microcode-files.md](../ucode/microcode-files.md#the-loader-record-ioctl-0x6d670009)) are read from the `.u` listing's header (the container is in `hq_ucode_disasm.py`: words 0 to 10, then 512 words of token-table entries; the loader reads the file bytes at the offsets below, no other part). Byte offsets, then the names the loader prints:
+The twelve words of `ioctl(0x6d670009)` (their order, and the kernel's copy of them into the board record and its three consumers, are in [microcode-files.md](../ucode/microcode-files.md#the-loader-record-0x6d670009)) are read from the `.u` listing's header (the container is in `hq_ucode_disasm.py`: words 0 to 10, then 512 words of token-table entries; the loader reads the file bytes at the offsets below, no other part). Byte offsets, then the names the loader prints:
 
 | File offset | Name | Value in `hq3_revB_HQ4.u` | `hq3_revB_HQ4_DB.u` |
 |---|---|---|---|

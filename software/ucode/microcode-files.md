@@ -97,7 +97,7 @@ All multi-byte fields in the listings and in the `.bin` files are big-endian. No
 
 ### `MGRAS/hq3.u` and its five variants: host-interface listings
 
-The loader opens the listing, reads its first 2092 bytes (`gfxinit` 6.5.30 `0x1000966c`: size 2092, count 1) and takes ten fields from it ([loader record](#the-loader-record-ioctl-0x6d670009)). The listing is the assembler's container; it is not loaded onto the board. Sizes: 59154 bytes (four HQ3-family files) and 59394 (the two HQ4 files).
+The loader opens the listing, reads its first 2092 bytes (`gfxinit` 6.5.30 `0x1000966c`: size 2092, count 1) and takes ten fields from it ([loader record](#the-loader-record-0x6d670009)). The listing is the assembler's container; it is not loaded onto the board. Sizes: 59154 bytes (four HQ3-family files) and 59394 (the two HQ4 files).
 
 | Header word | Content | HQ4 value | Base value |
 |---|---|---|---|
