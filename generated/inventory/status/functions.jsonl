@@ -54,7 +54,7 @@
 {"doc":"devices/mgras/indigo2-second-board.md#open-items","grade":"named-only","row":53,"section":"Open items","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#35-who-uses-it","grade":"named-only","row":54,"section":"3.5 Who uses it","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":55,"section":"A command cut short","state":"To do"}
-{"doc":"software/kernel/microcode-download.md#starting-it-established","grade":"named-only","row":56,"section":"Starting it, established","state":"To do"}
+{"doc":"software/kernel/hq4-host-interface.md#flag-bit-20-0x100000-in-the-flags-word","grade":"named-only","row":56,"section":"Flag bit 20 (`0x100000`) in the flags word","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":57,"section":"A command cut short","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":58,"section":"A command cut short","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#further-software-expectations-from-the-diagnostic-and-kernel","grade":"named-only","row":59,"section":"Further software expectations from the diagnostic and kernel","state":"To do"}
@@ -201,14 +201,14 @@
 {"doc":"software/kernel/hq4-host-interface.md#further-software-expectations-from-the-diagnostic-and-kernel","grade":"named-only","row":204,"section":"Further software expectations from the diagnostic and kernel","state":"To do"}
 {"doc":"devices/hq3/README.md#video-dma-wait-in-the-octane-digital-video-driver","grade":"named-only","row":205,"section":"Video DMA wait in the Octane digital video driver","state":"To do"}
 {"doc":"software/opengl/visual-texture-and-context-words.md#texture-register-records","grade":"named-only","row":206,"section":"Texture register records","state":"To do"}
-{"doc":"devices/mgras/video-sync.md#32-the-video-texture-request-0x6d670016","grade":"named-only","row":207,"section":"3.2 The video-texture request (`0x6d670016`)","state":"To do"}
+{"doc":"devices/mgras/two-re.md#texture-memory-on-two-engine-boards","grade":"named-only","row":207,"section":"Texture memory on two-engine boards","state":"To do"}
 {"doc":"devices/hq3/token-routing.md#where-the-shipped-code-writes-commands-0x124400-0x120400-and-0x020400","grade":"named-only","row":208,"section":"Where the shipped code writes commands: 0x124400, 0x120400 and 0x020400","state":"To do"}
-{"doc":"software/opengl/gl-command-details.md#reaching-the-port-and-the-status-words","grade":"named-only","row":209,"section":"Reaching the port and the status words","state":"To do"}
+{"doc":"software/kernel/hq4-host-interface.md#flag-bit-20-0x100000-in-the-flags-word","grade":"named-only","row":209,"section":"Flag bit 20 (`0x100000`) in the flags word","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#begin-and-end-emitters","grade":"named-only","row":210,"section":"Begin and end emitters","state":"To do"}
 {"doc":"devices/mgras/two-re.md#texture-path-counts-save-restore-and-passes-on-mxi-and-emxi","grade":"named-only","row":211,"section":"Texture path counts, save, restore and passes on MXI and EMXI","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#emitter-addresses-of-the-state-and-enable-calls","grade":"named-only","row":212,"section":"Emitter addresses of the state and enable calls","state":"To do"}
 {"doc":"devices/mgras/two-re.md#texture-path-counts-save-restore-and-passes-on-mxi-and-emxi","grade":"named-only","row":213,"section":"Texture path counts, save, restore and passes on MXI and EMXI","state":"To do"}
-{"doc":"devices/te1/texture-traces.md#kernel-and-client-save-and-restore","grade":"named-only","row":214,"section":"Kernel and client save and restore","state":"To do"}
+{"doc":"devices/mgras/two-re.md#texture-memory-on-two-engine-boards","grade":"named-only","row":214,"section":"Texture memory on two-engine boards","state":"To do"}
 {"doc":"devices/hq3/token-routing.md#the-user-status-word-bits-0-and-1","grade":"named-only","row":215,"section":"The user status word: bits 0 and 1","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#status-bits-and-waits","grade":"named-only","row":216,"section":"Status bits and waits","state":"To do"}
 {"doc":"devices/ge11/geometry-tokens.md#which-results-the-geometry-engine-produces-for-the-guest","grade":"named-only","row":217,"section":"Which results the geometry engine produces for the guest","state":"To do"}
@@ -319,7 +319,7 @@
 {"doc":"devices/mgras/indigo2-second-board.md#open-items","grade":"named-only","row":344,"section":"Open items","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#35-who-uses-it","grade":"named-only","row":345,"section":"3.5 Who uses it","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":346,"section":"A command cut short","state":"To do"}
-{"doc":"software/kernel/microcode-download.md#starting-it-established","grade":"named-only","row":347,"section":"Starting it, established","state":"To do"}
+{"doc":"software/kernel/hq4-host-interface.md#flag-bit-20-0x100000-in-the-flags-word","grade":"named-only","row":347,"section":"Flag bit 20 (`0x100000`) in the flags word","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":348,"section":"A command cut short","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":349,"section":"A command cut short","state":"To do"}
 {"doc":"devices/ge11/geometry-tokens.md#who-sends-a-token","grade":"named-only","row":350,"section":"Who sends a token","state":"To do"}
@@ -467,14 +467,14 @@
 {"doc":"software/kernel/hq4-host-interface.md#further-software-expectations-from-the-diagnostic-and-kernel","grade":"named-only","row":492,"section":"Further software expectations from the diagnostic and kernel","state":"To do"}
 {"doc":"devices/hq3/README.md#video-dma-wait-in-the-octane-digital-video-driver","grade":"named-only","row":493,"section":"Video DMA wait in the Octane digital video driver","state":"To do"}
 {"doc":"software/opengl/visual-texture-and-context-words.md#texture-register-records","grade":"named-only","row":494,"section":"Texture register records","state":"To do"}
-{"doc":"devices/mgras/video-sync.md#32-the-video-texture-request-0x6d670016","grade":"named-only","row":495,"section":"3.2 The video-texture request (`0x6d670016`)","state":"To do"}
+{"doc":"devices/mgras/two-re.md#texture-memory-on-two-engine-boards","grade":"named-only","row":495,"section":"Texture memory on two-engine boards","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"located","row":496,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"Partial"}
-{"doc":"software/opengl/gl-command-details.md#reaching-the-port-and-the-status-words","grade":"named-only","row":497,"section":"Reaching the port and the status words","state":"To do"}
+{"doc":"software/kernel/hq4-host-interface.md#flag-bit-20-0x100000-in-the-flags-word","grade":"named-only","row":497,"section":"Flag bit 20 (`0x100000`) in the flags word","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#begin-and-end-emitters","grade":"named-only","row":498,"section":"Begin and end emitters","state":"To do"}
 {"doc":"devices/mgras/two-re.md#texture-path-counts-save-restore-and-passes-on-mxi-and-emxi","grade":"named-only","row":499,"section":"Texture path counts, save, restore and passes on MXI and EMXI","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#emitter-addresses-of-the-state-and-enable-calls","grade":"named-only","row":500,"section":"Emitter addresses of the state and enable calls","state":"To do"}
 {"doc":"devices/mgras/two-re.md#texture-path-counts-save-restore-and-passes-on-mxi-and-emxi","grade":"named-only","row":501,"section":"Texture path counts, save, restore and passes on MXI and EMXI","state":"To do"}
-{"doc":"devices/te1/texture-traces.md#kernel-and-client-save-and-restore","grade":"named-only","row":502,"section":"Kernel and client save and restore","state":"To do"}
+{"doc":"devices/mgras/two-re.md#texture-memory-on-two-engine-boards","grade":"named-only","row":502,"section":"Texture memory on two-engine boards","state":"To do"}
 {"doc":"devices/hq3/token-routing.md#the-user-status-word-bits-0-and-1","grade":"named-only","row":503,"section":"The user status word: bits 0 and 1","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#status-bits-and-waits","grade":"named-only","row":504,"section":"Status bits and waits","state":"To do"}
 {"doc":"devices/ge11/geometry-tokens.md#which-results-the-geometry-engine-produces-for-the-guest","grade":"named-only","row":505,"section":"Which results the geometry engine produces for the guest","state":"To do"}
@@ -581,7 +581,7 @@
 {"doc":"devices/mgras/indigo2-second-board.md#open-items","grade":"named-only","row":608,"section":"Open items","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#35-who-uses-it","grade":"named-only","row":609,"section":"3.5 Who uses it","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":610,"section":"A command cut short","state":"To do"}
-{"doc":"software/kernel/microcode-download.md#starting-it-established","grade":"named-only","row":611,"section":"Starting it, established","state":"To do"}
+{"doc":"software/kernel/hq4-host-interface.md#flag-bit-20-0x100000-in-the-flags-word","grade":"named-only","row":611,"section":"Flag bit 20 (`0x100000`) in the flags word","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":612,"section":"A command cut short","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":613,"section":"A command cut short","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#further-software-expectations-from-the-diagnostic-and-kernel","grade":"named-only","row":614,"section":"Further software expectations from the diagnostic and kernel","state":"To do"}
@@ -732,14 +732,14 @@
 {"doc":"software/kernel/hq4-host-interface.md#further-software-expectations-from-the-diagnostic-and-kernel","grade":"named-only","row":763,"section":"Further software expectations from the diagnostic and kernel","state":"To do"}
 {"doc":"devices/hq3/README.md#video-dma-wait-in-the-octane-digital-video-driver","grade":"named-only","row":764,"section":"Video DMA wait in the Octane digital video driver","state":"To do"}
 {"doc":"software/opengl/visual-texture-and-context-words.md#texture-register-records","grade":"named-only","row":765,"section":"Texture register records","state":"To do"}
-{"doc":"devices/mgras/video-sync.md#32-the-video-texture-request-0x6d670016","grade":"named-only","row":766,"section":"3.2 The video-texture request (`0x6d670016`)","state":"To do"}
+{"doc":"devices/mgras/two-re.md#texture-memory-on-two-engine-boards","grade":"named-only","row":766,"section":"Texture memory on two-engine boards","state":"To do"}
 {"doc":"devices/hq3/token-routing.md#where-the-shipped-code-writes-commands-0x124400-0x120400-and-0x020400","grade":"named-only","row":767,"section":"Where the shipped code writes commands: 0x124400, 0x120400 and 0x020400","state":"To do"}
-{"doc":"software/opengl/gl-command-details.md#reaching-the-port-and-the-status-words","grade":"named-only","row":768,"section":"Reaching the port and the status words","state":"To do"}
+{"doc":"software/kernel/hq4-host-interface.md#flag-bit-20-0x100000-in-the-flags-word","grade":"named-only","row":768,"section":"Flag bit 20 (`0x100000`) in the flags word","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#begin-and-end-emitters","grade":"named-only","row":769,"section":"Begin and end emitters","state":"To do"}
 {"doc":"devices/mgras/two-re.md#texture-path-counts-save-restore-and-passes-on-mxi-and-emxi","grade":"named-only","row":770,"section":"Texture path counts, save, restore and passes on MXI and EMXI","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#emitter-addresses-of-the-state-and-enable-calls","grade":"named-only","row":771,"section":"Emitter addresses of the state and enable calls","state":"To do"}
 {"doc":"devices/mgras/two-re.md#texture-path-counts-save-restore-and-passes-on-mxi-and-emxi","grade":"named-only","row":772,"section":"Texture path counts, save, restore and passes on MXI and EMXI","state":"To do"}
-{"doc":"devices/te1/texture-traces.md#kernel-and-client-save-and-restore","grade":"named-only","row":773,"section":"Kernel and client save and restore","state":"To do"}
+{"doc":"devices/mgras/two-re.md#texture-memory-on-two-engine-boards","grade":"named-only","row":773,"section":"Texture memory on two-engine boards","state":"To do"}
 {"doc":"devices/hq3/token-routing.md#the-user-status-word-bits-0-and-1","grade":"named-only","row":774,"section":"The user status word: bits 0 and 1","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#status-bits-and-waits","grade":"named-only","row":775,"section":"Status bits and waits","state":"To do"}
 {"doc":"devices/ge11/geometry-tokens.md#which-results-the-geometry-engine-produces-for-the-guest","grade":"named-only","row":776,"section":"Which results the geometry engine produces for the guest","state":"To do"}
@@ -852,7 +852,7 @@
 {"doc":"devices/mgras/indigo2-second-board.md#open-items","grade":"named-only","row":1130,"section":"Open items","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#35-who-uses-it","grade":"named-only","row":1131,"section":"3.5 Who uses it","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":1132,"section":"A command cut short","state":"To do"}
-{"doc":"software/kernel/microcode-download.md#starting-it-established","grade":"named-only","row":1133,"section":"Starting it, established","state":"To do"}
+{"doc":"software/kernel/hq4-host-interface.md#flag-bit-20-0x100000-in-the-flags-word","grade":"named-only","row":1133,"section":"Flag bit 20 (`0x100000`) in the flags word","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":1134,"section":"A command cut short","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":1135,"section":"A command cut short","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#further-software-expectations-from-the-diagnostic-and-kernel","grade":"named-only","row":1136,"section":"Further software expectations from the diagnostic and kernel","state":"To do"}
@@ -999,14 +999,14 @@
 {"doc":"software/kernel/hq4-host-interface.md#further-software-expectations-from-the-diagnostic-and-kernel","grade":"named-only","row":1281,"section":"Further software expectations from the diagnostic and kernel","state":"To do"}
 {"doc":"devices/hq3/README.md#video-dma-wait-in-the-octane-digital-video-driver","grade":"named-only","row":1282,"section":"Video DMA wait in the Octane digital video driver","state":"To do"}
 {"doc":"software/opengl/visual-texture-and-context-words.md#texture-register-records","grade":"named-only","row":1283,"section":"Texture register records","state":"To do"}
-{"doc":"devices/mgras/video-sync.md#32-the-video-texture-request-0x6d670016","grade":"named-only","row":1284,"section":"3.2 The video-texture request (`0x6d670016`)","state":"To do"}
+{"doc":"devices/mgras/two-re.md#texture-memory-on-two-engine-boards","grade":"named-only","row":1284,"section":"Texture memory on two-engine boards","state":"To do"}
 {"doc":"devices/hq3/token-routing.md#where-the-shipped-code-writes-commands-0x124400-0x120400-and-0x020400","grade":"named-only","row":1285,"section":"Where the shipped code writes commands: 0x124400, 0x120400 and 0x020400","state":"To do"}
-{"doc":"software/opengl/gl-command-details.md#reaching-the-port-and-the-status-words","grade":"named-only","row":1286,"section":"Reaching the port and the status words","state":"To do"}
+{"doc":"software/kernel/hq4-host-interface.md#flag-bit-20-0x100000-in-the-flags-word","grade":"named-only","row":1286,"section":"Flag bit 20 (`0x100000`) in the flags word","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#begin-and-end-emitters","grade":"named-only","row":1287,"section":"Begin and end emitters","state":"To do"}
 {"doc":"devices/mgras/two-re.md#texture-path-counts-save-restore-and-passes-on-mxi-and-emxi","grade":"named-only","row":1288,"section":"Texture path counts, save, restore and passes on MXI and EMXI","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#emitter-addresses-of-the-state-and-enable-calls","grade":"named-only","row":1289,"section":"Emitter addresses of the state and enable calls","state":"To do"}
 {"doc":"devices/mgras/two-re.md#texture-path-counts-save-restore-and-passes-on-mxi-and-emxi","grade":"named-only","row":1290,"section":"Texture path counts, save, restore and passes on MXI and EMXI","state":"To do"}
-{"doc":"devices/te1/texture-traces.md#kernel-and-client-save-and-restore","grade":"named-only","row":1291,"section":"Kernel and client save and restore","state":"To do"}
+{"doc":"devices/mgras/two-re.md#texture-memory-on-two-engine-boards","grade":"named-only","row":1291,"section":"Texture memory on two-engine boards","state":"To do"}
 {"doc":"devices/hq3/token-routing.md#the-user-status-word-bits-0-and-1","grade":"named-only","row":1292,"section":"The user status word: bits 0 and 1","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#status-bits-and-waits","grade":"named-only","row":1293,"section":"Status bits and waits","state":"To do"}
 {"doc":"devices/ge11/geometry-tokens.md#which-results-the-geometry-engine-produces-for-the-guest","grade":"named-only","row":1294,"section":"Which results the geometry engine produces for the guest","state":"To do"}
@@ -1117,7 +1117,7 @@
 {"doc":"devices/mgras/indigo2-second-board.md#open-items","grade":"named-only","row":1421,"section":"Open items","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#35-who-uses-it","grade":"named-only","row":1422,"section":"3.5 Who uses it","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":1423,"section":"A command cut short","state":"To do"}
-{"doc":"software/kernel/microcode-download.md#starting-it-established","grade":"named-only","row":1424,"section":"Starting it, established","state":"To do"}
+{"doc":"software/kernel/hq4-host-interface.md#flag-bit-20-0x100000-in-the-flags-word","grade":"named-only","row":1424,"section":"Flag bit 20 (`0x100000`) in the flags word","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":1425,"section":"A command cut short","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":1426,"section":"A command cut short","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#further-software-expectations-from-the-diagnostic-and-kernel","grade":"named-only","row":1427,"section":"Further software expectations from the diagnostic and kernel","state":"To do"}
@@ -1268,14 +1268,14 @@
 {"doc":"software/kernel/hq4-host-interface.md#further-software-expectations-from-the-diagnostic-and-kernel","grade":"named-only","row":1576,"section":"Further software expectations from the diagnostic and kernel","state":"To do"}
 {"doc":"devices/hq3/README.md#video-dma-wait-in-the-octane-digital-video-driver","grade":"named-only","row":1577,"section":"Video DMA wait in the Octane digital video driver","state":"To do"}
 {"doc":"software/opengl/visual-texture-and-context-words.md#texture-register-records","grade":"named-only","row":1578,"section":"Texture register records","state":"To do"}
-{"doc":"devices/mgras/video-sync.md#32-the-video-texture-request-0x6d670016","grade":"named-only","row":1579,"section":"3.2 The video-texture request (`0x6d670016`)","state":"To do"}
+{"doc":"devices/mgras/two-re.md#texture-memory-on-two-engine-boards","grade":"named-only","row":1579,"section":"Texture memory on two-engine boards","state":"To do"}
 {"doc":"devices/hq3/token-routing.md#where-the-shipped-code-writes-commands-0x124400-0x120400-and-0x020400","grade":"named-only","row":1580,"section":"Where the shipped code writes commands: 0x124400, 0x120400 and 0x020400","state":"To do"}
-{"doc":"software/opengl/gl-command-details.md#reaching-the-port-and-the-status-words","grade":"named-only","row":1581,"section":"Reaching the port and the status words","state":"To do"}
+{"doc":"software/kernel/hq4-host-interface.md#flag-bit-20-0x100000-in-the-flags-word","grade":"named-only","row":1581,"section":"Flag bit 20 (`0x100000`) in the flags word","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#begin-and-end-emitters","grade":"named-only","row":1582,"section":"Begin and end emitters","state":"To do"}
 {"doc":"devices/mgras/two-re.md#texture-path-counts-save-restore-and-passes-on-mxi-and-emxi","grade":"named-only","row":1583,"section":"Texture path counts, save, restore and passes on MXI and EMXI","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#emitter-addresses-of-the-state-and-enable-calls","grade":"named-only","row":1584,"section":"Emitter addresses of the state and enable calls","state":"To do"}
 {"doc":"devices/mgras/two-re.md#texture-path-counts-save-restore-and-passes-on-mxi-and-emxi","grade":"named-only","row":1585,"section":"Texture path counts, save, restore and passes on MXI and EMXI","state":"To do"}
-{"doc":"devices/te1/texture-traces.md#kernel-and-client-save-and-restore","grade":"named-only","row":1586,"section":"Kernel and client save and restore","state":"To do"}
+{"doc":"devices/mgras/two-re.md#texture-memory-on-two-engine-boards","grade":"named-only","row":1586,"section":"Texture memory on two-engine boards","state":"To do"}
 {"doc":"devices/hq3/token-routing.md#the-user-status-word-bits-0-and-1","grade":"named-only","row":1587,"section":"The user status word: bits 0 and 1","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#status-bits-and-waits","grade":"named-only","row":1588,"section":"Status bits and waits","state":"To do"}
 {"doc":"devices/ge11/geometry-tokens.md#which-results-the-geometry-engine-produces-for-the-guest","grade":"named-only","row":1589,"section":"Which results the geometry engine produces for the guest","state":"To do"}
@@ -1933,7 +1933,7 @@
 {"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":7338,"section":"3. State for a lit, textured triangle","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":7339,"section":"3. State for a lit, textured triangle","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":7340,"section":"3. State for a lit, textured triangle","state":"To do"}
-{"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":7341,"section":"3. State for a lit, textured triangle","state":"To do"}
+{"doc":"devices/te1/texture-traces.md#more-client-and-kernel-words-from-the-sit-runs","grade":"named-only","row":7341,"section":"More client and kernel words from the SI+T runs","state":"To do"}
 {"doc":"devices/te1/texture-traces.md#upload","grade":"named-only","row":7342,"section":"Upload","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":7343,"section":"3. State for a lit, textured triangle","state":"To do"}
 {"doc":"devices/mgras/two-re.md#texture-path-counts-save-restore-and-passes-on-mxi-and-emxi","grade":"named-only","row":7347,"section":"Texture path counts, save, restore and passes on MXI and EMXI","state":"To do"}
@@ -1950,7 +1950,7 @@
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_freedmapool-in-usrgfxarchip28gr432libglcoreso-at-0xdabefa8","grade":"located","row":7360,"section":"`mgrTM_FreeDMAPool` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdabefa8","state":"Partial"}
 {"doc":"software/opengl/visual-texture-and-context-words.md#texture-register-records","grade":"named-only","row":7361,"section":"Texture register records","state":"To do"}
 {"doc":"devices/mgras/two-re.md#addresses-of-the-select-register-writers","grade":"named-only","row":7362,"section":"Addresses of the select-register writers","state":"To do"}
-{"doc":"devices/mgras/video-sync.md#32-the-video-texture-request-0x6d670016","grade":"named-only","row":7363,"section":"3.2 The video-texture request (`0x6d670016`)","state":"To do"}
+{"doc":"devices/mgras/two-re.md#texture-memory-on-two-engine-boards","grade":"named-only","row":7363,"section":"Texture memory on two-engine boards","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#begin-routines-and-small-command-writers-irix-650-ip28-libglcore","grade":"understood","row":7364,"section":"Begin routines and small command writers (IRIX 6.5.0 IP28 libGLcore)","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#begin-routines-and-small-command-writers-irix-650-ip28-libglcore","grade":"understood","row":7365,"section":"Begin routines and small command writers (IRIX 6.5.0 IP28 libGLcore)","state":"Done"}
 {"doc":"devices/mgras/two-re.md#texture-path-counts-save-restore-and-passes-on-mxi-and-emxi","grade":"named-only","row":7366,"section":"Texture path counts, save, restore and passes on MXI and EMXI","state":"To do"}
@@ -1986,7 +1986,7 @@
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_dotexread-in-usrgfxarchip28gr432libglcoreso-at-0xdac0444","grade":"understood","row":7465,"section":"`mgrTM_DoTexRead` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdac0444","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_dotexread-in-usrgfxarchip28gr432libglcoreso-at-0xdac0444","grade":"located","row":7467,"section":"`mgrTM_DoTexRead` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdac0444","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_dotexread-in-usrgfxarchip28gr432libglcoreso-at-0xdac0444","grade":"located","row":7468,"section":"`mgrTM_DoTexRead` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdac0444","state":"Partial"}
-{"doc":"software/opengl/gl-command-details.md#reaching-the-port-and-the-status-words","grade":"named-only","row":7469,"section":"Reaching the port and the status words","state":"To do"}
+{"doc":"software/kernel/hq4-host-interface.md#flag-bit-20-0x100000-in-the-flags-word","grade":"named-only","row":7469,"section":"Flag bit 20 (`0x100000`) in the flags word","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#begin-and-end-emitters","grade":"named-only","row":7470,"section":"Begin and end emitters","state":"To do"}
 {"doc":"devices/mgras/two-re.md#texture-path-counts-save-restore-and-passes-on-mxi-and-emxi","grade":"named-only","row":7472,"section":"Texture path counts, save, restore and passes on MXI and EMXI","state":"To do"}
 {"doc":"software/kernel/ioctl-requests.md#the-generic-graphics-device-queries-that-find-an-impact-board","grade":"named-only","row":7473,"section":"The generic graphics-device queries that find an IMPACT board","state":"To do"}
@@ -2116,7 +2116,7 @@
 {"doc":"software/opengl/gl-command-details.md#the-per-capability-token-map","grade":"named-only","row":11106,"section":"The per-capability token map","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#per-call-arithmetic-the-client-applies","grade":"understood","row":11107,"section":"Per-call arithmetic the client applies","state":"Done"}
 {"doc":"software/kernel/hq4-host-interface.md#status-bits-and-waits","grade":"named-only","row":11108,"section":"Status bits and waits","state":"To do"}
-{"doc":"software/opengl/gl-command-details.md#per-call-arithmetic-the-client-applies","grade":"named-only","row":11109,"section":"Per-call arithmetic the client applies","state":"To do"}
+{"doc":"software/kernel/hq4-host-interface.md#flag-bit-20-0x100000-in-the-flags-word","grade":"named-only","row":11109,"section":"Flag bit 20 (`0x100000`) in the flags word","state":"To do"}
 {"doc":"devices/ge11/GE11.h:690","grade":"named-only","row":11111,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#per-call-arithmetic-the-client-applies","grade":"named-only","row":11117,"section":"Per-call arithmetic the client applies","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#per-call-arithmetic-the-client-applies","grade":"named-only","row":11119,"section":"Per-call arithmetic the client applies","state":"To do"}
@@ -2295,6 +2295,8 @@
 {"doc":"software/xsgi/clip-and-window-ids.md#sources-and-grades","grade":"named-only","row":12533,"section":"Sources and grades","state":"To do"}
 {"doc":"software/xsgi/screen-copy-and-image-transfer.md#sources-and-grades","grade":"named-only","row":12550,"section":"Sources and grades","state":"To do"}
 {"doc":"software/xsgi/screen-copy-and-image-transfer.md#sources-and-grades","grade":"named-only","row":12551,"section":"Sources and grades","state":"To do"}
+{"doc":"software/opengl/client-controls.md#single-row-ximage-reads","grade":"named-only","row":12552,"section":"Single-row XImage reads","state":"To do"}
+{"doc":"software/opengl/client-controls.md#single-row-ximage-reads","grade":"named-only","row":12553,"section":"Single-row XImage reads","state":"To do"}
 {"doc":"devices/vc3/cursor-and-did.md#sources-and-grades","grade":"named-only","row":12571,"section":"Sources and grades","state":"To do"}
 {"doc":"devices/vc3/cursor-and-did.md#window-ids-and-clip-ids","grade":"named-only","row":12573,"section":"Window IDs and clip IDs","state":"To do"}
 {"doc":"devices/vc3/cursor-and-did.md#window-ids-and-clip-ids","grade":"named-only","row":12582,"section":"Window IDs and clip IDs","state":"To do"}
