@@ -16,6 +16,19 @@ open questions.
   `c3b1faac9a98280b117cd9f054c4c737d1f9844d697b8ed17bfd7e70b8e7134f`, checked
   against the copy in the 6.5.30 tree), its initialisation, retrace and
   colour-control members, read as disassembly.
+- Members of that archive, hashed as extracted (checked for this page): `mgras.o`
+  `6a65e70d3cdcb9822b1cf5a840431b5d971e39957a350ab52b87cf620ffb6620`, `mgras_init.o`
+  `4444ffdb6ee5e4be82291fdbb09a9d4b51953a5ebd95695f8bd0fa9ccab68b2c`, `mgras_retrace.o`
+  `f3801fad6c194e5135caf05b101b4248c9ed19d3a39d795545fabbc0c7bbfb22`, `mgras_tport.o`
+  `49284014503219f6d346dcdf46c5be9a4bb888d388aed4abdf689eb5a492af49`, `mgras_ccv.o`
+  `9517757c2e8b44595ba0c4436582e6e90d0b000423e8418ca8c26211429c6c81`, `mgras_tex.o`
+  `d56da5287699e64c69ac527e2ffe60ade2a635119e25eb7fa3ade219166327e9`, `mgras_tex_io.o`
+  `5cd14335ff5191f498f48cc08f550bdb2b7f457dfa3d9993dac333fbf19a29bd` and `mgras_texsr.o`
+  `27cbc97456201f25f7f941969f46f116a9418d12df3236fafb669a54ee205883`.
+- The `IP27GR532` client library `libGLcore.so` (SHA-256
+  `626d6d94fb5ee207139a1dc234bfc0b94e9c9d0d6d0441b43e4c1c9df2fc9d0d`).
+- The public register names `PP1SELECT`, `XMAP_INDEX`, `XMAP_CONFIG` and `XMAP_RE_RAC` come from OpenBSD `impact(4)`
+  (`impactreg.h` above) and from GXemul's IMPACTSR header.
 - The graphics module of the IRIX 6.5.30 X server, `impactsr.so` (SHA-256
   `726dc1e25b711df84ff67ee9139dc4269551ec41bfe5191e34e2626882602d29`), read as
   disassembly, for which registers it writes. Not in this checkout, so the
@@ -43,6 +56,11 @@ Grades used here:
 SSI and MXI carry two geometry engines (GE11), two raster engines (RE4), four
 pixel processors (PP1) and 24 MB of pixel memory. The SI board, with one of
 each engine, has two pixel processors. Table 4.1 of the report. **Established.**
+
+Table 4.2 of the report (printed p. 4-21 [PDF 88]) gives the 36-bit buffers a visual can use at each screen resolution:
+High OCTANE 3, 2, 1 and 1 and Maximum OCTANE 6, 4, 2 and 2 at 1024 by 768, 1280 by 1024, 1600 by 1200 and 1920 by 1035
+HDTV, each with one 9-bit buffer. Reading High OCTANE as the one-engine boards and Maximum OCTANE as the two-engine boards
+is **inferred**; it matches the 12 MB and 24 MB of pixel memory Table 4.1 gives them. **Established** for the table.
 
 ## Which engine draws which rows
 
@@ -197,6 +215,10 @@ virtual addresses.
   never read the raster engine count and never write `RSS_RE_SELECT_REG` (0x112).
   A texture load therefore carries no engine number. **Inferred** from that: one
   command stream fills both TRAM copies, and a base write applies to both.
+  Re-read for the save path: `mgrasReadDMAPageSetup` steps one 16 KiB page at a time and every transfer-setup store goes
+  through the one board window at `0x120400`; no store names a path or engine. The block count is a record byte times 256 on
+  one path and times 64 on another, not a fixed 256. The software register ids the save and restore pass to `__glMgrasSet`
+  (273, 339, 342, 344, 385, 387, 395, 396, 400, 401 and 416 to 428) were not decoded, so a path selector behind one of them is not excluded.
 - **Inferred**: each path holds the whole texture. The reasons are that a textured
   primitive samples any texel on every row while each engine draws only its own
   rows; that the kernel's save and restore work on one set of blocks and name no
@@ -460,8 +482,12 @@ this section adds no new identity fact.
 
 **What the kernel does with the path counts** (**established**, by searching all sixteen `mgras.a` members for loads at
 `+0x2c` to `+0x2f` of the board record). With product 2 or 3 the engine count equals the geometry-engine count and each
-path's texture-unit count is 4 unless that path's two bits of the `0x072408` top byte are 3; with two engines a mismatch
-between paths logs `TRAM mismatch detected, check TRAM numbers and seating`. Byte `+0x2d` (units, path 0) sizes texture memory:
+path's texture-unit count is 4 unless that path's two bits of the `0x072408` top byte are 3; a mismatch between paths logs `TRAM mismatch detected, check TRAM
+numbers and seating` (re-read in `MgrasGatherInfo`, `mgras_init.o` `0x1160` and `0x11b8`, severity 4, message codes 2738 and
+2737). The check is not keyed on the engine count alone. Product 0 compares `1 << (bits 25:24)` with `1 << (bits 27:26)` of the
+`0x072408` top byte and logs code 2737 on a difference, except when its bits 30:28 are 3 or 7. Products 2 and 3 with two
+geometry engines compare the two paths' "is path field 3" results and log code 2738. Product 1, and products 2 and 3 with one
+geometry engine, run no check. Byte `+0x2d` (units, path 0) sizes texture memory:
 `mgras_tex_io.o` computes the save buffer as `units << 20` bytes, a 256-entry tracking array scaled by `units` and a block
 size of `units << 12`, that is 256 blocks of 16 KiB, 4 MiB, for 4 units. Byte `+0x2e` is compared with 4 in two places
 (`MgrasInitBoardGfx` sets bit 6 of a word it sends to the command FIFO; `mgras_tex_io.o` `0x1ec0` stores 2 or 0 in a field of
@@ -536,7 +562,8 @@ words (`__glMgr_WriteDMAGESetup`, whose only other caller is `__glMgrFastSendPix
 words), `0x00080504`, `0x00080804`, `0x00080904`, `0x00080704` and `0x00080b04`, then hands kick `0xa3` with the fence
 `0x000e0400` and flag `0x10000` to `__glMgrim_pipe` (**established** as the words; slot 1 and a write to the geometry engine
 are **inferred** from the kick byte). Traced words from a model run of the stock client: the read uses format `0x400080` for 4
-bytes a location and `0x400070` (RGB) for 3, passes up to `0x1040` rows, kick `0xb9`; the restore is a texture load under
+bytes a location and `0x400070` (RGB) for 3, passes up to `0x1040` rows, kick `0xb9` (a block is 64 rows, so a pass is 65 blocks; the row count was not found as an
+immediate in the client's save and restore routines, so it comes from the traced words); the restore is a texture load under
 TL_SPEC `0xd60`, with the rectangle at `0xe34` at x 0, the first row, 64 wide and the pass's rows high, and `0x9d10` naming the
 geometry-engine texture-load routine `0x511a` with the word count in three 9-bit parts; the word count matches the page-list
 bytes in every traced chunk (32,640 bytes = `0x1000` + 6 x `0x1000` + `0xf80`; 28,800 = `0x80` + 6 x `0x1000` + `0x1000`).

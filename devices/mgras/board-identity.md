@@ -185,6 +185,21 @@ For the two SI-with-texture boards the top byte of 0x072488 is 0x45 (product 2,
 MGRAS revision 1, one GE). The ESI-with-texture board reads MGRAS revision 4
 there, GE revision 3 at 0x028004, and XMAP index 4 reads 4.
 
+## Other software that reads or probes the identity
+
+- **The Octane diagnostic's graphics test.** The IRIX 6.5.7 IDE field script for IP30 runs the graphics test on ports 9, 10,
+  11 and 12 in that order, announces each as "Graphics in XIO slot N" and keeps results for at most two heads (its comment:
+  "Assumes only 2 heads"), taking a port as present when selecting it succeeds. Software expectation for which widget numbers a
+  graphics board can have on an Octane; the table above shows the boards the owners' dumps put on 10, 11 and 12.
+- **The public Linux IMPACTSR driver for Octane.** Reported to call `0x072488` and `0x072408` board-version bytes 1 and 0 and to
+  decode only the GE count, from byte 1 (an out-of-tree driver posted to the linux-mips list; not re-read for this page).
+  IRIX decodes more of both, per the table in [the identity reads](#the-identity-reads-in-the-order-irix-makes-them).
+- **Where the two-engine check lives.** The TRAM mismatch message is logged by `MgrasGatherInfo` under the conditions on
+  [two-engine boards](two-re.md#texture-path-counts-save-restore-and-passes-on-mxi-and-emxi); with one RE and one GE no check runs.
+- **No register map exists in the published material.** Library searches for a published register map of `0x072408`,
+  `0x072488` and the TRAM register at `0x071708` found nothing in the technical reports, the IRIX manuals and the mirrors held.
+  The unread bits, TRAM bits 1:0 and 3:2 and the side effect of reading `0x028000` need a board read (see the open questions).
+
 ## The GL_RENDERER and GL_VERSION text
 
 IRIX GL names an IMPACT board from the same identity bytes, so the renderer
