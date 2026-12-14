@@ -62,6 +62,7 @@ The same container is used by the O2, VPro, InfiniteReality and compositor files
 **Established**: a parser written from the layout below reproduces
 `AchievedFrequency`, the `DacPll_*` values and the tables of all 51 files, and
 the stock `1280x1024_60` values quoted in the earlier version of this page.
+An earlier datasheet counted 2,709 reachable lines in 139 shipped MGRAS `.sdb` files (and 109 files carrying the PLL fields); it named no directory list, so the 51 files this page holds and that wider count are not reconciled.
 
 All words are big-endian. The word at byte 128 is the number of symbols and the
 word at byte 136 is the byte offset of the symbol directory. The directory starts
@@ -187,6 +188,7 @@ requires 900 kHz < PLLREF < 40 MHz, 300 kHz < FPD < 10 MHz and
   reproduces `AchievedFrequency` exactly (41 of 41). FVCO is 127.3 to 220.0 MHz
   and FPD 1.94 to 8.25 MHz. The stock 1280 by 1024 at 60 Hz file is R = 2,
   V = 4, control `0x91`: FVCO = 33 * 26 / 4 = 214.5 MHz and FOUT = 107.25 MHz.
+- **Inferred**, as the same datasheet states it: `f_pix = f_ref * (4 * (v + 2) + cntl[7:6]) / ((r + 2) * 2^cntl[5:4] * 2^cntl[2])`, which would reproduce `AchievedFrequency` if bit 2 is a divide by two; the next item says why that reading is not settled.
 - **Unknown, conflicting**: ten files have control bit 2 set (control `0xc5` or
   `0xd5`): `1280x1024_72` (both directories), `1280x1024_72_32db`,
   `1024x768_60p` (both), `2RSS/1024x768_60`, `616x492_140os` (both),
@@ -438,7 +440,5 @@ documented.
 - **Established:** the X server's default timing file for this mode is
   `vof/1280x1024_60.sdb`, with variants chosen by two board-record bytes. See
   [default video format](../xsgi/default-video-format.md).
-- **Established:** board initialisation loads built-in timing records 0 and 3
-  for every monitor type except `0x01`, `0x09`, `0x0b` (72 Hz) and `0x82`
-  (1024x768), as listed under built-in timing records.
+- **Established:** board initialisation picks one built-in timing record by monitor type: monitor types 1, 9 and `0x0b` take the 72 Hz record, `0x82` the 1024 by 768 presenter record, `0x83` the 1280 by 1024 presenter record and every other type the 60 Hz record 0 (the 6.5.7 stand-alone library's `mgras_default_timing` table, which agrees with the routine of the same name in the 6.5.30 kernel; see built-in timing records above). An earlier statement that records 0 and 3 are loaded for every type except those four was a misreading of the same table.
 - **Unknown:** which monitor type a real board reports.
