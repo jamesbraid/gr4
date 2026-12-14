@@ -1,7 +1,7 @@
 <!-- generated from devices/xtalk/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 ce0e140540547793352d0556e26f1a335fbff78213b02f86da324550bab1e3a8 -->
+<!-- input sha256 2acb9fb3fc1da300ba47f352424b83a458e8d4daa0412df277f7b0010108e3df -->
 
 # expected power-up values of the host interface's crosstalk
 
@@ -16,18 +16,99 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 | Word | Width | Grade | Source |
 |---|---|---|---|
-| `LLP_CONFIG` | 32 | inferred | diagnostic program data |
+| `LLP_CONFIG` | 32 | established |  |
+| `WIDGET_CONTROL` | 32 | established |  |
+| `WIDGET_ERR_CMD` | 32 | established |  |
+| `WIDGET_ID` | 32 | established |  |
+| `WIDGET_INTDEST_UPPER` | 32 | established |  |
+| `WIDGET_STATUS` | 32 | established |  |
 
 ### Word `LLP_CONFIG`
 
-Link-layer configuration. The diagnostic describes the expected value as a
-null timeout of 6 in bits 15:10 and a retry limit of 0x3ff in bits 25:16
-(maximum burst 16 is also stated; its bit position is not).
+Link-layer configuration, window offset 0x4c. The crosstalk widget header in the IRIX kernel sources puts the retry limit in bits 25:16, the
+null-packet timeout in bits 15:10 and the maximum burst in bits 9:0. The diagnostic's expected value sets a null
+timeout of 6, a retry limit of 0x3ff and a maximum burst of 16.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 25:16 | `retry_limit` | inferred |  | diagnostic program data |  |
-| 15:10 | `null_timeout` | inferred |  | diagnostic program data |  |
+| 25:16 | `retry_limit` | established |  |  |  |
+| 15:10 | `null_timeout` | established |  |  |  |
+| 9:0 | `max_burst` | established |  |  |  |
+
+### Word `WIDGET_CONTROL`
+
+Widget control word, window offset 0x24. Fields from the crosstalk widget header in the IRIX kernel sources: bad-packet force at bit 16, crossbar
+credit count in bits 15:12, clear-receive-counter at bit 11, clear-transmit-counter at bit 10, system-endianness at
+bit 9, maximum outstanding transactions in bits 8:4 and the widget number in bits 3:0. The diagnostic's expected
+power-up value is 0x32f. The standalone graphics library saves this word when it finds the board and writes it back at reset.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 16 | `force_bad_packet` | established |  |  |  |
+| 15:12 | `crossbar_credit` | established |  |  |  |
+| 11 | `clear_receive_count` | established |  |  |  |
+| 10 | `clear_transmit_count` | established |  |  |  |
+| 9 | `system_endian` | inferred |  |  |  |
+| 8:4 | `max_transactions` | established |  |  |  |
+| 3:0 | `widget_number` | established |  |  |  |
+
+### Word `WIDGET_ERR_CMD`
+
+Error command word, window offset 0x44: the command word of the first packet that caused an error. Fields from the
+crosstalk widget header in the IRIX kernel sources: destination id bits 31:28, source id 27:24, packet type 23:20, transaction number 19:15,
+coherent 14, data size 13:12, graphics-bandwidth-reservation 11, valid-byte-per-message 10, error 9, barrier 8.
+The diagnostic expects 0 at power-up.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:28 | `destination_id` | established |  |  |  |
+| 27:24 | `source_id` | established |  |  |  |
+| 23:20 | `packet_type` | established |  |  |  |
+| 19:15 | `transaction_number` | established |  |  |  |
+| 14 | `coherent` | established |  |  |  |
+| 13:12 | `data_size` | established |  |  |  |
+| 11 | `bandwidth_reservation` | established |  |  |  |
+| 10 | `valid_byte_per_message` | established |  |  |  |
+| 9 | `error` | established |  |  |  |
+| 8 | `barrier` | established |  |  |  |
+
+### Word `WIDGET_ID`
+
+Widget identification word, the board's first word after the HQ revision word at window offset 0x04. The field split
+is the crosstalk widget layout in the IRIX kernel sources: revision in bits 31:28, part number in bits 27:12,
+manufacturer number in bits 11:1. The kernel and the standalone probe match this widget by part 0xc003 and
+manufacturer 0x2aa (the HQ4 constants of that source). The expected value in the diagnostic's defaults table is
+ID_EXPECT, which does not decompose to those two numbers under this layout; see the device page.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:28 | `revision` | established |  |  |  |
+| 27:12 | `part` | established |  |  |  |
+| 11:1 | `manufacturer` | established |  |  |  |
+
+### Word `WIDGET_INTDEST_UPPER`
+
+Interrupt destination, upper word, window offset 0x34 in the widget header's layout (the kernel's stores for the HQ4
+copy of the pair land at 0x30 and 0x38; see the host-interface page). Vector in bits 31:24, target widget in bits
+19:16, address bits 47:32 in bits 15:0.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:24 | `vector` | established |  |  |  |
+| 19:16 | `target_widget` | established |  |  |  |
+| 15:0 | `address_high` | established |  |  |  |
+
+### Word `WIDGET_STATUS`
+
+Widget status word, window offset 0x0c. The crosstalk widget header in the IRIX kernel sources puts the link-layer receive counter in bits
+31:24, the transmit counter in bits 23:16 and the pending-request count in bits 4:0. The diagnostic expects 0 at
+power-up.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:24 | `llp_receive_count` | established |  |  |  |
+| 23:16 | `llp_transmit_count` | established |  |  |  |
+| 4:0 | `pending` | established |  |  |  |
 
 ## Constants
 
@@ -51,4 +132,6 @@ A vector is a value recorded from a source. An example only shows the layout.
 
 | Target | Value | Kind | Decoded |
 |---|---|---|---|
-| `LLP_CONFIG` | 0x3ff1810 | vector | null_timeout=6, retry_limit=1023 |
+| `LLP_CONFIG` | 0x3ff1810 | vector | null_timeout=6, retry_limit=1023, max_burst=16 |
+| `WIDGET_CONTROL` | 0x32f | vector | crossbar_credit=0, system_endian=1, max_transactions=18, widget_number=15 |
+| `WIDGET_ID` | 0xc003555 | vector | revision=0, part=49155, manufacturer=682 |

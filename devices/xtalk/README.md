@@ -1,11 +1,132 @@
 # xtalk
 
-Expected power-up values of the crosstalk widget block on the Octane host interface.
+Crosstalk widget block of the MGRAS (Impact) graphics board on an Octane or Origin host: the identity, status, error and link registers that sit in the first 0x58 bytes of the board's widget window.
 
-Source: diagnostic program data.
+Other names it goes by: crosstalk widget registers, XIO widget core, the widget registers, `xwidget`, the HQ4 widget (the board's host interface chip is HQ4), the board's link registers.
 
-The values are in [registers.toml](registers.toml), each graded and sourced, and the generated reference page is [registers.md](registers.md).
+Source: the diagnostic program's defaults table, plus the crosstalk widget header, the standalone graphics library and the diagnostic's probe and register tests in the IRIX kernel and standalone sources (own words throughout).
+
+The values are in [registers.toml](registers.toml), each graded and sourced, and the generated reference page is [registers.md](registers.md). The board's own registers, which start at `0x11000` in the same window, are in the [mgras register page](../mgras/registers.md); this page covers only the widget words below `0x58`.
+
+Grades follow the rest of the repository: established means read in the hardware-facing source (the widget header, the standalone library or the diagnostic); an expected power-up value is what the diagnostic compares against, not a measurement on a board.
+
+## Register map
+
+The widget layout is the generic crosstalk widget layout. Offsets are into the board's window; each word is 32 bits, and a big-endian processor reaches a 32-bit register at `+4` of its doubleword address in the generic layout (see [software expectations](#software-expectations)).
+
+| Offset | Name | Access in the diagnostic | Fields (established from the widget header) |
+|---|---|---|---|
+| `0x04` | `WIDGET_ID` | read only | revision 31:28, part number 27:12, manufacturer 11:1 |
+| `0x0c` | `WIDGET_STATUS` | read only | link receive count 31:24, link transmit count 23:16, pending requests 4:0 |
+| `0x14` | error address, upper | read only | address bits 47:32 in 15:0 |
+| `0x1c` | error address, lower | read only | address bits 31:0 |
+| `0x24` | `WIDGET_CONTROL` | read/write | force bad packet 16, crossbar credit 15:12, clear receive count 11, clear transmit count 10, system endian 9, maximum transactions 8:4, widget number 3:0 |
+| `0x2c` | request timeout | read/write | 20-bit timeout |
+| `0x34` | `WIDGET_INTDEST_UPPER` | read/write | vector 31:24, target widget 19:16, address bits 47:32 in 15:0 |
+| `0x3c` | interrupt destination, lower | read/write | address bits 31:0 |
+| `0x44` | `WIDGET_ERR_CMD` | read/write | destination id 31:28, source id 27:24, packet type 23:20, transaction number 19:15, coherent 14, data size 13:12, bandwidth reservation 11, valid-byte-per-message 10, error 9, barrier 8 |
+| `0x4c` | `LLP_CONFIG` | read/write | retry limit 25:16, null timeout 15:10, maximum burst 9:0 |
+| `0x54` | target flush | read only | no fields; the diagnostic only reads it |
+
+Sources: the widget header gives every offset and field; the diagnostic's register table gives the access column (it marks the words the board hardware owns read only and the configuration words read/write). The HQ4 store of the interrupt destination uses `0x30` and `0x38`, four bytes below the generic words; see the [errata section](#errata-and-driver-workarounds).
+
+## Power-up values
+
+The diagnostic's defaults table expects these values at power-up (established as what the diagnostic expects; not measured, and a register read taken after the PROM has run is not a reset value):
+
+| Word | Expected value | Notes |
+|---|---|---|
+| `WIDGET_ID` | `0x0e001d55` | see the [errata section](#errata-and-driver-workarounds): the value does not decode to the part and manufacturer the probe matches |
+| `WIDGET_STATUS` | 0 | |
+| error address upper and lower | 0 | |
+| `WIDGET_CONTROL` | `0x32f` | widget number 15, maximum transactions 18, system endian set, crossbar credit 0 |
+| request timeout | `0xfffff` | all 20 bits set |
+| interrupt destination upper and lower | 0 | |
+| error command | 0 | |
+| `LLP_CONFIG` | `0x3ff1810` | retry limit `0x3ff`, null timeout 6, maximum burst 16 |
+| target flush | 0 | |
+
+The constants are in [registers.toml](registers.toml). The control word is the one value software relies on: the standalone library saves what it reads from `WIDGET_CONTROL` the first time it finds the board and writes that copy back at every reset, so what is restored is whatever the PROM left, not the table value. See also [default video bring-up](../../software/kernel/default-video-bringup.md).
+
+## Bring-up sequence
+
+Read from the standalone graphics library's board probe and the diagnostic's probe (established; the library and the diagnostic are the hardware-facing code):
+
+1. Walk the crossbar ports from the top (port `0xf`, or `0xe` in the Octane IDE guide's sample) down to `0x9`. For each, require that the crossbar link is alive and that a widget is present.
+2. Match the widget ID's manufacturer number (`0x2aa`) and part number (`0xc003`) by field extraction, not by comparing the whole word. A revision of 1 or lower prints a prototype-HQ4 warning.
+3. On the first board found, set the crossbar's link credit field for that port to the value the library names for HQ4.
+4. Save `WIDGET_CONTROL`, to be written back by every later reset.
+5. Reset the link once if the diagnostic asks: the link-reset routine pulses reset for four core clocks (one shot).
+6. Program the interrupt destinations; see [interrupts](#interrupts).
+
+The library skips the probe on a host where HEART reports a direct connection (no crossbar in the path); the Octane case is the crossbar case. The crossbar is the generic crosstalk switch; its register layout is not in this repository.
+
+## Interrupts
+
+The widget block holds the interrupt destination words the kernel programs once per board: vector, target widget and address, as in the register map. The packing, what the kernel writes for HEART (widget 8, widget-space offset `0x80`) and for an Origin Hub, which words are the board's own and which are the widget's, are in [the HQ4 host interface page](../../software/kernel/hq4-host-interface.md#where-the-boards-interrupt-packets-go). The handler order and vector words are in [interrupts and the HQ3 group](../../software/kernel/interrupts-and-hq3-group.md).
+
+## Byte order
+
+`WIDGET_CONTROL` bit 9 is named system endian in the widget header. The board's interpretation is **inferred**: the header gives the bit's name and the diagnostic expects it set at power-up; no source states what the HQ4 does when it is clear. Unknown beyond that: **Unknown: whether clearing the bit swaps the board's own register or data path; would be settled by a capture with the bit cleared or the HQ4 chip documentation**. The generic widget layout holds a 32-bit register in the low half of its doubleword, so a big-endian host reaches it at `+4` of the doubleword address; whether the HQ4 follows that for its widget words is open (see the errata).
+
+## Error behaviour
+
+- The error address (upper at `0x14`, lower at `0x1c`) and the error command word (`0x44`) hold the first packet that failed; the command word names destination, source, packet type, transaction number and an error flag (all from the widget header, established). The diagnostic expects all of them zero at power-up.
+- `WIDGET_CONTROL` bit 16 forces bad packets; bits 11 and 10 clear the link receive and transmit counters that `WIDGET_STATUS` reports (same sources).
+- The diagnostic provokes a register-access error from the crossbar by writing to the read-only widget ID word through the crossbar and then reads the crossbar's error bit; this is the way the standalone code tests the error path (established as what the diagnostic does).
+- The interrupt the kernel enables for the board's crosstalk error is the address-error interrupt only; the response-error enable is compiled out in the library source. See the [interrupt page](../../software/kernel/hq4-host-interface.md#where-the-boards-interrupt-packets-go) for the full account.
+- What an error packet does to the board beyond setting these words: **Unknown: what the HQ4 does after a failed packet (drop, retry or stall); would be settled by the HQ4 chip documentation or a fault-injection capture**.
+
+## Timing and ordering
+
+- Request timeout `0xfffff` expected at power-up: a 20-bit word whose unit is not stated in the sources read.
+- Link layer: null-packet timeout 6 in units the sources do not give, retry limit `0x3ff`, maximum burst 16 (all from the diagnostic's constants and the widget header's field positions).
+- The diagnostic's register test reads the widget ID between a write and its read-back "to corrupt the interconnection", that is, to put another transaction on the link between them. The test walks ones and zeros on the request timeout (20 bits), the two interrupt destination words (32 bits) and a 10-bit flow-control timeout field, so those hold every bit written.
+- **Unknown: the unit of the request timeout and null timeout; would be settled by the HQ4 or crosstalk widget specification.**
+
+## Revision differences
+
+The widget revision is the top nibble of `WIDGET_ID`. The probe treats revision 1 and below as a prototype HQ4 and warns but continues (established from the diagnostic's probe). What changes between HQ4 revisions beyond that: **Unknown: the behavioural differences between HQ4 revisions; would be settled by the HQ4 chip documentation or `WIDGET_ID` captures from boards of different dates**. The graphics-board revision codes are in [MGRAS board identity](../mgras/board-identity.md#revision-codes).
+
+## Software expectations
+
+- The kernel and the standalone library locate the board by part and manufacturer number, never by the whole ID word.
+- The diagnostic's compare routine prints a line when a register differs from its table value but never counts it as a failure, so a passing diagnostic run does not show the register matched (established from reading the diagnostic: it cannot fail on a value mismatch).
+- The library's reset writes back the control word saved at first probe, so software expects the PROM to have left it correct.
+- The kernel stores the HQ4's interrupt window pair at `0x30` and `0x38` rather than the generic `0x34` and `0x3c`; see the errata.
+- The record names the probe accepts in the board's serial-number record are GM10, GM20, MOT10 and MOT20 (see [Octane and Origin attachment](../mgras/board-identity.md#octane-and-origin-attachment)).
+
+## Errata and driver workarounds
+
+- **The expected ID word does not decode to the probe's constants.** The diagnostic's identity default is built by a macro that packs the revision, part `0xc003` and manufacturer `0x2aa` in a layout that gives `0x0e001d55`. Decoded with the widget header's layout (manufacturer 11:1, part 27:12), that word reads manufacturer `0x6aa` and part `0xe001`, not `0x2aa` and `0xc003`; the same three fields packed by the header's layout give `0x0c003555` at revision 0 and `0x1c003555` at revision 1 (the diagnostic's macro uses revision 1). The probe extracts the fields with the header's macros and does match `0xc003` and `0x2aa`, and the compare routine never fails, so the table value was never checked against a real board by this software. Which value a real HQ4 returns is **unknown**; **would be settled by a capture of the widget ID word from a real board (the first read after the first word is the one to log)**. The header-layout word is the better-grounded choice for a model until such a capture exists; the macro's value is the only source for the other one.
+- **Interrupt window at `0x30` and `0x38`.** The kernel's stores for the board's window copy of the destination pair use offsets four bytes below the generic words at `0x34` and `0x3c`. Whether this is the board's register layout, or the doubleword-low-half convention seen from a 32-bit store, was not read (**unknown**; see [the interrupt page](../../software/kernel/hq4-host-interface.md#where-the-boards-interrupt-packets-go)).
+- **Response-error interrupt left disabled.** The library source compiles out the line that would enable it, under a flag whose name says it does not work (established from the library source).
+
+## Board wiring
+
+The board sits at a crosstalk widget number between `0x9` and `0xf` on the Octane crossbar. The captured records show widgets 10, 11 and 12 in use; the double-slot MXI and EMXI boards use one widget. The variant-to-record table and the PCI module's quadrant-to-widget mapping are in [Octane and Origin attachment](../mgras/board-identity.md#octane-and-origin-attachment). On an Origin the widget's master is a Hub, not HEART.
 
 ## Used by
 
 - [MGRAS HQ4 host interface](../../software/kernel/hq4-host-interface.md)
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Register map](#register-map) |
+| reset values | [Power-up values](#power-up-values) |
+| bring-up sequence | [Bring-up sequence](#bring-up-sequence) |
+| interrupts | [Interrupts](#interrupts) |
+| DMA and descriptor formats | Not applicable: the widget block holds identity, link and interrupt-destination words only and moves no data; the board's DMA is in the host-interface pages |
+| byte order | [Byte order](#byte-order) |
+| error behaviour | [Error behaviour](#error-behaviour) |
+| timing and ordering | [Timing and ordering](#timing-and-ordering) |
+| revision differences | [Revision differences](#revision-differences) |
+| software expectations (IRIX, PROM, Linux) | [Software expectations](#software-expectations) |
+| errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
+| board wiring | [Board wiring](#board-wiring) |
+
+Not applicable (algorithms, pixel formats and arithmetic): the widget block has no pixel data and no computed values.
+
+Checklist: complete

@@ -5,21 +5,116 @@ doc = "Expected power-up values of the crosstalk widget block on the Octane host
 from = "diagnostic program data"
 public_from = ["diagnostic program data"]
 
+[words.WIDGET_ID]
+width = 32
+from = "IRIX kernel and standalone diagnostic sources"
+doc = """
+Widget identification word, the board's first word after the HQ revision word at window offset 0x04. The field split
+is the crosstalk widget layout in the IRIX kernel sources: revision in bits 31:28, part number in bits 27:12,
+manufacturer number in bits 11:1. The kernel and the standalone probe match this widget by part 0xc003 and
+manufacturer 0x2aa (the HQ4 constants of that source). The expected value in the diagnostic's defaults table is
+ID_EXPECT, which does not decompose to those two numbers under this layout; see the device page."""
+grade = "established"
+
+[words.WIDGET_ID.fields]
+revision = { bits = [31, 28], grade = "established" }
+part = { bits = [27, 12], grade = "established" }
+manufacturer = { bits = [11, 1], grade = "established" }
+
+[[words.WIDGET_ID.tests]]
+value = 0xc003555
+expect = { revision = 0, part = 0xc003, manufacturer = 0x2aa }
+
+[words.WIDGET_STATUS]
+width = 32
+from = "IRIX kernel and standalone diagnostic sources"
+doc = """
+Widget status word, window offset 0x0c. The crosstalk widget header in the IRIX kernel sources puts the link-layer receive counter in bits
+31:24, the transmit counter in bits 23:16 and the pending-request count in bits 4:0. The diagnostic expects 0 at
+power-up."""
+grade = "established"
+
+[words.WIDGET_STATUS.fields]
+llp_receive_count = { bits = [31, 24], grade = "established" }
+llp_transmit_count = { bits = [23, 16], grade = "established" }
+pending = { bits = [4, 0], grade = "established" }
+
+[words.WIDGET_CONTROL]
+width = 32
+from = "IRIX kernel and standalone diagnostic sources"
+doc = """
+Widget control word, window offset 0x24. Fields from the crosstalk widget header in the IRIX kernel sources: bad-packet force at bit 16, crossbar
+credit count in bits 15:12, clear-receive-counter at bit 11, clear-transmit-counter at bit 10, system-endianness at
+bit 9, maximum outstanding transactions in bits 8:4 and the widget number in bits 3:0. The diagnostic's expected
+power-up value is 0x32f. The standalone graphics library saves this word when it finds the board and writes it back at reset."""
+grade = "established"
+
+[words.WIDGET_CONTROL.fields]
+force_bad_packet = { bits = [16, 16], grade = "established" }
+crossbar_credit = { bits = [15, 12], grade = "established" }
+clear_receive_count = { bits = [11, 11], grade = "established" }
+clear_transmit_count = { bits = [10, 10], grade = "established" }
+system_endian = { bits = [9, 9], grade = "inferred" }
+max_transactions = { bits = [8, 4], grade = "established" }
+widget_number = { bits = [3, 0], grade = "established" }
+
+[[words.WIDGET_CONTROL.tests]]
+value = 0x32f
+expect = { crossbar_credit = 0, system_endian = 1, max_transactions = 18, widget_number = 15 }
+
+[words.WIDGET_INTDEST_UPPER]
+width = 32
+from = "IRIX kernel and standalone diagnostic sources"
+doc = """
+Interrupt destination, upper word, window offset 0x34 in the widget header's layout (the kernel's stores for the HQ4
+copy of the pair land at 0x30 and 0x38; see the host-interface page). Vector in bits 31:24, target widget in bits
+19:16, address bits 47:32 in bits 15:0."""
+grade = "established"
+
+[words.WIDGET_INTDEST_UPPER.fields]
+vector = { bits = [31, 24], grade = "established" }
+target_widget = { bits = [19, 16], grade = "established" }
+address_high = { bits = [15, 0], grade = "established" }
+
+[words.WIDGET_ERR_CMD]
+width = 32
+from = "IRIX kernel and standalone diagnostic sources"
+doc = """
+Error command word, window offset 0x44: the command word of the first packet that caused an error. Fields from the
+crosstalk widget header in the IRIX kernel sources: destination id bits 31:28, source id 27:24, packet type 23:20, transaction number 19:15,
+coherent 14, data size 13:12, graphics-bandwidth-reservation 11, valid-byte-per-message 10, error 9, barrier 8.
+The diagnostic expects 0 at power-up."""
+grade = "established"
+
+[words.WIDGET_ERR_CMD.fields]
+destination_id = { bits = [31, 28], grade = "established" }
+source_id = { bits = [27, 24], grade = "established" }
+packet_type = { bits = [23, 20], grade = "established" }
+transaction_number = { bits = [19, 15], grade = "established" }
+coherent = { bits = [14, 14], grade = "established" }
+data_size = { bits = [13, 12], grade = "established" }
+bandwidth_reservation = { bits = [11, 11], grade = "established" }
+valid_byte_per_message = { bits = [10, 10], grade = "established" }
+error = { bits = [9, 9], grade = "established" }
+barrier = { bits = [8, 8], grade = "established" }
+
 [words.LLP_CONFIG]
 width = 32
+from = "IRIX kernel and standalone diagnostic sources"
 doc = """
-Link-layer configuration. The diagnostic describes the expected value as a
-null timeout of 6 in bits 15:10 and a retry limit of 0x3ff in bits 25:16
-(maximum burst 16 is also stated; its bit position is not)."""
-grade = "inferred"
+Link-layer configuration, window offset 0x4c. The crosstalk widget header in the IRIX kernel sources puts the retry limit in bits 25:16, the
+null-packet timeout in bits 15:10 and the maximum burst in bits 9:0. The diagnostic's expected value sets a null
+timeout of 6, a retry limit of 0x3ff and a maximum burst of 16."""
+grade = "established"
 
 [words.LLP_CONFIG.fields]
-retry_limit = { bits = [25, 16], grade = "inferred" }
-null_timeout = { bits = [15, 10], grade = "inferred" }
+retry_limit = { bits = [25, 16], grade = "established" }
+null_timeout = { bits = [15, 10], grade = "established" }
+max_burst = { bits = [9, 0], grade = "established" }
 
 [[words.LLP_CONFIG.tests]]
 value = 0x3ff1810
-expect = { null_timeout = 6, retry_limit = 1023 }
+expect = { null_timeout = 6, retry_limit = 1023, max_burst = 16 }
 
 [constants]
 CONTROL_EXPECT = { value = 0x32f, grade = "established", doc = "diagnostic" }
