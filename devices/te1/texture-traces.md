@@ -247,6 +247,121 @@ zeroes the block table and recomputes the TRAM size from the board info. `MgrasR
 **Established.** What a board reset does to TE1 state, TRAM contents and the base is **unknown**; writing a known
 texture, resetting and reading back through the kernel's save path would settle it.
 
+## Client routine addresses behind the traced words
+
+Software expectation, read from the shipped OpenGL client library (the IP27 6.5 build, listing addresses; file offset is
+the listing address less `0xd900000` for the data words noted). The words themselves are **established** as what the
+client sends; what the board does with them is not.
+
+- **Page-list save and restore path.** The kernel-side save and restore routine in the client writes the HQ page-list
+  registers directly: `0x00080404` = `0x1000` (page width), `0x00080604` = 0 (start address), `0x00080010` with four
+  words (first page list), `0x00080504` (offset), `0x00080804` (first-page byte count), `0x00080904` (name unknown),
+  `0x00080704` (line count) and `0x00080b04` (DMA control), at `0xd9a44b4` to `0xd9a4798`. An ordinary texture load
+  writes none of these itself: its image DMA installs slot 3's page list through the source-mapping port `0x130400` and
+  writes the transfer descriptor (pitch `0x20`, offset 0, source offset `0xd70`, one row of `0x20` bytes, kick `0xa7`).
+- **Order of an ordinary level load.** The load routine skips the buffer-select and TL_MODE pair when the last-loaded
+  image at context `+0x1e8` is the same one (`0xd9a187c`-`0xd9a1880`); the buffer pair is written only when record byte
+  `0xb7` is set. TL_SPEC is written at `0xd9a1944`, then the render-state save, a six-word GE load at `0xe3d`, a
+  two-deep loop over the image's `+0x2e` and `+0x2c` counts around `0x9b00`, the pixel transfer and `0x9c00` (the
+  `0x9b00` emission is at `0xd9a1d98`), then the restore and TXSIZE (`0xd9a1f00`). The level-table words TL_ADDR,
+  TL_MIPMAP and TL_BORDER go out only for a copy (record byte `0xc2`, tested at `0xd9a1d90`-`0xd9a1da0`) or from the save
+  helper at `0xd99fe10` (TL_ADDR at `0xd99ff20`, a TL_MIPMAP entry at `0xd99ff64`-`0xd99ff74`, beside TL_SPEC `0xd60`);
+  the framebuffer copy path calls the table sender at `0xd9a3b88`. The wide-level branch (level width shifted by record
+  byte `0xa9` equal to `0x200`, tested at `0xd9a1e8c`-`0xd9a1e9c`) stores a bare `0x9c00` at `0xd9a2454` and sends the
+  second transfer at `0xd9a24e4`-`0xd9a2534`. The level's image record is selected at `0xd9a18e8`-`0xd9a1904`.
+- **Texel bytes on the host.** In one trace the DMA source page held, at offset `0xd70`, the 32 bytes of eight RGBA
+  texels in write order with no conversion, padding or reordering; the 16 bytes before them looked like an allocator
+  block header (size word `0x21`). The same bytes went out for a 4-bit-per-component texture, so the reduction to the
+  kept depth happens after the DMA (inferred; nothing on the host path packs it). A 1 by 1 mipmap level read the
+  truncated mean of the texels. The client's texel-formatting helper is used only by the texture read path (the single
+  reference to its global-offset-table slot is at `0xd9a3138` in the read routine), not by upload. Observed once, on an
+  RGBA unsigned-byte image.
+- **Words on a first draw.** Before a first textured draw the client sends TEXMODE1 `0x40440` with no complete texture
+  and `0x40858` once a texture is defined; the buffer pair TL_WBUFFER `0x1a0` and TEXRBUFFER `0x18b` is zero, and its
+  writer was not traced (the usual buffer-select routine returns without writing when record byte `0xb7` is zero,
+  `0xd99d85c`). The render-state save routine and the six-word push run at `0xd9a1c28` and `0xd9a1b98`-`0xd9a1c28`.
+  TEXMODE2 bit 16 comes from the `+0x14` field of the object at record `+0x4c` being zero (`0xd99e6d0`,
+  `0xd99e930`-`0xd99e94c`); it was set on both traced textures, the mipmapped one included. Nothing shows the object is
+  the base image, so the reading "no next level" is not supported and the meaning is **unknown**.
+- **Registers not in the first table.** `0x188` and `0x189` (maximum pixel red-green and blue-alpha) are written once per
+  context by the texture-manager initialiser, `0x800800` and a per-board table word. `0x187` (TRAM control) carries
+  `0x101` in the context setup pair list. The restore helper at `0xd99fe10` also writes TL_MIPMAP, while an ordinary load
+  passes the level's TXMIPMAP and TXBORDER values to the GE at `0xe3d` instead.
+- **Texture generation words.** `glTexGen` mode goes out as `0x00005a0c` (coordinate `0x2000`-`0x2003`, `0x2500`, mode),
+  the plane selector as `0x00005b08` (coordinate, selector `0x2501` object or `0x2502` eye) and the plane as `0x00005c10`
+  with four floats (`0x18005c10` with four integers for the integer form), sent by the texgen routine at `0xd960670`.
+  The eye plane is sent untransformed; the geometry engine is inferred to transform it. The enables `0x7504` and `0x7604`
+  take the capability (`0x0c60`-`0x0c63`), and `0x2a04` carries the matrix-mode value for `GL_TEXTURE`. The save and
+  restore words are `0xe910` (four argument words) and `0xea00`.
+- **TRAM select derivation.** A routine at `0xd99ac60` (a caller of the residency routine) clears record bytes `0xb9` and
+  `0xba` on its path where record word `+0x4c` is zero (`0xd99ac8c`) and sets `0xb9` to 1 when context word `+0x9248` is
+  non-zero and the component layout `0xa6` is below 2 (`0xd99ac94`-`0xd99acbc`). Context word `+0x9248` is the TRAM size
+  code the texture-manager initialiser stores and the TEXMODE1 sender puts in bits 6:5, so the condition means a
+  four-TRAM board only as far as that code's meaning, which is inferred. Byte `0xba` is the residency allocation index
+  less one, shifted right once when allocation byte `+0x52` is 1 (`0xd99b678`-`0xd99b694` and `0xd99b890`-`0xd99b8ac`);
+  it is also written at `0xd99acf0`, `0xd99d190` (from allocation byte `0x54` of another structure), `0xd99e410` and
+  `0xd99ea64`. The select routine at `0xd99e640` stores at `+0x494` the TEXMODE1 bits 8:7: with `0xb9` set it is `0xba`, or
+  `0xbc | (0xba << 1)` for a texture-select format (`0xbb` non-zero); with `0xb9` clear it is `0xbc` for a dual format,
+  `0xbd` for a quad format, and otherwise a word read from the routine's own stack frame that nothing in it writes
+  (`0xd99e6ac`-`0xd99e6b0`), so an ordinary RGB or RGBA texture sends an undefined value in bits 8:7. The save routine
+  (`0xd99fcc8`-`0xd99fd4c`) puts the texture's select (allocation byte `0x54`) in TEXMODE1 bits 8:7 and, in TL_MODE bits
+  4:3, state word `+0x48c`, which it first sets to the select XOR 1 when it equals the select, so a save's TL_MODE
+  select is never the texture's. The restore helper (`0xd99fe78`-`0xd99fe94`) builds TL_MODE from the same allocation
+  bytes, so a restore's TL_MODE select is the texture's.
+- **TRAM select words seen in a town-database trace** (one-component and luminance-alpha textures, four-TRAM board).
+  Loads used TL_MODE `0x34e20`, `0x34e28`, `0x34e30` and `0x34e38` for selects 0 to 3 of 8-bit one-component levels,
+  `0x34e22` for luminance-alpha, and `0x34e06` (select 0) for RGBA 4-bit. Two textures loaded level 1 (32 by 32) at the
+  same TXMIPMAP word `0x1fe` with selects 0 and 3, and level 3 at `0x1ff`. Draws sent TEXMODE1 `0x404c1`, `0x40541` and
+  `0x405c1` (selects 1 to 3) for one-component, `0x404c9` (select 1) for luminance-alpha and `0x408d9` and `0x40959`
+  (selects 1 and 2) for RGBA although every RGBA level loaded with select 0. Save and restore of such blocks moved one
+  and two bytes per TRAM word over 64 rows of 64 words, restores under TL_MODE `0x4038`, `0x4030` and `0x402a`; a read-back
+  after a load under `0x34e30` was followed by saves under TL_MODE `0x18` (select 3) and TEXMODE1 `0x140` (select 2).
+  Unknown: which TRAM each select names and whether the board honours bits 8:7 for RGB and RGBA; would be settled by a
+  revision-matched TE1 or TRAM specification, or a save from a physical board after loading four one-component textures
+  to one block with selects 0 to 3.
+- **Volumes and pfCity-style loads.** A 128 by 128 by 64 RGBA8 volume drew with TEXMODE1 `0x40859`, TEXMODE2
+  `0x8101c4` (depth code 1, bits 6, 7 and 8, bit 16, bit 23, no clamp bits), TXSIZE `0x307778` (22:19 = 6, 11:8 and 15:12
+  = 7, low nibble 8), TXCLAMPSIZE `0x100080`, TXLOD 1 and TXMIPMAP entry 0 `0x100`; its load used TL_MODE `0x34026` and
+  TL_SPEC `0x780`. The routines are at `0xd9a17f0` (level load), `0xd99a770` (level processing) and `0xd99eb60` (TL_MODE
+  sender). The client's unpack block for the pixel program is the word at `ge[ge[0x13e] + 1]`: the component count word
+  is `0x4064` four, `0x40f2` three, `0x417e` two, `0x420c` one, and the scale at `+5` is `0x3b808081` for one byte a
+  component and `0x37800080` for two (observed in three programs only; the meaning is inferred).
+- **Restore through the page-list form.** A client restore under TL_SPEC `0xd60` sets TL_ADDR 0 and TL_MIPMAP (through
+  `0xec10`) to the first block, a GE rectangle at `0xe34` (x 0, first row, 64 wide, the pass's rows high), names routine
+  `0x511a` in `0x9d10`, and kicks `0xa3` on slot 1 with eight halfword entries, bit 15 on the last, the page offset,
+  the first page's bytes in the width-a register and the last page's bytes in register 9. The arithmetic matches every
+  traced chunk: 32,640 bytes is `0x1000` + 6 x `0x1000` + `0xf80`; 28,800 is `0x80` + 6 x `0x1000` + `0x1000`.
+- **Filter and LOD words per setting.** `LINEAR_DETAIL_SGIS` and `LINEAR_DETAIL_COLOR_SGIS` set bit 7 and detail on
+  (TEXMODE2 bits 5, 6, 9, 19, TXSIZE bits 18:16, TXDETAIL) identically; `LINEAR_DETAIL_ALPHA_SGIS`, the sharpen filters
+  and `CLAMP_TO_EDGE_SGIS` (`0x812f`) are refused with `GL_INVALID_ENUM` and have no encoding. `TEXTURE_MIN_LOD_SGIS`,
+  `MAX_LOD`, `BASE_LEVEL` and `MAX_LEVEL` go to TXLOD (minimum LOD in levels times 64, last level) and to the drawn level
+  range in TXSIZE, TXCLAMPSIZE and the level tables; `DETAIL_TEXTURE_LEVEL_SGIS` L becomes `clamp(L + 6, 0, 4)` in TXSIZE
+  bits 18:16 (default 2, L = -4); `GL_DETAIL_TEXTURE_MODE_SGIS` accepts only `GL_ADD` and sends nothing.
+- **Alpha and intensity flag.** The two arms of the format switch that keep alpha and intensity formats raise
+  `GL_INVALID_VALUE` and fail when context byte `+0x9ef9` is 0 (the board record byte `+0x39` beside `+0x2d` and `+0x2e`,
+  by address arithmetic; inferred). Unknown: whether the SI-plus-texture board sets it; would be settled by a trace of
+  `glTexImage2D(GL_ALPHA)` showing whether a load follows. `GL_REPLACE` is stored as modulate by the client's
+  environment setter (listing `0xd977600`-`0xd977610`), and nothing else in the texture code reads the stored mode.
+- **Unexplained slot-0 DMA kicks.** An ivview run on an SI-plus-texture board sends four and two DMA kicks `0xb9` and `0xb1`
+  naming slot 0 right after a new GL context's texture-manager records (`0x188`, `0x189`, `0x182`), with no slot-0 pages
+  mapped. The plain SI client, which runs no texture manager, never sends them. What they ask for is **unknown**; a trace
+  of the client around the first texture-manager call would settle it.
+- **Host texturing on a board with no texture RAM.** On a board that reports no texture the client textures on the host
+  and sends each textured fragment as a point. Three programs showed it (observed, SI board, four-node Origin 2000): one
+  set a 100 by 100 viewport, an orthographic range of 0 to -16,777,216, identity modelview, clip-plane disables (`0xa704`),
+  point size 1, point smoothing and fog off (`0x6c04`, `0x6804` with 0) and lighting off, then sent 7,200 colour and 2D
+  vertex pairs in 840 point begin/end pairs for one frame; another sent 34,397 colour and 3D vertex pairs in 5,258 point
+  pairs; a third sent 21,029 point begins for two textures. `0xe804` is the polygon-offset enable. All come from setup around
+  the point stream, not from texture state.
+- **TEXMODE1 on a textureless board.** The client also writes TEXMODE1 (`0x40400`, `0x40000` in one retained session) on a
+  board with no texture RAM, so a TEXMODE1 write alone does not show a texture board. The texture-presence reads are
+  `0x072488` and `0x072408` (see above); a reading whose product field is 1 (`0x21` in the top byte) makes the kernel
+  record no texture on either path, and `0x0f` also means absent (inferred).
+- **Colour appearance.** With texels that differ only in the low four bits, a 4-bit texture drew a uniform quad whose
+  stored colour was `0x114488` (seen as `0x3475b0` through the window colour map); with texels differing in the high four
+  bits the screen showed each cell as one colour (stored grey `0x888888`), and the trilinear RGBA8 scene drew white with
+  TEXMODE2 `0x901e4`.
+
 ## Further readings from gr4
 
 **Inferred** unless marked.
