@@ -14,11 +14,22 @@ and the load words on [texture-traces.md](texture-traces.md). No physical board 
 
 Every case sends `0x111` (TEXMODE1) = `0x40859` and TXLOD `0x183` = 1.
 
-| Volume depth | `0x180` TEXMODE2 | `0x181` TXSIZE | `0x18c` TXCLAMPSIZE | `0x18a` enabled | `0x18a` after the draw | Upload header (`0x8d20` words) |
+| Volume depth | `0x180` TEXMODE2 | `0x181` TXSIZE | `0x18c` TXCLAMPSIZE | `0x18a` enabled | `0x18a` after the draw | Texture upload header (`0x8d20` words) |
 |---|---|---|---|---|---|---|
-| one slice | `0x815804` (one capture: `0x810004` in a synthetic fixture) | `0x1112` | `0x4002` | `0x3c040045` | `0x3c040044` | `2, 0, 0, 2, 0, 1, 0x4fc5, 0x98` |
+| one slice | `0x815804` (one capture: `0x810004` in a synthetic fixture) | `0x1112` | `0x4002` | `0x3c040045` | `0x3c040044` | `4, 0, 0, 1, 0, 1, 0x511a, 0x98` |
 | two slices | `0x815804` | `0x81112` | `0x4002` | `0x40445` | `0x40444` | `4, 0, 0, 1, 0, 2, 0x511a, 0x198` |
 | four slices | `0x815804` | `0x101112` | `0x4002` | `0x4040845` | `0x4040844` | `4, 0, 0, 1, 0, 4, 0x511a, 0x198` |
+
+The words `2, 0, 0, 2, 0, 1, 0x4fc5, 0x98` under header `0x8d20` are the enabled pixel draw's own transfer (the pixel sender), not the texture
+upload. The upload's source in the one-slice case was 16 bytes, `ff0000ff 00ff00ff 0000ffff ffff00ff`, the probe's four RGBA texels in API row order,
+and the two-slice upload's descriptor length doubled to 32 bytes; both register words `0x1a1` = `0x34026` and `0x1a2` = `0x120` were sent for the
+one-slice case and the two-slice call kept both. The model-side reading of the one-slice image as 4 by 2 is an interpretation, not the API
+dimensions. For the ordinary (non-pixel) depth-two textured point the client's upload geometry is (0,0) to (2,2) with size `0x20002`, routine `0x511a`
+and flags `0x198`. Software expectation: what the client sent.
+
+The program-data packet of the enabled 2 by 2 pixel draw loads nine words at `0xe34`: `0, 0, 1, 2, 0x00020002, 1, 1, 1, 0`. A synthetic
+fixture used `0, 0, 1, 1, 0x00020002, 1` for the first six. Read as inclusive endpoints the captured Y extent is three rows, which disagrees with
+the packed 2 by 2 size; which of the two the hardware uses is **unknown** and would be settled by a native 2 by 2 volume draw.
 
 `0x18a` carries four words in its record: the register, the value, `0x300` and `0x183`. Enabled and cleared values
 differ by bit 0. The ordinary (non-pixel) textured point uses the same upload header and payload sizes, with draw

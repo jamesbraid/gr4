@@ -94,7 +94,7 @@ The client's sender for a colour table (code at `0xd9a53b4` to `0xd9a54fc`)
 works like this:
 
 - It sends a selector word first, then the red, green and blue planes, one
-  after another. The selector's value is not read from the code here.
+  after another. The selector's value is not read from the code here; the captured upload writes `0x15c` = `0x90000000` first, then 768 writes to `0x15d` ([captures](../../devices/te1/pixel-texture-captures.md#texture-colour-table)).
 - For each plane, an input entry becomes `floor(256 / width)` byte writes. After
   the client's format conversion, input entries are three bytes apart. At width
   256, each plane gets one byte per entry. A 256-entry table is then 768 bytes.
