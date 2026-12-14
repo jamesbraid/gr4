@@ -111,8 +111,8 @@ board read-back of a known 4,4,4,4 or RGB12 pattern would settle them.
 software-renderer table (used by its generic span code, not the MGRAS path) and an X server table of 0 to 15 in
 transposed order. The diagnostic has a dither test but no table. The shipped host-interface and GE11 images hold no
 such permutation either, and neither they nor the host-interface listing contain the word "dither". The 6.5.30 tree
-ships no RE4 or pixel-processor microcode. **Unknown** whether the geometry engine or the pixel processor applies
-dither, and the pattern. A board read-back of a dithered ramp, or the diagnostic's dither test traced for its
+ships no RE4 or pixel-processor microcode. The same search of `ge11_revB_HQ4.bin` and `hq3_revB_HQ4.bin` also tried floats scaled by 1, 1/16, 1/17, 1/32, 1/64 and 1/65 and found nothing; `mg_dither` has options for anti-aliasing, colour index and dither off. **Unknown** whether the geometry engine or the pixel processor applies
+dither, and the pattern (the diagnostic-table fit to a 4 by 4 ordered matrix on [the raster reference](../mgras/raster-reference.md) is an inference, not a held table). A board read-back of a dithered ramp, or the diagnostic's dither test traced for its
 expected values, would settle it.
 
 ## RE4 registers not covered elsewhere
@@ -194,5 +194,5 @@ runs once both the host kick and the raster-side start (XFRCONTROL with bit 0, o
 happened. The Indigo2 module kicks a read before arming it, so "start at an armed kick" is not the whole rule; the write
 orders send XFRCONTROL 1 before the kick, so "start at the 9 alone" is not either. What the board does with a 9 after the
 transfer ran, or before any kick, is **unknown** (no traced caller sends either). The DMA-status masks software tests
-differ by caller (`0x162f` for an Indigo2 read, `0x1eff` before a client read and `0x1f` for done); the bits' meanings are
+differ by caller (`0x162f` for an Indigo2 read, `0x1eff` before a client read and `0x1f` for done, `0x1f` and `0x200` in the Octane diagnostic, `0x1f` (done) and `0x1eff` (ready) in the public X.Org driver); the bits' meanings are
 **unknown**. A board would settle the start with one four-byte read in which a pixel is repainted between the kick and the 9.
