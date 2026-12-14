@@ -2,7 +2,7 @@
 <!-- generated from devices/cmap/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 ebe4cd1193ff71705338d38f5f940ddcf15f971d0e2cc341fb875bc86a34f074 -->
+<!-- input sha256 04cff8c3cb8bb684cc2218fdfac5afec274cd0f893ab6585d556280dcc179536 -->
 <genxml unit="cmap" prefix="CMAP" title="CMAP colour map chips of the Impact graphics subsystem">
   <doc>The two colour map chips (CMAP0 and CMAP1), each a table of 8192 entries of 24-bit colour that
 turns colour-index pixels into RGB. Every register is a port in the chip's display-bus window,
@@ -32,7 +32,7 @@ not covered here. Grades follow the repository legend.</doc>
     </test>
   </struct>
   <struct name="CMD" size="1" grade="established" register="yes" offset="0x188" access="rw" reset="unknown">
-    <doc>Port: command. The diagnostic writes 3 through the broadcast window to enable the timing pipes, and the standalone and kernel initialisation write a mask built from a named unmask value; a read of each chip's own copy is defined. The bit meanings are unknown.</doc>
+    <doc>Port: command. The diagnostic, the PROM library and the kernel write 3 (the library's name is unmask pipes; the diagnostic says enable the timing pipes) before every palette load; flat-panel builds of the library clear one named bit (reset 1) from it. A read of each chip's own copy is defined. The other bit meanings are unknown.</doc>
   </struct>
   <struct name="STATUS" size="1" grade="established" register="yes" offset="0x208" access="r" reset="unknown">
     <doc>Port: status, read per chip. The loaders wait on it between runs of palette writes: the older builds wait until bit 3 is set and the Octane build waits until bit 2 is clear. Other bits are not read.</doc>
@@ -40,16 +40,16 @@ not covered here. Grades follow the repository legend.</doc>
     <field name="busy" start="2" size="1" type="uint" grade="inferred"/>
   </struct>
   <struct name="REV" size="1" grade="established" register="yes" offset="0x308" access="r" reset="unknown">
-    <doc>Port: chip revision, read per chip. The diagnostic masks the low three bits, requires each chip to be at least REVISION_MIN, checking each one separately with no test that the two agree, and warns when either is above REVISION_MAX_EXPECTED.</doc>
+    <doc>Port: chip revision, read per chip. The diagnostic masks the low three bits, requires each chip to be at least REVISION_MIN, checking each one separately with no test that the two agree, and warns when either is above REVISION_MAX_EXPECTED. Values 2, 3 and 4 are revisions D, E and F.</doc>
     <field name="revision" start="0" size="3" type="uint" grade="established"/>
   </struct>
-  <struct name="RESERVED" size="1" grade="inferred" register="yes" offset="0x388" access="rw" reset="unknown">
-    <doc>Port: defined by the software's register layout as the last select; no shipped use was read, and its role is unknown.</doc>
+  <struct name="RESERVED" size="1" grade="established" register="yes" offset="0x388" access="rw" reset="unknown">
+    <doc>Port: the last select. The diagnostic's read-back writes 0 to it before reading a palette and reads it once afterwards, with a comment that this puts a revision 2.0 chip in its diagnostic read mode and takes it out again. Nothing else is known of the register; see devices/cmap/behaviour.md.</doc>
   </struct>
   <constant name="CMD_ENABLE_TIMING_PIPES" value="0x3" grade="established"/>
-  <constant name="DCB_DEVICE_ALL" value="0x5" grade="established"/>
-  <constant name="DCB_DEVICE_CMAP0" value="0x6" grade="established"/>
-  <constant name="DCB_DEVICE_CMAP1" value="0x7" grade="established"/>
+  <constant name="DCB_DEVICE_ALL" value="0x3" grade="established"/>
+  <constant name="DCB_DEVICE_CMAP0" value="0x4" grade="established"/>
+  <constant name="DCB_DEVICE_CMAP1" value="0x5" grade="established"/>
   <constant name="ENTRIES" value="0x2000" grade="established"/>
   <constant name="ENTRY_BITS" value="0x18" grade="inferred"/>
   <constant name="REVISION_MAX_EXPECTED" value="0x4" grade="established"/>

@@ -1,7 +1,7 @@
 // @generated from devices/cmap/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 ebe4cd1193ff71705338d38f5f940ddcf15f971d0e2cc341fb875bc86a34f074
+// input sha256 04cff8c3cb8bb684cc2218fdfac5afec274cd0f893ab6585d556280dcc179536
 // CMAP colour map chips of the Impact graphics subsystem
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -67,7 +67,7 @@ pub mod pal {
         }
     }
 }
-/// Port: command. The diagnostic writes 3 through the broadcast window to enable the timing pipes, and the standalone and kernel initialisation write a m (established)
+/// Port: command. The diagnostic, the PROM library and the kernel write 3 (the library's name is unmask pipes; the diagnostic says enable the timing pipe (established)
 pub mod cmd {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x188;
@@ -112,15 +112,15 @@ pub mod rev {
         }
     }
 }
-/// Port: defined by the software's register layout as the last select; no shipped use was read, and its role is unknown. (inferred)
+/// Port: the last select. The diagnostic's read-back writes 0 to it before reading a palette and reads it once afterwards, with a comment that this puts  (established)
 pub mod reserved {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x388;
 }
 pub const CMD_ENABLE_TIMING_PIPES: u32 = 0x3; // established
-pub const DCB_DEVICE_ALL: u32 = 0x5; // established
-pub const DCB_DEVICE_CMAP0: u32 = 0x6; // established
-pub const DCB_DEVICE_CMAP1: u32 = 0x7; // established
+pub const DCB_DEVICE_ALL: u32 = 0x3; // established
+pub const DCB_DEVICE_CMAP0: u32 = 0x4; // established
+pub const DCB_DEVICE_CMAP1: u32 = 0x5; // established
 pub const ENTRIES: u32 = 0x2000; // established
 pub const ENTRY_BITS: u32 = 0x18; // inferred
 pub const REVISION_MAX_EXPECTED: u32 = 0x4; // established

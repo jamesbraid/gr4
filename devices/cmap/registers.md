@@ -1,7 +1,7 @@
 <!-- generated from devices/cmap/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 ebe4cd1193ff71705338d38f5f940ddcf15f971d0e2cc341fb875bc86a34f074 -->
+<!-- input sha256 04cff8c3cb8bb684cc2218fdfac5afec274cd0f893ab6585d556280dcc179536 -->
 
 # CMAP colour map chips of the Impact graphics subsystem
 
@@ -27,7 +27,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `cmd` | 0x188 | rw | 8 |  |  | unknown | established |  |
 | `status` | 0x208 | r | 8 |  |  | unknown | established |  |
 | `rev` | 0x308 | r | 8 |  |  | unknown | established |  |
-| `reserved` | 0x388 | rw | 8 |  |  | unknown | inferred |  |
+| `reserved` | 0x388 | rw | 8 |  |  | unknown | established |  |
 
 ### Register `addr_lo`
 
@@ -57,7 +57,7 @@ Port: palette entry data, a three-byte access. A write stores one entry at the c
 
 ### Register `cmd`
 
-Port: command. The diagnostic writes 3 through the broadcast window to enable the timing pipes, and the standalone and kernel initialisation write a mask built from a named unmask value; a read of each chip's own copy is defined. The bit meanings are unknown.
+Port: command. The diagnostic, the PROM library and the kernel write 3 (the library's name is unmask pipes; the diagnostic says enable the timing pipes) before every palette load; flat-panel builds of the library clear one named bit (reset 1) from it. A read of each chip's own copy is defined. The other bit meanings are unknown.
 
 ### Register `status`
 
@@ -70,7 +70,7 @@ Port: status, read per chip. The loaders wait on it between runs of palette writ
 
 ### Register `rev`
 
-Port: chip revision, read per chip. The diagnostic masks the low three bits, requires each chip to be at least REVISION_MIN, checking each one separately with no test that the two agree, and warns when either is above REVISION_MAX_EXPECTED.
+Port: chip revision, read per chip. The diagnostic masks the low three bits, requires each chip to be at least REVISION_MIN, checking each one separately with no test that the two agree, and warns when either is above REVISION_MAX_EXPECTED. Values 2, 3 and 4 are revisions D, E and F.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -78,16 +78,16 @@ Port: chip revision, read per chip. The diagnostic masks the low three bits, req
 
 ### Register `reserved`
 
-Port: defined by the software's register layout as the last select; no shipped use was read, and its role is unknown.
+Port: the last select. The diagnostic's read-back writes 0 to it before reading a palette and reads it once afterwards, with a comment that this puts a revision 2.0 chip in its diagnostic read mode and takes it out again. Nothing else is known of the register; see devices/cmap/behaviour.md.
 
 ## Constants
 
 | Constant | Value | Grade | Source | Description |
 |---|---|---|---|---|
 | `CMD_ENABLE_TIMING_PIPES` | 0x3 | established |  | Value the diagnostic's timing initialisation writes to the command port; its debug message calls it enabling the timing pipes. |
-| `DCB_DEVICE_ALL` | 0x5 | established |  | Display-bus device number of the broadcast window that writes both chips: the cmapall window in the diagnostic header. The diagnostic writes the palette and command through it and reads each chip separately. |
-| `DCB_DEVICE_CMAP0` | 0x6 | established |  | Display-bus device number of the first chip. The kernel's and the diagnostic's reads of its revision byte land in this device's window on the Octane board map. |
-| `DCB_DEVICE_CMAP1` | 0x7 | established |  | Display-bus device number of the second chip, read the same way. |
+| `DCB_DEVICE_ALL` | 0x3 | established |  | Display-bus device number of the broadcast window that writes both chips: the cmapall window in the diagnostic header. The diagnostic writes the palette and command through it and reads each chip separately. |
+| `DCB_DEVICE_CMAP0` | 0x4 | established |  | Display-bus device number of the first chip. The board's start-up stores give device 4 its own control word, and the chip's revision byte is read from its window. |
+| `DCB_DEVICE_CMAP1` | 0x5 | established |  | Display-bus device number of the second chip, read the same way. |
 | `ENTRIES` | 0x2000 | established |  | Palette entries per chip. The diagnostic's address tests span all 8192; the entry counter wraps to zero after the last. |
 | `ENTRY_BITS` | 0x18 | inferred |  | Width of a palette entry: the diagnostic compares 24 bits of each entry read back (8 bits each of red, green and blue). |
 | `REVISION_MAX_EXPECTED` | 0x4 | established |  | Highest revision value the diagnostic knows; above it the diagnostic warns that the software may not be compatible. |

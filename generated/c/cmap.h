@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 ebe4cd1193ff71705338d38f5f940ddcf15f971d0e2cc341fb875bc86a34f074 */
+/* input sha256 04cff8c3cb8bb684cc2218fdfac5afec274cd0f893ab6585d556280dcc179536 */
 /* CMAP colour map chips of the Impact graphics subsystem */
 #ifndef CMAP_GEN_H
 #define CMAP_GEN_H
@@ -59,10 +59,11 @@
 #define CMAP_PAL_BLUE_INPLACE (CMAP_PAL_BLUE_MASK << CMAP_PAL_BLUE_SHIFT)
 
 /*
- * Port: command. The diagnostic writes 3 through the broadcast window to enable
- * the timing pipes, and the standalone and kernel initialisation write a mask
- * built from a named unmask value; a read of each chip's own copy is defined.
- * The bit meanings are unknown.
+ * Port: command. The diagnostic, the PROM library and the kernel write 3 (the
+ * library's name is unmask pipes; the diagnostic says enable the timing pipes)
+ * before every palette load; flat-panel builds of the library clear one named
+ * bit (reset 1) from it. A read of each chip's own copy is defined. The other
+ * bit meanings are unknown.
  */
 /* cmd: rw8, reset unknown */
 #define CMAP_CMD_OFFSET                              0x188u /* established */
@@ -85,7 +86,7 @@
  * Port: chip revision, read per chip. The diagnostic masks the low three bits,
  * requires each chip to be at least REVISION_MIN, checking each one separately
  * with no test that the two agree, and warns when either is above
- * REVISION_MAX_EXPECTED.
+ * REVISION_MAX_EXPECTED. Values 2, 3 and 4 are revisions D, E and F.
  */
 /* rev: r8, reset unknown */
 #define CMAP_REV_OFFSET                              0x308u /* established */
@@ -94,16 +95,18 @@
 #define CMAP_REV_REVISION_INPLACE (CMAP_REV_REVISION_MASK << CMAP_REV_REVISION_SHIFT)
 
 /*
- * Port: defined by the software's register layout as the last select; no
- * shipped use was read, and its role is unknown.
+ * Port: the last select. The diagnostic's read-back writes 0 to it before
+ * reading a palette and reads it once afterwards, with a comment that this puts
+ * a revision 2.0 chip in its diagnostic read mode and takes it out again.
+ * Nothing else is known of the register; see devices/cmap/behaviour.md.
  */
 /* reserved: rw8, reset unknown */
-#define CMAP_RESERVED_OFFSET                         0x388u /* inferred */
+#define CMAP_RESERVED_OFFSET                         0x388u /* established */
 
 #define CMAP_CMD_ENABLE_TIMING_PIPES                 0x3u /* established */
-#define CMAP_DCB_DEVICE_ALL                          0x5u /* established */
-#define CMAP_DCB_DEVICE_CMAP0                        0x6u /* established */
-#define CMAP_DCB_DEVICE_CMAP1                        0x7u /* established */
+#define CMAP_DCB_DEVICE_ALL                          0x3u /* established */
+#define CMAP_DCB_DEVICE_CMAP0                        0x4u /* established */
+#define CMAP_DCB_DEVICE_CMAP1                        0x5u /* established */
 #define CMAP_ENTRIES                                 0x2000u /* established */
 #define CMAP_ENTRY_BITS                              0x18u /* inferred */
 #define CMAP_REVISION_MAX_EXPECTED                   0x4u /* established */

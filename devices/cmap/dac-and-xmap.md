@@ -1,0 +1,94 @@
+# DAC and XMAP behaviour
+
+The TrueColor DAC (display-bus device 6) and the XMAP window router inside each pixel processor (device 7) share the colour map's bus window layout. This page covers how software drives them and what it checks. Port lists are in [CMAP.h](CMAP.h); the colour map chips are on [CMAP colour map behaviour](behaviour.md). The write-by-write start-up order is in [default video bring-up](../../software/kernel/default-video-bringup.md).
+
+## Sources and grades
+
+- The IRIX 6.5.7 standalone diagnostic (DAC and XMAP tests) and the PROM graphics library's board initialisation, read as source; the 6.5.22 and 6.5.30 kernel objects through the bring-up page.
+- The Analog Devices ADV7160/ADV7162 data sheet (Rev. 0, 1995) for the DAC's own register names. No chip manual is held for the XMAP, which sits inside the pixel processor.
+- Established means a store, load or comment in that source. A passing diagnostic is a software expectation, not a measurement.
+
+## DAC access and identity
+
+- **Ports.** Address, palette data, command data and mode, at register select 0 to 3 of the device window. On Octane the stores go to `0x071810` (address, halfword), `0x071890` (palette, halfword per colour), `0x071910` (command data, byte) and `0x071988` (mode, byte). Established for the stores.
+- **Register number.** Small numbers are written as a byte to `0x071811`; numbers above 255 and the usual writes go as a halfword with the two bytes swapped (register `0x204` is the halfword `0x0402`). The diagnostic's helpers swap the halfword back on a read. Which byte lane a byte access uses was not derived. Established for the stores.
+- **Identity.** Register 3 reads `0x79` on an ADV7162 (the check requires it) or `0x76` on the older part, which the diagnostic accepts with a warning. Register `0x0b` is the revision: 1 on the newer part and 0 on the older. The data sheet gives `0x79` to the ADV7162 and `0x76` to the ADV7160. Established for the diagnostic's checks; that the older part is an ADV7160 follows the data sheet.
+- **Mode port.** The reset pulse is three writes of 3, 2, 3 (bit 0 is the reset line, low during the middle write); the same three writes begin the kernel's and the library's DAC start-up. The diagnostic's comment says the DAC powers up in the earlier 7150 compatibility mode, so the first byte-form write (register 5, value `0x89`) enables the upper address byte; the mode port's other bits are not named. Established as writes and a comment.
+
+## DAC start-up values
+
+After the reset pulse and the unlock write, the kernel writes: register `0x0d` (command 5) `0x40` (the diagnostic's comment says it must be on for the PLL to run), pixel mask `0xff`, command 1 `0x89`, command 2 `0xec`, command 3 `0xc0` (4:1 pixel multiplexing), command 4 `0x06`, cursor control `0x01` (cursor off). The diagnostic writes the same except command 2, which is `0xe4`; the PROM library's constants are not held. The diagnostic reads each of those back and fails on a mismatch. Established as writes; the bit names come from the data sheet and are inferred for each value.
+
+The PLL registers `0x0c` (reference divide), `0x0f` (feedback divide) and `0x09` (control) are written per timing; the arithmetic is on [display timing](../../software/kernel/display-timing.md#clocks).
+
+## Gamma table
+
+The table holds 256 entries of three 10-bit values and is loaded after start-up: address 0, then three halfword writes per entry (red, green, blue). Each value is written as its top eight bits in bits 15:8 and its low two bits in bits 1:0 (`((v & 0x3fc) << 6) | (v & 3)`). The boot ramp is `4 * i + 2` for every channel. Established for the stores; the same table is the DAC's palette RAM in the data sheet, so every pixel, colour-index or direct, passes through it (software expectation, [colour chain](../mgras/visual-buffers.md#colour-chain-depth-colour-map-gamma-and-dac-mgras--impact-octane-and-indigo2)). The diagnostic checks it with an address-uniqueness test (low eight bits, then bits 9:8), a walking-bit test and a pattern test, each comparing 10 bits.
+
+On HQ4 boards the diagnostic can load the table through the host interface's display-bus DMA: a control word for device 6 with select 1. The word layout is inferred.
+
+## Blanking
+
+The X server and kernel blank by writing the pixel mask: register 4, byte `0x04` to `0x071811`, then `0x00` to blank or `0xff` to unblank at `0x071910`. The server's ioctl for it is `0x6d670028`, and the IP30 kernel also stores 1 or 3 to `0x070d88` and drives the flat-panel on/off routines. Established for the stores. The data sheet says the mask is ANDed with each pixel's red, green and blue input, so 0 forces black (software and data sheet agree). The upper byte of the server's 16-bit store has no documented meaning and no visible effect.
+
+## XMAP access
+
+The XMAP lives in each pixel processor at device 7 (control word `0x318c`), so a board has two or four of them. Which ones a write reaches is chosen by the PP1 select register; see [selecting a pixel processor](../mgras/two-re.md#selecting-a-pixel-processor). The window offsets on Octane are `0x071c08` (select, CRS 0), `0x071c88` (index byte, CRS 1), `0x071d00` (config, CRS 2), `0x071d80` (buffer select, CRS 3), `0x071e00` (main mode file, CRS 4), `0x071e80` (overlay mode file, CRS 5), `0x071f00` (DIB, CRS 6) and `0x071f80` (RE-PP control and data, CRS 7).
+
+What the diagnostic found readable or not, from its register table:
+
+| Register | Access | Width tested |
+|---|---|---|
+| PP1 select, index, config, DIB pointer, top-of-scan, skip and controls 0 to 3, RE-PP control | write only | n/a |
+| revision (index `0x24`), FIFO capacity (index `0x28`) | read only | n/a |
+| main buffer select | read and write | 32 bits |
+| overlay buffer select | read and write | 8 bits |
+| main mode file, 32 entries | read and write | 23 bits |
+| overlay mode file, 8 entries | read and write | 10 bits |
+| RE-PP data | read and write | n/a |
+
+Established for the diagnostic's own table and masks. The masks are what it compares, so bits above them may exist and be unreadable.
+
+## Configuration and auto-increment
+
+The config word is written through CRS 2 with the index set to 0. Bit 19 is auto-increment of the index after each access, and bit 22 is the FIFO bypass. With auto-increment off, software writes one byte at index 1, which is bits 23:16 of the word: `0x48` sets bypass and auto-increment, `0x08` auto-increment alone, `0x00` clears it. It then writes the full word at index 0. The kernel's word is `0x8073f | ((engines - 1) & 3) << 20` (with bit 22 added while the bypass is on, see [two-engine boards](../mgras/two-re.md#selecting-a-pixel-processor)). The header's field names, 9:0 cursor plane mask and 18:11 constant alpha, are inferred. Established as stores; the effect names are the library's comments.
+
+Bring-up: select every pixel processor, write byte `0x48` to index 1, set the retry time and RE-PP control, write the full config with the bypass bit, set both buffer selects, write every main mode to 12-bit RGB and disable every overlay mode, then write the config again without the bypass bit. The X server and kernel then set the timing words ([default video bring-up](../../software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets) step 14) and per-window modes later.
+
+## Buffer select and window modes
+
+- **Main buffer select** is one 32-bit word with a bit per main window ID; a set bit shows the window's second buffer. Overlay buffer select is the same for the eight overlay IDs. The kernel and X server rewrite them at retrace; the diagnostic does the same after waiting for line 0. The mapping of a set bit to a particular page is unknown for every visual ([scanout bits](../mgras/two-re.md#scanout-and-window-select-bits)). The kernel's first write after the bypass is the default word, whose numeric value is not held.
+- **Main mode** word fields, as the X server programs them: bits 4:0 a format, bits 9:5 a colour map block, bits 12:10 flags, bit 30 handled by software. The rules and the 6.5.22 trace are in [CMAP.h](CMAP.h); the open bits are [main mode words and the colour map groups](dac-and-xmap.md#main-mode-words-and-the-colour-map-groups).
+- **Overlay mode** words: bit 0 enable, bits 7:3 colour map block, bits 9:8 not seen. The server writes `0xc1`, `0xc9`, `0xd1`, `0xd9`, `0x1f1`, `0x1f9` for overlay IDs 0 to 5. Inferred: the bits are read from the stores and the disable constant.
+
+## Main mode words and the colour map groups
+
+How the X server builds a main mode word, moved here from the open-questions ledger (entry 10, which now keeps only the texture loader half).
+
+The rule, checked by disassembly (held display-server object `usr/lib/X11/dyDDX/impactpc.so`, sha256 `e501c75dc120...`, `mgrasValidateMode` at 0x5e4a4860, read with `retools/tools/hostfacts.py` and a plain disassembly). Established: the earlier decompiler reading of bit 10 holds. The routine sets bit 10 (bit 8 for DIDs 32 and up) unless the word at offset 4 of the visual's 20-byte record equals 7, where it clears it (xor with 7 at 0x5e4a4a34, conditional move at 0x5e4a4a4c), and the block replaces bits 9:5 (bits 7:3 for DIDs 32 and up). Established, and a correction: the claim that bits 11 and 12 are not produced by the routine is too strong. When bit 3 of a halfword in the DID's 36-byte record is set (0x5e4a49a8, 0x5e4a49c0), the routine takes bits 21:10 and 4:0 of the word from the record's word at +0xC (masks 0x3FFC1F at 0x5e4a49e0), so bits 11 and 12 can come from there; for DIDs 32 and up it takes bits 8 and 2:0 (mask 0x107 at 0x5e4a4b04). The routine also sets bit 30 when request flags 2 and 4 are both set and clears it when only 2 is (0x5e4a49f4 to 0x5e4a4a18). Not read: what the record's word and flag halfword hold for each DID, since another part of the server fills them; that would say which DIDs carry bits 11 and 12. Grade for the record contents: unknown.
+
+The colour-map group table in the X server module `impactsr.so` (SHA-256 prefix `726dc1e25b71`, table at `0x5c23a8`, twelve 32-byte records) gives display IDs 0 to 7 one 256-entry map each, starting at CMAP entry `0x1000` and running up. Display ID 8 gets one 4,096-entry map at entry 0. Display IDs 9 to 13 get none. Overlay IDs `0x20` to `0x23` get 256-entry maps from `0x1800` up, overlay IDs `0x24` and `0x25` from `0x1e00`, and display ID 14 gets a second 4,096-entry group at entry 0. The table is **established** as the binary's content. Shifting a map's base right by 8 gives its map number. The validation routine places that number in mode bits 9:5 for a main ID and bits 7:3 for an overlay ID. With these bases that yields the modes `0x601 + 0x20 * ID` for IDs 0 to 7 and `0x403` for ID 8. The shifts are **established** as the routine's words. That each record's base belongs to its group is **inferred**.
+
+What would settle bits 11 and 12 per window ID: print the record word at offset `0xC` and its flag halfword for one window of each visual class.
+
+## Checks and errors
+
+The diagnostic fails the XMAP unit when: the revision reads other than 0 or 1; the low nibble of the FIFO capacity read is not 1; any read-write register does not return the pattern written through its mask. It runs the same test for each pixel processor in turn (0 and 1 on one engine; 0 to 3 on two). The kernel's revision read uses index 4 where the diagnostic uses index `0x24`, and E-series boards read 4 there; the difference is recorded on the [board identity page](../mgras/board-identity.md#revision-codes). Nothing is raised by the chip: software finds faults by read-back or by missing video.
+
+## Top-of-scan word and the refresh registers
+
+The top-of-scan word (index 4) carries bit 14, which forces the composite-blank signal while the palette is written; `0x3ff` without the bit lets the colour map drain its FIFO ([ordering rules](behaviour.md#ordering-rules-and-workarounds)). The library also writes the retry time, RE-PP control and the refresh control (index `0x20`) here; their start-up values are in the bring-up page. Pixel-processor synchronisation through the RE-PP register is on the [pixel processor bring-up page](../pp1/behaviour.md#synchronising-the-raster-engine-and-the-pixel-processor).
+
+## Interrupts, DMA and byte order
+
+None of the three has an interrupt line or a DMA master. The DAC and the colour maps are fed by the host interface's display-bus DMA on HQ4 boards in the diagnostic only (inferred control word). Byte order: host stores are big-endian and the first byte put on the display bus is the most significant byte of the store (inferred from the colour map data layout and the swapped address halfwords). Address ports take their halfwords byte-swapped, the DAC palette takes the high eight bits then the low two of each value, and the colour map data port takes red first.
+
+## Still unknown
+
+| Unknown | What would settle it |
+|---|---|
+| Power-on state of the DAC and XMAP | A read before the PROM writes them, or the data sheet for the XMAP |
+| Bit meanings of main mode bits 11 and 12 and overlay bits 9:8 | Print a DID record for each visual class, or a read-back of a mode written with each bit |
+| Which buffer a select bit shows | A known pattern in each buffer and a read of the screen on a board |
+| The XMAP revision convention on E-series boards | Run the diagnostic's XMAP revision check on such a board |
+| Byte lane used by a byte access to the DAC address port | One byte write at each lane followed by a register read on a board |

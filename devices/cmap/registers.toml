@@ -13,9 +13,9 @@ public_from = ["driver and diagnostic readings"]
 name_source = "imported-unchecked"
 
 [constants]
-DCB_DEVICE_CMAP0 = { value = 6, grade = "established", doc = "Display-bus device number of the first chip. The kernel's and the diagnostic's reads of its revision byte land in this device's window on the Octane board map." }
-DCB_DEVICE_CMAP1 = { value = 7, grade = "established", doc = "Display-bus device number of the second chip, read the same way." }
-DCB_DEVICE_ALL = { value = 5, grade = "established", doc = "Display-bus device number of the broadcast window that writes both chips: the cmapall window in the diagnostic header. The diagnostic writes the palette and command through it and reads each chip separately." }
+DCB_DEVICE_CMAP0 = { value = 4, grade = "established", doc = "Display-bus device number of the first chip. The board's start-up stores give device 4 its own control word, and the chip's revision byte is read from its window." }
+DCB_DEVICE_CMAP1 = { value = 5, grade = "established", doc = "Display-bus device number of the second chip, read the same way." }
+DCB_DEVICE_ALL = { value = 3, grade = "established", doc = "Display-bus device number of the broadcast window that writes both chips: the cmapall window in the diagnostic header. The diagnostic writes the palette and command through it and reads each chip separately." }
 ENTRIES = { value = 8192, grade = "established", doc = "Palette entries per chip. The diagnostic's address tests span all 8192; the entry counter wraps to zero after the last." }
 ENTRY_BITS = { value = 24, grade = "inferred", doc = "Width of a palette entry: the diagnostic compares 24 bits of each entry read back (8 bits each of red, green and blue)." }
 REVISION_MIN = { value = 2, grade = "established", doc = "Lowest revision value the diagnostic accepts; below it the diagnostic fails the check." }
@@ -67,7 +67,7 @@ offset = 0x188
 access = "rw"
 width = 8
 grade = "established"
-doc = "Port: command. The diagnostic writes 3 through the broadcast window to enable the timing pipes, and the standalone and kernel initialisation write a mask built from a named unmask value; a read of each chip's own copy is defined. The bit meanings are unknown."
+doc = "Port: command. The diagnostic, the PROM library and the kernel write 3 (the library's name is unmask pipes; the diagnostic says enable the timing pipes) before every palette load; flat-panel builds of the library clear one named bit (reset 1) from it. A read of each chip's own copy is defined. The other bit meanings are unknown."
 
 [registers.status]
 offset = 0x208
@@ -85,7 +85,7 @@ offset = 0x308
 access = "r"
 width = 8
 grade = "established"
-doc = "Port: chip revision, read per chip. The diagnostic masks the low three bits, requires each chip to be at least REVISION_MIN, checking each one separately with no test that the two agree, and warns when either is above REVISION_MAX_EXPECTED."
+doc = "Port: chip revision, read per chip. The diagnostic masks the low three bits, requires each chip to be at least REVISION_MIN, checking each one separately with no test that the two agree, and warns when either is above REVISION_MAX_EXPECTED. Values 2, 3 and 4 are revisions D, E and F."
 
 [registers.rev.fields]
 revision = { bits = [2, 0], grade = "established" }
@@ -94,5 +94,5 @@ revision = { bits = [2, 0], grade = "established" }
 offset = 0x388
 access = "rw"
 width = 8
-grade = "inferred"
-doc = "Port: defined by the software's register layout as the last select; no shipped use was read, and its role is unknown."
+grade = "established"
+doc = "Port: the last select. The diagnostic's read-back writes 0 to it before reading a palette and reads it once afterwards, with a comment that this puts a revision 2.0 chip in its diagnostic read mode and takes it out again. Nothing else is known of the register; see devices/cmap/behaviour.md."

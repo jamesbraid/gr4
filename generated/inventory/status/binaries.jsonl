@@ -55,5 +55,5 @@
 {"doc":"devices/ge11/geometry-tokens.md#sources-and-grades","grade":"named-only","row":131,"section":"Sources and grades","state":"To do"}
 {"doc":"software/ucode/microcode-files.md#loaded-files-base-set-hashes","grade":"named-only","row":132,"section":"Loaded files (base set, hashes)","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#11-what-exists","grade":"understood","row":133,"section":"1.1 What exists","state":"Done"}
-{"doc":"devices/mgras/draw-buffer-pointers.md#the-32db-one-engine-format-the-gl-buffer-words-and-the-swap","grade":"named-only","row":134,"section":"The 32db one-engine format, the GL buffer words and the swap","state":"To do"}
+{"doc":"devices/cmap/dac-and-xmap.md#main-mode-words-and-the-colour-map-groups","grade":"named-only","row":134,"section":"Main mode words and the colour map groups","state":"To do"}
 {"doc":"references/irix-files.md#1-directory-structure-overview","grade":"named-only","row":135,"section":"1. Directory Structure Overview","state":"To do"}

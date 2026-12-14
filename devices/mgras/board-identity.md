@@ -124,9 +124,10 @@ The kernel prints revisions as letters, with these codes (inferred):
 - GE: a value of 2 is GE11 rev B; 3 or more is the GE12 line, with 3 as rev A.
 - A failed GE download makes the kernel store 0xff in the GE revision field.
 - The IDE diagnostic's CMAP check reads bits 2:0 of `0x071308` and of
-  `0x071708` as CMAP revisions. A value below 2 is an error. Values of 5 and up
-  warn. The two bytes must agree, or the diagnostic reports a CMAP revision
-  mismatch. This is **established** as the diagnostic's own checks, a software
+  `0x071708` as CMAP revisions. A value below 2 in either is an error (its text
+  says "revisions mismatch", but it compares each byte against the lowest
+  accepted revision and never one against the other). Values of 5 and up warn.
+  This is **established** as the diagnostic's own checks, a software
   expectation of a working board. The kernel does not read bits 2:0 of
   `0x071308`.
 
