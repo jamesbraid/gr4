@@ -409,8 +409,8 @@ physical mappings are not excluded.
 
 **Not established:** the slot a select bit shows (for shallow visuals bit clear shows bank 0 and bit set bank 1, inferred
 from three captured swaps; for stereo nothing says whether the bit selects between slots 0 and 2, 1 and 3, or something
-else, and nothing was traced); the mode words of deep and stereo windows (the server writes `0x405` for the shallow GL window
-and `0x1408` for the 12-bit window in an earlier capture; no data section holds either word and no immediate forms them, so
+else, and nothing was traced); the mode words of deep and stereo windows (the server wrote `0x405` once for the Icon Catalog's 12-bit TrueColor pane, display ID 14, and `0x1408` for display ID 14 over a
+128 by 128 GL window on the 12-bit visual `0x30`, whose bits 9:5 are zero so an indexed pixel resolves through colour map 0; no data section holds either word and no immediate forms them, so
 code not decoded computes them; whether `0xc13`, `0xfb5`, `0xfb7` are the deep or stereo modes is unknown); words 1 and 2 of
 the draw-buffer triple (word 1 is the pair's other member for a single front or back enumerant, `FRONT` `(1,4,0)` against
 `BACK` `(4,1,0)` on deep, `(1,2,0)` and `(2,1,0)` on shallow, `FRONT` `(5,0xa,1)` against `BACK` `(0xa,5,1)` on stereo, and
