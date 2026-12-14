@@ -57,6 +57,14 @@ entries, each `(physical address of 4 KiB page) >> 12`, programs its base throug
 of page numbers above 22 bits through two extra HQ4 mode registers (graphics DMA mode A and B and the graphics TLB
 mode word); that is the same entry format the kernel's fill routine produces (below). Established from the source.
 
+### What guest captures show in the slot registers
+
+Seen in emulator guest runs of IRIX 6.5.30 (X server, Octane and Origin builds). They show what software writes, not what a board does, so every item is a software expectation or weaker.
+
+- **Range word.** On Octane IRIX 6.5.30 writes `0x2b + s` with a number that follows the base-2 logarithm of the page count it maps in `0x30 + s`: count 4 with 2, 6 with 3, 11 with 4, 21 with 5 and 41 with 6, the smallest width that indexes every page. The IP27 traces write 0 for one-page and empty lists. Software expectation. The register files above name `0x2b + s` a page-count range and `0x30 + s` the largest pointer offset (HQ3.h); the captures read as a bit width and a count. Whether the board bounds an index by the width is **unknown**, and the diagnostic's 2 with 505 does not follow the same rule; a run that writes a count above `2^width` and reads the list back would settle both.
+- **Slot-0 list address on IP27.** The base pair names a node-qualified list: the low byte of the high word is bits 39:32 of the list address (the guest node) and the low word is a byte address. Observed low words end in `0x18` or `0x19`, 24 bytes into a page, behind three zero header words, so the base already points at entry 0. Each entry is a big-endian 64-bit page frame number, and every entry seen was below `2^20` (nodes 0 and 3, frame numbers below `0x4000`). How many entry bits the board decodes is unknown. The Octane layout (32-bit entries, base low word ending in `0xc`) is under [Octane page list](hq4-host-interface.md#octane-page-list). Software expectation.
+- **Descriptor offset.** The client's descriptor sets a pitch, a source offset in two registers (a low-3-bit part and an aligned part), a row count, bytes per row and a destination box. Reading the host byte of row `r` as the sum of the two offset parts plus `r * pitch` plus the byte index within the row, and the table index as that offset shifted right by 12, is consistent with the captured transfers. Inferred from the driver's use, not from a board.
+
 ### The kick byte (`IM_DMA_CNTL_STAT`)
 
 The diagnostics build the DMA start word from named bits: bit 0 run; bits 3:1 pool (the slot); bit 3 also marks a

@@ -81,7 +81,7 @@ The same kernel routines on an Indigo2 (6.5.22 IP28 `mgras.a`) and on an Octane 
 | command FIFO low-water level | `0x050024` | `0x040008` | both `0x14` in `MgrasInitHQ`; the write in `MgrasFlushHQ3` | established |
 | command FIFO high-water level | `0x050020` | `0x040000` | first threshold in each `MgrasInitHQ`; values differ (HQ4 `0x47`) | inferred |
 | command FIFO delay | `0x050028` | `0x040010` | both `0x64` | established |
-| data FIFO high, low, delay | `0x05002c`, `0x050030`, `0x050034` (`0x28`, `0x14`, `0xfff`) | `0x040020`, `0x040028`, `0x040030` (`0x40`, `0x10`, 0) | same order in `MgrasInitHQ`; values differ | inferred |
+| data FIFO high, low, delay | `0x05002c`, `0x050030`, `0x050034` (`0x28`, `0x14`, `0xfff`) | `0x040020`, `0x040028`, `0x040030` (`0x40`, `0x10`, 0) | same order in `MgrasInitHQ`; values differ. The Octane standalone diagnostic writes other values (`0x28`, `0x14`, `0x0a`); see [the FIFO thresholds](hq4-host-interface.md#fifo-thresholds) | inferred |
 | buffer FIFO high, low, delay | `0x050108`, `0x05010c`, `0x050110` (6, 2, `0x8c`) | none found | written by HQ3's `MgrasInitHQ` only | established as absence for HQ4 |
 | context-switch trigger | `0x050050` | `0x130500` (`0x4fc`) | one store in each `MgrasCtxsw`; the HQ3 definition names it ([HQ3.h](../../devices/hq3/HQ3.h)) | inferred |
 | privileged command port | `0x050080` | `0x130400` | [HQ3.h](../../devices/hq3/HQ3.h) and the kernel's control-command window | inferred |

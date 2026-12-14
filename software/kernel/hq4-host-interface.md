@@ -417,6 +417,14 @@ roles are inferred from the layout. The diagnostic also tests the flow-control
 timeout at `0x040078` with mask `0x3ff`. Its register test names only these
 registers and does not give their reset values.
 
+Two different programs write these six registers, with different values, so the thresholds are not a disagreement between
+pages but a difference between software. The Octane standalone diagnostic writes the values above. IRIX's host-interface
+init (`MgrasInitHQ`, IP30 and IP27 6.5.22 and 6.5.30 kernel objects), the PROM that runs the same routine, and OpenBSD's
+`impact_setup` write `0x040000` = `0x47`, `0x040008` = `0x14`, `0x040010` = `0x64`, `0x040020` = `0x40`, `0x040028` = `0x10` and
+`0x040030` = 0 (software expectation; see [the PROM handoff](../../devices/mgras/prom-handoff.md) and
+[the interrupt and HQ3 group page](interrupts-and-hq3-group.md)). Neither set is a reset value, and
+which one the board needs is **unknown**; it would be settled by a board or model run that drives the FIFO past each mark.
+
 The flush routine raises the low-water level and enables the low-water interrupt
 before it sleeps, then returns the level to `0x14` on wake. Which service routine
 releases the flush's semaphore is not settled. The high-water handler's reading of

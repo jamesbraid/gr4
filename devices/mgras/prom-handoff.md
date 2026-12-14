@@ -122,7 +122,7 @@ OpenBSD's setup (`impact_setup` in `sys/arch/sgi/dev/impact.c`, read from the pu
 
 | OpenBSD write | PROM state | Needed? |
 | --- | --- | --- |
-| command and data FIFO thresholds (`0x47`/`0x14`/`0x64`, `0x40`/`0x10`/`0`) | the PROM writes the same six registers through the library's host-interface init | equal. The 6.5.30 IP30 kernel object's host-interface init (`MgrasInitHQ`) writes exactly `0x47`, `0x14`, `0x64`, `0x40`, `0x10`, `0`; the PROM runs the same routine with no standalone variant of these stores. Established for the kernel object, inferred for the PROM | no |
+| command and data FIFO thresholds (`0x47`/`0x14`/`0x64`, `0x40`/`0x10`/`0`) | the PROM writes the same six registers through the library's host-interface init | equal. The 6.5.30 IP30 kernel object's host-interface init (`MgrasInitHQ`) writes exactly `0x47`, `0x14`, `0x64`, `0x40`, `0x10`, `0`; the PROM runs the same routine with no standalone variant of these stores. The Octane standalone diagnostic writes other values ([thresholds](../../software/kernel/hq4-host-interface.md#fifo-thresholds)). Established for the kernel object, inferred for the PROM | no |
 | cursor off (VC3 index word `0x1d000100`) | cursor on | yes, if the cursor is to stay off |
 | `ColorMaskLSBsA/B = 0xffffff`, `ColorMaskMSBs = 0` | LSBs all ones, MSBs 0 | no (the same planes) |
 | `XfrMaskLo/Hi = 0xffffff` | `0xffffffff` | no |
