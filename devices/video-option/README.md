@@ -4,7 +4,13 @@ Octane Digital Video option (also OctaneVideo, IMPACT video, EVO, Galileo 1.5, G
 
 Also called: the digital video option for the OCTANE, the IMPACT video board, `mgv` (VL module and `/dev/mgv` node), `srv` (the kernel driver), "SpeedRacer Pro Video". Chips on the board, by the driver's own names: VGI1 (two-channel scatter-gather DMA engine on the GIO side), CC1 (crosspoint and field timing), CSC (colour-space converter), AB (alpha blender), TMI (video-to-texture interface), GAL (the control block that holds the revision byte and the indirect pairs). This page answers the questions about its registers, DMA, interrupts, identity, colour-space converter and the playback and capture timing. The register-by-register map, the Discreet application reading and the full start-up trace are in the sibling repository [chips](https://github.com/jamesbraid/chips), `devices/octane-digital-video/` (README and `srv-register-map.md`); this page carries the answers a graphics-side reader needs and the facts the IRIX diagnostic source adds.
 
+Also searched as: Galileo15, GALILEO15 Board, SpeedRacer Pro Video, `srv_`, VGI1 GIO_ID, CC1, TMI, GAL, GIO slot 0, Bridge GIO mode, 0x11 board id, 0x4210, `/hw/srv`, video option reset and bring-up.
+
 Source: the shipped video driver (`srv.a` of the 6.5.30 `impactvideo` overlay and the original 6.5 image), the VL module `mgv.so`, `videod`, `libvl`, and Smoke 5.0, read by disassembly in chips; IRIX 6.5.7 source of the standalone video board diagnostic (register names, offsets, protocols), written here in our own words. No board was read. Grades: established (read in shipped code or in IRIX source), inferred, unknown.
+
+## More in this directory
+
+- [Video option behaviour](behaviour.md): reset, bring-up order, byte order, revisions, workarounds and board wiring.
 
 ## 1. Two register paths, and what must answer
 
@@ -104,3 +110,24 @@ Black frames reaching the sink are not caused by the CSC control failure alone: 
 - [MGRAS video and sync hooks](../mgras/video-sync.md): the graphics side of the video-texture request and the line counter.
 - [HQ3](../hq3/README.md): the video DMA wait and the HQ4 busy bit.
 - [MGRAS board identity](../mgras/board-identity.md): bit 7 of the HQ4 byte at `+0x71708` is clear when a video option board is present (inferred).
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Two register paths, and what must answer](#1-two-register-paths-and-what-must-answer) |
+| reset values | Unknown: the power-on contents of the board's registers are not known, only what the driver writes at reset ([Reset values](behaviour.md#reset-values)); would be settled by a read-only capture of those registers from a real Octane with the option before the driver loads |
+| bring-up sequence | [Bring-up sequence](behaviour.md#bring-up-sequence) |
+| interrupts | [Interrupt period, counters and the preroll stall](#6-interrupt-period-counters-and-the-preroll-stall) |
+| DMA and descriptor formats | [Interrupts and DMA](behaviour.md#interrupts-and-dma) |
+| byte order | [Byte order and access widths](behaviour.md#byte-order-and-access-widths) |
+| error behaviour | [Error behaviour](behaviour.md#error-behaviour) |
+| timing and ordering | [Timing and ordering](behaviour.md#timing-and-ordering) |
+| revision differences | [Revision differences](behaviour.md#revision-differences) |
+| software expectations (IRIX, PROM, Linux) | [Software expectations](behaviour.md#software-expectations) |
+| pixel formats and arithmetic | [Pixel formats and arithmetic](behaviour.md#pixel-formats-and-arithmetic) |
+| algorithms | [Interrupt period, counters and the preroll stall](#6-interrupt-period-counters-and-the-preroll-stall) |
+| errata and driver workarounds | [Errata and driver workarounds](behaviour.md#errata-and-driver-workarounds) |
+| board wiring | [Board wiring](behaviour.md#board-wiring) |
+
+Checklist: complete

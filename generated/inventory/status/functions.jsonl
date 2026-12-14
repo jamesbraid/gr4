@@ -1828,7 +1828,7 @@
 {"doc":"software/opengl/gl-command-details.md#begin-and-end-emitters","grade":"named-only","row":7103,"section":"Begin and end emitters","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:922","grade":"named-only","row":7109,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:923","grade":"named-only","row":7110,"section":"","state":"To do"}
-{"doc":"software/kernel/default-video-bringup.md#1-reset-mgrasreset-0x1334-and-0x1248","grade":"named-only","row":7115,"section":"1. Reset (`MgrasReset`, 0x1334 and 0x1248)","state":"To do"}
+{"doc":"devices/video-option/behaviour.md#reset-values","grade":"named-only","row":7115,"section":"Reset values","state":"To do"}
 {"doc":"devices/te1/TE1.h:402","grade":"named-only","row":7124,"section":"","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":7126,"section":"3. State for a lit, textured triangle","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":7133,"section":"3. State for a lit, textured triangle","state":"To do"}
