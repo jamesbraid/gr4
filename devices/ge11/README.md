@@ -6,6 +6,8 @@ Geometry engine control registers of the Impact graphics subsystem. Other names 
 
 Source: driver and diagnostic readings.
 
+Also searched as: GE11, GE, geometry engine, Geometry Engine ASIC, `ge11.bin`, `ge11_revB.bin`, `ge11_revB_HQ4.bin`, `mgras_ge*.u`, `ge.hex`, ERAM, SSRAM, vector floating-point processor, MG10, MG21, `gevers_ucode`.
+
 [GE11.h](GE11.h) is the commented C description of the chip; the values are in [registers.toml](registers.toml), each graded and sourced, and the generated reference page is [registers.md](registers.md).
 
 ## Where the chip and unit names come from
@@ -25,6 +27,9 @@ The unit names in `GE11.h` that come from neither the two public documents nor t
 
 ## More in this directory
 
+- [GE11 program image: container, records and listing](image-container.md) (file layout, the 12-byte record, engines per board, conflicts with GE11.h)
+- [GE11 external memory, context slots and two-engine transfers](eram-and-two-engines.md)
+- [GE11 pixel program routines and state words](pixel-program-and-state-words.md)
 - [GE11 geometry tokens: the path from the host to the geometry engine](geometry-tokens.md)
 - [IMPACT microcode files: names, hashes, formats and the load sequence](../../software/ucode/microcode-files.md)
 - [GE11 microcode word: what the shipped images show](program-format.md)
@@ -35,3 +40,24 @@ The unit names in `GE11.h` that come from neither the two public documents nor t
 
 - [gr4 ioctl request statements](../../software/kernel/ioctl-requests.md)
 - [MGRAS GL command stream](../../software/opengl/gl-commands.md)
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Control registers](registers.md#registers); the commented layout is [GE11.h](GE11.h) |
+| reset values | Unknown: every control register has `reset = unknown` in registers.toml and no read before the first write is held; would be settled by a read of the control block on a cold board or the diagnostic's first access trace |
+| bring-up sequence | [The geometry engine program, established](../../software/kernel/microcode-download.md#the-geometry-engine-program-established) and [the image format](image-container.md#the-container-infinitereality-image) |
+| interrupts | Not applicable: no source gives the geometry engine an interrupt of its own; its error latch is polled and interrupts belong to the host interface (see [HQ4 host interface](../../software/kernel/hq4-host-interface.md#interrupt-sources)) |
+| DMA and descriptor formats | [Section and record layout, push of the image words](image-container.md#the-container-infinitereality-image); the engine itself has no bus master, words reach it through the host interface ([how the words reach the engine](vertex-token-path.md#how-the-words-reach-the-engine)) |
+| byte order | [Record and 72-bit word](image-container.md#the-record-and-the-72-bit-word): three big-endian 32-bit words, least significant first, pushed verbatim |
+| error behaviour | Unknown: what the `ucode_error` latch reports and how a faulting program ends; would be settled by a trace of the latch while a deliberately bad program runs, or a published register description |
+| timing and ordering | [Per-engine transfers: order alone selects the engine](eram-and-two-engines.md#the-kernel-repeats-each-transfer-once-per-engine); delay-slot counts are inferred in [GE11.h](GE11.h) and the control-flow reading is in [program-format.md](program-format.md#control-flow) |
+| revision differences | [Which image each board and revision takes](../../software/kernel/microcode-download.md#which-file-established) and [engines per board](image-container.md#engines-per-board) |
+| software expectations | [Kernel tokens and the geometry-engine addresses they reach](geometry-tokens.md#kernel-tokens-and-the-geometry-engine-addresses-they-reach) |
+| pixel formats and arithmetic | [Pixel program routines](pixel-program-and-state-words.md#pixel-program-routines); instruction arithmetic is Unknown in [program-format.md](program-format.md#unknown-and-out-of-scope) |
+| algorithms | [What the geometry program does for each class of GL command](geometry-tokens.md#what-the-geometry-program-does-for-each-class-of-gl-command) and [the state words behind queries](pixel-program-and-state-words.md#state-words-behind-queries) |
+| errata and driver workarounds | Unknown: no erratum for the chip is recorded here; would be settled by a Library search of the IRIX release notes and graphics manuals for GE11 or geometry-engine errata |
+| board wiring | [Engines per board](image-container.md#engines-per-board); no pin or GPIO assignment is visible to software |
+
+Checklist: complete

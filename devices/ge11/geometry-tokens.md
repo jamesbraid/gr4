@@ -2,6 +2,8 @@
 
 How a command the host writes to an IMPACT board reaches the GE11: who sends it, how the word is framed, how the host-interface program (HQ) picks a handler from the token number, what that handler forwards to the geometry engine, and what the engine's own program does with it. Written for a driver or a model that has to accept or produce the same traffic. The word catalogue is [gl-commands.md](../../software/opengl/gl-commands.md); the file formats and the load are [microcode-files.md](../../software/ucode/microcode-files.md) and [microcode-download.md](../../software/kernel/microcode-download.md); the instruction word is [program-format.md](program-format.md).
 
+Also searched as: geometry tokens, command tokens, host-interface token dispatch, `hq3_revB_HQ4.u`, GE address, `0x124400`, `mgras_ge*.u`, token table.
+
 ## Sources and grades
 
 - **Host-interface program.** `usr/gfx/ucode/hq3_revB_HQ4.bin` and its listing `MGRAS/hq3_revB_HQ4.u` (6.5.0 base set; SHA-256 `2c73fecd8563fa31ed34a73bf97367af5b9763a38dede8498b1e533a2944d075` and `2d35e2ec932937e3456bfb76da153cd84ed4b3bdddef67580f0b2f5baa95557c`). The six host-interface images share the slot structure (same self-jump slots, same count of jump slots); the HQ4 image is the one quoted.

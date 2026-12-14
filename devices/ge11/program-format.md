@@ -9,6 +9,8 @@ The figures below were recomputed from those two files. Every fact here is a
 measurement about those files, or a reading of one, unless it says otherwise.
 Nothing here says what an instruction computes.
 
+Also searched as: GE11 instruction word, 72-bit microcode word, opcode field, `ge.hex`, `mgras_ge.hex`, microcode ISA, `ge_symbols`.
+
 This page holds no register facts. Register offsets and fields are in
 [devices/ge11/registers.toml](registers.toml). The 12-byte file record and the listing
 format are described in [GE11.h](GE11.h), and this page does not repeat them.
