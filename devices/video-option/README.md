@@ -123,11 +123,11 @@ Black frames reaching the sink are not caused by the CSC control failure alone: 
 | byte order | [Byte order and access widths](behaviour.md#byte-order-and-access-widths) |
 | error behaviour | [Error behaviour](behaviour.md#error-behaviour) |
 | timing and ordering | [Timing and ordering](behaviour.md#timing-and-ordering) |
-| revision differences | Unknown: what changes in the silicon between revisions of the Galileo, TMI, CSC and VGI1 parts beyond the driver's tests; would be settled by a manual or errata sheet for the board, none held ([Revision differences](behaviour.md#revision-differences)) |
-| software expectations (IRIX, PROM, Linux) | Unknown: whether the PROM touches the board; would be settled by a firmware call-graph search for the `0x4210` id store. IRIX use is in [Software expectations](behaviour.md#software-expectations) |
-| pixel formats and arithmetic | Unknown: the VGI1 setup word's pixel format codes and the converter's rounding, scaling and clamp rules; would be settled by a chip manual, or by loading a known table and reading converted pixels on a board ([Pixel formats and arithmetic](behaviour.md#pixel-formats-and-arithmetic)) |
+| revision differences | [Revision differences](behaviour.md#revision-differences) |
+| software expectations (IRIX, PROM, Linux) | [Software expectations](behaviour.md#software-expectations) |
+| pixel formats and arithmetic | [Pixel formats and arithmetic](behaviour.md#pixel-formats-and-arithmetic) |
 | algorithms | [Interrupt period, counters and the preroll stall](#6-interrupt-period-counters-and-the-preroll-stall) |
-| errata and driver workarounds | Unknown: what the two cache switches and the revision-1 graphics-chip pokes change, and any vendor errata; would be settled by tracing the driver's completion path and by an errata sheet, none held ([Errata and driver workarounds](behaviour.md#errata-and-driver-workarounds)) |
-| board wiring | Unknown: whether the flex cables carry the display control bus or a sideband, and their pinout; would be settled by a schematic or a board photograph with the cable pinout ([Board wiring](behaviour.md#board-wiring)) |
+| errata and driver workarounds | [Errata and driver workarounds](behaviour.md#errata-and-driver-workarounds) |
+| board wiring | [Board wiring](behaviour.md#board-wiring) |
 
 Checklist: complete

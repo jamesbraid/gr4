@@ -32,10 +32,10 @@ Also searched as: VC3, VC2 (the earlier video controller it descends from), vide
 | byte order | [Access and byte order](behaviour.md#access-and-byte-order) |
 | error behaviour | [Error behaviour](behaviour.md#error-behaviour) |
 | timing and ordering | [Timing and ordering](behaviour.md#timing-and-ordering) |
-| revision differences | Unknown: what differs between VC3 revisions, since only revision A appears in any held capture and the diagnostic accepts two values; would be settled by config-register reads from boards of other revisions ([Revision differences](behaviour.md#revision-differences)) |
+| revision differences | [Revision differences](behaviour.md#revision-differences) |
 | software expectations (IRIX, PROM, Linux) | [Software expectations](behaviour.md#software-expectations) |
 | pixel formats and arithmetic | [Cursor](cursor-and-did.md#cursor) |
-| algorithms | Unknown: the relation between the VC3 clock and the pixel clock for the ten timing files that set control bit 2, and the crystal behind the 33 MHz figure; would be settled by measuring the pixel and VC3 clocks on a board with one such format ([Clocks](../../software/kernel/display-timing.md#clocks)) |
+| algorithms | [Clocks](../../software/kernel/display-timing.md#clocks) |
 | errata and driver workarounds | [Errata and driver workarounds](behaviour.md#errata-and-driver-workarounds) |
 | board wiring | [Board wiring](behaviour.md#board-wiring) |
 
