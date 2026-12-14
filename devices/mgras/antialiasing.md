@@ -57,6 +57,16 @@ survives. Unknown means nothing held settles it.
 - **Unknown.** The report describes the four-bit substitution for lines only. It
   does not say whether a colour-index point substitutes the same bits.
 
+## What the client library sends for smoothed points and lines
+
+**Software expectation** (disassembly of the IRIX 6.4 `IP27GR532` `libGLcore.so` from patch 2379, and of the IRIX 6.5.30 `IP27GR532` `libGLcore.so`, reported from a review dated 2026-10-23; not re-read for this page, and the binaries are not held in this repository). The client sends the point size to the board as token `0x4d04` whatever the smoothing state (`__glMgrim_PointSize`, 6.5.30 at `0xd9603f0`). The only host-side path for a smoothed primitive is switched on by an environment variable read when the context is created:
+
+- `SOFT_WIDE_AA_LINES`: `__glMgrim_LineWidth` (`0xd9601f0`) and the `GL_LINE_SMOOTH` case of `__glMgrim_Enable` draw a smoothed line wider than one pixel on the host. This is the same in 6.4 and 6.5.30.
+- `SOFT_WIDE_AA_POINTS` (6.5.30 only in the reading): when it is set, the size is over a threshold and `GL_POINT_SMOOTH` is enabled, `__glMgrim_PointSize` draws the point on the host, sends no `0x4d04` and sets a flag.
+- `SOFT_AA_POLYS`: read at context creation; what it changes was not read.
+
+All three are unset by default, so a stock guest sends the board every smoothed point size and line width, and the board draws them. How it draws a size or width above one is **unknown**; would be settled by a framebuffer readback of a smoothed point and a smoothed diagonal line of width 1 and 3, or by a description of the board's wide-primitive handling. This bears on the width conflict below.
+
 ## Conflicts and gaps
 
 - The Octane report says nothing about point size or line width beyond the 2 by 2
