@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "914ba58ea6a1018bfbb5080184e1a77392bfb51a627cccb8f8f5c8517d2f13f2",
+ "input_sha256": "7c4b62426e0b9fa6ac4458f706c421a9f363b5c774abed16ff0d5196e70b78fc",
  "schema": "defs-flat/1",
  "source": "devices/vc3/registers.toml",
  "profile": "public",
@@ -552,7 +552,7 @@
    "name": "config.slow_clock",
    "hi": 1,
    "lo": 1,
-   "grade": "inferred"
+   "grade": "established"
   },
   {
    "unit": "vc3",
@@ -560,7 +560,7 @@
    "name": "config.unreset",
    "hi": 0,
    "lo": 0,
-   "grade": "inferred"
+   "grade": "established"
   },
   {
    "unit": "vc3",
@@ -568,7 +568,7 @@
    "name": "CURS_HOTSPOT_OFFSET",
    "value": 31,
    "count": 1,
-   "grade": "inferred"
+   "grade": "established"
   },
   {
    "unit": "vc3",

@@ -162,7 +162,7 @@ a line the board has but the software never reads would not appear here).
 | `0x071708` | byte | 2:0 | CMAP revision | kernel (+0x3d), diagnostic `0x2082a828` | software expectation |
 | `0x071708` | byte | 6:4 | RA board revision | kernel (+0x32), diagnostic `0x20849fdc` (printed as `RA Board version` when nonzero) | software expectation |
 | `0x071708` | byte | 7 | clear when an option board is attached: the kernel stores `bit 7 == 0` at +0x35 of the board record | kernel `mgras_init.o` `0xde4` to `0xdfc` | software expectation |
-| `0x071708` | byte | 6 | the diagnostic prints `MGRAS video board not installed` when it is set and `MGRAS video board found.` when clear | diagnostic `0x2084a024` to `0x2084a05c` | software expectation; conflicts with the row above, see open question 3 |
+| `0x071708` | byte | 6 | the diagnostic prints `MGRAS video board not installed` when it is set and `MGRAS video board found.` when clear | diagnostic `0x2084a024` to `0x2084a05c` | software expectation; conflicts with the row above, see open question 2 in the questions ledger's video and sync section |
 | `0x072488` | word | top byte | GE count, product ID, MGRAS revision ([board identity](board-identity.md)); bit 7 is read by neither | kernel, diagnostic `0x2084a0cc` | software expectation |
 | `0x072408` | word | top byte | RE count, TRAM fields, RB revision (reads); the same address takes the board configuration writes of section 1.4 | kernel, diagnostic | software expectation |
 | `0x070008` | byte | high nibble | after a `0xff` write to `0x072c08`, the option board's ID nibble, accepted when it is 4 (single-read builds) | option probe, see [questions](../../questions/README.md#1-multi-channel-option-register-map) | established as the routine's words |

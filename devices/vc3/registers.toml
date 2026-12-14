@@ -26,7 +26,7 @@ SRAM_CURS_GLYPH = { value = 0x400, grade = "established", doc = "Start of the 64
 SRAM_DID_FRAMETAB1 = { value = 0x500, grade = "established", doc = "Start of the first display-ID frame table. The second follows it, then the two line tables fill the rest of SRAM up to SRAM_END." }
 SRAM_DID_FRAME_MAX_WORDS = { value = 1086, grade = "established", doc = "Room reserved for each display-ID frame table: 1085 lines plus an end-of-frame entry (the size is sized for HDTV)." }
 SRAM_END = { value = 0x2000, grade = "inferred", doc = "End of SRAM in 16-bit entries, exclusive. Two readings, not settled. The diagnostic's SRAM tests cover entries 0 to 8191 (its VC3_RAMSIZE constant). Its address mask, which the same constants call the last 16-bit entry, means 16384 entries if the address is a byte offset." }
-CURS_HOTSPOT_OFFSET = { value = 31, grade = "inferred", doc = "The software defines 31 for both axes as the cursor origin offset; no shipped use was read, so what the hardware does with it is inferred from the name." }
+CURS_HOTSPOT_OFFSET = { value = 31, grade = "established", doc = "The kernel adds 31 to both axes when it writes the cursor position, minus the shape's hot spot. That the hardware puts the glyph corner at register value minus 31 is the reading of that arithmetic." }
 
 [registers.index]
 offset = 0x008
@@ -280,16 +280,16 @@ offset = 0x1f
 access = "rw"
 width = 16
 grade = "established"
-doc = "Master configuration. The diagnostic's PLL set-up writes 1 and prints that the register is set to 1; the kernel selects this register to read the chip revision at attach. Bits other than the revision are named in a header only."
+doc = "Master configuration. The PROM and kernel write 1, or 3 when the pixel clock is below 85 MHz, after the PLL is set; the diagnostic writes 1 and reads the register back, reporting each of bits 0 to 5 and the revision. The kernel selects this register to read the chip revision at attach. See devices/vc3/behaviour.md."
 
 [registers.config.fields]
-unreset = { bits = [0, 0], grade = "inferred", doc = "Named as releasing the chip from reset; the diagnostic writes 1." }
-slow_clock = { bits = [1, 1], grade = "inferred", doc = "Named only; no shipped use read." }
-cursor_error = { bits = [2, 2], grade = "inferred", doc = "Named as a cursor error flag; no shipped use read." }
-did_error1 = { bits = [3, 3], grade = "inferred", doc = "Named as a display-ID table 1 error flag; no shipped use read." }
-did_error2 = { bits = [4, 4], grade = "inferred", doc = "Named as a display-ID table 2 error flag; no shipped use read." }
-timing_error = { bits = [5, 5], grade = "inferred", doc = "Named as a timing generator error flag; no shipped use read." }
-revision = { bits = [7, 6], grade = "inferred", doc = "Chip revision, read by the kernel through the data port; 0 is revision A and later values follow consecutively (board-identity.md)." }
+unreset = { bits = [0, 0], grade = "established", doc = "Release from reset: 0 is a soft reset in the diagnostic's own message, and every writer sets it." }
+slow_clock = { bits = [1, 1], grade = "established", doc = "Written 1 by the PROM and kernel when the monitor's pixel clock is below 85 MHz and 0 otherwise. The diagnostic's message for this bit says set means 85 MHz or more, the opposite of the writers; the writers are followed here." }
+cursor_error = { bits = [2, 2], grade = "inferred", doc = "Cursor error flag: the diagnostic reports it as an error when set. The header calls it a cursor FIFO underflow." }
+did_error1 = { bits = [3, 3], grade = "inferred", doc = "First display-ID table FIFO underflow: the diagnostic reports it as information when set. The header calls it a buffer collision." }
+did_error2 = { bits = [4, 4], grade = "inferred", doc = "Second display-ID table FIFO underflow: the diagnostic reports it as information when set. The header calls it a buffer collision." }
+timing_error = { bits = [5, 5], grade = "inferred", doc = "Timing generator FIFO underflow: the diagnostic reports it as an error when set. The header calls it a sync error." }
+revision = { bits = [7, 6], grade = "inferred", doc = "Chip revision, read by the kernel through the data port; 0 is revision A and later values follow consecutively (board-identity.md). The diagnostic reports an error when bit 6 is set, so it expects 0." }
 
 [[registers.config.tests]]
 value = 0x1

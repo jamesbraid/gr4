@@ -1,7 +1,7 @@
 // @generated from devices/vc3/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 914ba58ea6a1018bfbb5080184e1a77392bfb51a627cccb8f8f5c8517d2f13f2
+// input sha256 7c4b62426e0b9fa6ac4458f706c421a9f363b5c774abed16ff0d5196e70b78fc
 // VC3 video controller registers of the Impact graphics subsystem
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -312,7 +312,7 @@ pub mod display_control {
         }
     }
 }
-/// Master configuration. The diagnostic's PLL set-up writes 1 and prints that the register is set to 1; the kernel selects this register to read the chip (established)
+/// Master configuration. The PROM and kernel write 1, or 3 when the pixel clock is below 85 MHz, after the PLL is set; the diagnostic writes 1 and reads  (established)
 pub mod config {
     pub const WIDTH: u32 = 16;
     pub const OFFSET: u64 = 0x1f;
@@ -366,7 +366,7 @@ pub mod config {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod slow_clock { // bits 1:1, inferred
+    pub mod slow_clock { // bits 1:1, established
         pub const SHIFT: u32 = 1;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -376,7 +376,7 @@ pub mod config {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod unreset { // bits 0:0, inferred
+    pub mod unreset { // bits 0:0, established
         pub const SHIFT: u32 = 0;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -387,7 +387,7 @@ pub mod config {
         }
     }
 }
-pub const CURS_HOTSPOT_OFFSET: u32 = 0x1f; // inferred
+pub const CURS_HOTSPOT_OFFSET: u32 = 0x1f; // established
 pub const DCB_DEVICE: u32 = 0x8; // established
 pub const SRAM_CURS_GLYPH: u32 = 0x400; // established
 pub const SRAM_DID_FRAMETAB1: u32 = 0x500; // established

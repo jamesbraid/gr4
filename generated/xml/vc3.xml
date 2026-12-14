@@ -2,7 +2,7 @@
 <!-- generated from devices/vc3/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 914ba58ea6a1018bfbb5080184e1a77392bfb51a627cccb8f8f5c8517d2f13f2 -->
+<!-- input sha256 7c4b62426e0b9fa6ac4458f706c421a9f363b5c774abed16ff0d5196e70b78fc -->
 <genxml unit="vc3" prefix="VC3" title="VC3 video controller registers of the Impact graphics subsystem">
   <doc>Video timing, hardware cursor and display-ID controller on the display bus. Its internal
 registers are numbered 0 to 31 and are reached through a small set of ports in the chip's
@@ -129,21 +129,21 @@ repository legend; a bit named in a header and never seen used is inferred.</doc
     </test>
   </struct>
   <struct name="CONFIG" size="2" grade="established" register="yes" offset="0x1f" access="rw" space="vc3_index" reset="unknown">
-    <doc>Master configuration. The diagnostic's PLL set-up writes 1 and prints that the register is set to 1; the kernel selects this register to read the chip revision at attach. Bits other than the revision are named in a header only.</doc>
+    <doc>Master configuration. The PROM and kernel write 1, or 3 when the pixel clock is below 85 MHz, after the PLL is set; the diagnostic writes 1 and reads the register back, reporting each of bits 0 to 5 and the revision. The kernel selects this register to read the chip revision at attach. See devices/vc3/behaviour.md.</doc>
     <field name="revision" start="6" size="2" type="uint" grade="inferred"/>
     <field name="timing_error" start="5" size="1" type="uint" grade="inferred"/>
     <field name="did_error2" start="4" size="1" type="uint" grade="inferred"/>
     <field name="did_error1" start="3" size="1" type="uint" grade="inferred"/>
     <field name="cursor_error" start="2" size="1" type="uint" grade="inferred"/>
-    <field name="slow_clock" start="1" size="1" type="uint" grade="inferred"/>
-    <field name="unreset" start="0" size="1" type="uint" grade="inferred"/>
+    <field name="slow_clock" start="1" size="1" type="uint" grade="established"/>
+    <field name="unreset" start="0" size="1" type="uint" grade="established"/>
     <test value="0x1" kind="vector">
       <expect field="unreset" value="1"/>
       <expect field="slow_clock" value="0"/>
       <expect field="revision" value="0"/>
     </test>
   </struct>
-  <constant name="CURS_HOTSPOT_OFFSET" value="0x1f" grade="inferred"/>
+  <constant name="CURS_HOTSPOT_OFFSET" value="0x1f" grade="established"/>
   <constant name="DCB_DEVICE" value="0x8" grade="established"/>
   <constant name="SRAM_CURS_GLYPH" value="0x400" grade="established"/>
   <constant name="SRAM_DID_FRAMETAB1" value="0x500" grade="established"/>

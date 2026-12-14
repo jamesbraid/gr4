@@ -422,7 +422,7 @@ documented.
   of `VINT_N` (0.3 microseconds before the end of the last active line, or the
   start of the front porch), and whether the HQ4 or the Hub latches it. No VC3 or
   HQ4 data sheet is held. The question
-  [retrace interrupt source](../../questions/mgras-retrace-field.md) lists what
+  [the VC3 interrupts section](../../devices/vc3/behaviour.md#interrupts) and its list of unknowns say what
   would settle it.
 - **Software expectation** (IRIX source for the diagnostic): the display control has a vertical-interrupt enable the diagnostic
   names (its comment says "enable vertical interrupts"), and it sets and clears an interlaced bit by timing token. The numbers of

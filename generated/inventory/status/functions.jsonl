@@ -80,7 +80,7 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras_ccv.o.md#readings-usrcpusysgenip28bootmgrasamgras_ccvo","grade":"named-only","row":84,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_ccv.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":85,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":86,"section":"","state":"To do"}
-{"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"named-only","row":87,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"To do"}
+{"doc":"devices/pp1/README.md#pp1","grade":"named-only","row":87,"section":"pp1","state":"To do"}
 {"doc":"devices/mgras/prom-handoff.md#state-left-in-the-board","grade":"named-only","row":88,"section":"State left in the board","state":"To do"}
 {"doc":"software/kernel/host-transfer-tables.md#table-entries-and-request-lists","grade":"named-only","row":89,"section":"Table entries and request lists","state":"To do"}
 {"doc":"software/kernel/host-transfer-tables.md#context-switches-requests-and-exit","grade":"named-only","row":90,"section":"Context switches, requests and exit","state":"To do"}
@@ -128,7 +128,7 @@
 {"doc":"software/kernel/default-video-bringup.md#sources-and-grades","grade":"named-only","row":133,"section":"Sources and grades","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#13-vc3-display-control-as-the-software-uses-it","grade":"named-only","row":134,"section":"1.3 VC3 display control, as the software uses it","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"named-only","row":135,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"To do"}
-{"doc":"devices/vc3/cursor-and-did.md#sources-and-grades","grade":"named-only","row":136,"section":"Sources and grades","state":"To do"}
+{"doc":"devices/vc3/README.md#vc3","grade":"named-only","row":136,"section":"vc3","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"located","row":137,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"Partial"}
 {"doc":"devices/mgras/draw-buffer-pointers.md#the-32db-one-engine-format-the-gl-buffer-words-and-the-swap","grade":"named-only","row":138,"section":"The 32db one-engine format, the GL buffer words and the swap","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#2-which-timing-record-the-monitor-id","grade":"named-only","row":139,"section":"2. Which timing record: the monitor ID","state":"To do"}
@@ -139,7 +139,7 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasprobe-in-usrcpusysgenip28bootmgrasamgras_inito-at-0x770","grade":"named-only","row":144,"section":"`MgrasProbe` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x770","state":"To do"}
 {"doc":"devices/mgras/two-re.md#selecting-a-pixel-processor","grade":"named-only","row":145,"section":"Selecting a pixel processor","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"named-only","row":146,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"To do"}
-{"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"named-only","row":147,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"To do"}
+{"doc":"devices/pp1/README.md#pp1","grade":"named-only","row":147,"section":"pp1","state":"To do"}
 {"doc":"devices/hq3/token-routing.md#where-the-shipped-code-writes-commands-0x124400-0x120400-and-0x020400","grade":"named-only","row":148,"section":"Where the shipped code writes commands: 0x124400, 0x120400 and 0x020400","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"named-only","row":149,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"To do"}
 {"doc":"software/kernel/display-timing.md#built-in-timing-records","grade":"located","row":150,"section":"Built-in timing records","state":"Partial"}
@@ -345,7 +345,7 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras_ccv.o.md#readings-usrcpusysgenip28bootmgrasamgras_ccvo","grade":"named-only","row":372,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_ccv.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":373,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":374,"section":"","state":"To do"}
-{"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"named-only","row":375,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"To do"}
+{"doc":"devices/pp1/README.md#pp1","grade":"named-only","row":375,"section":"pp1","state":"To do"}
 {"doc":"devices/mgras/prom-handoff.md#state-left-in-the-board","grade":"named-only","row":376,"section":"State left in the board","state":"To do"}
 {"doc":"software/kernel/host-transfer-tables.md#table-entries-and-request-lists","grade":"named-only","row":377,"section":"Table entries and request lists","state":"To do"}
 {"doc":"software/kernel/host-transfer-tables.md#context-switches-requests-and-exit","grade":"named-only","row":378,"section":"Context switches, requests and exit","state":"To do"}
@@ -391,7 +391,7 @@
 {"doc":"devices/cmap/behaviour.md#bring-up-sequence","grade":"named-only","row":418,"section":"Bring-up sequence","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#13-vc3-display-control-as-the-software-uses-it","grade":"named-only","row":419,"section":"1.3 VC3 display control, as the software uses it","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"named-only","row":420,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"To do"}
-{"doc":"devices/vc3/cursor-and-did.md#sources-and-grades","grade":"named-only","row":421,"section":"Sources and grades","state":"To do"}
+{"doc":"devices/vc3/README.md#vc3","grade":"named-only","row":421,"section":"vc3","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"located","row":422,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"Partial"}
 {"doc":"devices/mgras/draw-buffer-pointers.md#the-32db-one-engine-format-the-gl-buffer-words-and-the-swap","grade":"named-only","row":423,"section":"The 32db one-engine format, the GL buffer words and the swap","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#2-which-timing-record-the-monitor-id","grade":"named-only","row":424,"section":"2. Which timing record: the monitor ID","state":"To do"}
@@ -402,7 +402,7 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasprobe-in-usrcpusysgenip28bootmgrasamgras_inito-at-0x770","grade":"named-only","row":429,"section":"`MgrasProbe` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x770","state":"To do"}
 {"doc":"devices/mgras/two-re.md#selecting-a-pixel-processor","grade":"named-only","row":430,"section":"Selecting a pixel processor","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"named-only","row":431,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"To do"}
-{"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"named-only","row":432,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"To do"}
+{"doc":"devices/pp1/README.md#pp1","grade":"named-only","row":432,"section":"pp1","state":"To do"}
 {"doc":"devices/hq3/token-routing.md#where-the-shipped-code-writes-commands-0x124400-0x120400-and-0x020400","grade":"named-only","row":433,"section":"Where the shipped code writes commands: 0x124400, 0x120400 and 0x020400","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#irix-6522-ip28-archive","grade":"understood","row":434,"section":"IRIX 6.5.22 IP28 archive","state":"Done"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#irix-6522-ip28-archive","grade":"understood","row":435,"section":"IRIX 6.5.22 IP28 archive","state":"Done"}
@@ -607,7 +607,7 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras_ccv.o.md#readings-usrcpusysgenip28bootmgrasamgras_ccvo","grade":"named-only","row":641,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_ccv.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":642,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":643,"section":"","state":"To do"}
-{"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"named-only","row":644,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"To do"}
+{"doc":"devices/pp1/README.md#pp1","grade":"named-only","row":644,"section":"pp1","state":"To do"}
 {"doc":"devices/mgras/prom-handoff.md#state-left-in-the-board","grade":"named-only","row":645,"section":"State left in the board","state":"To do"}
 {"doc":"software/kernel/host-transfer-tables.md#table-entries-and-request-lists","grade":"named-only","row":646,"section":"Table entries and request lists","state":"To do"}
 {"doc":"software/kernel/host-transfer-tables.md#context-switches-requests-and-exit","grade":"named-only","row":647,"section":"Context switches, requests and exit","state":"To do"}
@@ -655,7 +655,7 @@
 {"doc":"software/kernel/default-video-bringup.md#sources-and-grades","grade":"named-only","row":690,"section":"Sources and grades","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#13-vc3-display-control-as-the-software-uses-it","grade":"named-only","row":691,"section":"1.3 VC3 display control, as the software uses it","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"named-only","row":692,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"To do"}
-{"doc":"devices/vc3/cursor-and-did.md#sources-and-grades","grade":"named-only","row":693,"section":"Sources and grades","state":"To do"}
+{"doc":"devices/vc3/README.md#vc3","grade":"named-only","row":693,"section":"vc3","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"located","row":694,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"Partial"}
 {"doc":"devices/mgras/draw-buffer-pointers.md#the-32db-one-engine-format-the-gl-buffer-words-and-the-swap","grade":"named-only","row":695,"section":"The 32db one-engine format, the GL buffer words and the swap","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#2-which-timing-record-the-monitor-id","grade":"named-only","row":696,"section":"2. Which timing record: the monitor ID","state":"To do"}
@@ -666,7 +666,7 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasprobe-in-usrcpusysgenip28bootmgrasamgras_inito-at-0x770","grade":"named-only","row":701,"section":"`MgrasProbe` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x770","state":"To do"}
 {"doc":"devices/mgras/two-re.md#selecting-a-pixel-processor","grade":"named-only","row":702,"section":"Selecting a pixel processor","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"named-only","row":703,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"To do"}
-{"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"named-only","row":704,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"To do"}
+{"doc":"devices/pp1/README.md#pp1","grade":"named-only","row":704,"section":"pp1","state":"To do"}
 {"doc":"devices/hq3/token-routing.md#where-the-shipped-code-writes-commands-0x124400-0x120400-and-0x020400","grade":"named-only","row":705,"section":"Where the shipped code writes commands: 0x124400, 0x120400 and 0x020400","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"named-only","row":706,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"To do"}
 {"doc":"software/kernel/display-timing.md#built-in-timing-records","grade":"located","row":707,"section":"Built-in timing records","state":"Partial"}
@@ -874,7 +874,7 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras_ccv.o.md#readings-usrcpusysgenip28bootmgrasamgras_ccvo","grade":"named-only","row":1161,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_ccv.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":1162,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":1163,"section":"","state":"To do"}
-{"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"named-only","row":1164,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"To do"}
+{"doc":"devices/pp1/README.md#pp1","grade":"named-only","row":1164,"section":"pp1","state":"To do"}
 {"doc":"devices/mgras/prom-handoff.md#state-left-in-the-board","grade":"named-only","row":1165,"section":"State left in the board","state":"To do"}
 {"doc":"software/kernel/host-transfer-tables.md#table-entries-and-request-lists","grade":"named-only","row":1166,"section":"Table entries and request lists","state":"To do"}
 {"doc":"software/kernel/host-transfer-tables.md#context-switches-requests-and-exit","grade":"named-only","row":1167,"section":"Context switches, requests and exit","state":"To do"}
@@ -922,7 +922,7 @@
 {"doc":"software/kernel/default-video-bringup.md#sources-and-grades","grade":"named-only","row":1210,"section":"Sources and grades","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#13-vc3-display-control-as-the-software-uses-it","grade":"named-only","row":1211,"section":"1.3 VC3 display control, as the software uses it","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"named-only","row":1212,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"To do"}
-{"doc":"devices/vc3/cursor-and-did.md#sources-and-grades","grade":"named-only","row":1213,"section":"Sources and grades","state":"To do"}
+{"doc":"devices/vc3/README.md#vc3","grade":"named-only","row":1213,"section":"vc3","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"located","row":1214,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"Partial"}
 {"doc":"devices/mgras/draw-buffer-pointers.md#the-32db-one-engine-format-the-gl-buffer-words-and-the-swap","grade":"named-only","row":1215,"section":"The 32db one-engine format, the GL buffer words and the swap","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#2-which-timing-record-the-monitor-id","grade":"named-only","row":1216,"section":"2. Which timing record: the monitor ID","state":"To do"}
@@ -933,7 +933,7 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasprobe-in-usrcpusysgenip28bootmgrasamgras_inito-at-0x770","grade":"named-only","row":1221,"section":"`MgrasProbe` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x770","state":"To do"}
 {"doc":"devices/mgras/two-re.md#selecting-a-pixel-processor","grade":"named-only","row":1222,"section":"Selecting a pixel processor","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"named-only","row":1223,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"To do"}
-{"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"named-only","row":1224,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"To do"}
+{"doc":"devices/pp1/README.md#pp1","grade":"named-only","row":1224,"section":"pp1","state":"To do"}
 {"doc":"devices/hq3/token-routing.md#where-the-shipped-code-writes-commands-0x124400-0x120400-and-0x020400","grade":"named-only","row":1225,"section":"Where the shipped code writes commands: 0x124400, 0x120400 and 0x020400","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"named-only","row":1226,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"To do"}
 {"doc":"software/kernel/display-timing.md#built-in-timing-records","grade":"located","row":1227,"section":"Built-in timing records","state":"Partial"}
@@ -1139,7 +1139,7 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras_ccv.o.md#readings-usrcpusysgenip28bootmgrasamgras_ccvo","grade":"named-only","row":1454,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_ccv.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":1455,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":1456,"section":"","state":"To do"}
-{"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"named-only","row":1457,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"To do"}
+{"doc":"devices/pp1/README.md#pp1","grade":"named-only","row":1457,"section":"pp1","state":"To do"}
 {"doc":"devices/mgras/prom-handoff.md#state-left-in-the-board","grade":"named-only","row":1458,"section":"State left in the board","state":"To do"}
 {"doc":"software/kernel/host-transfer-tables.md#table-entries-and-request-lists","grade":"named-only","row":1459,"section":"Table entries and request lists","state":"To do"}
 {"doc":"software/kernel/host-transfer-tables.md#context-switches-requests-and-exit","grade":"named-only","row":1460,"section":"Context switches, requests and exit","state":"To do"}
@@ -1187,7 +1187,7 @@
 {"doc":"software/kernel/default-video-bringup.md#sources-and-grades","grade":"named-only","row":1503,"section":"Sources and grades","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#13-vc3-display-control-as-the-software-uses-it","grade":"named-only","row":1504,"section":"1.3 VC3 display control, as the software uses it","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"named-only","row":1505,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"To do"}
-{"doc":"devices/vc3/cursor-and-did.md#sources-and-grades","grade":"named-only","row":1506,"section":"Sources and grades","state":"To do"}
+{"doc":"devices/vc3/README.md#vc3","grade":"named-only","row":1506,"section":"vc3","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"located","row":1507,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"Partial"}
 {"doc":"devices/mgras/draw-buffer-pointers.md#the-32db-one-engine-format-the-gl-buffer-words-and-the-swap","grade":"named-only","row":1508,"section":"The 32db one-engine format, the GL buffer words and the swap","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#2-which-timing-record-the-monitor-id","grade":"named-only","row":1509,"section":"2. Which timing record: the monitor ID","state":"To do"}
@@ -1198,7 +1198,7 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasprobe-in-usrcpusysgenip28bootmgrasamgras_inito-at-0x770","grade":"named-only","row":1514,"section":"`MgrasProbe` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x770","state":"To do"}
 {"doc":"devices/mgras/two-re.md#selecting-a-pixel-processor","grade":"named-only","row":1515,"section":"Selecting a pixel processor","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"named-only","row":1516,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"To do"}
-{"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"named-only","row":1517,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"To do"}
+{"doc":"devices/pp1/README.md#pp1","grade":"named-only","row":1517,"section":"pp1","state":"To do"}
 {"doc":"devices/hq3/token-routing.md#where-the-shipped-code-writes-commands-0x124400-0x120400-and-0x020400","grade":"named-only","row":1518,"section":"Where the shipped code writes commands: 0x124400, 0x120400 and 0x020400","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"named-only","row":1519,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"To do"}
 {"doc":"software/kernel/display-timing.md#built-in-timing-records","grade":"located","row":1520,"section":"Built-in timing records","state":"Partial"}

@@ -1,7 +1,7 @@
 <!-- generated from devices/vc3/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 914ba58ea6a1018bfbb5080184e1a77392bfb51a627cccb8f8f5c8517d2f13f2 -->
+<!-- input sha256 7c4b62426e0b9fa6ac4458f706c421a9f363b5c774abed16ff0d5196e70b78fc -->
 
 # VC3 video controller registers of the Impact graphics subsystem
 
@@ -191,23 +191,23 @@ Display control. The kernel keeps a shadow of the value, never reads the registe
 
 ### Register `config`
 
-Master configuration. The diagnostic's PLL set-up writes 1 and prints that the register is set to 1; the kernel selects this register to read the chip revision at attach. Bits other than the revision are named in a header only.
+Master configuration. The PROM and kernel write 1, or 3 when the pixel clock is below 85 MHz, after the PLL is set; the diagnostic writes 1 and reads the register back, reporting each of bits 0 to 5 and the revision. The kernel selects this register to read the chip revision at attach. See devices/vc3/behaviour.md.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 7:6 | `revision` | inferred |  |  | Chip revision, read by the kernel through the data port; 0 is revision A and later values follow consecutively (board-identity.md). |
-| 5 | `timing_error` | inferred |  |  | Named as a timing generator error flag; no shipped use read. |
-| 4 | `did_error2` | inferred |  |  | Named as a display-ID table 2 error flag; no shipped use read. |
-| 3 | `did_error1` | inferred |  |  | Named as a display-ID table 1 error flag; no shipped use read. |
-| 2 | `cursor_error` | inferred |  |  | Named as a cursor error flag; no shipped use read. |
-| 1 | `slow_clock` | inferred |  |  | Named only; no shipped use read. |
-| 0 | `unreset` | inferred |  |  | Named as releasing the chip from reset; the diagnostic writes 1. |
+| 7:6 | `revision` | inferred |  |  | Chip revision, read by the kernel through the data port; 0 is revision A and later values follow consecutively (board-identity.md). The diagnostic reports an error when bit 6 is set, so it expects 0. |
+| 5 | `timing_error` | inferred |  |  | Timing generator FIFO underflow: the diagnostic reports it as an error when set. The header calls it a sync error. |
+| 4 | `did_error2` | inferred |  |  | Second display-ID table FIFO underflow: the diagnostic reports it as information when set. The header calls it a buffer collision. |
+| 3 | `did_error1` | inferred |  |  | First display-ID table FIFO underflow: the diagnostic reports it as information when set. The header calls it a buffer collision. |
+| 2 | `cursor_error` | inferred |  |  | Cursor error flag: the diagnostic reports it as an error when set. The header calls it a cursor FIFO underflow. |
+| 1 | `slow_clock` | established |  |  | Written 1 by the PROM and kernel when the monitor's pixel clock is below 85 MHz and 0 otherwise. The diagnostic's message for this bit says set means 85 MHz or more, the opposite of the writers; the writers are followed here. |
+| 0 | `unreset` | established |  |  | Release from reset: 0 is a soft reset in the diagnostic's own message, and every writer sets it. |
 
 ## Constants
 
 | Constant | Value | Grade | Source | Description |
 |---|---|---|---|---|
-| `CURS_HOTSPOT_OFFSET` | 0x1f | inferred |  | The software defines 31 for both axes as the cursor origin offset; no shipped use was read, so what the hardware does with it is inferred from the name. |
+| `CURS_HOTSPOT_OFFSET` | 0x1f | established |  | The kernel adds 31 to both axes when it writes the cursor position, minus the shape's hot spot. That the hardware puts the glyph corner at register value minus 31 is the reading of that arithmetic. |
 | `DCB_DEVICE` | 0x8 | established |  | Display-bus device number of the chip; the window sits at device * 0x400 in the board's display-bus map. The kernel's and the diagnostic's accesses to the index, index_data and data ports land in this device's window on the Octane board map. |
 | `SRAM_CURS_GLYPH` | 0x400 | established |  | Start of the 64 by 64 cursor glyph in SRAM; the glyph must sit on a 256-word boundary. |
 | `SRAM_DID_FRAMETAB1` | 0x500 | established |  | Start of the first display-ID frame table. The second follows it, then the two line tables fill the rest of SRAM up to SRAM_END. |

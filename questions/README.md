@@ -156,17 +156,13 @@ bringing the user's systems online.
    different board polarity. Smallest test (physical, IMPACT board; James's Octane2 is a VPro, so none is available to us): with a scope on the genlock BNC and a known reference, send one `MGRAS_SET_GENLOCK` request
    (`0x6d670014`) with each of the four combinations of its two words and record the sync output and whether the screen locks.
    Four requests, no register reads.
-2. **Whether the VC3 display-control bits 5 and 6 have any status counterpart.** Unknown. Evidence tried: the kernel never
-   reads index `0x1e`; the diagnostic reads it back only to print the bits it wrote. Smallest test (physical, IMPACT only, not available on James's systems): with the
-   reference connected and then removed, read VC3 index `0x1e` and `0x1f` (index write to `0x072008`, 16-bit read at `0x0720b0`;
-   neither has read side effects in any code seen) and see whether any bit other than the written ones changes.
-3. **The video-option bit.** The kernel reads bit 7 of the byte at `0x071708` clear as "option attached"; the diagnostic's
+2. **The video-option bit.** The kernel reads bit 7 of the byte at `0x071708` clear as "option attached"; the diagnostic's
    `RA Board version` routine (`ide` `0x20849f9c`; IRIX source agrees: it shifts the second colour map's revision byte right six places and masks one bit) tests bit 6 for its "video board not installed" message. Both cannot name
    the same line unless bit 6 is also the top bit of the RA revision field. Evidence tried: both code paths read; no captured
    board value of the byte is held. Smallest test (physical, read-only, IMPACT only, not available on James's systems): one byte read at `0x071708` with no
    option, recorded verbatim. Reading the kernel and diagnostic again gave a consistent reading, bit 6 and bit 7 as separate absent lines (video board and option connector), recorded as inferred ([the option bit](../devices/mgras/video-sync.md#21-the-option-bit-and-what-it-selects)). A plan naming the register's side effects is needed first: none are known, it is a plain
    status byte in the DCB device window the kernel reads at every attach.
-4. **The DAC signature registers and the expected words.** Settled except the frames: IRIX source gives the analyzer's gate (exclusive-or),
+3. **The DAC signature registers and the expected words.** Settled except the frames: IRIX source gives the analyzer's gate (exclusive-or),
    its reset (all zero), the clock count (one 1280 by 1024 frame) and the 42 stored triples with a name per index; see [the video-sync
    page, section 4.3](../devices/mgras/video-sync.md#43-the-signature-check). Still unknown: the exact displayed frame behind each stored triple, settled by rendering that test's frame on the model and running the analyzer on it.
 

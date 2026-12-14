@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 914ba58ea6a1018bfbb5080184e1a77392bfb51a627cccb8f8f5c8517d2f13f2 */
+/* input sha256 7c4b62426e0b9fa6ac4458f706c421a9f363b5c774abed16ff0d5196e70b78fc */
 /* VC3 video controller registers of the Impact graphics subsystem */
 #ifndef VC3_GEN_H
 #define VC3_GEN_H
@@ -253,9 +253,11 @@
 #define VC3_DISPLAY_CONTROL_RETRACE_INTERRUPT_INPLACE (VC3_DISPLAY_CONTROL_RETRACE_INTERRUPT_MASK << VC3_DISPLAY_CONTROL_RETRACE_INTERRUPT_SHIFT)
 
 /*
- * Master configuration. The diagnostic's PLL set-up writes 1 and prints that
- * the register is set to 1; the kernel selects this register to read the chip
- * revision at attach. Bits other than the revision are named in a header only.
+ * Master configuration. The PROM and kernel write 1, or 3 when the pixel clock
+ * is below 85 MHz, after the PLL is set; the diagnostic writes 1 and reads the
+ * register back, reporting each of bits 0 to 5 and the revision. The kernel
+ * selects this register to read the chip revision at attach. See
+ * devices/vc3/behaviour.md.
  */
 /* config: rw16, space vc3_index, reset unknown */
 #define VC3_CONFIG_OFFSET                            0x1fu /* established */
@@ -274,14 +276,14 @@
 #define VC3_CONFIG_CURSOR_ERROR_SHIFT                2 /* inferred */
 #define VC3_CONFIG_CURSOR_ERROR_MASK                 0x1u
 #define VC3_CONFIG_CURSOR_ERROR_INPLACE (VC3_CONFIG_CURSOR_ERROR_MASK << VC3_CONFIG_CURSOR_ERROR_SHIFT)
-#define VC3_CONFIG_SLOW_CLOCK_SHIFT                  1 /* inferred */
+#define VC3_CONFIG_SLOW_CLOCK_SHIFT                  1 /* established */
 #define VC3_CONFIG_SLOW_CLOCK_MASK                   0x1u
 #define VC3_CONFIG_SLOW_CLOCK_INPLACE (VC3_CONFIG_SLOW_CLOCK_MASK << VC3_CONFIG_SLOW_CLOCK_SHIFT)
-#define VC3_CONFIG_UNRESET_SHIFT                     0 /* inferred */
+#define VC3_CONFIG_UNRESET_SHIFT                     0 /* established */
 #define VC3_CONFIG_UNRESET_MASK                      0x1u
 #define VC3_CONFIG_UNRESET_INPLACE (VC3_CONFIG_UNRESET_MASK << VC3_CONFIG_UNRESET_SHIFT)
 
-#define VC3_CURS_HOTSPOT_OFFSET                      0x1fu /* inferred */
+#define VC3_CURS_HOTSPOT_OFFSET                      0x1fu /* established */
 #define VC3_DCB_DEVICE                               0x8u /* established */
 #define VC3_SRAM_CURS_GLYPH                          0x400u /* established */
 #define VC3_SRAM_DID_FRAMETAB1                       0x500u /* established */
