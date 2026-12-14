@@ -350,6 +350,63 @@ register write at the finish interrupt (swap interval 1) or at a later retrace i
 frame appears on the next retrace is inferred. **Unknown: whether the flip is latched at the next retrace or applied at once,
 would be settled by capturing scan-out around the store on a board, or by the XMAP data sheet.**
 
+## Further software expectations from the diagnostic and kernel
+
+All values here are what shipped IRIX 6.5.30 software or the Octane standalone diagnostic does (software expectation); none is
+a measurement of a board.
+
+- **Retrace vector.** In two guest boots the kernel wrote `0x00110f10` to `0x011070`, so the retrace vector is 17 and the Hub
+  pending bit it uses is bit 17 (software expectation). The retrace enable's copy of VC3 register `0x1e` read `0x1e001e00` at boot
+  and `0x1e001f00` once the desktop was running: the kernel's own bit 0 set, written through `0x072038`.
+- **Retrace handler detail.** `MgrasRetraceHandler` calls the retrace validation for every rendering resource queued for a retrace
+  and the video-sync validation when a video-sync waiter is queued; `mgras_attach` connects the four vectors to
+  `MgrasGeneralInterrupt`, `mgras_hq4_lowater_intr`, `MgrasRetraceHandler` and `MgrasHQ4ErrInterrupt`; the high-water interrupt
+  handler `mgras_hq4_hiwater_intr` tests flag bit 4 and arms the low-water interrupt when set.
+- **Octane page list example.** One observed server slot had base `0x261c000c`, count 4, entries `0x25478` to `0x2547b` (the four
+  4 KiB frames of one 16 KiB kernel page), high word zero; the control word carried HEART's widget 8 (`0x80000`, or `0x180000`
+  while a GL client's slot was open) where the IP27 build carries 9. The word before entry 0 read zero; the first 8 bytes of the
+  page were not captured.
+- **Identity read.** The diagnostic's HQ4 probe loads the identity from a 32-bit read at widget offset `0x000000`, not `0x000004`,
+  the same read the kernel takes the HQ revision from (bits 31:28). A working board is expected to answer that 32-bit read with
+  a full identification word: HQ revision 31:28, part 27:12, manufacturer 11:1. Bit 0 and the answer to a 64-bit read are
+  **unknown**.
+- **Serial-number master timing.** One 32-bit store per bit slot at `0x011098` carries the low-drive time in bits 19:10 and the
+  sample offset in bits 9:2; the reader waits for bit 1 (done) and takes the wire level from bit 0. The same routine serves the
+  onboard Bridge's master at `0xb4`. A DS2505-class one-wire memory has been suggested for the record, unconfirmed: the chip family on IMPACT boards and the slot timing in time units are **unknown**.
+- **Set and clear pairs.** The diagnostic's HQ4 register test names `0x011020` FLAG_SET_PRIV, `0x011030` FLAG_ENAB_SET, `0x011040`
+  FLAG_INTR_ENAB_SET and `0x011050` STAT_INTR_ENAB_SET, and before reading each writes all ones to the register 8 bytes above it.
+  That pattern suggests `0x011058` is the clear port of the second-level enable (not a pending clear), `0x011038` the clear port
+  of `0x011030` and `0x011048` the clear port of `0x011040`, which the kernel's use agrees with (**inferred**: the test's checking
+  routine only prints, so this is a pairing from the access pattern, not a named register). The test also names widget `0x000028`
+  the request timeout (mask `0xfffff`), `0x000030` and `0x000038` the interrupt destination high and low words, and `0x040078` the
+  flow-control timeout (mask `0x3ff`).
+- **Secondary FIFO.** The diagnostic writes raster registers through `0x130400` as a header
+  `((reg | 0x1800) & 0x1fff) << 8 | 0x00400004` and one data word; the execute form adds `0x400` to the register; the register
+  field is bits 9:0 of the register number. In the 16:8:8 header framing that is class `0x58` or `0x59` (state) and `0x5c` or `0x5d`
+  (execute): the main port's raster classes with bit 22 set, as the kernel's DMA-mapping class `0x48` is the main port's
+  descriptor class `0x08` with bit 22 set. So the port is not only a DMA-mapping window. What bit 22 selects is **unknown**.
+  Class `0x48` is a separate register file (the DMA-mapping descriptors) and is not an alias of the main port.
+- **Completion and bring-up.** DMA completion polls `0x020200 & 0x1f` to zero, then `0x020000` bit 1 (RSS idle) to set. The shared
+  bring-up writes `0x011000 = 0x108d` and `0x011008 = 0x765b900f` as the kernel does, waits for the FIFO level below `0x70`, writes
+  the 64-bit word `0x65781` to `0x120400` and reads the RE4 revision from `0x02c578` bits 7:4.
+- **Link reset.** The diagnostic's link reset writes 1 to the Crossbow link-reset register of the board's port and touches
+  nothing on the widget; link liveness is read from the Crossbow link status (widget present, bit 5) and auxiliary status
+  (alive, bit 31). Both belong to the Crossbow contract.
+- **Routine addresses.** In the IRIX 6.5.30 IP27 kernel read for this contract: `MgrasCtxsw` `0xc0000000003f8b68`,
+  `MgrasGeneralInterrupt` `0xc0000000003f9048`, `MgrasSchedSwapBuf` `0xc0000000003ff3d4`, `MgrasSchedSwapBufFinish`
+  `0xc0000000003ff5a8`, `MgrasSchedSwapTask` `0xc0000000003fecc4`, `MgrasPcxSwap` `0xc0000000003f5010`, `MgrasValidateBanks`
+  `0xc0000000003f4308`, `MgrasValidateClip` `0xc0000000003f4448`, `MgrasFlushHQ3` `0xc0000000003f0d4c`, `MgrasFlushHQ3Poll`
+  `0xc0000000003f0c90`, `MgrasRetraceHandler` `0xc0000000003fe4b8`, `MgrasEnableRetraceInterrupts` `0xc0000000003efb94`,
+  `mgras_hq4_hiwater_intr` `0xc0000000003f88e4`, `MgrasInitialize` `0xc0000000003f2994`, `MgrasWaitForRSSIdle`
+  `0xc0000000004041c8`, `WAIT_FOR_RE_SYNC` `0xc00000000040318c`. Within `MgrasValidateBanks`, the code at `0xc0000000003f4364`
+  ORs `0x04000000` into the context's flags word 1 and the code at `0xc0000000003f46a8` ORs `0x20000000`; the context allocator
+  at `0xc0000000003f38c8` ORs `0xc0000000`. These addresses are from an earlier link of the kernel than the copy the rest of this
+  page cites; the routine roles agree, the addresses of the current copy are not re-derived. In the Octane diagnostic the
+  HQ4 probe is at `0xa80000002087ac88` (identity load at `0xa80000002087acec`), serial-record readers at `0xa80000002084b42c`
+  and `0xa800000020886f90` (the PROM's gather routine is at `0x9fc3b6cc` and its bit-slot routine at `0x9fc6d72c`), link reset
+  at `0xa80000002087aed4`, register test at `0xa800000020886740`, secondary-FIFO writer at `0xa800000020824e3c`, FIFO thresholds at
+  `0xa80000002083f6bc`, DMA completion at `0xa800000020828f68` and the shared bring-up at `0xa8000000208a9750`.
+
 ## FIFO thresholds
 
 The diagnostic's start-up writes, in order, are: `0x060008` = 2, then
