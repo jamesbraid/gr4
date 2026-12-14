@@ -21,7 +21,7 @@ come from IRIX 6.5.22 traces on its own Indigo2 emulator and are **inferred**.
 
 `MgrasGatherInfo` reads two 32-bit words once each at attach and keeps only the top byte of each: `0x072488`
 (board version 1, `bdvers1`) and `0x072408` (board version 0, `bdvers0`), each shifted right by 24. **Established.**
-`bdvers1` bits 1:0 are the geometry-engine count, bits 6:5 the product ID, bits 4:2 the revision.
+`bdvers1` bits 1:0 are the geometry-engine count, bits 6:5 the product ID, bits 4:2 the revision. This is a **software expectation**: it is how the kernel decodes the words, not a hardware description.
 
 | Product ID (`bdvers1` bits 6:5) | Raster paths | TRAM units, path 0 | TRAM units, path 1 |
 |---|---|---|---|
@@ -29,14 +29,14 @@ come from IRIX 6.5.22 traces on its own Indigo2 emulator and are **inferred**.
 | 2 or 3 | the GE count | 4 unless `bdvers0` bits 1:0 are 3, then 0 | 4 unless `bdvers0` bits 3:2 are 3, then 0 |
 | 0 | 1 when `bdvers0` bits 6:4 are 3 or 7, else 2 | `1 << (bdvers0 & 3)` | `1 << ((bdvers0 >> 2) & 3)` on a two-path board |
 
-**Established** from the kernel code. The kernel warns when the two paths report different counts. Product 1 is a
+A **software expectation** (the kernel's decode). The kernel warns when the two paths report different counts. Product 1 is a
 board without texture, product 0 a power-of-two population of 1, 2, 4 or 8 units, and products 2 and 3 the fixed 4
 units of the Octane texture option (**inferred**: the power-of-two decode matches the Indigo2 populations of 1 MiB
 expandable to 4 MiB, but nothing read ties product 0 to those boards).
 
 The path-0 count is the TRAM size in MiB: the kernel's save buffer is `count << 20` bytes and each of its 256
-allocation blocks is `count << 12` bytes, so four units give 4 MiB in 256 blocks of 16 KiB (**established** by
-arithmetic; the OCTANE Technical Report gives 4 MB per texture engine). `MgrasInitBoardGfx` also reports it in the
+allocation blocks is `count << 12` bytes, so four units give 4 MiB in 256 blocks of 16 KiB (a **software expectation**
+from the kernel's arithmetic; the OCTANE Technical Report independently gives 4 MB per texture engine, **established**). `MgrasInitBoardGfx` also reports it in the
 IRIX inventory: `add_to_inventory(7, 0xf, 0, unit, state)` with `state` equal to `flag | GE count << 16 | raster
 paths << 8 | path-0 TRAM units`, where the flag is `0x2000000` or `0x1000000` by a board-info byte read from `0x028004`
 after the GE11 download (`0xff` if the download fails). **Established.** The Octane IDE guide's sample output
@@ -73,8 +73,12 @@ would settle it.
 
 The IDE guide's sample failure shows a "TRAM Revision register" read as two words, `0x1c011401` and `0x0c000400`,
 on a good path of a two-path board, reached over the "TRAM-REBus". The diagnostic's TRAM test reads it with `-r` and
-labels sixteen TRAMs `TRAM-00` to `TRAM-33`. **Established** as published output from one board. Its access path,
-offset and field meanings are **unknown**; the diagnostic's `-r` path would settle them.
+labels sixteen TRAMs `TRAM-00` to `TRAM-33`. **Established** as published output from one board. The diagnostic source
+(IRIX 6.5.7 `mgras_hqdma_redma.c`, option `-r`, destination `DMA_TRAM_REV`) shows the access path: it is not a register
+read at an offset but a one-texel DMA read from the texture side (one row, one column, four components of 12 bits, 64
+bits read) through the same texture read set-up as an ordinary texture read, which yields the two words. This is a
+**software expectation** from the diagnostic. The field meanings of the two words are **unknown**; a part description
+or a diagnostic that decodes them would settle that.
 
 ## No texture window in the aperture
 

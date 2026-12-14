@@ -35,9 +35,9 @@ command, so their saved GL state should match.
 
 ### Why the second read starts one word low
 
-**Established.** The read tests bit 2 of the host buffer address (text offset 0x11ec). When it is set the pass reads
+**Software expectation** (kernel code). The read tests bit 2 of the host buffer address (text offset 0x11ec). When it is set the pass reads
 one word lower and one word more. The second pass starts at an odd word only because a slot is an odd number of words,
-so the shift is a host-buffer alignment rule and not an engine behaviour. This replaces an inference in GE11.h that
+so the shift reads as a host-buffer alignment rule and not an engine behaviour (the board's side is not shown). This replaces an inference in GE11.h that
 read the extra word as engine 1's output arriving one word late.
 
 **Unknown.** What makes the second pass reach the second engine. A test: give each engine a different word at one
