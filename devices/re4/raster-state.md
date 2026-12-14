@@ -188,6 +188,17 @@ and a kick byte), writes XFRCONTROL again and polls the DMA status at `0x020200`
 | Indigo2 X server write | register 6 = `0xc`; GLINE_XSTARTF 1; IR_ALIAS execute `0x18`; XFRCONTROL 1; descriptor and page list; kick `0xb7` and the sync token `0x000e0400` |
 | GL client read, 6.5.30 | register 6 = `0xa`; kick `(slot << 1) \| 0xb9`; flag clear; register 5 (`0x000a0504`) = the slot; sync token. No XFRCONTROL write in the DMA form |
 
+**Inferred** (one comment in [`HQ3.h`](../hq3/HQ3.h), above the GE11 ERAM access tokens, and nothing else): the kernel
+reads GE memory (ERAM) back to the host by arming a board-to-host DMA first (a start word with bit 3 set, one line of
+`count * 4` bytes through the kernel's page table), then sending a GE pass-through token (`0xFC`) with the ERAM address and
+the count rounded up to even, then a command token. The note names no XFRCONTROL write. That none is sent is not shown, only
+unmentioned, and the path is GE-side, with no raster-side start. The kernel's read and the GL client's read are the two
+callers that kick a read and never write a 9 (the client writes register 5 instead, **established**; the kernel's case is
+inferred from this reading alone). The client's register 5 word as the emulator names it, `0x4009`, was not found in the
+sources read, and the 6.5.30 listing writes the slot there; that register 5 is a start is **inferred** from its place after
+the kick in a read and before it in a write. No caller read writes a 9 before the kick (**established** for the callers
+read; the Octane X server's own DMA read routine in `impactsr.so` was not read).
+
 Register 6 is a DMA type word of class `0x0a` (the public driver names it and writes `0xc` for host to board, `0xa` for
 reads); its bits are **unknown**. What starts the transfer is **unknown**: the one rule that fits every order is that it
 runs once both the host kick and the raster-side start (XFRCONTROL with bit 0, or the client's register 5 write) have
