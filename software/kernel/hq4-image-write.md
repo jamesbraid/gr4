@@ -38,6 +38,13 @@ control commands, the pool registers, the page list) is the same code.
 | Payload the install routine writes to HAG register `0x4b + pool` | `0x00100000` plus the hub widget number in bits 19:16 | `0x00180000` | established |
 | Payload the init routine writes to HAG registers `0x4b` to `0x4f` (and, once, to `0x4a`) | `0x4b` to `0x4f`: the widget number in bits 19:16 only; `0x4a`: `0x00100000` plus the widget number | `0x4b` to `0x4f`: `0x00080000`; `0x4a`: `0x00180000` | established |
 
+The global DMA set-up (`MgrasInitDMA`, re-read in the IP27 and IP30 `mgras_dma.o`) stores in this order: control commands
+that write zero to HAG registers `0x2a` and `0x3a` (headers `0x00482a04` and `0x00483a04`, by the header form below), the
+register `0x4a` command with the payload in the table, five `0x000e0100` tokens, then the three board words `0x040918`,
+`0x040920` and `0x040928`. On IP27 the five tokens are consecutive stores. On IP30 they are separated by two unrelated
+instructions. On IP27 the widget number is read from the master-hub global at run time, so `0x00290000` and `0x190000`
+hold only for hub widget 9. Established as code; the register mapping of the two zero commands is from the header form.
+
 Reading these against the diagnostic, whose IP30 branch builds the same fields from named registers:
 
 - `0x040918` is the graphics TLB mode register, `0x040920` DMA mode A and `0x040928` DMA mode B (inferred; the diagnostic

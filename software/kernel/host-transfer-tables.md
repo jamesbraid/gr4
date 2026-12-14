@@ -76,6 +76,13 @@ sets bit 4 (destination the raster engine, the X server's pixel writes); `(slot 
 Names and bit positions established from the diagnostic; that the kernel's and client's bytes follow the same layout
 is inferred from the bit-for-bit match.
 
+The bytes seen in use, by that layout (a software expectation: what IRIX software writes, not a board read). A write to
+the raster engine is `0xb1` for slot 0 and `0xb7` for slot 3; a read of the frame buffer is `0xb9` for slot 0 and `0xbf`
+for slot 3. The OpenGL client's pixel and texture transfers use the bit-4-clear form, `0xa7` for slot 3, and the kernel's
+geometry-engine-memory transfers at a context switch use `0xa5` (write) and `0xbd` (read), both slot 2. IRIX 6.5.30
+mgras kernel objects, the X server module `impactpc.so` and the client library `libGLcore.so`; the slot-to-byte mapping
+is arithmetic on the layout, not a separate observation.
+
 ### The context-command windows
 
 The register file of the address generator is the HAG context RAM, written by control commands whose command field

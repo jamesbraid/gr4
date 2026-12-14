@@ -13,14 +13,14 @@ in [two-re.md](../../devices/mgras/two-re.md).
 
 - The IRIX 6.5.30 IP27 kernel `unix.IP27` (SHA-256
   `567474674eaa83d3...`, the copy in the 6.5.30 tree; an earlier version of this page
-  cited a kernel with SHA-256 `cbdb02ea5d33...` that is not held, and the routines
+  cited a kernel with SHA-256 `cbdb02ea5d334ecac949a6524a363e6c945f94baf438d41e8d9248eda0377bdf` (12,111,512 bytes) that is not held, and the routines
   were re-read in this one), read as disassembly with names from its symbol
   table. Routine names below come from that table. Re-read here: the interrupt
   dispatch bit masks, the 63-word loop and `0x4fc` write of the context switch,
   and the `0xc8000000`/`0xe8000000` timing writes. The remaining sequences on this
   page were not re-derived.
 - The IRIX 6.5.30 kernel `/unix` that an earlier version of this page cited by
-  SHA-256 `99040083dd5e...` is not held; the retrace attach path was read in the
+  SHA-256 `99040083dd5e6073d2b4a951ac72be130a1dd3dc624d9c9e6477f9b181c96c3f` (11,101,168 bytes) is not held; the retrace attach path was read in the
   `unix.IP27` above.
 - The graphics members of the IRIX 6.5.30 IP30 `mgras.a` archive (SHA-256
   `32a535dc595727594b6ddf50897d87fced83202f5f78d271d22d97ab330f4614`) and the IP30 `heart.o`
@@ -207,6 +207,7 @@ Consequences, from the same code:
   does with each bit is unknown.
 - Whether the board counts the 63 words or its microcode does, and why bit 28
   follows the 63rd word rather than the selection, is unknown.
+- `0x011050` across a switch (**established** from `MgrasCtxsw`, IP27 build at `0x7ed8` and IP30 build at `0x7ac0`, same logic in both). The save stores the live value with bits `0x1f8` cleared into the outgoing context (mask `0xfe07`). The tail writes back the incoming context's saved word ORed with bits `0x1e8` of the outgoing context's live value as it stood on entry. Bit 4 (`0x10`, the low-water enable) is outside both masks, so it is zero after a switch whenever the incoming saved word has it clear, which holds for words this save path wrote. Other writers of the saved word were not checked. A software expectation, not a board read.
 - The switch does not save or restore the host address generator's table registers (`0x820` to `0x84f`) or the
   raster-engine-interface registers: the kernel writes them only on a client request (slot 2 excepted), the
   63 words carry none of them, and the microcode entry started at `0x4fc` has no index for them. See
@@ -407,6 +408,22 @@ a measurement of a board.
   at `0xa80000002087aed4`, register test at `0xa800000020886740`, secondary-FIFO writer at `0xa800000020824e3c`, FIFO thresholds at
   `0xa80000002083f6bc`, DMA completion at `0xa800000020828f68` and the shared bring-up at `0xa8000000208a9750`.
 
+## Flag bit 20 (`0x100000`) in the flags word
+
+Software expectation, read from the 6.5.30 IP27 `mgras.a` objects (every member scanned for accesses to `0x020010` and
+`0x020018`; the scan follows addresses built in one function, so a pointer built elsewhere would be missed).
+
+- **Set.** `MgrasValidateBanks` and `MgrasValidateClip` each store `0x100000` to `0x020010` after the register tokens they
+  send. The client sets it itself after `glFlush`'s `0x00003600` token ([gl-commands.md](../opengl/gl-commands.md)).
+- **Tested and cleared.** `MgrasPcxSwap` drains the FIFO, reads `0x020010` once and runs its body only when bit 20 is set,
+  then clears it by storing `0x100000` to `0x020018` and drains again. So the clear comes after the first drain and before
+  the second.
+- **Nothing waits on it.** No loop in any member polls bit 20. The loops on this word test bit 16 (`__glMgrWaitForDMAWrite`)
+  and bit 17 (`__Mgr_ReturnMode`); the other clears of `0x020018` are `0x20000` (`MgrasGatherInfo`, `__Mgr_ReturnMode`) and
+  `0x10000` (`MgrasRestoreTexData`). `mgras_hqlook` only prints the word.
+
+What bit 20 means on the board is unknown; a board read around a swap with and without the bit set would settle it.
+
 ## FIFO thresholds
 
 The diagnostic's start-up writes, in order, are: `0x060008` = 2, then
@@ -438,7 +455,11 @@ interrupt destination words, belong to the crossbow contract, not this page.
 A DMA source-mapping list on Octane is an array of 32-bit words. Each word is a
 4 KiB page-frame number. The Linux IMPACTSR driver keeps its table this way,
 starting at offset 0 of its allocation, and programs the same slot registers as
-IRIX. The layout is a software expectation, so it is inferred for the board.
+IRIX. The layout is a software expectation, so it is inferred for the board. The driver is Stanislaw Skowronek's Linux
+IMPACTSR framebuffer driver for Octane, as posted to the linux-mips list in "SGI Octane (IP30) Patches, Part two, Octane
+core" (Kumba, 31 July 2008, Message-ID `48914C74.6090309@gentoo.org`): its table is an array of 32-bit words from offset 0 of
+its allocation. It was reverse-engineered against IRIX's X server, so it is not independent of IRIX's software expectation,
+but it ran on real Octanes.
 
 The IP27 build's table entries are 64 bits wide, not 32: the 6.5.30 `mgras_dma.o` of that build stores eight-byte entries
 and the IP30 build four-byte entries ([hq4-image-write.md](hq4-image-write.md)). IRIX writes `0x00290000` to register

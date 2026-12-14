@@ -95,6 +95,7 @@ in the defs, and `CFIFO_INLINE` is added beside `CFIFO_CTL` in the same unit.
 | `0x0000` | opcode in bits 15:8; state, primitive, query and pixel commands | inferred |
 | `0x0008` | host-memory DMA descriptor bank; register in bits 15:8. Registers `0x00`, `0x04`, `0x05`, `0x06`, `0x07`, `0x08` and `0x0b` are written, one word each | inferred |
 | `0x000a` | second DMA bank, used by the pixel read path. Registers `0x02`, `0x03`, `0x04`, `0x05`, `0x06` and `0x07` are written; what `0x02`, `0x03`, `0x04` and `0x06` do on a read is unknown | inferred |
+| `0x000c` | pixel-format bank; register `0x00` is written with the HQ pixel-format word before a draw and with `0x00000e00` after it (step 5 of the pixel draw below). Meaning of the word is inferred from its fields there | inferred |
 | `0x000e` | synchronisation. Register `0x04` is a write fence that sets flag bit 16 when earlier writes finish. Register `0x01` is a DMA-read sync, followed by the DMA-status poll | inferred |
 | bit 31 set | inline data block (see above) | inferred |
 
