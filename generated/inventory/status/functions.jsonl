@@ -1770,8 +1770,8 @@
 {"doc":"software/opengl/gl-command-details.md#draw-buffer-words","grade":"understood","row":6923,"section":"Draw-buffer words","state":"Done"}
 {"doc":"devices/mgras/draw-buffer-pointers.md#the-32db-one-engine-format-the-gl-buffer-words-and-the-swap","grade":"named-only","row":6924,"section":"The 32db one-engine format, the GL buffer words and the swap","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:979","grade":"named-only","row":6925,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:978","grade":"named-only","row":6927,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:985","grade":"named-only","row":6928,"section":"","state":"To do"}
+{"doc":"devices/mgras/antialiasing.md#what-the-client-library-sends-for-smoothed-points-and-lines","grade":"named-only","row":6927,"section":"What the client library sends for smoothed points and lines","state":"To do"}
+{"doc":"devices/mgras/antialiasing.md#what-the-client-library-sends-for-smoothed-points-and-lines","grade":"named-only","row":6928,"section":"What the client library sends for smoothed points and lines","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#emitter-addresses-of-the-state-and-enable-calls","grade":"named-only","row":6929,"section":"Emitter addresses of the state and enable calls","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#emitter-addresses-of-the-state-and-enable-calls","grade":"named-only","row":6930,"section":"Emitter addresses of the state and enable calls","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#emitter-addresses-of-the-state-and-enable-calls","grade":"named-only","row":6931,"section":"Emitter addresses of the state and enable calls","state":"To do"}
