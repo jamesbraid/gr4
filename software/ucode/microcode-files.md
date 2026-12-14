@@ -47,6 +47,8 @@ Grades. The workspace legend ([AGENTS.md](../../AGENTS.md#7-published-documents)
 | `MGRAS/hq3_revB_HQ4.u` | 59394 | `2d35e2ec932937e3456bfb76da153cd84ed4b3bdddef67580f0b2f5baa95557c` |
 | `MGRAS/hq3_revB_HQ4_DB.u` | 59394 | `7ceb50b8891b334ab51de3521d5ac8557faacef9110e3663271659c2328caa26` |
 
+The IRIX 6.5.30 copy of `ge11_revB_HQ4.bin` has the same size (712,704 bytes) but a different hash from the 6.5-base copy above (SHA-256 begins `7040d2b4` and ends `f68cd`; the full digest is not recorded here), so a payload is identified by release, HQ generation, GE stepping, path, size and hash together. A 1996 public IMPACT transcript shows the older HQ3 path loading `ge11_revB.bin` and reporting its byte count; that HQ3/GIO observation does not transfer to the HQ4 path.
+
 ### Source-side files (not loaded by the loader; the GE sources are in the `MG/` directory)
 
 | File | Bytes | SHA-256 |
