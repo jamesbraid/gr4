@@ -8,6 +8,8 @@ words carry. Register offsets, widths and field positions are in
 [devices/te1/registers.md](registers.md). This page is the prose and the open
 questions.
 
+Also searched as: TEXMODE1, TEXMODE2, TXSIZE, TL_MODE, TL_SPEC, texel formats, texture environment, mipmap, `mgrTM_*`, texture RAM block, detail texture, 3D texture.
+
 Each fact carries one of the grades in [AGENTS.md](../../AGENTS.md). Established
 means a published document, a shipped binary's routine or a diagnostic transcript
 shows it directly. Inferred means the evidence supports it and another reading
