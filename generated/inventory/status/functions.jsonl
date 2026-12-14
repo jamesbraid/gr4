@@ -2114,7 +2114,7 @@
 {"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":11137,"section":"Context setup and state","state":"To do"}
 {"doc":"devices/re4/zoom-and-line-flags.md#re4-pixel-zoom-registers-and-line-endpoint-flags","grade":"named-only","row":11138,"section":"RE4 pixel zoom registers and line endpoint flags","state":"To do"}
 {"doc":"devices/re4/2d-transactions.md#copies","grade":"named-only","row":11147,"section":"Copies","state":"To do"}
-{"doc":"devices/ge11/pixel-program-and-state-words.md#pixel-program-routines","grade":"named-only","row":11148,"section":"Pixel program routines","state":"To do"}
+{"doc":"devices/mgras/raster-reference.md#4-depth-interpolation-store-rounding","grade":"understood","row":11148,"section":"4. Depth interpolation, store, rounding","state":"Done"}
 {"doc":"devices/te1/texture-traces.md#upload","grade":"named-only","row":11149,"section":"Upload","state":"To do"}
 {"doc":"devices/ge11/pixel-program-and-state-words.md#state-words-behind-queries","grade":"named-only","row":11150,"section":"State words behind queries","state":"To do"}
 {"doc":"devices/ge11/GE11.h:688","grade":"named-only","row":11153,"section":"","state":"To do"}
