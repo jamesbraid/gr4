@@ -98,6 +98,27 @@ Then `MgrasTpColor` writes RED = index << 12, `MgrasTpSboxfi` writes BLOCK_XYSTA
 
 The PROM scrolls by redrawing the text it keeps in memory, not by copying screen memory (the generic text layer redraws, `_TP_OLDSCROLL`). A console therefore needs only block fill, glyph, point and colour-map writes. **Established.**
 
+### Byte-pixel transfer mode in a captured X server stream
+
+A capture of the stock X server (the greeter, the desktop and the Toolchest, from a model run, so what the server writes and
+not what a board returns) shows a second FILLMODE value for 8-bit pixel rows: `0x10c00000`. In it a CHAR_L execute paints and
+CHAR_H only stages: eight 8-bit indexed pixels per execute, CHAR_H's four bytes most significant first, then CHAR_L's four,
+left to right. The same stream writes register `0x102` = 2 and the size registers `0x158` and `0x153` as
+`(height << 16) | width` next to it (**observed** writes). The server sends each row as the 8-byte-aligned words of its source
+buffer that cover the row, so a row's first execute does not always start at column 0: the skip is `(row * pitch) % 8`, with the
+source pitch equal to the width plus register `0x159` bits 16:14. That pitch predicts the execute count of all 1,445
+eight-pixel transfers in the captured greeter and desktop runs (**inferred**; rounding the width up to 32 bits fits all but the
+68 greeter text-cursor restores, which are 6 pixels wide with `0x159` = `0x18000`). The restores settle pitch 12: the save-under
+DMA read that fills the restore buffer has descriptor pitch 12 (descriptor register 4 = `0xc`, 6 bytes per row) and the
+restore data places the cursor's index `0x16` at pitch 12 with every odd row starting 4 bytes into a unit. With `0x159` =
+`0x0080` (the xdm chooser's own icons) each CHAR_L execute instead delivers two indexed pixels, the first from CHAR_H bits 7:0
+and the second from CHAR_L bits 7:0, `ceil(width / 2)` executes per row, no skip (**inferred** from exactly two observed
+values of `0x159`; the other bytes of those words did not reliably repeat the value). Any other `0x159` value in this mode is
+**unknown**. In FILLMODE `0x10400008` (bitmap glyph mode) an execute on either CHAR_H or CHAR_L paints one row of up to 64
+columns, CHAR_H as columns 0 to 31 and CHAR_L as columns 32 to 63, most significant bit first (the PROM text port's
+`0x00418008` rows read the same way, **inferred**). What each convention does on a board is **unknown**; **settled by** a
+transfer with a non-periodic image read back from a board, which would separate the pitch-12 reading from the 32-bit one.
+
 ### 8-bit pixels in host image transfers
 
 - The X server's put-image paths for an 8-bit window (`mgrasDrawImage` 0x5e3661d8) do not use burst writes. They fill solid rectangles (`mgrasDrawSolidRects` 0x5e364ba0) one run at a time. **Established** for the code path read.
