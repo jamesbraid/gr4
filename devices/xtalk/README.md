@@ -119,14 +119,14 @@ The board sits at a crosstalk widget number between `0x9` and `0xf` on the Octan
 | Section | Answer |
 |---|---|
 | register map | [Register map](#register-map) |
-| reset values | [Power-up values](#power-up-values) |
+| reset values | Unknown: the value a real widget holds at power-up, since the table is the diagnostic's expectation and the ID word does not decode to the probe's constants; would be settled by a read of the widget block on a cold board ([Power-up values](#power-up-values)) |
 | bring-up sequence | [Bring-up sequence](#bring-up-sequence) |
 | interrupts | [Interrupts](#interrupts) |
 | DMA and descriptor formats | [DMA and transfers](#dma-and-transfers) |
-| byte order | [Byte order](#byte-order) |
-| error behaviour | [Error behaviour](#error-behaviour) |
-| timing and ordering | [Timing and ordering](#timing-and-ordering) |
-| revision differences | [Revision differences](#revision-differences) |
+| byte order | Unknown: whether clearing the system endian bit swaps the board's own register or data path; would be settled by a capture with the bit cleared or the HQ4 chip documentation ([Byte order](#byte-order)) |
+| error behaviour | Unknown: what the HQ4 does after a failed packet (drop, retry or stall); would be settled by the HQ4 chip documentation or a fault-injection capture ([Error behaviour](#error-behaviour)) |
+| timing and ordering | Unknown: the unit of the request timeout and null timeout; would be settled by the HQ4 or crosstalk widget specification ([Timing and ordering](#timing-and-ordering)) |
+| revision differences | Unknown: what changes between HQ4 revisions beyond the prototype warning; would be settled by the HQ4 chip documentation or widget ID captures from boards of different dates ([Revision differences](#revision-differences)) |
 | software expectations (IRIX, PROM, Linux) | [Software expectations](#software-expectations) |
 | errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
 | board wiring | [Board wiring](#board-wiring) |
