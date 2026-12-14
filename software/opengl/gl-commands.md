@@ -43,8 +43,8 @@ The client stores each command word to process address `0x124400`, always as a
 32-bit store. The kernel writes its own command words through the board's command
 window at offset `0x120400` (see [two-engine boards](../../devices/mgras/two-re.md)). The client
 reaches the status and flag words through a pointer to an aperture base, so the
-offsets below are relative to that base. Whether `0x124400` maps to `0x120400` is
-not established; it would need the process mapping base to be `0x4000`.
+offsets below are relative to that base. That `0x124400` maps to `0x120400` needs a process mapping base of `0x4000`: the kernel's mapping routine
+and a decoded model-run stream both fit it ([the command FIFO page](../../devices/hq3/token-routing.md)), so it is a software expectation (inferred for the base), established for the client port address.
 
 | Offset | Defs name | Use | Grade |
 | --- | --- | --- | --- |
