@@ -221,7 +221,12 @@ Level of detail, approximated from OpenGL 1.2.1 section 3.8.5:
 
 - TXLOD bits 25:16 hold the minimum level of detail times 64, with six fraction
   bits. Bits 3:0 hold the last level for a mipmap filter. For a non-mipmap filter
-  the client writes 1 there, which is unexplained.
+  the client writes 1 there, which is unexplained. The minimum is `trunc(64 * m) & 0x3ff` with `m` the base level plus `TEXTURE_MIN_LOD_SGIS`
+  clamped to the last level (0 by default); the last level is the base level plus the ceiling of `TEXTURE_MAX_LOD_SGIS`, clamped to the last
+  loaded level, for a mipmapped minification filter. Bits 15:10 come from context state and were 0 in both traced loads. Software expectation.
+- TEXMODE2 bit 4 is 1 only for a 4- or 8-bit kept format while `glHint(GL_TEXTURE_MULTI_BUFFER_HINT_SGIX)` is `GL_FASTEST`; bits 5 and 19 are
+  1 when the minification filter is a mipmap filter and more than one level is drawn. An incomplete mipmap chain sends `0x0c00` and leaves
+  TEXMODE1 bit 0 clear. Software expectation, from the client's arithmetic and two traced values.
 - Level `k` of a texture is `max(1, width >> k)` by `max(1, height >> k)`.
   Established as the client's arithmetic for the sizes it sends.
 - The board derives its own level of detail from the perspective iterators. The
