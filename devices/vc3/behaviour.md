@@ -6,7 +6,7 @@ What a driver or a model of the video controller (VC3) needs beyond the register
 
 - The IRIX 6.5.7 standalone diagnostic's VC3 tests and the PROM graphics library's board initialisation, read as source. Routine names are locators only.
 - The 6.5.22 and 6.5.30 kernel objects, as read in [default video bring-up](../../software/kernel/default-video-bringup.md) and [video and sync hooks](../mgras/video-sync.md).
-- Established means a store, load or message in that source. The diagnostic passing on a working board is a software expectation. No VC3 manual is held, and a search of the Library for one found none.
+- Established is used only for what the source does (a store, load, constant or message). What that implies for the chip is a software expectation: no VC3 manual is held (a search of the Library found none) and nothing was measured, so no hardware behaviour here rests on a datasheet or a capture.
 
 ## Access and byte order
 
@@ -55,7 +55,7 @@ Whether a write of the config register clears the flags is not known; the diagno
 
 ## Interrupts
 
-The VC3 is the source of the retrace interrupt. Bit 0 of the display control register enables it, set by the kernel's retrace enable and skipped when a kernel variable suppresses it. The line table drives one vertical-interrupt output pulse per frame at the end of the last field's active lines, so a two-field format raises one retrace per frame, not one per field. That the line table drives it is established from the shipped timing files ([signals the line table drives](../../software/kernel/display-timing.md#signals-the-line-table-drives)); that this output is what reaches the host interface as the retrace interrupt, and on which edge, is inferred from the sibling Newport video controller's interrupt enable in the same bit position. The kernel's side is in [the retrace interrupt](../../software/kernel/hq4-host-interface.md#retrace-interrupt). No acknowledge write is known.
+The VC3 is the source of the retrace interrupt. Bit 0 of the display control register enables it, set by the kernel's retrace enable and skipped when a kernel variable suppresses it. The line table drives one vertical-interrupt output pulse per frame at the end of the last field's active lines, so a two-field format raises one retrace per frame, not one per field. That the line table drives it is a software expectation from the shipped timing files ([signals the line table drives](../../software/kernel/display-timing.md#signals-the-line-table-drives)); that this output is what reaches the host interface as the retrace interrupt, and on which edge, is inferred from the sibling Newport video controller's interrupt enable in the same bit position. The kernel's side is in [the retrace interrupt](../../software/kernel/hq4-host-interface.md#retrace-interrupt). No acknowledge write is known.
 
 The diagnostic's cursor position test and frame waits poll the line counter at index `0x0b` instead of using the interrupt. Software expectation.
 
@@ -89,7 +89,7 @@ Bits 7:6 of the config register are the revision. The kernel prints it as letter
 
 - **PROM and kernel:** as the bring-up sequence above, plus the cursor at the position arithmetic on [the cursor page](cursor-and-did.md#cursor), the display-ID tables for every window the kernel and X server create, and the retrace interrupt.
 - **X server:** loads cursor glyphs and display-ID run lists. Traced from a 6.5.30 desktop session on a model, which is a guest-intent trace and not hardware: the main planes use a table that gives window ID 1 the whole screen on the login greeter; RGB windows take ID 9, whose main mode is `0x7a4`; the overlay table, entry point register 5, is rewritten with ID 1 over a menu's rectangle when a menu is posted (a run word `0x0d41` is column 106 and ID 1 from row 37) and with ID 2 for a window-manager popup, and a popup's removal restores ID 0. Software expectation.
-- **OpenBSD:** writes `0x1d000100` to the indexed port to switch the cursor off and nothing else of the VC3. **Linux:** no driver for this board; the VC2 console driver for the earlier Indigo2 video controller uses +31 for Y and +29 (or +21 on one board revision) for X, consistent with the cursor offset here.
+- **OpenBSD:** writes `0x1d000100` to the indexed port to switch the cursor off and nothing else of the VC3. **Linux:** no mainline kernel driver for this board was found. The X.Org `impact` driver 0.2.0 (user space) uses the same access rules as above (index byte at `+0x08`, indexed write `(register << 24) | (value << 8)` at `+0x38`, read at `+0xb0`, SRAM port `+0x190`) and names the display control bits: 0 interrupt enable, 1 display enable (its comment says "blackout"), 2 video timing enable, 3 display-ID function enable, with cursor enable as bit 0 of register `0x1d`. Those names are carried over from the older VC2 controller, so they are software expectations for this chip. The driver's header notes that the VC2 header's config register number (`0x20`) is wrong and the register is `0x1f`. Its backup and restore reads and rewrites registers 0 to the size of its save table. It never changes the screen blanking (the code is commented out). The VC2 console driver for the earlier Indigo2 video controller uses +31 for Y and +29 (or +21 on one board revision) for X, consistent with the cursor offset here.
 
 ## Errata and driver workarounds
 
@@ -105,7 +105,7 @@ None are noted in the source for the VC3 itself. Items a model should know:
 - Display-bus device 8; control word `0x210a`; window at `0x072000` (Octane, Origin) or `0x062000` (Indigo2).
 - A board-level reset line from bit 5 of the board configuration word.
 - The VC3 drives the DAC's blank and sync and the XMAP's display-ID (window ID) input, and takes its dot clock from the DAC's PLL at half the pixel clock (inferred from the timing files; the pixel-clock doubler chip on device 1 is not understood). The signal names `VINT_N` and the pin it sits on come from the sibling analogy and are not established.
-- Genlock is selected by bits 5 and 6 of the display control register and by the board word ([video and sync hooks](../mgras/video-sync.md#12-the-genlock-request)).
+- The back end around the VC3 is, per the OCTANE Technical Report (Silicon Graphics, 1997, section 4.2.6, page 4-11): the VC3 timing generator, two VIO1 video interface ASICs (one per colour map, with a bus for an optional video, compression or flat-panel board), two colour maps, one RAMDAC and a 13W3 connector. The VIO1 is not otherwise described in anything held here. of the display control register and by the board word ([video and sync hooks](../mgras/video-sync.md#12-the-genlock-request)).
 - SRAM size: 8192 halfwords are tested and the header calls 32768 the chip's capacity; the registers file records both readings.
 
 ## Still unknown
