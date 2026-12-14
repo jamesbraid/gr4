@@ -373,6 +373,62 @@ Software expectations: what the IRIX 6.5.30 client and kernel sent in emulator r
 - **Texgen packets.** `glTexGen` mode goes as `0x5a0c`, coordinate (`GL_S` to `GL_Q`, `0x2000` to `0x2003`), `0x2500` and the mode enumerant, and the client refuses `GL_SPHERE_MAP` for R and Q before sending. `0x7504` or `0x7604` with `0x0c60` to `0x0c63` enables or disables `GL_TEXTURE_GEN_S` to Q on a textured board; the same token pair also carries the other capabilities in the generic enable path, so which capabilities take which path is **unknown** beyond [the ones listed](../../software/opengl/gl-command-details.md#the-per-capability-token-map). A Performer city demonstration sent the texgen words only to set each coordinate to its defaults (eye-linear, planes S = (1,0,0,0), T = (0,1,0,0), R and Q zero) and sent `0x7604` for all four capabilities, never `0x7504`; its volume draws carried explicit coordinates (s and t per vertex, r 0, q 1, identity texture matrix).
 - **Level tables.** The TXCLAMPSIZE word is `(width << 13 | height) << first level`, the base level's size without border. TXENV colour is 12 bits per component (R in 11:0 and G in 23:12 of the first register, B in 11:0 of the second); alpha is never sent. The colour-table device address is `0x90000000 | channel << 8 | index`, advancing per data write (inferred).
 
+## More client and kernel words from the SI+T runs
+
+What the IRIX 6.5.30 client and kernel send, a software expectation; nothing here is a board read. Items marked *re-read*
+were checked against the shipped objects for this page (`libGLcore.so` of `IP27GR532`, SHA-256
+`626d6d94fb5ee207139a1dc234bfc0b94e9c9d0d6d0441b43e4c1c9df2fc9d0d`; kernel objects are the IP27 `mgras.a` members). The rest are traced words
+carried from the earlier datasheet and were not re-decoded.
+
+- **TL_MODE composition (re-read, `mgrTM_SendTlMode` at `0xd99eb60`).** The routine builds the word from the level record the
+  client keeps and writes it to raster register `0x1a1`. Bits 17:16 are always 3. Bits 2:1 take the record byte at `+0xa6`
+  (the layout code), bits 4:3 the byte at `+0xba` (the TRAM select), bits 6:5 the byte at `+0xa7` (the depth code) and bit 8
+  the low bit of the byte at `+0xb7` (multi-buffer). Bit 14 is set when the byte at `+0xc2` is zero, which is the ordinary
+  load (`0x34000`); when that byte is nonzero bit 14 stays clear and bit 7 is set instead if the byte at `+0xb5` is nonzero,
+  so bits 7 and 14 are never both set. Bits 9 to 12 come from a second input (the word at `+0x14` of the caller's record,
+  called P here) and a flag that is true when the byte at `+0xb5` is nonzero and the byte at `+0xb6` is zero: bit 9 is set
+  when P is nonzero or the flag is true, bits 11:10 when P is zero and the flag is true, and bit 12 takes the low bit of P. A
+  last override on the byte at `+0xb3`: 0 forces bits 0 and 12 on, 8 forces bits 9, 11 and 12 off, other values leave the word
+  alone. Both traced words fit: `0x34006` (flag false, layout 3) and `0x34e26` (flag true, P zero, depth code 1). The earlier
+  reading that bit 7 means a mipmapped minification filter at load time and bit 12 a level count is **not supported** by
+  this code: the record fields behind `+0xb5` and P are not named, so what they mean is **unknown**; a trace of a load whose
+  P is odd would show which.
+- **TEXMODE1 in the kernel's restore (re-read, `MgrasRestoreTexData`, `mgras_tex_io.o` `0xdb0`-`0xdc4`).** The kernel
+  writes raster register `0x111` (TEXMODE1) as `(byte at record +35) << 3 | (word at +12 of the texture record) << 5`; the
+  earlier names for the two fields are the TRAM word byte count and the size code, from their bit positions. The same routine
+  builds TL_MODE with `(select) << 3`, `((byte at +36) + 1 & 3) << 5` and bit 14.
+- **Fog colour (re-read).** Two raster registers, `FOG_RG` at `0x144` (diagnostic mask `0xffffff`) and `FOG_B` at `0x145`
+  (mask `0xfff`), in the shape of the environment colour pair `0x142`/`0x143`. From the Octane diagnostic's name table
+  (records at file offsets `0x133934` and `0x133948` of `ide.IP30`) and [the GE-to-RE window table](../ge11/ge-to-re-stream.md).
+- **Per-level load-side words.** The six words under the `0xe3d` load for the three levels of the mipmapped one-quad scene
+  were `4, 0, 0, 0, 0, 0`, then `2, 0, 1, 0x100, 0, 0`, then `1, 0, 2, 0, 0, 0`; the fifth is the level's TXBORDER block, not
+  a border offset. That the one-level texture's `0xffffffff` is why no TXBORDER write followed is inferred.
+- **`perfly`.** Its 512 by 64 mipmapped texture carries `0x10`, `0x13`, `0x15`, `0x16` and `0x17` in the fifth word, and the
+  draw sends the same values back through the TXBORDER table. The transfers cover each power-of-two level exactly, so the
+  images carry no border; the word says where a border would sit whether or not the image has one. It loads three textures
+  into one context and keeps its 256 by 256 three-byte RGB body texture as `RGBA4`.
+- **Volume loads.** The six words at `0xe3d` to `0xe42` were `0x80` (width), 0, 0 (level), `0x100` (TXMIPMAP), `0xffffffff` (no
+  border block) and 8, once; every bracket after TL_SPEC was written differs only in its DMA source, and every one- and
+  two-dimensional load in the run sent exactly one bracket per TL_SPEC write. A pair of slices takes the blocks of a level
+  of TL_SPEC's shape (the count `mgrTM_process_level` makes): 8 per pair for the traced 128 by 128 by 64 RGBA8 volume, 256 blocks
+  across its pairs, the whole of TRAM. The count was not re-derived for this page (`mgrTM_DoTexLoad` at `0xd9a17f0` was only
+  inventoried).
+- **TEXMODE1 and TEXMODE2 fields.** TEXMODE1 bit 19 comes from a context byte (the sender at `0xd99eda0` sets it with a
+  `lui 0x8` at `0xd99eef8`; which byte is unresolved). TEXMODE2 bit 23 is volume and bit 24 one-dimensional, the latter set
+  with 12 in a traced word. The two bits are from traces, not re-read.
+- **Level 0 save.** A save of level 0 read one block more than the level's own: 128 rows for a 64 by 64 level and 320 for a
+  128 by 128 one. What the extra block holds is unknown; it may be the border block the client allots after a large level,
+  but nothing read shows that.
+- **Colour table.** A table of fewer than 256 entries is expanded by repeating each entry (earlier reading; not re-read).
+- **SGIS_texture_select.** The `DUAL_*` and `QUAD_*` formats are stored as two- or four-component texels, the group
+  chosen by TEXMODE1 bits 8:7, and only the four-TRAM board advertises the extension. The client picks one of three
+  extension strings by board-record byte `+0x2d`; the strings are in `.rodata` (`SGIS_texture_select` at file offset
+  `0x1c9497`), but the code that chooses between them was not found, so which byte value picks which string is **unknown**,
+  and would be settled by reading the extension-string query's caller in `libGLcore.so`.
+- **What the OCTANE report says.** Section 4.4.9.2 (printed p. 4-16 [PDF 83]): perspective correction is done for one- and
+  two-dimensional textures; perspective correction and mipmapping of volume textures was judged too expensive; all core
+  OpenGL 1.0 filtering modes are supported, including trilinear mipmapping. Established as the report's statement.
+
 ## Further readings from gr4
 
 **Inferred** unless marked.
