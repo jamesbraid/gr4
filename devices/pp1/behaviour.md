@@ -6,8 +6,8 @@ What a driver or a model of the pixel processor (PP1) needs beyond the register 
 
 - The IRIX 6.5.7 PROM graphics library (pixel processor and RDRAM synchronisation, current calibration, the raster state start-up) and the standalone diagnostic (RDRAM, RAC and XMAP tests), read as source. Routine names are locators only. The numeric values of the library's named constants (delays, current values, RDRAM vendor fields) are not in the tree, so they are named here and not given.
 - The 6.5.22 and 6.5.30 kernel objects through [default video bring-up](../../software/kernel/default-video-bringup.md). The library's own comment says its RDRAM synchronisation differs from the kernel's, so the sequence below is the PROM's and diagnostic's, and the kernel's is not compared.
-- The OpenBSD `impact(4)` driver, as already compared in [PROM handoff](../mgras/prom-handoff.md). Linux has no driver for the board.
-- Established means a store, load or comment in that source. A diagnostic that passes on working boards is a software expectation. No chip manual is held for the PP1 or the Rambus parts' board-specific use.
+- The OpenBSD `impact(4)` driver, as already compared in [PROM handoff](../mgras/prom-handoff.md). The X.Org `impact` driver 0.2.0 (user space) for the same registers; Linux has no mainline kernel driver for the board that was found.
+- Established is used only for what the source does (a store, load, constant or comment). What that implies for the chip is a software expectation: no manual is held for the PP1 or the Rambus parts' board-specific use, and nothing was measured, so no hardware behaviour here rests on a datasheet or a capture.
 
 ## Where the chip sits and how it is reached
 
@@ -15,7 +15,7 @@ A raster engine (RE4) drives two PP1 chips, and each PP1 has three 2 MB RDRAMs o
 
 Software reaches it two ways:
 
-- **Raster state registers**, 0x160 to 0x17F, are written through the command FIFO like the raster engine's own registers (one 64-bit store per register) and take effect in the raster pipeline. They are write-only except through the tag and direct-pixel paths. Established for the stores.
+- **Raster state registers**, 0x160 to 0x17F, are written through the command FIFO like the raster engine's own registers (one 64-bit store per register) and take effect in the raster pipeline. They are write-only except through the tag and direct-pixel paths. The stores are established; that the registers take effect in the raster pipeline and cannot be read directly is a software expectation.
 - **Device addresses**, a second space behind the raster engine's device address and data registers. The top bits pick the target: the PP1's RAC control (`0x08000000` within a PP1), each RDRAM's own registers (`0x0`, `0x1000000`, `0x2000000`; the diagnostic accepts `0x3000000` as the broadcast form) and the RDRAM memory (the three RAMs at `(4 + n) << 24`), with the PP1 in bits 31:28 and `0x07000000` as the broadcast to all RAMs. The raster engine's own RAC control sits at `0x40000000` and `0x50000000` for PP1 A and B. Inferred from the diagnostic's address checks and the library's helper names.
 
 The XMAP is reached over the display bus (device 7), not the command FIFO; the PP1 select register there decides which chips it reaches ([selecting a pixel processor](../mgras/two-re.md#selecting-a-pixel-processor)).
@@ -84,6 +84,8 @@ RDRAM bytes are nine bits, so a pixel memory word is 36 bits as four nine-bit by
 
 ## Pixel formats and arithmetic
 
+The OCTANE Technical Report (Silicon Graphics, 1997, held in the Library) (section 4.3 step 6, page 4-12; section 4.1, page 4-1) states what the PP1 does: alpha test, depth test, stencil, blending, dithering and masking, with Z-buffering as read-modify-write to the RDRAMs. It lists the pixel buffer formats the board offers: 36-bit colour (12 bits per component), 32-bit RGBA, 12-bit colour index, 24-bit depth, 8-bit stencil and 8-bit overlay. These are published descriptions, so they set what the formats are but not their bit layout.
+
 The draw-time pixel formats, buffer routing, logic operation encodings, blend factors, stencil and depth encodings, and pixel memory layout are in the commented [PP1.h](PP1.h) and the generated [register page](registers.md). Per-fragment arithmetic (rounding, blend, logic ops, stencil, alpha test, dither) is in the [raster arithmetic reference](../mgras/raster-reference.md). The dither pattern is a Bayer 4 by 4 matrix per [dither](../mgras/raster-reference.md#13-dither); the diagnostic's expected rows for it are in [the diagnostic's raster tests](../mgras/ide-raster-tests.md). The Origami raster datasheet says the diagnostic carries no dither table; the 6.5.7 diagnostic does carry expected rows, which the repository pages already hold.
 
 ## Interrupts and DMA
@@ -114,7 +116,7 @@ The PP1 revision is read from the XMAP: both the diagnostic and the kernel read 
 
 - **PROM and kernel:** run the sequences above, then use the DRB pointers and size to tell the PP1 where each buffer is, and the fill mode to select pixel type, draw buffer and logic op for every draw. X server and libGLcore fill-mode and mask values are in the comments of [PP1.h](PP1.h).
 - **OpenBSD:** writes the fill mode and PP1 fill mode per rectangle, with copy or XOR in the logic op field, and relies on the PROM state for the rest ([PROM handoff](../mgras/prom-handoff.md)). The two fill-mode values are recorded from the public driver and the bits they set are not decoded here.
-- **Linux:** no driver.
+- **Linux and X.Org:** no mainline kernel driver was found. The X.Org `impact` driver 0.2.0 programs the XMAP through the PP1 select byte at `+0x08` (it writes 1 to select the first pixel processor, then writes main mode `0x7a4` at index 0) and does not touch the RDRAM or PP1 state. Software expectation.
 
 ## Errata and driver workarounds
 
@@ -127,7 +129,7 @@ The PP1 revision is read from the XMAP: both the diagnostic and the kernel read 
 
 ## Board wiring
 
-Two PP1 chips per raster engine, each with a three-RDRAM Rambus channel; each PP1 also holds one XMAP, on display-bus device 7. The engine addresses its two chips as PP1 A and B through the high bits of the device address. Pin and signal assignments between the PP1, the RDRAMs and the DAC are not documented in anything held.
+Two PP1 chips per raster engine, each with a three-RDRAM Rambus channel; each PP1 also holds one XMAP, on display-bus device 7. The engine addresses its two chips as PP1 A and B through the high bits of the device address. The OCTANE Technical Report (Silicon Graphics, 1997, section 4.1 and section 4.3 step 6, pages 4-1 and 4-12) agrees: the single-engine boards carry two PP1 and 12 MB of pixel memory, the two-engine boards four PP1 and 24 MB, and the PP1 output goes to the two colour maps. Pin and signal assignments between the PP1, the RDRAMs and the DAC are not documented in anything held.
 
 ## Still unknown
 
