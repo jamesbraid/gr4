@@ -1710,7 +1710,7 @@
 {"doc":"software/kernel/display-timing.md#retrace","grade":"named-only","row":6484,"section":"Retrace","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#35-who-uses-it","grade":"named-only","row":6487,"section":"3.5 Who uses it","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:1108","grade":"named-only","row":6664,"section":"","state":"To do"}
-{"doc":"devices/mgras/MGRAS.h:195","grade":"named-only","row":6670,"section":"listvisuals, 2026-10-10; not yet compared with a real board):","state":"To do"}
+{"doc":"software/opengl/gl-command-details.md#further-words-and-values-the-ip27-client-sends","grade":"named-only","row":6670,"section":"Further words and values the IP27 client sends","state":"To do"}
 {"doc":"devices/mgras/MGRAS.h:170","grade":"named-only","row":6675,"section":"","state":"To do"}
 {"doc":"devices/mgras/MGRAS.h:170","grade":"named-only","row":6697,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":6756,"section":"","state":"To do"}
@@ -1797,6 +1797,7 @@
 {"doc":"devices/re4/zoom-and-line-flags.md#pixel-transfer-zoom-registers","grade":"named-only","row":6977,"section":"Pixel transfer zoom registers","state":"To do"}
 {"doc":"devices/re4/zoom-and-line-flags.md#pixel-transfer-zoom-registers","grade":"named-only","row":6978,"section":"Pixel transfer zoom registers","state":"To do"}
 {"doc":"devices/mgras/two-re.md#texture-memory-on-two-engine-boards","grade":"named-only","row":6979,"section":"Texture memory on two-engine boards","state":"To do"}
+{"doc":"software/opengl/gl-command-details.md#further-words-and-values-the-ip27-client-sends","grade":"named-only","row":6980,"section":"Further words and values the IP27 client sends","state":"To do"}
 {"doc":"devices/re4/zoom-and-line-flags.md#pixel-transfer-zoom-registers","grade":"named-only","row":6981,"section":"Pixel transfer zoom registers","state":"To do"}
 {"doc":"devices/re4/zoom-and-line-flags.md#re4-pixel-zoom-registers-and-line-endpoint-flags","grade":"named-only","row":6995,"section":"RE4 pixel zoom registers and line endpoint flags","state":"To do"}
 {"doc":"devices/re4/zoom-and-line-flags.md#pixel-transfer-zoom-registers","grade":"named-only","row":6998,"section":"Pixel transfer zoom registers","state":"To do"}
@@ -1918,7 +1919,7 @@
 {"doc":"devices/mgras/two-re.md#texture-path-counts-save-restore-and-passes-on-mxi-and-emxi","grade":"named-only","row":7312,"section":"Texture path counts, save, restore and passes on MXI and EMXI","state":"To do"}
 {"doc":"software/opengl/visual-texture-and-context-words.md#the-second-texture-mode-word-0x5f-and-the-base-word-0xeb","grade":"named-only","row":7313,"section":"The second texture-mode word `0x5f` and the base word `0xeb`","state":"To do"}
 {"doc":"software/opengl/tram-corruption-analysis.md#bug-1-premature-fast-path-bypass-in-mgrtm_teximage2d_setup","grade":"named-only","row":7316,"section":"Bug 1: Premature Fast-Path Bypass in `mgrTM_TexImage2D_setup`","state":"To do"}
-{"doc":"software/opengl/tram-corruption-analysis.md#key-findings","grade":"named-only","row":7317,"section":"Key Findings","state":"To do"}
+{"doc":"devices/te1/texture-traces.md#further-traced-words-from-the-texture-datasheet-migration","grade":"named-only","row":7317,"section":"Further traced words from the texture datasheet migration","state":"To do"}
 {"doc":"software/opengl/tram-corruption-analysis.md#3-the-four-intersecting-bugs","grade":"named-only","row":7318,"section":"3. The Four Intersecting Bugs","state":"To do"}
 {"doc":"software/opengl/tram-corruption-analysis.md#why-is-unk55-zero","grade":"named-only","row":7319,"section":"Why is `unk55` zero?","state":"To do"}
 {"doc":"software/opengl/tram-corruption-analysis.md#bug-2-missing-stale-page-invalidation-on-eviction-returndesc","grade":"named-only","row":7325,"section":"Bug 2: Missing Stale Page Invalidation on Eviction (`ReturnDesc`)","state":"To do"}
@@ -2084,6 +2085,7 @@
 {"doc":"software/opengl/gl-command-details.md#per-call-arithmetic-the-client-applies","grade":"named-only","row":11044,"section":"Per-call arithmetic the client applies","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#per-call-arithmetic-the-client-applies","grade":"named-only","row":11046,"section":"Per-call arithmetic the client applies","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#per-call-arithmetic-the-client-applies","grade":"named-only","row":11049,"section":"Per-call arithmetic the client applies","state":"To do"}
+{"doc":"devices/te1/texture-path.md#filtering-and-wrap-encodings","grade":"named-only","row":11050,"section":"Filtering and wrap encodings","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":11051,"section":"Lighting, materials and further state","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#lighting-light-model-and-per-fragment-state-words-and-the-queries-that-read-them-back","grade":"named-only","row":11052,"section":"Lighting, light-model and per-fragment state words, and the queries that read them back","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":11053,"section":"Lighting, materials and further state","state":"To do"}
@@ -2129,7 +2131,7 @@
 {"doc":"devices/mgras/raster-reference.md#4-depth-interpolation-store-rounding","grade":"understood","row":11148,"section":"4. Depth interpolation, store, rounding","state":"Done"}
 {"doc":"devices/te1/texture-traces.md#upload","grade":"named-only","row":11149,"section":"Upload","state":"To do"}
 {"doc":"devices/ge11/pixel-program-and-state-words.md#state-words-behind-queries","grade":"named-only","row":11150,"section":"State words behind queries","state":"To do"}
-{"doc":"devices/ge11/GE11.h:688","grade":"named-only","row":11153,"section":"","state":"To do"}
+{"doc":"software/opengl/gl-command-details.md#further-words-and-values-the-ip27-client-sends","grade":"named-only","row":11153,"section":"Further words and values the IP27 client sends","state":"To do"}
 {"doc":"devices/ge11/geometry-tokens.md#which-results-the-geometry-engine-produces-for-the-guest","grade":"named-only","row":11154,"section":"Which results the geometry engine produces for the guest","state":"To do"}
 {"doc":"software/opengl/pixel-texture.md#the-two-dimensional-pair-capture","grade":"named-only","row":11155,"section":"The two-dimensional pair capture","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#lighting-light-model-and-per-fragment-state-words-and-the-queries-that-read-them-back","grade":"named-only","row":11156,"section":"Lighting, light-model and per-fragment state words, and the queries that read them back","state":"To do"}
@@ -2145,9 +2147,9 @@
 {"doc":"software/opengl/gl-command-details.md#per-call-arithmetic-the-client-applies","grade":"named-only","row":11188,"section":"Per-call arithmetic the client applies","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":11189,"section":"Lighting, materials and further state","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":11190,"section":"Lighting, materials and further state","state":"To do"}
-{"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":11192,"section":"Context setup and state","state":"To do"}
-{"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":11194,"section":"Context setup and state","state":"To do"}
-{"doc":"software/opengl/gl-commands.md#context-setup-and-state","grade":"named-only","row":11196,"section":"Context setup and state","state":"To do"}
+{"doc":"software/opengl/gl-command-details.md#further-words-and-values-the-ip27-client-sends","grade":"named-only","row":11192,"section":"Further words and values the IP27 client sends","state":"To do"}
+{"doc":"software/opengl/gl-command-details.md#further-words-and-values-the-ip27-client-sends","grade":"named-only","row":11194,"section":"Further words and values the IP27 client sends","state":"To do"}
+{"doc":"software/opengl/gl-command-details.md#further-words-and-values-the-ip27-client-sends","grade":"named-only","row":11196,"section":"Further words and values the IP27 client sends","state":"To do"}
 {"doc":"devices/ge11/geometry-tokens.md#framing","grade":"named-only","row":11197,"section":"Framing","state":"To do"}
 {"doc":"","grade":"named-only","row":11199,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":11201,"section":"","state":"To do"}
