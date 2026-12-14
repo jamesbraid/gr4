@@ -6,6 +6,8 @@ Octane (HQ4, XIO widget). No IRIX, PROM or public driver ever ran a little-endia
 bits' own effect is **unknown**; what is established is the wire rules around them, which fix most of the answer for
 the shipped bit values.
 
+Also searched as: HQ endian, big-endian configuration bits, GIO64 byte swap, `0x050114`, little-endian host, lane swap, host-interface byte lanes.
+
 Ratings follow the repository legend in [AGENTS.md](../../AGENTS.md), section 7: established, secondary, inferred,
 unknown. No capture or run backs any claim here.
 

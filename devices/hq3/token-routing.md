@@ -2,6 +2,8 @@
 
 For each host token from `0x00` to `0x100`: whether the host-interface program (HQ) consumes it, forwards it to the geometry engine (GE11) and with which engine routine and how many words, or leaves it to the raster engine. The table is [token-routing.tsv](token-routing.tsv), regenerated from the shipped images by `tools/impact-routing.py`. The vertex, colour, normal and texture-coordinate tokens (`0x00`, `0x02`, `0x07`, `0x08`) are on [the vertex-path page](../ge11/vertex-token-path.md); what the engine does with the words it is sent is on [the GE-to-RE stream page](../ge11/ge-to-re-stream.md). The word framing is in [the command stream page](../../software/opengl/gl-commands.md#word-framing) and the dispatch rule in [the geometry-token page](../ge11/geometry-tokens.md#how-the-host-interface-program-dispatches-a-token).
 
+Also searched as: HQ token table, `token-routing.tsv`, `hq3_revB_HQ4.u`, host-interface program dispatch, FIFO class, `0x124400`, `0x120400`, `0x020400`.
+
 ## Sources and grades
 
 - The six host-interface images and listings of the 6.5.0 base set (`hq3`, `hq3_DB`, `hq3_revB`, `hq3_revB_DB`, `hq3_revB_HQ4`, `hq3_revB_HQ4_DB`; hashes in [the microcode files page](../../software/ucode/microcode-files.md#loaded-files-base-set-hashes)) and the six geometry-engine programs that go with them. The Octane and Origin image `hq3_revB_HQ4` is the one the table quotes; the other five are compared.

@@ -6,10 +6,13 @@ Host interface and command processor registers of the Impact graphics subsystem.
 
 Source: driver and diagnostic readings.
 
+Also searched as: HQ3, HQ4, hq3.bin, `hq3_revB.bin`, `hq3_revB_HQ4.bin`, `hq3_revB_HQ4.u`, host interface ASIC, command engine, bus interface ASIC, FIFO controller, graphics TLB, `srv_hq4_dma`, `mgras_hq4_lowater_intr`, GIO64 host interface, XIO host interface, microcode sequencer.
+
 [HQ3.h](HQ3.h) is the commented C description of the chip; the values are in [registers.toml](registers.toml), each graded and sourced, and the generated reference page is [registers.md](registers.md).
 
 ## More in this directory
 
+- [HQ context image: bank words and flags](context-image.md)
 - [HQ3 and HQ4 byte order for a little-endian host](byte-order.md)
 - [MGRAS microcode download](../../software/kernel/microcode-download.md) (the host-interface and geometry-engine load, on both groups)
 - [IMPACT microcode files: names, hashes, formats and the load sequence](../../software/ucode/microcode-files.md) (file layouts and a step table with the address of each store)
@@ -60,3 +63,24 @@ The Indigo2 IMPACT board decodes the group below, relative to the board base (`0
 | `0x080000` | command FIFO window | header only |
 
 [HQ3.h](HQ3.h) carries the same map with more names. A per-register reset value and the field layouts are not known for this group either.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Registers](registers.md#registers), with the commented layout in [HQ3.h](HQ3.h); the Octane window map is in [HQ4 host interface](../../software/kernel/hq4-host-interface.md#interrupt-block) |
+| reset values | [Reset values](token-routing.md#reset-values): only start-up values the drivers write are known, and no register has a measured hardware reset |
+| bring-up sequence | [Reset and configuration words (Indigo2)](../../software/kernel/indigo2-host-startup.md#reset-and-configuration-words) and [the loader's order (both boards)](../../software/kernel/microcode-download.md#the-loaders-order) |
+| interrupts | [Interrupt sources](../../software/kernel/hq4-host-interface.md#interrupt-sources) and [the retrace interrupt](../../software/kernel/hq4-host-interface.md#retrace-interrupt) |
+| DMA and descriptor formats | [Octane page list](../../software/kernel/hq4-host-interface.md#octane-page-list) and [host transfer table entries and request lists](../../software/kernel/host-transfer-tables.md#table-entries-and-request-lists) |
+| byte order | [HQ3 and HQ4 byte order for a little-endian host](byte-order.md#short-answer) |
+| error behaviour | [A command cut short](../../software/kernel/hq4-host-interface.md#a-command-cut-short) and [taking the board back after a crash](../../software/kernel/hq4-host-interface.md#taking-the-board-back-after-a-crash-or-a-lost-manager) |
+| timing and ordering | [Status bits and waits](../../software/kernel/hq4-host-interface.md#status-bits-and-waits) and [FIFO thresholds](../../software/kernel/hq4-host-interface.md#fifo-thresholds) |
+| revision differences | [Board revision (Indigo2)](../../software/kernel/indigo2-host-startup.md#board-revision) and [the Indigo2 group against the Octane group](../../software/kernel/interrupts-and-hq3-group.md#the-indigo2-hq3-group-against-the-octane-hq4-group) |
+| software expectations | [What each token class means](token-routing.md#what-each-class-means), [where the shipped code writes commands](token-routing.md#where-the-shipped-code-writes-commands-0x124400-0x120400-and-0x020400) and [the context image's bank words](context-image.md) |
+| pixel formats and arithmetic | [The formatter's vertex-data conversion](byte-order.md#formatter); the chip does no pixel arithmetic, the pixel layouts are in [RE4 pixel storage](../re4/raster-state.md#pixel-storage) |
+| algorithms | [How the token table is made](token-routing.md#how-the-table-is-made); the load-balancing rule between two engines is Unknown in [the GE11 conflicts table](../ge11/image-container.md#conflicts-with-the-older-reading-in-ge11h) |
+| errata and driver workarounds | Unknown: none recorded for the host interface here (the kernel's wait and watchdog loops are in the timing row); would be settled by a Library search of the IRIX release notes for HQ errata or a read of the kernel's FIFO-interrupt routine on 6.5.30 |
+| board wiring | [Offset group of the Indigo2 board (HQ3 on GIO64)](#offset-group-of-the-indigo2-board-hq3-on-gio64) and [where the Octane board's interrupt packets go](../../software/kernel/hq4-host-interface.md#where-the-boards-interrupt-packets-go) |
+
+Checklist: complete
