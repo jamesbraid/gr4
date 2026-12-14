@@ -198,6 +198,82 @@ inferred from three values only). A unit carries two 4-byte pixels in the DMA re
 unit, rows run top first (**inferred**: a two-pixel box took exactly one unit). Which read advances the transfer, the one-byte
 form and any XFRMODE other than `0x8000` are unknown. Reads on a board would settle them.
 
+## Module addresses and further captured values
+
+Software expectation: virtual addresses are in the `.text` or data of the shipped 6.5.30 MGRAS X server module (the one
+whose SHA-256 begins `726dc1e25b71`) and in the IP27 6.5 OpenGL client library (SHA-256 begins `626d6d94fb5e`), read from
+listings. They locate the code behind the writes above; they say nothing about the board.
+
+- **Alpha register `0x05f`.** The 33 stores of 0 sit at `0x577e68`-`0x577ee8` in the draw-pixels routine, which is
+  compiled from a file whose name ends in `..C`. Counts of passes with exactly 33 writes of 0 in captured sessions: 68
+  in a greeter session, 243 and 32 in two desktop sessions.
+- **Fill with a window ID.** The solid fill routine at `0x54e310`-`0x54e5a0` sends FILLCOLOR_R as the ID when the ID is at
+  most 3 and as 0 otherwise (`0x54e3e8`-`0x54e404`), and loads the shadows of registers `0x161`, `0x162`, `0x163`, `0x164`,
+  `0x176` and `0x17b` from offsets `0x584` to `0x5ec` of its register shadow, one word a register. A desktop session had
+  994 such fills of ID 1 tiling exactly the visible region of the window being drawn before the client drew. That the ID
+  sits in COLORMASKMSBS bits 1:0 is inferred from the overlay form's use of bits 6:4 and its erase's bits 7:4; that it is
+  stored as sent rather than through the fill's logic-op field (0 in these fills; a clear would give every ID 0) is
+  inferred.
+- **Overlay transparent record.** The server's overlay visual record for visual `0x23` carries transparent type 1
+  (transparent pixel), value 0, layer 1; visual `0x24` carries no transparency (printed in the console as
+  `0x23, 0x1, 0x0, 0x1, 0x24, 0x0, 0x0, 0x1`). Overlay index 0 is transparent accordingly.
+- **Per-box drawing.** The point routine (around `0x43be2c`) draws once for each box of the window's clip list, loading
+  `0x147` and `0x148` and `0x11` into `0x14f` before each pass, and 0 into `0x14f` after the last box with XYWIN restored.
+  For a box (x1, y1)-(x2, y2), end exclusive and screen height H = 1024, `0x147` = `x1 << 16 | (x2 - 1)` and `0x148` =
+  `(H - y2) << 16 | (H - 1 - y1)`: inclusive ranges, `0x148` counted from the bottom. That the engine drops pixels outside
+  the box is inferred; of the clipped executes in one session, all 99,540 CHAR_L executes and all 1,738 IR_ALIAS heads
+  overlap their box only under the bottom-up reading, and of 3,715 clipped lines placed by a nonzero XYWIN, 3,617 overlap
+  their box only after the origin is applied, 70 either way and 28 not at all. Only 0 and `0x11` appear in `0x14f`, so
+  which bit enables the clip is unknown; whether DMA writes are clipped is untested because every DMA image draw ran with
+  the clip off. XYWIN packs `(y << 16) | x` (OpenBSD's coordinate macro); a retained greeter capture's dominant XYWIN has a
+  zero x field and y `0x3ff`, 1,456 of its 1,953 lines carry it while already at their absolute position, so the origin
+  applies only when the x field is non-zero (inferred); the y field counts top-down, opposite to the framebuffer's row
+  order (inferred). Two clusters, XYWIN `0x03390146` (379 executes, y 214-311 against a measured 214-312) and `0x033c0143`
+  (y 195-671 against 201-666), support the flip.
+- **Kernel clip masks.** The kernel's clip validation (`.text` `0x37b8` of the board module; the IP30 module builds the
+  same words) builds the `0x14f` mode as the mask enables in bits 3:0 (mask k sets bit k-1) OR `1 << 4`, giving `0x11`,
+  `0x13`, `0x17` or `0x1f` for one to four rectangles; the register shadow puts mask 4 at `0x14d`/`0x14e` and the mode at
+  `0x14f` (shadow offsets `0x534`, `0x538`, `0x53c`).
+- **Zoom-factor second path.** The client's host-to-raster setup at `0xd9641b0` writes the same word to both zoom
+  registers on its main path (`0x100` with no x zoom). A second path (`0xd9648ec`-`0xd9649e8`, taken when a context field is
+  non-zero, using the x zoom at context `+0x2e8`) writes a truncated quotient to `0x155` and, to `0x154`, the remainder
+  shifted left 8 plus the quotient, adjusted by clip offsets. It is not decoded: unknown.
+- **Colour-index second buffer.** The client routine at `0xd9502f0` builds a second colour-buffer record when context byte
+  `0xc96` is set and calls the colour-index initialiser (`0xd94e830`) for it as for the front (calls at `0xd950344` and
+  `0xd950354`, one at `0xd950478` when the byte is clear); a double-buffered context sends the resulting `0x0a04` twice.
+  That the byte means double-buffered is inferred.
+- **Cmap-group table and dither table.** `mgrasCmapgroupDescr` is at `0x5c23a8`; the server also holds a table of 0 to 15 in
+  transposed order as 32-bit words at `0x5becc8`, the only dither-like table in the four binaries searched (the client's
+  own software-renderer table is separate and unused by the MGRAS path). The board's dither pattern and whether the
+  geometry engine or PP1 applies it are unknown; it would be settled by a board image of a dithered ramp, or a decode of
+  the diagnostic's dither test.
+- **Fill-colour and CMAP notes.** The rectangle fill takes FILLCOLOR_R/G/B (`0x176`-`0x178`) as the colour under the
+  rect-fill bits of FILLMODE (mask `0x00500000`, value `0x00100000`): CI8 uses FILLCOLOR_R's low byte as the index; 24-bit RGB
+  packs each register's value shifted right 4 as an 8-bit channel, and a 12-bit window keeps each channel's top four bits.
+  The colour-map entry is read as bits 31:8 (the low byte's meaning unknown), inferred from guest software; reading bits
+  23:0 collapsed distinct guest colours onto near-black, but hardware that latched bits 23:0 would show near-black and no
+  capture rules that out. Register WID main-mode words: the server programs window IDs 0-13 with 13 distinct words, IDs 9
+  and 13 both getting `0x7a4`; that bits 9:5 name the colour map and that low field 1 means 8-bit and 3 means 12-bit colour
+  index are inferred.
+- **Stipple and cursor.** A text cursor in the greeter uses pattern `0x30c30c30` over the name field and the reference image
+  has a 2-pixel I-beam stem with the field colour either side; stipple patterns start at the line's first pixel, bit 31
+  first. The greeter's 798 opaque spans carry `0xaaaaaaaa` when start x + y is even and `0x55555555` when odd; a desktop
+  capture used the opposite parity for 7,320 of its 12,185 opaque spans, constant within each drawable's batch, so the
+  parity is the server's stipple origin and not a hardware rule.
+- **Indigo2 server DMA read and write words.** In the 6.5.0 Indigo2 module the read stores are at `0x5e4a0544`-`0x5e4a05e8`:
+  the kick `0xbf` in one 64-bit store at `0x5e4a0548`, XFRCONTROL 8 at `0x5e4a05a0`, IR_ALIAS execute `0x18` at `0x5e4a05bc`
+  and XFRCONTROL 9 at `0x5e4a05d0`; the kick comes before the arm. Its writes use register 6 = `0xc`, XFRCONTROL 1,
+  kick `0xb7` with sync token `0x000e0400`, then write `0x10000` to window offset `0x7000c` and poll `0x70008` bit 16. The
+  Octane 6.5.22 server's read stores register 6 = `0xa`, XFRCONTROL 8, kick header `0x00080b04` then kick `0xb9`, XFRCONTROL 9
+  and polls `0x020200` to 0; in 109 reads each kick precedes the 9 and follows the 8.
+- **Bring-up reads of the XMAP and swap registers.** The kernel's shared bring-up path reads `0x071d00` under index byte 4
+  as the XMAP revision and keeps its low three bits (code at `0xa8000000208a99cc`); it writes byte `0x48` to `0x071d08` under
+  index 1 and `((RE count - 1) & 3) << 20 | 0x8073f` to `0x071d00` under index 0 (`0xa8000000208a9458`). That conflicts with
+  the HQ4 swap-scheduling reading that index 4 of `0x071d80` is a second swap-mask word for windows 32 and up: the
+  diagnostic names it the overlay buffer select and tests only 8 bits. Unknown; would be settled by reading the kernel's
+  index-4 write against this. The mode files `0x071e00` (tested mask `0x7fffff`) and `0x071e80` (mask `0x3ff`) are addressed
+  with two index bytes, the entry number then 0, where the buffer select takes one; how the XMAP combines the two bytes is unknown.
+
 ## Register `0x268` and the `0x001a6804` packet
 
 The PROM and the kernel both send the one-word packet `0x001a6804` with payload 0 to the main port. It decodes by the public

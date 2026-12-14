@@ -170,7 +170,7 @@ observations; what bits 3:0 add beside bit 6 is unknown. Settled by a hardware c
 GLX context-creation code that writes `+0xce4`. An overlay window's indices appear through its own colour map only
 while the X server has it installed: with the pointer elsewhere the server points the window's overlay display ID
 at the default overlay map (XMAP overlay mode `0xc1`, map 24, entry 1 black), and with the pointer over it loads the
-map into map 26 and switches the mode to `0xd1` (model-run observation of the server's writes; the boards' servers
+map into map 26 (entries 1 and 2 written `0x66007f00` and `0x1f0f1f00`) and switches the mode to `0xd1` (model-run observation of the server's writes; the boards' servers
 differ in install policy).
 
 ## Begin and end emitters
@@ -505,6 +505,165 @@ from a model Origin 2000 running stock GL clients. Established as what software 
 - The first word of a context image in the stream is not self-describing: after `0x130500 <- 0x4fc` and the
   acknowledgement of interrupt bit 19 the next 63 words are the image and the HQ raises bit 28; a value-based rule
   cannot tell an image word from a command word.
+
+## Emitter addresses of the state and enable calls
+
+Addresses in the stock IRIX 6.5.30 `IP27GR532` client library (SHA-256 `626d6d94fb5ee207139a1dc234bfc0b94e9c9d0d6d0441b43e4c1c9df2fc9d0d`)
+of the routines that write the tokens above, for the calls whose rows above do not name them. Read from the listing
+(**established** as code; a software expectation of the board, not a board measurement). Where a capability has two
+addresses they are the enable path (in the enable routine at `0xd97d970`) and the disable path (in the disable routine at
+`0xd97f710`), and the data literals the routines load live in
+the object's data segment at file offset = listing address less `0xd900000`.
+
+| Call or capability | Header and payload | Emitter |
+|---|---|---|
+| `glDepthRange(n, f)` | `0x00004808` + floats `n`, `f` | `__glMgrim_DepthRange` (`0xd960590`) |
+| `glMatrixMode(m)` | `0x00002a04` + enum (`0x1700`, `0x1701`, `0x1702` or `0x1800`) | `__glMgrim_MatrixMode` (`0xd97d110`) |
+| `glLoadMatrixf(m)` | `0x00002b40` + 16 floats `m[0]` .. `m[15]` in memory order | `__glMgrim_LoadMatrixf` (`0xd97c650`) |
+| `glMultMatrixf(m)` | `0x00002d40` + 16 floats | `__glMgrim_MultMatrixf` (`0xd97c430`) |
+| `glLoadIdentity()` | `0x00002c00` | `__glMgrim_LoadIdentity` (`0xd97c9f0`) |
+| `glShadeModel(m)` | `0x00004704` + enum (`0x1d00` flat, `0x1d01` smooth) | `__glMgrim_ShadeModel` (`0xd960500`) |
+| `glDepthFunc(f)` | `0x00004304` + int `f - 0x200` (0 never .. 7 always) | `__glMgrim_DepthFunc` (`0xd95f1d0`) |
+| `glDepthMask(b)` | `0x00003c04` + int `b` | `__glMgrim_DepthMask` (`0xd95e970`) |
+| `glCullFace(mode)` | `0x00007404` + enum `mode`, as the application passed it | `__glMgrim_CullFace` (`0xd95f260`, stores at `0xd95f2a8` and `0xd95f2ac`); `__glMgrlc_CullFace` (`0xd958c00`) compiles the same pair into a display list |
+| `glFrontFace(dir)` | `0x00005604` + enum `dir`, `0x900` (`GL_CW`) or `0x901` (`GL_CCW`) | `__glMgrim_FrontFace` (`0xd9544b0`, stores at `0xd95450c` and `0xd954510`); `__glMgrlc_FrontFace` (`0xd956450`) compiles it |
+| `glEnable(GL_CULL_FACE)`, `glDisable(GL_CULL_FACE)` | `0x00007200`, `0x00007300`, no payload | `__glMgrim_Enable` (`0xd97e300`-`0xd97e324`), `__glMgrim_Disable` (`0xd980360`-`0xd980394`), both for capability `0xb44` |
+| `glDrawBuffer(b)` | `0x0000ed08` + two ints (a table word and the enum), then `0x0000490c` + three ints | `__glMgrim_DrawBuffer` (`0xd95fba0`), then `func_d95f810` |
+| `GL_ALPHA_TEST` (`0xbc0`) | `0x00006404`, 1 or 0 | `0xd97dea4`, `0xd97fcb4` |
+| `GL_BLEND` (`0xbe2`) | `0x00006504`, 1 or 0 | `0xd97dd00`, `0xd97fa8c` |
+| `GL_DEPTH_TEST` (`0xb71`) | `0x00006604`, 1 or 0; the enable sends 1 only when the context byte at `0xc99` (the visual has depth) is set | `0xd97daf4`, `0xd97f88c` |
+| `GL_DITHER` (`0xbd0`) | `0x00006704`, 3 or 0 | `0xd97e520`, `0xd980290` |
+| `GL_FOG` (`0xb60`) | `0x00006804`, 1 or 0 | `0xd97e238`, `0xd9802f4` |
+| `GL_LINE_SMOOTH` (`0xb20`) | `0x00006904`, 1 or 0; the enable first reads `GL_LINE_WIDTH` and compares it with 1.0 | `0xd97df0c`, `0xd97fcd8` |
+| `GL_LINE_STIPPLE` (`0xb24`) | `0x00006a04`, 1 or 0 | `0xd97dd28`, `0xd97fab0` |
+| `GL_COLOR_LOGIC_OP` (`0xbf2`) and `GL_INDEX_LOGIC_OP` (`0xbf1`) | `0x00006b04`, 1 or 0. The colour enable sends it when the context byte at `0xc94` is set and the index enable when it is clear, so one token enables the operation for the context's own colour form | `0xd97e504` and `0xd97e830`, `0xd980274` |
+| `GL_POINT_SMOOTH` (`0xb10`) | `0x00006c04`, 1 or 0; the enable first reads `GL_POINT_SIZE` | `0xd97e294`, `0xd980000` |
+| `GL_POLYGON_STIPPLE` (`0xb42`) | `0x00006d04`, 1 or 0 | `0xd97e7e4`, `0xd97f948` |
+| `GL_SCISSOR_TEST` (`0xc11`) | `0x00006e04`, 1 or 0 | `0xd97e114`, `0xd97fec8` |
+| `GL_STENCIL_TEST` (`0xb90`) | `0x00006f04`, 1 or 0 | `0xd97e58c`, `0xd980354` |
+| `GL_CLIP_PLANE0` to `5` (`0x3000` to `0x3005`) | `0x0000a604` to enable, `0x0000a704` to disable, each with the enumerant | `0xd97de34`, `0xd97fbfc` |
+| `GL_POLYGON_OFFSET_FILL` (`0x8037`), `_LINE` (`0x2a02`), `_POINT` (`0x2a01`) | `0x0000e804` and the context's word at `+0x10000 - 0x606c` with bit 0, 1 or 2 set or cleared: fill, line, point | `0xd97dd70`, `0xd97dc68`, `0xd97e3c8`; `0xd97faf8`, `0xd97f9e8`, `0xd980114` |
+| `glStencilMask(mask)` | `0x00003a04` + the mask | `__glMgrim_StencilMask` (`0xd95e880`) |
+| `glClear` | `0x00001500` for the colour bit, `0x00004c00` for the stencil bit when the context byte at `0xc9a` is set, `0x00004a00` for the depth bit when `0xc99` is set; the accumulation bit calls a routine through the context and sends no token | `__glMgrim_Clear` (`0xd9e3560`, `0xd9e3638`) |
+| `glBlendFunc(src, dst)` | `0x00003f08` + both enumerants unchanged, after the client validates them | `__glMgrim_BlendFunc` (`0xd95ebd0`) |
+| `glBlendColorEXT(r, g, b, a)` | `0x0000d910` + four floats | `__glMgrim_BlendColorEXT` (`0xd960600`) |
+| `glPolygonMode(face, mode)` | `0x0000a808` + both enumerants | `0xd95f310` |
+
+Further addresses read in the same pass:
+
+- Context setup: the opener `0x600`, `0x8c04` is written by `func_d952298` at `0xd952df8`; the colour-index word
+  `0x0a04` by `__glMgrInitCI` (`0xd94e830`, store at `0xd94e890`) for each colour buffer, called by `func_d9502f0` when
+  the visual's colour-index flag (`+0xc95`) is set; `0x9a08` plus two computed ints by `func_d9504d0` (called from
+  `0xd951dec`, stores at `0xd950578` to `0xd950590`), whose split-off fragment `func_d9505b0` writes `0x2300` as the first
+  int instead; the five GE table loads by `func_d94edf0` (a `0x00000000` header follows each table, the last included).
+- Inline blocks and register batches: `0x80000060` is formed by `__glMgrNewInitFastPath`; raster register pairs (`0x7f08`)
+  and triples (`0x7c08`) are flushed by `func_d9a1560` (triples at `0xd9a167c` to `0xd9a16d4`: record count is words / 3 by
+  multiplying with `0xaaaaaaab` and shifting; word count is `(words + 1) & ~1`); the filler `0x0000e1LL` (`LL = 4n + 4`,
+  then `n`, then words `0xdead1 + i`) is `__glMgrasEatData` at `0xd97c180`; the two-word register set `0xed08` is
+  `__glMgrasSetData` at `0xd95f5c0`.
+- Query and fence: the query answer is read at `base + 0x028004` at `0xd99186c` in `func_d9917e0`; the kernel's copy of
+  the query routine is at `0xc00000000040424c` and of the fence at `0xc0000000004033e0`. The host-to-board DMA setup
+  clears flag `0x10000` (`0x020018 <- 0x10000`) at `0xd9c2be0` (the call's delay slot) and passes the kick byte and fence
+  token to its callee at `0xd9c2bb4`, `0xd9c2bc0` and `0xd9c2bd8`. The poll loop of `func_d9917e0` strobes the semaphore
+  register `0x040068` once per pass between reads of `0x020008` and `0x020010` in the model trace.
+- `glFinish` queries through `func_d995cf0` then `func_d991b80` before polling HQ status `0x020000` bit 1 (index not
+  read); `glReadPixels` runs a span engine `func_d9688d0` whose board reads use unresolved function pointers.
+- `glOrtho` and `glFrustum` send `0x00003518` and `0x00003418` followed by the six arguments as floats in the order
+  left, right, bottom, top, near, far (not read in the listing; **observed** from a probe that sent `glOrtho(0, 128, 0,
+  128, -1, 1)` as `0x3518, 0, 0x43000000, 0, 0x43000000, 0xbf800000, 0x3f800000` and `glFrustum(-1, 1, -1, 1, 1, 8)`).
+- Culling: the cull-face enable and disable both test bit `0x1000` of the context word at `+0x700`;
+  `__glMgr_RestoreGE11CullState` (`0xd9e39a0`) and the host-cull `glDrawArrays` path (`__glMgrim_HostCullDrawArraysEXT`,
+  `0xd9e3bc0`) write `0x7200` or `0x7300` from that bit, the latter turning board culling off first. `glCullFace` accepts any
+  mode from `0x404` to `0x408` (`sltiu` at `0xd95f290` and `0xd95f29c`). Polygon smoothing sends no token (the path sets context
+  flags only, `0xd97e120` to `0xd97e164`).
+- `glClearDepth` clamps with the double `1.0` at `gp - 0x3a08` (`0xdad9690`) and scales by the double `16777215.0` at `gp - 0x3a00`
+  (`0xdad9698`) with gp `0xdadd098`; `glClearIndex` uses the single-precision constants `0x41800000` (16.0) and `0x3d800000`
+  (0.0625). The pixel-read and per-fragment routines load the single literals 1.0 (`0x1d93f4`), 4095.0 (`0x1d9414`), 1.1
+  (`0x1d9418`), 16777215.0 (`0x1d9450`) and the double 0.5 (`0x1d96a0`).
+- The read DMA setup routine (`__glMgr_ReadDMAHQSetup`) is at `0xd9c3070`, called after the DMA read function `func_d9c46d0`.
+- The swap-triangle-mesh token `0x0000dc00` is written by `func_d9e36d0` (`0xd9e36d0` to `0xd9e3734`), which first tests a byte of
+  the context at `+0x9258`; the begin and end routines are `__glMgrim_Begin` (`0xd9726e0`) and `__glMgrim_End` (`0xd972820`),
+  entered through the table initialiser `func_d950030` and the `.got`. The `__glMgrim_IglooInterfaceSGIX` stores are at `0xd9e3860`
+  and the LMC routine at `0xd9e3740`.
+- The context image words that follow a context selection are not self-describing (for example `0x39e9`, `0xec000000`), so a
+  parser cannot recognise them by value; they are counted by position after the selection and acknowledgement (see
+  [context image](../../devices/hq3/context-image.md)).
+- Bitmaps: the image rows are `ceil(w / 8)` bytes, bottom row first, the most significant bit leftmost, the first byte in bits 31:24
+  of its word (byte order **established**: `__glMgr_PushPixels` stores memory words big-endian; row and bit order **inferred** from
+  OpenGL 1.2.1 3.6.4 and 3.7 with the unpack defaults). The other path (`0x9114`, `func_d9c1530`) sends least-significant-first as
+  bit 17 of its flags word; it also sends `0x9208` with `xm` and `ym` (`0xd9c1b44` to `0xd9c1b5c`) to move the raster position. The
+  host-to-board image blocks of `glDrawPixels` set bit 7 of the last `0x8d20` word only on the DMA path (`0xd966ca0` to `0xd966cbc`).
+- Pixel images (`__glMgrSendPixels`): the program lists seen are `0x1f44/0, 0x3e65/0xd91, 0x156a/0x1b4, 0x352d/0xdf3` for four
+  unsigned bytes a pixel (`0xd91` then holds bytes a row, followed by `0x4064`); `0x1f44/0, 0x1655/0xd91, 0x3e65/0x1d6, 0x156a/0x1b4,
+  0x352d/0xdf3` for `GL_RGB` unsigned bytes (`0xd91` holds `0x40f2`); `0x1a3e/0, 0x352d/0x1d6` for colour indices. The HQ pixel format
+  word `0x000c0004` is written at `0xd966a64` to `0xd966ad0` and `0xd966bb4` (value `0xe8d` in the four-byte case); the draw header
+  `0x8d20` at `0xd966bcc`; inline blocks at `0xd9670bc` to `0xd96716c`. The brackets `0xd214` and `0xd300`, `0xe910` and `0xea00`,
+  and `0xd700` are written by `__glMgrSaveRSS` (`0xd9c8da0`), `__glMgrRestoreRSS` (`0xd9c8dd0`), `__glMgrSaveTexmode` (`0xd9a17c0`),
+  `__glMgrRestoreTexmode` (`0xd9a17e0`) and `__glMgrLoadRasterPosInfo` (`0xd9c9030`); the raster register blocks go through
+  `__glMgrRSSRegShadow` (`0xd9c8e70`) and `__glMgrRSSRegSet` (`0xd9c8f80`) and are flushed by `__glMgrFlushImageRegs` (`0xd9c8de0`).
+  The parameter load `0xcd00 | len` (`0xcd24`, `0xcd38`, `0xcd64`) is `__glMgrInitPixelStateERAM` (`0xd9bf260`); the destination words
+  at `0xe34` come from `__glMgrInitHostToRSS` (`0xd9641b0`). **Established** as words; the roles are the **inferred** ones stated above.
+
+## Listing offsets behind the clip words, inline blocks and vertex emitters
+
+Software expectation, read from listings: file offsets of the 6.5.30 IP27 board module (`mgras.o`, relocatable object)
+and virtual addresses of the IP27 6.5 OpenGL client library (SHA-256 begins `626d6d94fb5e`). They locate the code that forms
+the words described above; they say nothing about the board.
+
+- **Context image word layout, one captured sample.** For a 128 by 128 window whose top-left pixel is at screen (256, 256),
+  the kernel's image holds: word 2 (and 14) `0x02800100`, the window's lower-left pixel as `y << 16 | x` with y counted up
+  from the bottom (x 256, y 640 = 1024 - 256 - 128; OpenBSD's driver packs its window-origin register the same way);
+  word 3 `0x11` (mode 1, rectangle 0 enabled); word 11 `0x0100017f` (columns 256-383 as `first << 16 | last`, the X server's
+  `0x147` layout); word 12 `0x028002ff` (rows 640-767 from the bottom, the `0x148` layout). The X server's own image carries
+  `0x03ff0000` in word 2, the window-origin register's reset value, and 0 in word 3. The field split is settled by this one
+  sample, because x and y differ and 640 is the window's bottom, not its top. That the board loads these words into the
+  origin and clip registers is inferred from the matching values.
+- **Where the clip words are formed.** The kernel's clip validation (listing `0x61d8`-`0x67b4`) computes words 2 to 15 from
+  the window and its visible rectangles and either stores them in the saved context (`0x63cc`-`0x6440`) or, when the
+  context is loaded, sends them as one `0xe43c` packet (`0x64b0`-`0x6588`). Word 3 is `(mode << 4) | enables` with enable
+  bit i selecting rectangle i (`0x6428`-`0x6434`, `0x6504`-`0x650c`). Rectangle 0 is words 11 and 12, rectangle 1 words 9
+  and 10, rectangle 2 words 7 and 8, rectangle 3 words 5 and 6, each `first << 16 | last`, inclusive, rows counted up from
+  the bottom (`0x663c`-`0x6750`). All four pairs are stored on every call; a pair whose enable bit is clear carries leftover
+  stack contents (`0x63e8`-`0x6424`, `0x6534`-`0x6558`). One to four visible rectangles give mode 1 and one enable bit each
+  (`0x6284`-`0x62b8`, `0x663c`-`0x6750`); none visible with a non-zero width gives mode 1 and rectangle 0 the window clamped
+  to the screen (`0x6598`-`0x662c`); five or more give mode 1 with no enable bits, `0x10` (`0x6284`-`0x6288`). The null clip
+  (a window of no size, from the null-clip routine) gives mode 2 with rectangles 0 and 1 both the whole screen, word 3
+  `0x23`, and word 2 `0x04000000`, the origin at row 1024 (`0x677c`-`0x6798`, `0x67b4`-`0x67e8`).
+- **Captured use.** Every one of 29,597 images of one OpenGL Performer viewer context (slot `0x84c6`) was the null clip; in
+  another session its window contexts carried `0x11` with one full-screen rectangle once the window was mapped. That mode 1
+  draws inside the rectangles and mode 2 excludes them is inferred; what bounds a window whose image has `0x10` is unknown.
+- **Clip ID in word 4.** For a window with more visible pieces than four rectangles the kernel binds the whole window as
+  rectangle 0 in mode 1 (`0x11`) (file offsets `0x6598`-`0x662c`) and, when the window record's word `+0x2c` is non-zero,
+  computes word 4 as `(x & 3) | (y & 3) << 2 | 1 << (4 + ID)`, taking the ID from record word `+0x28` (`0x62d8`-`0x62f0`,
+  `0x65d4`-`0x65dc`). Every other path leaves bits 7:4 of word 4 clear. The kernel stores the same word at `0x5ec` of its
+  register shadow (`0x634c`), the slot the X server's shadow gives register `0x17b`, so word 4 is inferred to load `0x17b`.
+  A full-screen window covered by several others got ID 1 over exactly its visible boxes and word 4 `0x20`. The client's
+  stencil, depth and alpha raster set-up at a switch (`0x166` 7, `0x167` `0xffff`, `0x168` `0x0ffffff1`, `0x169` 7) is not
+  clip state; `0x165` `0x44841000` is undecoded.
+- **Inline data block formation.** The bitmap routine (`0xd9c1b70`) sets bits 23:22 of the header to the image pointer's low
+  two bits and hands the pixel-push routine (`0xdac61a0`, resolved from the global-offset-table word at file offset
+  `0x1d8834`) one word more than the length gives, starting from the rounded-down pointer (`0xd9c1ce0`-`0xd9c1cfc`); every
+  other block the listing forms has an offset of zero. The setup flush routine at `0xd9a1560` forms
+  `0x80000000 | ((words * 4) & 0x000fffff)`, the mask built by `lui $v0, 0xf; ori $v0, $v0, 0xffff`. The context-setup tables
+  use `0x80000214`, `0x80000414` and `0x80000284` for 5-word descriptors followed by 128, 256 and 156 data words, which is
+  `0x14` plus the data bytes in every case, not the 8-bit length the general form would read. Read as a 16-bit class the
+  header is `0x8000` only while the block is under 64 KiB; the length field is 20 bits, so a consumer must test bit 31.
+- **Vertex, normal and enable emitters.** `0x3800000c` (integer vertex) comes from `0xdac8ac0` and `0x3800380c` (integer
+  raster position) from `0xdac82fc`: the header, then x, y and z as passed; that the board converts them unscaled is
+  inferred from the specification. The normal headers `0x12000718` (doubles, each a 64-bit store with its high word first),
+  `0x1c00070c` (ints), `0x1d000706` (shorts: x in 31:16 and y in 15:0 of one word, z in 31:16 of the next) and `0x1c800703`
+  (bytes in 31:24, 23:16 and 15:8) come from `0xdac8040`, `0xdac80cc`, `0xdac8114` and `0xdac7fd0`; the client converts
+  nothing. Dither `0x00006704` is sent as 3 by the enable routine (`0xd97d534`, `0xd97e51c`) and 0 by the disable routine
+  (`0xd97f160`, `0xd98028c`). `GL_NORMALIZE` sends `0xa304` with 1 (`0xd97e1cc`, from `0xd97d980`) or 0 (`0xd97ff54`);
+  `GL_RESCALE_NORMAL` is `GL_INVALID_ENUM` to this client and sends nothing.
+- **Colour-normal word emitter.** The routine behind the igloo interface call spans `0xd9e3740`-`0xd9e3998`; the flag read
+  that picks between `0x0000df00` and `0x0000de00` is at `0x1018` of the context and the RGBA-context byte at `0xc94`.
+- **Kernel context allocator and context-switch clears.** The allocator's body that zeroes a context, sets word 0 to -1 and
+  ORs `0xc0000000` into word 1 is `0xc0000000003f38e0`-`0xc0000000003f395c`; the clears after the 63 words are at
+  `0xc0000000003f8e54`-`0xc0000000003f8ea4`, the branch that skips the four-bit clear landing at `0xc0000000003f8e90`
+  (the bit-27 clear). The default context's captured images alternate word 1 `0x98000000` and `0x90000000`.
+  The kernel has 15 call sites into the switch routine and they were not all traced, so a new context whose word 0 is
+  still -1 and lands on the entry shared by the default context may not start it afresh (unknown).
 
 ## Unknowns and how to settle them
 
