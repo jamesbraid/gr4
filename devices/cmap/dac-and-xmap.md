@@ -6,14 +6,23 @@ The TrueColor DAC (display-bus device 6) and the XMAP window router inside each 
 
 - The IRIX 6.5.7 standalone diagnostic (DAC and XMAP tests) and the PROM graphics library's board initialisation, read as source; the 6.5.22 and 6.5.30 kernel objects through the bring-up page.
 - The Analog Devices ADV7160/ADV7162 data sheet (Rev. 0, 1995) for the DAC's own register names. No chip manual is held for the XMAP, which sits inside the pixel processor.
-- Established means a store, load or comment in that source. A passing diagnostic is a software expectation, not a measurement.
+- Established means a store, load, constant or comment in that source, that is, what the software does. What that says about the chip is a software expectation: no manual (other than the ADV7160/ADV7162 data sheet for the DAC) is held and nothing was measured.
 
 ## DAC access and identity
 
 - **Ports.** Address, palette data, command data and mode, at register select 0 to 3 of the device window. On Octane the stores go to `0x071810` (address, halfword), `0x071890` (palette, halfword per colour), `0x071910` (command data, byte) and `0x071988` (mode, byte). Established for the stores.
 - **Register number.** Small numbers are written as a byte to `0x071811`; numbers above 255 and the usual writes go as a halfword with the two bytes swapped (register `0x204` is the halfword `0x0402`). The diagnostic's helpers swap the halfword back on a read. Which byte lane a byte access uses was not derived. Established for the stores.
-- **Identity.** Register 3 reads `0x79` on an ADV7162 (the check requires it) or `0x76` on the older part, which the diagnostic accepts with a warning. Register `0x0b` is the revision: 1 on the newer part and 0 on the older. The data sheet gives `0x79` to the ADV7162 and `0x76` to the ADV7160. Established for the diagnostic's checks; that the older part is an ADV7160 follows the data sheet.
-- **Mode port.** The reset pulse is three writes of 3, 2, 3 (bit 0 is the reset line, low during the middle write); the same three writes begin the kernel's and the library's DAC start-up. The diagnostic's comment says the DAC powers up in the earlier 7150 compatibility mode, so the first byte-form write (register 5, value `0x89`) enables the upper address byte; the mode port's other bits are not named. Established as writes and a comment.
+- **Identity.** Register 3 reads `0x79` on an ADV7162 (the check requires it) or `0x76` on the older part, which the diagnostic accepts with a warning. Register `0x0b` is the revision: 1 on the newer part and 0 on the older. The data sheet gives `0x79` to the ADV7162 and `0x76` to the ADV7160. Established for the diagnostic's checks; the ID values and which part each belongs to are in the data sheet section above.
+- **Mode port.** The reset pulse is three writes of 3, 2, 3 (bit 0 is the reset line, low during the middle write); the same three writes begin the kernel's and the library's DAC start-up. The diagnostic's comment says the DAC powers up in the earlier 7150 compatibility mode, so the first byte-form write (register 5, value `0x89`) enables the upper address byte; the mode port's other bits are not named. Established as writes and a comment; the data sheet section above confirms the power-up compatibility mode.
+
+## DAC power-on state and palette access (data sheet)
+
+The ADV7160/ADV7162 data sheet (Analog Devices, REV. 0, held in the Library as `adv7160_7162.pdf`) states the part's own behaviour. These are established for the part. That the board's DAC is that part rests on the ID register check above.
+
+- **Power-on reset** (page 24). The part resets itself when its supply rises, for 1 microsecond, and must not be accessed meanwhile. Afterwards the mode register and command registers 2 and 3 have every bit set, and command registers 1, 4 and 5 and the address register read zero. The MPU port comes up 10 bits wide, and the pixel sequence starts at pixel A.
+- **Compatibility.** Command register 1 bit 3 clear makes the part compatible with the ADV7150, so the upper address byte is reachable only after software sets it. This is why the diagnostic's first byte-form write sets it (page 27, command register 1 description).
+- **Palette access** (page 24). Three successive accesses give red, green, then blue, and the address register then steps on by itself. The colour pointer returns to red after a blue access or on any write of the address register. After the last main entry (`0xff`) the address wraps to 0. The three overlay colours live at addresses `0x101` to `0x103`, reached by writing `0x101` to the address register first. Control register accesses at `0x200` to `0x204` and cursor image accesses also step the address.
+- **ID and revision** (pages 27 and 30). The ID register (address 3) is read-only and always returns `0x76` for the ADV7160 and `0x79` for the ADV7162. The revision register (address `0x0b`) is read-only and holds the silicon revision. The data sheet does not say which revision value belongs to which release, so the diagnostic's "1 on the newer part, 0 on the older" stays a software expectation.
 
 ## DAC start-up values
 
@@ -87,7 +96,7 @@ None of the three has an interrupt line or a DMA master. The DAC and the colour 
 
 | Unknown | What would settle it |
 |---|---|
-| Power-on state of the DAC and XMAP | A read before the PROM writes them, or the data sheet for the XMAP |
+| Power-on state of the XMAP (the DAC's is in its data sheet, above) | A read before the PROM writes it, or the XMAP data sheet, which is not held |
 | Bit meanings of main mode bits 11 and 12 and overlay bits 9:8 | Print a DID record for each visual class, or a read-back of a mode written with each bit |
 | Which buffer a select bit shows | A known pattern in each buffer and a read of the screen on a board |
 | The XMAP revision convention on E-series boards | Run the diagnostic's XMAP revision check on such a board |

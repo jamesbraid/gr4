@@ -6,16 +6,16 @@ What a driver or a model of the two colour map chips (CMAP0 and CMAP1) has to kn
 
 - The IRIX 6.5.7 standalone graphics diagnostic (palette, address and revision tests) and the PROM graphics library's board initialisation, read as source. Routine names are used as locators only.
 - The IRIX 6.5.22 and 6.5.30 kernel objects, as already read in [default video bring-up](../../software/kernel/default-video-bringup.md).
-- Established means a store, a load or a comment about the hardware in the source. A diagnostic that passes on working boards is a software expectation, not a measurement of the silicon. Inferred is a reading of those. No chip manual for the CMAP is held, so nothing here is a datasheet fact.
+- Established is used only for what the shipped source or binary does (a store, a load, a constant, a comment). What that implies for the chip is a software expectation: no chip manual for the CMAP is held and nothing was measured, so no hardware behaviour here rests on a datasheet or a capture. Inferred is a reading of those expectations.
 
 ## Palette addressing and the entry counter
 
 Each chip holds 8192 entries of three bytes (red, green, blue). A write needs an entry address first, then colour data.
 
 - **Address.** The 13-bit entry number goes in through the address port, which is two bytes on the wire: the low byte first, into the low-address port, then the high byte into the high-address port (the 16-bit port's second byte uses the incrementing select). Software therefore stores the entry number byte-swapped as a 16-bit value; the diagnostic's helper does the swap. Established for the stores and the helper.
-- **Data.** The palette port is a three-byte access. The first byte on the wire is red, then green, then blue, so a 32-bit store of `0xRRGGBB00` loads one entry. Established.
-- **Counter.** After an entry's colour is written, the entry counter steps. The diagnostic writes all 8192 entries after one address write and checks them all, so the counter is 13 bits wide and carries across every 256-entry boundary. A comment in the diagnostic says it wraps to 0 after entry 8191. Established as a comment; the pattern tests that pass on working boards agree.
-- **Broadcast.** The broadcast window writes both chips in one access. Reads go to one chip's own window. A pattern written through the broadcast window is read back from each chip separately. Established.
+- **Data.** The palette port is a three-byte access. The first byte on the wire is red, then green, then blue, so a 32-bit store of `0xRRGGBB00` loads one entry. Software expectation (every working-board load in the source does this).
+- **Counter.** After an entry's colour is written, the entry counter steps. The diagnostic writes all 8192 entries after one address write and checks them all, so the counter is 13 bits wide and carries across every 256-entry boundary. A comment in the diagnostic says it wraps to 0 after entry 8191. Software expectation (the diagnostic's comment and its passing pattern tests; no measurement).
+- **Broadcast.** The broadcast window writes both chips in one access. Reads go to one chip's own window. A pattern written through the broadcast window is read back from each chip separately. Software expectation.
 
 Reconciling the datasheet: the Origami raster-display datasheet describes the address register as a map number in bits 4:0 and a first entry in bits 15:8, with a counter that wraps inside the 256-entry map. The layout is the byte-swapped entry number seen from the other side (map number = entry bits 12:8), so it agrees. The wrap inside a map does not: the diagnostic's whole-palette write-then-read passes only if the counter carries into the map number. The datasheet's rule was exercised for 32 writes at most, and the diagnostic is the stronger evidence, so this page takes the 13-bit carry as the software expectation. A sequence that crosses a map boundary after one address write would settle it on a board.
 
@@ -25,7 +25,7 @@ Colour-index pixels come out of the XMAP as an index of up to 8 bits plus a map 
 
 ## Reset values
 
-No source states a power-on value for any CMAP port or palette entry, and the software never relies on one: the first CMAP write after power-up is the command byte, then the palette is loaded in full.
+No source states a power-on value for any CMAP port or palette entry, and the software never relies on one: the first CMAP write after power-up is the command byte, then the palette is loaded in full. Unknown for the colour map chips and the XMAP: would be settled by a read of the ports before the PROM writes them, or by the chip data sheet, which is not held. The DAC's power-on state is stated by its data sheet and is in [DAC power-on state and palette access](dac-and-xmap.md#dac-power-on-state-and-palette-access-data-sheet).
 
 - The command port takes `0x03` before the palette is loaded (below). The diagnostic's debug text calls it enabling the timing pipes and the library calls it unmasking them, which implies the pipes are masked until that write. Inferred.
 - Flat-panel builds of the library clear one bit (reset-1) of that value. The bit is named but not decoded.
@@ -45,7 +45,7 @@ The diagnostic's loaders differ in order only: they set the address twice per ru
 
 ## Ordering rules and workarounds
 
-All established as comments or code in the library and diagnostic; the causes are the authors' words about the chip, not independently confirmed.
+The workarounds are established as code and comments in the library and diagnostic; the causes are the authors' words about the chip, so as hardware behaviour they are software expectations, not independently confirmed.
 
 - **Address loss.** The address is lost at random when the bus turns from writing to reading or the reverse, so loaders write it twice every time they check the FIFO and before every run.
 - **First read after a write.** It is not guaranteed. Read-back sets the address to entry 8191, reads one entry and discards it, and only then starts at the entry wanted.
@@ -67,18 +67,20 @@ The chip raises nothing. Software finds faults by reading back. The diagnostic c
 
 ## Interrupts and DMA
 
-The CMAP has no interrupt line and is a slave on the display bus. On HQ4 boards a diagnostic can feed it by DMA through a display-bus DMA engine in the host interface (device 3, register select 2, to the broadcast window); that engine is part of the [host interface](../../software/kernel/hq4-host-interface.md), not the chip, and the field meanings of its control word are inferred.
+No source or register gives the colour maps an interrupt line, and they are slaves on the display bus. On HQ4 boards a diagnostic can feed it by DMA through a display-bus DMA engine in the host interface (device 3, register select 2, to the broadcast window); that engine is part of the [host interface](../../software/kernel/hq4-host-interface.md), not the chip, and the field meanings of its control word are inferred.
 
 ## Board wiring
 
-CMAP0, CMAP1 and the broadcast window are display-bus devices 4, 5 and 3. The window of device n starts at `base + 0x400 * n`, where the base is `0x70000` on Octane and Origin boards and `0x60000` on Indigo2, so the chips sit at `0x71000`, `0x71400` and `0x70c00` on Octane. Each device's control word is `0x108c`, stored at `0x061000 + 8n` on Octane and `0x068000 + 4n` on Indigo2. Established for the stores; the field meanings of the control word are inferred. A correction made with this page: the colour map constants in `registers.toml` had the device numbers as 6, 7 and 5. The headers, the bring-up stores and the revision reads at `0x071308` and `0x071708` all say 4, 5 and 3.
+CMAP0, CMAP1 and the broadcast window are display-bus devices 4, 5 and 3. The window of device n starts at `base + 0x400 * n`, where the base is `0x70000` on Octane and Origin boards and `0x60000` on Indigo2, so the chips sit at `0x71000`, `0x71400` and `0x70c00` on Octane. Each device's control word is `0x108c`, stored at `0x061000 + 8n` on Octane and `0x068000 + 4n` on Indigo2. The addresses and stores are established as code and software expectations as hardware layout; the field meanings of the control word are inferred. A correction made with this page: the colour map constants in `registers.toml` had the device numbers as 6, 7 and 5. The headers, the bring-up stores and the revision reads at `0x071308` and `0x071708` all say 4, 5 and 3.
+
+The OCTANE Technical Report (Silicon Graphics, 1997, held in the Library) describes the back end (section 4.2.6, page 4-11, and the data-flow steps 7 to 9, page 4-13). It lists a VC3 display timing generator, two VIO1 video interface ASICs, two colour map ICs, one RAMDAC and one 13W3 connector. Each colour map feeds its own VIO1, and the two VIO1 outputs feed the RAMDAC. The VIO1 also has a bidirectional bus to an optional video, compression or flat-panel board. The report says the colour maps hold a look-up table of raw pixel values and do gamma correction. This is a published description, not a register contract: it names no VIO1 register and this repository has no page for that chip. The "pixel-clock doubler" on device 1 may be related; that is not established.
 
 ## Software expectations
 
 - **PROM and kernel.** Load the grey ramp once at start-up, as above, and never read the palette back. Established.
 - **X server.** Loads colour maps into per-visual groups: eight 256-entry maps from entry `0x1000` for the desktop visuals, a 4096-entry map at 0, overlay maps at `0x1800` and `0x1e00`. See [main mode words and the colour map groups](dac-and-xmap.md#main-mode-words-and-the-colour-map-groups). Established as the table's content.
 - **Diagnostic.** Expects the whole palette to read back as written, through each chip, with the workarounds above. Software expectation.
-- **OpenBSD** (`impact(4)`, `impact_setup`) never touches the colour maps: it sets window ID 0 to a 24-bit RGB main mode (`0x7a4`) so pixels bypass the palette ([PROM handoff](../mgras/prom-handoff.md)). The X.Org `impact` driver likewise carries no colour map port list. **Linux** has no driver for the board. Neither source says anything about the palette's behaviour.
+- **OpenBSD** (`impact(4)`, `impact_setup`) never touches the colour maps: it sets window ID 0 to a 24-bit RGB main mode (`0x7a4`) so pixels bypass the palette ([PROM handoff](../mgras/prom-handoff.md)). The X.Org `impact` driver (user space, version 0.2.0) keeps colours in a software table of 8-bit-per-channel words and programs neither colour map nor DAC; it defines the XMAP offsets this page uses (index at `+0x88`, config `+0x100`, buffer select `+0x180`, main mode `+0x200`, overlay mode `+0x280`, the DIB words `+0x300` and `+0x340`, device 7), which agrees with the layout here. Software expectation. **Linux** has no mainline kernel driver for the board that was found. Neither source says anything about the palette's behaviour.
 
 ## Still unknown
 
