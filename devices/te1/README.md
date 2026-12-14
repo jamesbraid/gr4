@@ -27,7 +27,7 @@ Also searched as: TE1, TR1, TRAM, TRAM1, TETRAM Controller, texture engine, text
 | Section | Answer |
 |---|---|
 | register map | [Registers](registers.md#registers) and [where texture state lives](texture-path.md#where-texture-state-lives) |
-| reset values | [Reset](texture-traces.md#reset): the kernel's texture manager start-up is known; what a board reset does to TE1 state is Unknown there |
+| reset values | Unknown: what a board reset does to TE1 state, TRAM contents and the texture base (the kernel's texture manager start-up is known, see [reset](texture-traces.md#reset)); would be settled by writing a known texture on a board, resetting it and reading back through the kernel's save path |
 | bring-up sequence | [Detecting texture RAM](texture-traces.md#detecting-texture-ram) and [allocation of texture memory](texture-traces.md#allocation-of-texture-memory) |
 | interrupts | [Interrupt sources](../../software/kernel/hq4-host-interface.md#interrupt-sources): none of the nine sources names the texture engine or TRAM; texture save and restore waits by polling `0x020200` and HQ flag 16 ([kernel and client save and restore](texture-traces.md#kernel-and-client-save-and-restore)) |
 | DMA and descriptor formats | [Kernel and client save and restore](texture-traces.md#kernel-and-client-save-and-restore) and [texture RAM save and restore](texture-path.md#texture-ram-save-and-restore) |
