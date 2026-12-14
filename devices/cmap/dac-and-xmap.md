@@ -40,7 +40,7 @@ What the diagnostic found readable or not, from its register table:
 | Register | Access | Width tested |
 |---|---|---|
 | PP1 select, index, config, DIB pointer, top-of-scan, skip and controls 0 to 3, RE-PP control | write only | n/a |
-| revision (index `0x24`), FIFO capacity (index `0x28`) | read only | n/a |
+| revision (index byte 4), FIFO capacity (index byte 8) | read only | n/a |
 | main buffer select | read and write | 32 bits |
 | overlay buffer select | read and write | 8 bits |
 | main mode file, 32 entries | read and write | 23 bits |
@@ -57,7 +57,7 @@ Bring-up: select every pixel processor, write byte `0x48` to index 1, set the re
 
 ## Buffer select and window modes
 
-- **Main buffer select** is one 32-bit word with a bit per main window ID; a set bit shows the window's second buffer. Overlay buffer select is the same for the eight overlay IDs. The kernel and X server rewrite them at retrace; the diagnostic does the same after waiting for line 0. The mapping of a set bit to a particular page is unknown for every visual ([scanout bits](../mgras/two-re.md#scanout-and-window-select-bits)). The kernel's first write after the bypass is the default word, whose numeric value is not held.
+- **Main buffer select** is one 32-bit word with a bit per main window ID; a set bit shows the window's second buffer. Overlay buffer select is the same for the eight overlay IDs and sits at index byte 4 of the same port (the main one at index byte 0). The kernel and X server rewrite them at retrace; the diagnostic does the same after waiting for line 0. The mapping of a set bit to a particular page is unknown for every visual ([scanout bits](../mgras/two-re.md#scanout-and-window-select-bits)). The kernel's first write after the bypass is the default word, whose numeric value is not held.
 - **Main mode** word fields, as the X server programs them: bits 4:0 a format, bits 9:5 a colour map block, bits 12:10 flags, bit 30 handled by software. The rules and the 6.5.22 trace are in [CMAP.h](CMAP.h); the open bits are [main mode words and the colour map groups](dac-and-xmap.md#main-mode-words-and-the-colour-map-groups).
 - **Overlay mode** words: bit 0 enable, bits 7:3 colour map block, bits 9:8 not seen. The server writes `0xc1`, `0xc9`, `0xd1`, `0xd9`, `0x1f1`, `0x1f9` for overlay IDs 0 to 5. Inferred: the bits are read from the stores and the disable constant.
 
@@ -73,7 +73,7 @@ What would settle bits 11 and 12 per window ID: print the record word at offset 
 
 ## Checks and errors
 
-The diagnostic fails the XMAP unit when: the revision reads other than 0 or 1; the low nibble of the FIFO capacity read is not 1; any read-write register does not return the pattern written through its mask. It runs the same test for each pixel processor in turn (0 and 1 on one engine; 0 to 3 on two). The kernel's revision read uses index 4 where the diagnostic uses index `0x24`, and E-series boards read 4 there; the difference is recorded on the [board identity page](../mgras/board-identity.md#revision-codes). Nothing is raised by the chip: software finds faults by read-back or by missing video.
+The diagnostic fails the XMAP unit when: the revision reads other than 0 or 1; the low nibble of the FIFO capacity read is not 1; any read-write register does not return the pattern written through its mask. It runs the same test for each pixel processor in turn (0 and 1 on one engine; 0 to 3 on two). The Origami datasheet's reading of the Octane diagnostic's listing (not re-read here) and the repository's reading of the kernel's board-information routine both put the revision at a read of the config port under index byte 4 (capacity at index byte 8); [CMAP.h](CMAP.h) labels the two indices `0x24` and `0x28`, which neither reading supports and which stays an unverified header label (the source's numeric constants are not held). E-series captures read 4 at index 4, which the diagnostic would fail; the difference is recorded on the [board identity page](../mgras/board-identity.md#revision-codes). Nothing is raised by the chip: software finds faults by read-back or by missing video.
 
 ## Top-of-scan word and the refresh registers
 
