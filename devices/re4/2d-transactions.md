@@ -35,6 +35,16 @@ values are recorded in `HQ4_NUMERIC_PACKET` and the RE4 register table. The
 execute mark records the driver's request to run the primitive. It does not
 say when the operation finishes.
 
+Worked packets from the driver's numeric form (high word `0x00180004 | selector << 8`, execute adds `0x00040000` to it, low
+word the payload): IR_ALIAS value `0x18` with execute is `0x001c450400000018`; CHAR_H staged and executed have upper words
+`0x00187004` and `0x001c7004`; CHAR_L executed has upper word `0x001c7104`. The selectors are IR_ALIAS `0x45`, BLOCKXYSTARTI `0x46`,
+BLOCKXYENDI `0x47`, PACKEDCOLOR `0x5b`, CHAR_H `0x70`, CHAR_L `0x71`, FILLMODE `0x110`, BKGRD_RG `0x140`, BKGRD_BA `0x141` and
+PP1FILLMODE `0x161`. The driver's setup also writes both low colour masks and both transfer masks as `0xffffff`, the high colour
+mask zero, DRBPOINTERS `0xc8240`, CONFIG `0xcac`, XYWIN `0x03ff0000`, PP1SELECT byte `0x01` and XMAP main mode `0x7a4` at index
+zero; those writes do not establish selector-bit, bank, address-window or display-routing meanings. The rectangle end is the
+inclusive `(x + width - 1, y + height - 1)` with x in bits 31:16 and y in bits 15:0, and PACKEDCOLOR holds red in bits 7:0,
+green in 15:8 and blue in 23:16 (software expectation, public OpenBSD driver).
+
 ## Rectangle fill
 
 The driver stages these writes in order, and the alias write with execute is
@@ -99,6 +109,15 @@ Source: IRIX 6.5.7, the PROM graphics library's text-port bitmap module (`MgrasT
 - **Background left alone.** The text port writes FILLMODE `0x00418008` before every bitmap (packet `0x0019100400418008` in the object's literal pool): glyph-stipple (bit 3) and block type 1, with the glyph-opaque bit (bit 4) clear. The routine sets no background colour. So a glyph that draws only its set bits is FILLMODE with bit 3 and not bit 4; OpenBSD's `0x00400018` sets both. That clearing bit 4 leaves the zero bits untouched is inferred from the two writers. The vector `0x418008` is in the `fill_mode` tests of [registers.toml](registers.toml).
 - **Glyphs over 16 wide.** The text port arms the block once for the whole bitmap and then sends the rows in order, never re-arming per row, whatever the width. A row is `shorts per row` 16-bit values (the bitmap's own count, rows padded to a short). For each four shorts it stores `CHAR_H` (first two shorts, high half first, stage) then `CHAR_L` (next two, execute); a remainder of three shorts is `CHAR_H` (two) then `CHAR_L` (the third in the high half); two or one shorts are a single `CHAR_H` execute. The library reports a large-bitmap capability, and its object returns it as 1. So the hardware takes up to 64 columns per execute, and wraps to the next row itself when the block's width is used up (inferred: no per-row set-up exists in the code). The driver in OpenBSD never goes past 16. Where the bits for columns beyond the block width go is not shown; the code pads rows only to a short.
 - **Order of bits.** Most significant bit first within each 16-bit short, shorts in left-to-right order. Inferred from the packing.
+
+## Worked example of a wide glyph row and a background word
+
+For the big-endian font word `0x8124` the driver sends CHAR_H the value `0x81240000` and CHAR_L the value `0x24000000`; the set bits
+are columns 0, 7, 10 and 13 (a width-twelve glyph clips column 13). An underline substitutes an all-one row (`0xff` or `0xffff`)
+before transmission. Set bits take PACKEDCOLOR, clear bits the background. For a background of `0x00d0b0a0` the driver sends
+BKGRD_RG `0x00b00a00` and BKGRD_BA `0x00000d00`, which is red and blue in the high nibble of their 12-bit fields with the low
+nibble zero and green in bits 23:16 of RG; its palette preparation already zeroes the red and blue low nibbles after rounding.
+Whether the board expands the nibble is unknown (above).
 
 ## Background colour word
 
