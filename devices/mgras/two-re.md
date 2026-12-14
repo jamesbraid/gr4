@@ -130,7 +130,7 @@ What the kernel and the X server do, as software:
 - The kernel's display-mode routine takes a window ID below 40 and a mode word.
   IDs 0 to 31 write the word, with bit 30 cleared, to the main mode file at
   `WINDOW_MODE_MAIN_ADDR`. IDs 32 to 39 write to the overlay file at
-  `WINDOW_MODE_OVERLAY_ADDR`. Both use the index byte `(ID & 0x1f) << 2`.
+  `WINDOW_MODE_OVERLAY_ADDR` (board offsets `0x071e00` and `0x071e80`). Both use the index byte `(ID & 0x1f) << 2`.
   **Established.**
 - Bit 30 is not stored in the mode file. It sets or clears the window's bit in a
   software mask, and the swap task writes that mask to `WINDOW_SELECT_ADDR`
@@ -156,6 +156,9 @@ or an address bit to choose an engine.
   `RDRAM_ADDR_PORT_ADDR` (address), `RDRAM_DATA_PORT_ADDR` (data) and
   `RDRAM_BUFFER_PORT_ADDR` (buffer pointer). The pixel processor is address bit
   28. **Inferred** from the diagnostic.
+- The addresses behind those names, as board offsets: select `+0x02c448`, RDRAM address `+0x02c570`, RDRAM data `+0x02c574`,
+  buffer pointer `+0x02c5b4` and RE4 status `+0x02c578`. The buffer pointer's role is only **inferred** from the diagnostic's use
+  ([registers.toml](registers.toml)); the other roles are as stated above.
 - After selecting engine `k` it requires the status word `RE4_STATUS` to show
   `k` in bits 3:2 and the engine count less one in bits 1:0. **Inferred.** The
   check is at `0x2082a960` to `0x2082aa38` (re-read): it writes `k` to the select
@@ -252,7 +255,7 @@ virtual addresses.
   and engine 1 through `GE1_UPLOAD_PORT_A` and `GE1_UPLOAD_PORT_B`. It sets the
   geometry engine select field of `HQ_GE_SELECT` to 2 for engine 0 and 3 for
   engine 1, and restores the old word afterwards. A one-engine board uses the
-  first pair alone. **Established.**
+  first pair alone. **Established.** The ports are `0x058040`/`0x058044` and `0x058048`/`0x05804c` ([microcode download](../../software/kernel/microcode-download.md)); the select field is bits 5:4 of `0x011000`.
 - It verifies each engine through the shared read-back ports
   `GE_READBACK_PORT_A` and `GE_READBACK_PORT_B`, after rewinding that engine's
   control port. A failed check makes the kernel record geometry engine revision
@@ -519,7 +522,7 @@ client always leave, reaches both is **inferred**; which direction of the transf
 first block, `0xd214` with `-1, 0x1001000, 0x1fc0ff, 0, 0`, a geometry-engine parameter word `0x18d` and a context word,
 calls `__glMgrim_Finish`, then asks the kernel through `ioctl(fd, 0x6d670015, ...)` to send four words (`0xe50c`, the pass's
 rows, a format word and `0x400d`) and to start a read of the rows at 64 locations; afterwards it sends `0xa0704` 0 and
-`0x000c0004` `0xe00`, polls host-interface status bit 1 and sends `0xda00` and `0xd300`. The kernel's side,
+`0x000c0004` `0xe00`, polls host-interface status bit 1 and sends `0xda00` and `0xd300` (`0xd9a4bfc` to `0xd9a4c48` and `0xd9a4aa0` in the IP27 client; both lie inside the routine that holds `mgrTM_SR_TexRead`'s body per a linear disassembly). The kernel's side,
 `MgrasUserSaveTexData` (`0x1044`), copies the request's words to the FIFO and calls the same read set-up as the save with
 slot word 0, so the kick is `0xb9`. The pass limit is a four-word table at `0xdad1a40` indexed by the engine count:
 `{0, 0x2000, 0x1000, 0x1000}`. Each pass reads `min(remaining, limit)` rows and the next pass's first block is the last one's
@@ -626,7 +629,7 @@ software expectations of the board):
   `0xd9664c8`), so pass `k` sends source rows `k`, `k + n`, ...; `__glMgrInitPixelTexture` appends the destination corners, a size
   word (pass rows high, width product low; `0xd9651a8` to `0xd9651c4`), 1, x and y direction words of plus or minus 1 and then the pass
   number (`0xd96512c` to `0xd96521c`); the corners are x0 = descriptor x (`+0x18`) plus an offset, y0 = descriptor y (`+0x1c`) plus an
-  offset, x1 = x0 + width - 1, y1 = y0 + rows x n + c with c 0 whenever rows x n is a multiple of n (`0xd964bc0` to `0xd964c38`,
+  offset (the corner words are built at `0xd96512c` to `0xd965194`), x1 = x0 + width - 1, y1 = y0 + rows x n + c with c 0 whenever rows x n is a multiple of n (`0xd964bc0` to `0xd964c38`,
   `0xd964f14`), so every pass of a draw gets the same box (established for the unzoomed branch, descriptor `+0x8c` of 5, 6 or 7).
   `__glMgrSendPixels` reads the pass at `0xd966ed8`, `0xd9670ec` and `0xd967170` (not traced). The client takes the pixel-texture
   path only with pixel texgen enabled (context `+0x7d40`) and a bound texture whose class byte (image record `+0xb3`) is 4 or 6,
