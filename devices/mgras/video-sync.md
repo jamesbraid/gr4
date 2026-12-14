@@ -609,3 +609,9 @@ revision 3 (that driver's glyph layout was not checked). The IRIX server writes 
 1280 by 1024 mode and no other mode was captured, so the X offset may vary with the video pipeline. **Settled by:** the VC3
 specification, or real output with the pointer warped to a known position at pixel-exact capture (a photograph tells 31 from 0,
 not 31 from 32).
+
+## 8. The DAC's power-on state
+
+The one chip on the board whose reset behaviour a held document gives is the colour DAC. The Analog Devices ADV7160/ADV7162 data sheet (Rev. 0, 1995, printed page 24, "Power-On Reset") says the part resets itself when its supply rises, for 1 microsecond, and must not be accessed during it. After it the mode register and command registers 2 and 3 have every bit set, and the address register and command registers 1, 4 and 5 have every bit clear, and the pixel sequence restarts at A. **Established** for the part; that the board's DAC is that part rests on the identity read, which the diagnostic requires to return the ADV7162's value (see [the DAC and XMAP page](../cmap/dac-and-xmap.md)). The data sheet says nothing of how the board's PROM or the host interface resets the DAC afterwards, so what the registers hold when a driver first looks is the PROM's doing (see [state left in the board](prom-handoff.md#state-left-in-the-board)).
+
+Searched the Library for a manual or specification with reset state for the other MGRAS chips (host interface, raster engine, texture engine, video controller, pixel processor) and found none: the Octane Technical Report (section 4.2.1) describes their roles and gives no register values, and the other Impact documents held are product guides. Those chips' reset values stay unknown.

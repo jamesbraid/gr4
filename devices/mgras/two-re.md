@@ -98,9 +98,10 @@ the index byte at `XMAP_INDEX_ADDR` and the data registers it selects.
 | 1 | Every pixel processor. | Established that the kernel writes 1 before writes every pixel processor must take, and leaves 1 when it finishes. That the hardware then broadcasts is inferred. |
 | Bits 7:3 | Not seen in use. | Unknown. The kernel, the diagnostic and the OpenBSD driver never set them. |
 
-- The X server never writes this register. Its XMAP writes therefore reach
-  whatever the kernel left selected, which is 1 after every kernel path.
-  **Established** from the server's register list and the kernel's exits.
+- The X server's register list never writes this register (established as
+  what the software does). Its XMAP writes therefore reach whatever the
+  kernel left selected, which is 1 after every kernel path: a software
+  expectation, since no source shows how the board routes them.
 - Per pixel processor, as software sees it: the XMAP index byte and every
   register it reaches. The kernel reads the last of those back under each
   single-chip selection and waits until that chip's bits 3:0 equal its bits 11:8.
@@ -444,9 +445,8 @@ path-0 class; it has no per-path state and cannot name path 1.
 `0x120400 + argument`, called twice by `MgrasAddTexSpace` (base 0, then the new base). Neither `mgras_tex*.o` nor the
 client's load and save-restore routines read the engine count or write register `0x112`, and every `mgrTM_DoTexLoad` path
 stores 0 in the pixel-pass word at context `+0x7d48` (six stores): a texture load is one pass with no row decimation
-(**established**). Each engine rasterizes only its own rows but a textured primitive samples texels from anywhere, and a TE1
-reads only its own TRAM: that each path holds the whole texture and a load reaches both is **inferred** (strongly), and so is
-texture capacity of 4 MiB per context set rather than 8.
+(**established** as what the software does). The reasoning that follows is **inferred**, not read from a hardware source: each engine rasterizes only its own rows but a textured primitive samples texels from anywhere, and a TE1
+reads only its own TRAM, so each path would hold the whole texture and a load would reach both. Texture capacity of 4 MiB per context set rather than 8 is **inferred** the same way.
 
 **Kernel save and restore, one block per call** (`mgras_tex_io.o` and `mgras_texsr.o` offsets; **established** as the
 words). `MgrasSaveOverlap` (`mgras_texsr.o` `0x7f4`) walks the new context's run of blocks and calls `MgrasSaveTexData`
