@@ -362,6 +362,17 @@ client sends; what the board does with them is not.
   bits the screen showed each cell as one colour (stored grey `0x888888`), and the trilinear RGBA8 scene drew white with
   TEXMODE2 `0x901e4`.
 
+## Further traced words from the texture datasheet migration
+
+Software expectations: what the IRIX 6.5.30 client and kernel sent in emulator runs, not what a board did.
+
+- **Strip coordinates.** A level wider than 64 texels is loaded as strips of 64 inside one `0x9b00` bracket. The strip's x and y in the GE words at `0xe34` and `0xe35` take the values 0, `0x40`, `0x80` and `0xc0` along the level, the size word is the strip's own, and the DMA source steps 64 texels along the image's rows from one strip to the next. A three-byte RGB image is loaded with the three-byte pixel program (192-byte DMA rows for 64 texels) while TL_MODE names RGBA.
+- **Volume load loop.** `mgrTM_DoTexLoad` loops over the image's depth (record `+0x2c`) inside its fourth size (`+0x2e`), sending `0x9b00`, the slice's pixel transfer and `0x9c00` each time. It keeps a parity (record `+0x24` bit 0, the GE word at `0xe3e`) and after each odd slice advances its own copy of the block word by the pair's block count (record `+0x36`, the GE word at `0xe42`), sending neither to the board inside the loop. `mgrTM_process_level` counts a volume's blocks from the full width, not half of it, times half the depth. A run whose first slice is the odd one of its pair was never traced.
+- **Other class-0 words logged.** In the SI+T runs the client also sent `0x8204` (payloads `0x27`, `0x40`, `0x20`), `0x9a08`, `0xed08` (payloads `0x404`, `0x405`, `0xc15`, `0xc16`) and `0xf400`; their meanings were not read.
+- **Where the unit count is answered.** The kernel's board-version reads at `0x072488` and `0x072408`: a `0x072488` top byte of `0x21` (product 1) makes the kernel record no texture on either path whatever the other word holds, and a `0x072408` top byte of `0x0f` would also mean absent under products 2 and 3 (applying the kernel's decode; see [board identity](../mgras/board-identity.md)).
+- **Texgen packets.** `glTexGen` mode goes as `0x5a0c`, coordinate (`GL_S` to `GL_Q`, `0x2000` to `0x2003`), `0x2500` and the mode enumerant, and the client refuses `GL_SPHERE_MAP` for R and Q before sending. `0x7504` or `0x7604` with `0x0c60` to `0x0c63` enables or disables `GL_TEXTURE_GEN_S` to Q on a textured board; the same token pair also carries the other capabilities in the generic enable path, so which capabilities take which path is **unknown** beyond [the ones listed](../../software/opengl/gl-command-details.md#the-per-capability-token-map). A Performer city demonstration sent the texgen words only to set each coordinate to its defaults (eye-linear, planes S = (1,0,0,0), T = (0,1,0,0), R and Q zero) and sent `0x7604` for all four capabilities, never `0x7504`; its volume draws carried explicit coordinates (s and t per vertex, r 0, q 1, identity texture matrix).
+- **Level tables.** The TXCLAMPSIZE word is `(width << 13 | height) << first level`, the base level's size without border. TXENV colour is 12 bits per component (R in 11:0 and G in 23:12 of the first register, B in 11:0 of the second); alpha is never sent. The colour-table device address is `0x90000000 | channel << 8 | index`, advancing per data write (inferred).
+
 ## Further readings from gr4
 
 **Inferred** unless marked.
