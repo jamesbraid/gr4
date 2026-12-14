@@ -74,7 +74,7 @@ would settle it.
 The IDE guide's sample failure shows a "TRAM Revision register" read as two words, `0x1c011401` and `0x0c000400`,
 on a good path of a two-path board, reached over the "TRAM-REBus". The diagnostic's TRAM test reads it with `-r` and
 labels sixteen TRAMs `TRAM-00` to `TRAM-33`. **Established** as published output from one board. The diagnostic source
-(IRIX 6.5.7 `mgras_hqdma_redma.c`, option `-r`, destination `DMA_TRAM_REV`) shows the access path: it is not a register
+(IRIX 6.5.7 source, the diagnostic's HQ DMA read-back test, option `-r`, destination `DMA_TRAM_REV`) shows the access path: it is not a register
 read at an offset but a one-texel DMA read from the texture side (one row, one column, four components of 12 bits, 64
 bits read) through the same texture read set-up as an ordinary texture read, which yields the two words. This is a
 **software expectation** from the diagnostic. The field meanings of the two words are **unknown**; a part description
