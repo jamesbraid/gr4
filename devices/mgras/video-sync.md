@@ -515,3 +515,97 @@ provides them gets the video and sync parts of the suites to finish. Items marke
    and the video-texture request's status codes of section 3.2.
 10. **Not needed:** genlock lock status, swap-ready, external sync inputs, video-in signal detect. Nothing the diagnostic or
     kernel reads reports them.
+
+## 6. DAC access, screen blanking and the identity checks
+
+Source: the Octane diagnostic (`ide.IP30` 6.5.30; listing addresses are that object's), the 6.5.30 X server module and the
+kernel. These are software expectations of a working board, not silicon measurements.
+
+- **XMAP indexed registers** (`mg_xmapdcbreg`, `0xa80000002086907c`). With the index at `0x071c88` the test reads `0x071d00` under
+  index byte 4 as the XMAP (PP1) revision and passes only on 0 or 1 (the shared bring-up path reads it the same way and keeps
+  its low three bits); under index byte 8 it reads the FIFO capacity and passes only when the low nibble is 1; and it writes
+  eight patterns to `0x071d80` under index byte 0 and reads them back in full ("main buffer select"), then under index 4 and
+  compares the low 8 bits ("overlay buffer select"). `gfxinfo` prints the revision byte as the PP1 revision, and a captured
+  ESI+T board prints `PP1 rev E`, a value of 4 that this test would fail; which side is wrong for E-series boards is unknown.
+  The mode files `0x071e00` (tested mask `0x7fffff`) and `0x071e80` (mask `0x3ff`) are addressed with two index bytes, the entry
+  number then 0, where the buffer select takes one; how the XMAP combines the two bytes is unknown. That the overlay buffer
+  select at index 4 holds only 8 tested bits sits against the swap task's use of index 4 as a second mask word for windows 32
+  and up ([two-engine boards](two-re.md#which-colour-buffer-scanout-shows)); unresolved until the kernel's index-4 write is
+  read against this test.
+- **VC3 register names** (`mg_vc3internalreg`, `0xa80000002083da2c`). The test stops timing, writes walking-one,
+  walking-zero, 0 and `0xffff` patterns to registers 0 to `0x13` and requires full read-back. Names: 0 VID_EP, 1 CURS_EP, 2
+  CURS_X_LOC, 3 CURS_Y_LOC, 4 DID_EP1, 5 DID_EP2, 6 SCAN_LENGTH, 7 RAM_ADDR, 8 VT_FRAME_TBL_PTR, 9 VT_LINE_SEQ_PTR, `0xa`
+  VT_LINES_RUN, `0xb` VERT_LINE_COUNT, `0xc` CURS_TBL_PTR, `0xd` WORKING_CURS_Y, `0xe` CUR_CURSOR_X, `0xf` unused, `0x10`
+  DID_FRAMETAB1, `0x11` DID_LINETAB1, `0x12` DID_FRAMETAB2, `0x13` DID_LINETAB2. Registers 4 and 5 are two display-ID entry
+  points each with its own frame and line table, which agrees with the run-list layout in [visual buffers](visual-buffers.md) but
+  does not say which serves the main planes. Register 7 is the SRAM address, so it reads back as the loaded address. Register
+  `0x1f` carries the revision in bits 7:6 (`0xa80000002083e6b0`) and six status fields the diagnostic reports without judging
+  (normal operation or soft reset, VTG, DID1 and DID2 FIFO underflow, cursor error, pixel-clock range).
+- **DAC register access** (`mg_dacreset`, `0xa800000020854920`). DAC registers are addressed through the halfword at `0x071810`,
+  register number in the high byte, and their data moves a byte at a time through `0x071910`. A byte write at `0x071811` sets the
+  register number, not the halfword's low byte: the address test (`mg_dacaddrreg`, `0xa800000020853c2c`) writes a byte there and
+  passes only when it reads back in bits 15:8 of the halfword, then writes the halfword with the pattern in its high byte and
+  checks the same bits. The low byte is set only by a halfword write, as in `0x0402`, and is never read back. The reset pulses
+  `0x071988` (3, 2, 3), writes `0x89` to command register 1 through the byte port (`0x071811` = 5, then data), writes register
+  `0x0d00` = `0x40`, sets address 0 and requires it to read back 0, then reads register `0x0300` (DAC ID) and `0x0b00`
+  (revision): ID `0x79` with revision 1 passes, ID `0x76` with revision 0 passes with a warning. It then writes and reads back,
+  masked `0xff`, pixel mask `0x0400` = `0xff`, command registers `0x0500` = `0x89`, `0x0600` = `0xe4`, `0x0700` = `0xc0`,
+  `0x0800` = `0x06` and cursor register `0x0402` = `0x01`. A captured desktop session writes `0x071811` = 5 and `0x89`, then the
+  same `0x071810` addresses in the same order before each gamma-table load (`0xd00`, `0x400`, `0x500`, `0x600`, `0x700`, `0x800`,
+  `0x402`, then 0), with the same data bytes except `0x0600`, which gets `0xec` there and `0xe4` in the diagnostic. Those
+  writes are this register programming followed by address 0 for the table data. **Established** as software expectation from
+  two SGI programs; the DAC part itself is not identified. **Settled by** the part's markings on a board, or a datasheet naming
+  a RAMDAC with ID byte `0x79` (revision 1) or `0x76` (revision 0) at this register pair. The DAC mode test (`dactest`, error
+  code `DAC005`) writes walking-one, walking-zero and fixed patterns to `0x071988` a byte at a time and requires each to read
+  back whole as a byte; what the bits control beyond the reset pulse is unknown.
+- **Screen blanking through the pixel mask.** The X server's screen saver blanks this board by zeroing the DAC pixel mask
+  (**established** as software behaviour): `nfbSaveScreen` (`0x56b090`) calls the screen's blank hook with a flag that is 1
+  when the saver turns on, and `mgrasBlankScreen` (`0x57efc0`) issues one ioctl, `0x6d670028`, carrying two byte writes,
+  `0x071811` = 4 (DAC register `0x0400`, the pixel mask) then `0x071910` = 0 to blank or `0xff` to unblank. That is the
+  path when the screen record's word at `+0xa0` is 0; when it is nonzero a helper (`0x58bcc0`) is called with 0 or `0xff`, a
+  branch not examined. In a model run with the saver timed to 5 seconds, its expiry wrote exactly that pair with 0 and the next
+  pointer movement wrote it with `0xff`; no VC3, XMAP or gamma write accompanied either (**observed**). The server's defaults
+  on that disk were `timeout 600` and `prefer blanking yes`. What the display shows under a mask other than `0xff` is
+  **inferred** (a common RAMDAC pixel read mask ANDs each component before the gamma table, and the ADV7160/ADV7162 data sheet
+  (Analog Devices, Rev. 0, 1995, Figure 34 on page 23 and the Pixel Mask Register text on page 27) establishes register `004H`
+  as the pixel mask register, an 8-bit read/write register whose bits are individually ANDed with the red, green and blue pixel
+  input stream, `FFH` for normal operation: the server's 16-bit store of `0x0000` or `0xFFFF` is a bus-access width, and what
+  the part does with the upper byte is unstated, with no effect on blank and restore; the register is `DAC_ADDR_PIXMASK` in
+  `CMAP.h`, and the ADV473-class channels' port 2 stays inferred because no data sheet for that part is held); the part's power-up mask,
+  partial-mask behaviour and whether the hardware cursor passes through the mask are **unknown**. The byte write at `0x071811`
+  reaches register `0x0400` only if the address's low byte, kept from the last halfword write to `0x071810`, is 0; every
+  captured gamma load ends with a halfword write of 0, and whether the board ignores the low byte for these registers is
+  **unknown**.
+- **Identity reads in the diagnostic's inventory** (`0xa80000002083e540`). It reads the board version bytes as the top bytes of
+  32-bit reads of `0x072408` and `0x072488`. From the second: geometry-engine count in bits 1:0, GD revision in bits 3:2 (the
+  kernel and the shared bring-up path take bits 4:2), product ID in bits 6:5. From the first: bits 1:0 equal to 1 mean four
+  TRAMs. The diagnostic decodes product ID 2 as one RE4 and 3 as two and leaves the RE count untouched for 0 and 1; the shared
+  bring-up path and the kernel decode 1 as one RE4 with no TRAM (the SI). The CMAP revision check (`mg_cmaprev`,
+  `0xa800000020824794`) takes bits 2:0 of `0x071308` and of `0x071708`, reports an error and returns -1 when either is below
+  2 and warns at 5 or above; the inventory warns when that result is 4 or more, which includes the -1 error return, and
+  continues, so only 2 and 3 pass silently. The board reset and CMAP suite also report "CMAP Revisions Mismatch" when the two
+  differ. Bits 2:0 of `0x071308` are therefore the first CMAP's revision, beside the monitor ID the kernel takes from bits 7:4
+  of the same byte. **Established** as software expectation.
+
+## 7. The pointer's offset in the cursor registers
+
+VC3 registers 2 and 3 hold the hardware cursor's X and Y, the same indices the VC2 uses for `CURSX` and `CURSY` (Linux
+`include/video/newport.h`). **Inferred:** the value is the column and row of the 32 by 32 glyph's top-left pixel plus 31, so a
+pair of (31, 31) puts the glyph's corner at the screen's corner. The evidence is what the 6.5.30 desktop wrote in a model run:
+every enabled write fits register = pointer - hotspot + K with one K and a fixed hotspot per cursor shape.
+
+| Shape's hotspot if K = 31 | Pointer | Written |
+| --- | --- | --- |
+| (0, 0) | (0, 0), (48, 48), (640, 512) | (31, 31), (79, 79), (671, 543) |
+| (1, 1), the common arrow | (0, 0), (640, 512), (640, 700) | (30, 30), (670, 542), (670, 730) |
+| (14, 1) | (0, 0) | (17, 30) |
+| (13, 0) | (48, 48) | (66, 79) |
+
+The trace fixes K minus the hotspot for each shape, not K alone; 31 is the smallest K that keeps every observed hotspot
+non-negative. A larger K with every hotspot shifted equally is not excluded. A raw pair of (640, 512) is written before cursor
+control bit 1 is set and looks like driver initialisation, not a pointer position. The VC2 sibling is consistent: the Linux
+Newport console programs `CURSY` as the text row's top plus 31 and `CURSX` as the column's left edge plus 29, or 21 on board
+revision 3 (that driver's glyph layout was not checked). The IRIX server writes the same offset on both axes for the VC3 in the
+1280 by 1024 mode and no other mode was captured, so the X offset may vary with the video pipeline. **Settled by:** the VC3
+specification, or real output with the pointer warped to a known position at pixel-exact capture (a photograph tells 31 from 0,
+not 31 from 32).

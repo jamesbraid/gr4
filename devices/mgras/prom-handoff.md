@@ -65,10 +65,37 @@ words until an IRIX-style first switch is a property of an emulator's input pars
 shipped software shows. An emulator that drops the PROM's words until a switch reproduces a black PROM console;
 XMAP, DAC and VC3 set-up are written by the PROM library as listed below, and no source ties the black console to them.
 
-Unknown: the exact fill-mode words and execute values the PROM uses for backdrop fills and glyphs. The library names
+Narrowed: the fill-mode words and execute values the PROM uses for backdrop fills and glyphs are in the traced-boot table
+below (`0x00018000` and `0x00418008`, from a model trace and the text port's literal pool). The library names
 them with constants (`TP_RE4_CIBLOCK`, `TP_RE4_CICHAR`, `TP_RE4_CIMODE_INIT` and the block and point execute words)
-whose definitions are not in the source tree held; they would be settled by the PROM image's own command stream or
-the library's header.
+whose definitions are not in the source tree held; the meaning of FILLMODE bits 15, 16 and 22 would be settled by the
+library's header or a board capture.
+
+### What a traced boot of the PROM writes to the main port
+
+A traced fresh-NVRAM boot of the 6.5 Rev 4.17 IP30 PROM on a model Octane SI (`console=g`, widget 11, no disk; no board capture)
+shows 1,910,919 eight-byte writes to the main port `0x120400` and none to the selection register `0x130500`; excluding the
+1,880,820 writes to registers `0x15c` and `0x15d` that accompany the PROM's RDRAM reads, 30,099 command words remain. The PROM
+writes 64-bit packets of the public framing (`0x0018000400000000 | reg << 40 | value`, execute bit `0x0004000000000000`) straight
+to `0x120400`, never a context switch first (established for this PROM, from the trace). A boot through to the IRIX login
+writes 2,579,419 words before the kernel's first selection, of which 2,579,404 are direct register packets and 15 are other
+words each holding a header with one payload word (`0x001a6804` eight times, `0x000c0004` five times, `0x0000ff04` and
+`0x00008c04` once each); none is a bare word. That the board executes such packets with no switch first is **inferred**: the PROM
+relies on it, and OpenBSD draws the same way through `0x020400`; whether the board aliases `0x020400` and `0x120400` is
+unknown. What a pre-switch bare word such as the diagnostic's bring-up word `0x65781` does is unknown.
+
+| Fact | Label | Basis |
+| --- | --- | --- |
+| Every block starts with an execute of register `0x013` with value `0x18` after BLOCKXYSTARTI and BLOCKXYENDI (5,776 such executes). `0x18` is the value the X server and OpenBSD execute IR_ALIAS (`0x045`) with | established for this PROM | the trace; whether `0x013` is the register IR_ALIAS aliases is unknown (if so, they share FILLMODE decoding) |
+| Under FILLMODE `0x00018000` that execute fills the block: the PROM paints its backdrop as 1280-wide one-row blocks, changing only RED (index `0x60`, `0x61`, ... in bits 19:12) between them, over colour-map entries it loads with a blue ramp, so the ink is `RED >> 12` under CI8 as for glyphs | inferred | the trace |
+| Under FILLMODE `0x00418008` the execute starts a glyph and each following CHAR_H or CHAR_L execute paints one row, CHAR_H bits 31:0 as columns 0 to 31 and CHAR_L bits 31:0 as columns 32 to 63, most significant bit first, set bits only, up to the block's right edge | inferred | the System Maintenance Menu draws 247 glyph blocks: 241 of at most 32 columns execute CHAR_H once per row, and the six 34 to 38 columns wide (the menu icons) write only CHAR_H and execute CHAR_L once per row, 192 rows in all; painting those rows adds 626 pixels that complete the icons' outlines and changes nothing else. The rule matches OpenBSD's narrow and wide split |
+| PP1FILLMODE bits 10:8 equal to 5 paint CI8 even with bit 13 set | inferred | the PROM paints those indices under `0x02006500`; the X server's CI8 windows draw under `0x4504` and its 24-bit windows under `0x6204`; read as RGB the PROM's paints would all store black |
+| PP1FILLMODE bit 25 makes a paint replace the destination whatever bits 29:26 hold | inferred | `0x02006500`'s op bits read CLEAR in the GX encoding; as CLEAR the PROM would erase everything it draws; no X server capture sets bit 25 |
+| CONFIG (`0x112`) bit 3 clear counts block rows up from the bottom of the screen | inferred | the PROM writes CONFIG 4 and its logo and text come out upside down if its blocks are taken top-down; the X server draws under CONFIG `0xcac` and switches to `0xca4` for pixel reads whose box is in bottom-up hardware rows; `0x112` bits 1:0 are also the raster-engine select the kernel writes |
+| The PROM's clear of the whole screen with IR_ALIAS under FILLMODE `0x00100000` | unknown | its own row fills cover the screen afterwards, so the result does not depend on it |
+
+What would settle the inferred rows: a board capture of the same PROM menu with a read-back of a backdrop row, a glyph row and
+a CONFIG-4 block, and the register list naming `0x013`, FILLMODE bits 15, 16 and 22, PP1FILLMODE bit 25 and CONFIG bit 3.
 
 ## State left in the board
 

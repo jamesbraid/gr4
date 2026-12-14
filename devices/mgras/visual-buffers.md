@@ -2,8 +2,9 @@
 
 What the published Octane graphics report says about the frame buffer building
 blocks, the visuals built from them, and the stereo modes. These are the
-report's tables, not measurements of a board. The page has no register facts,
-so nothing in [devices/](../) changes for it.
+report's tables, not measurements of a board. The sections after the report's
+tables record what the stock IRIX client and X server did when run against the
+model (software expectations), and the colour chain and the 10-bit question.
 
 ## Sources and grades
 
@@ -99,6 +100,73 @@ Two footnotes qualify rows (p. 4-22 [PDF 89] and p. 4-23 [PDF 90]):
   configuration. Table 4.3 lists rows at those sizes for SI1, SSI1 and SSI, with
   footnote 1. The report does not resolve this. Do not add those rows to any
   board description without release-specific evidence. **Unresolved.**
+
+## What the stock client offered and selected
+
+Source: a stock IRIX 6.5.30 client (GLX probe, direct rendering) run against an emulated board on an Origin 2000 and on an
+Octane. These are what IRIX software chose and wrote, given the identity words the model presented; they are **software
+expectations**, not board measurements, and they say nothing about a board's own buffer routing.
+
+| Request | One-RE SI-T (Origin 2000 XIO) and one-RE SI (Octane, widget 11) | SSI (Origin 2000 XIO) |
+| --- | --- | --- |
+| Default or RGB12 single | `0x30`, X depth 24, RGB12, no alpha | `0x3a`, RGB12 single |
+| Double buffer | `0x2c`, X depth 15, RGB5 alpha1, double | `0x38`, RGB12 double (also chosen for a deep double request) |
+| RGB8 and alpha8 single | `0x2e`, X depth 24 | `0x36`, RGBA8 single |
+| RGBA8 double | unavailable (the probe saw error 77) | `0x34`, RGBA8 double |
+| RGB12 double | unavailable | `0x38` as above |
+| Stereo single | unavailable | unavailable |
+| Stereo double | unavailable | `0x32`, RGB5/alpha1 stereo double |
+
+The renderer string read `IMPACT/1/1/4` on the Origin one-RE SI-T, `IMPACT/1/1/0` on the Octane SI and `IMPACT/2/2/0` on
+the SSI; GL version `1.1 Irix 6.5`. The visual numbers are the X server's own assignments. One-RE offerings do not say
+what a two-RE board offers beyond what the SSI column shows for this one configuration. On the SSI the 1280 by 1024
+timing file was absent in the guest and a 640 by 480 timing was used, so this column does not establish SSI at 1280 by 1024.
+
+### Read-buffer selection words the client writes
+
+Immediately after the probe's explicit read-buffer calls, the client wrote token `0x440c` with these triples
+(**observed**; a different triple from the library decode for an 8-bit-green double-buffered visual in
+[draw-buffer pointers](draw-buffer-pointers.md), which is the other branch of the same routine):
+
+| Selected target | Visual | State pair | Triple after `0x440c` |
+| --- | --- | --- | --- |
+| Front-left | RGB8/alpha8 single | `0xc16`, `0x400` | `0, 0, 0x404` |
+| Front-left | RGB5/alpha1 double | `0xc16`, `0x400` | `0, 1, 0x404` |
+| Back-left | RGB5/alpha1 double | `0xc16`, `0x402` | `1, 0, 0x405` |
+
+The double-buffer triples repeat after the swap call. What the individual bits mean on the board is **unknown**; **settled
+by** the library routine's branch table (the 5-bit green case) or a board capture of the same selects.
+
+### Display-ID and frame-table setup the client leaves
+
+For an eight-by-eight window at screen columns and top rows 256 to 263 the client's context carried origin word `0x02f80100`,
+clip word `0x11` and row-bounds word `0x02f802ff`. The same client run then wrote VC3 SRAM run words `0x0001`, `0x200f`,
+`0x2101`, `0xffe0` at pointer `0x29c9` (after selecting pointer `0x29c1`), put pointer `0x29c9` into frame-table entries
+`0x600` to `0x607`, and selected XMAP index byte `0x3c` with mode `0x404`. Read against the run-list layout in [video and
+sync hooks](video-sync.md), that gives display ID 15 inside the window's rectangle and ID 1 outside, with ID 15 selecting
+XMAP entry 15 (**inferred**: the run-list reading is the repository's, and these words were not read back from a board).
+Boot-time VC3 writes on the same profile selected frame-table base `0x500` through the packed index and data port
+`0x072038` with value `0x04050000` (four writes) and set register 5 to `0x901` once; that base `0x500` is a **software
+expectation** on this profile and does not explain how the board resolves a displayed pixel.
+
+### Drawable reads of the visuals
+
+Reads through GL returned the cleared red (and green on the back buffer) in both the 24-bit and the 15-bit double-buffered
+visuals, before and after the swap, in this client. XImage reads of the drawable returned zero for one-by-one regions in
+both visuals and returned red, the blue point inside red, then red again for two-by-two and four-by-four regions in the
+24-bit visual; in the 15-bit visual the larger regions came back unchanged across the phases. The probe's GL and X
+vertical origins are opposite (GL (4, 4) is X (4, 3) in an eight-row window). These are what the model returned to the
+client, so they describe the model, not a board. The XImage read path is in
+[the pixel-read page](../../software/opengl/client-pixel-read.md#ximage-reads-the-x-servers-path).
+
+### Alpha behaviour the client expects
+
+The public GL rules the client follows: the colour mask covers RGBA and applies to clears, a colour read uses the selected
+read buffer, and an RGBA read from a framebuffer with no alpha returns alpha one; the last does not apply to a visual that
+reports alpha bits. The client's probes with alpha8 and alpha1 visuals cleared alpha to zero and read it back; endpoints
+only. How a board holds alpha for the RGB5/alpha1 and RGBA8 visuals, and the quantisation between zero and one, is
+**unknown**; the probe's labels name the client visual, not a physical 36-bit arrangement. **Settled by** a board readback
+of an alpha1 visual cleared to intermediate alpha.
 
 ## Colour chain: depth, colour map, gamma and DAC (MGRAS / IMPACT, Octane and Indigo2)
 
