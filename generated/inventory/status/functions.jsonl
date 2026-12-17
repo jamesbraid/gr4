@@ -43,7 +43,7 @@
 {"doc":"devices/hq3/token-routing.md#where-the-shipped-code-writes-commands-0x124400-0x120400-and-0x020400","grade":"named-only","row":42,"section":"Where the shipped code writes commands: 0x124400, 0x120400 and 0x020400","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":43,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":44,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
-{"doc":"software/kernel/host-transfer-tables.md#context-switches-requests-and-exit","grade":"named-only","row":45,"section":"Context switches, requests and exit","state":"To do"}
+{"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":45,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":46,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":47,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":48,"section":"A command cut short","state":"To do"}
@@ -83,9 +83,9 @@
 {"doc":"","grade":"named-only","row":85,"section":"","state":"To do"}
 {"doc":"devices/mgras/two-re.md#addresses-of-the-select-register-writers","grade":"named-only","row":86,"section":"Addresses of the select-register writers","state":"To do"}
 {"doc":"devices/mgras/two-re.md#every-write-of-the-raster-engine-select-register","grade":"named-only","row":87,"section":"Every write of the raster engine select register","state":"To do"}
-{"doc":"devices/mgras/prom-handoff.md#state-left-in-the-board","grade":"named-only","row":88,"section":"State left in the board","state":"To do"}
+{"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":88,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
 {"doc":"software/kernel/host-transfer-tables.md#table-entries-and-request-lists","grade":"named-only","row":89,"section":"Table entries and request lists","state":"To do"}
-{"doc":"software/kernel/host-transfer-tables.md#context-switches-requests-and-exit","grade":"named-only","row":90,"section":"Context switches, requests and exit","state":"To do"}
+{"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":90,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_dma.o.md#readings-usrcpusysgenip28bootmgrasamgras_dmao","grade":"named-only","row":91,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_dma.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_dma.o.md#readings-usrcpusysgenip28bootmgrasamgras_dmao","grade":"named-only","row":92,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_dma.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_dma.o.md#readings-usrcpusysgenip28bootmgrasamgras_dmao","grade":"named-only","row":93,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_dma.o)`","state":"To do"}
@@ -95,16 +95,16 @@
 {"doc":"software/kernel/host-transfer-tables.md#context-switches-requests-and-exit","grade":"named-only","row":97,"section":"Context switches, requests and exit","state":"To do"}
 {"doc":"software/kernel/host-transfer-tables.md#context-switches-requests-and-exit","grade":"named-only","row":98,"section":"Context switches, requests and exit","state":"To do"}
 {"doc":"software/kernel/host-transfer-tables.md#context-switches-requests-and-exit","grade":"named-only","row":99,"section":"Context switches, requests and exit","state":"To do"}
-{"doc":"software/kernel/host-transfer-tables.md#context-switches-requests-and-exit","grade":"named-only","row":100,"section":"Context switches, requests and exit","state":"To do"}
+{"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":100,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
 {"doc":"software/kernel/host-transfer-tables.md#table-entries-and-request-lists","grade":"named-only","row":101,"section":"Table entries and request lists","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_dma.o.md#readings-usrcpusysgenip28bootmgrasamgras_dmao","grade":"named-only","row":102,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_dma.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_dma.o.md#readings-usrcpusysgenip28bootmgrasamgras_dmao","grade":"named-only","row":103,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_dma.o)`","state":"To do"}
 {"doc":"software/kernel/host-transfer-tables.md#table-entries-and-request-lists","grade":"named-only","row":104,"section":"Table entries and request lists","state":"To do"}
-{"doc":"software/kernel/host-transfer-tables.md#table-entries-and-request-lists","grade":"named-only","row":105,"section":"Table entries and request lists","state":"To do"}
+{"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":105,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_dma.o.md#readings-usrcpusysgenip28bootmgrasamgras_dmao","grade":"named-only","row":106,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_dma.o)`","state":"To do"}
 {"doc":"software/kernel/host-transfer-tables.md#context-switches-requests-and-exit","grade":"named-only","row":107,"section":"Context switches, requests and exit","state":"To do"}
 {"doc":"software/kernel/host-transfer-tables.md#context-switches-requests-and-exit","grade":"named-only","row":108,"section":"Context switches, requests and exit","state":"To do"}
-{"doc":"","grade":"named-only","row":109,"section":"","state":"To do"}
+{"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":109,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":110,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":111,"section":"","state":"To do"}
 {"doc":"devices/te1/texture-traces.md#kernel-and-client-save-and-restore","grade":"named-only","row":112,"section":"Kernel and client save and restore","state":"To do"}
@@ -116,7 +116,7 @@
 {"doc":"devices/mgras/board-identity.md#where-the-identity-words-go-and-what-irix-prints","grade":"named-only","row":118,"section":"Where the identity words go and what IRIX prints","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#1-reset-mgrasreset-0x1334-and-0x1248","grade":"named-only","row":119,"section":"1. Reset (`MgrasReset`, 0x1334 and 0x1248)","state":"To do"}
 {"doc":"devices/mgras/board-identity.md#where-the-identity-words-go-and-what-irix-prints","grade":"named-only","row":120,"section":"Where the identity words go and what IRIX prints","state":"To do"}
-{"doc":"software/kernel/hq4-host-interface.md#where-the-boards-interrupt-packets-go","grade":"named-only","row":121,"section":"Where the board's interrupt packets go","state":"To do"}
+{"doc":"devices/xtalk/README.md#errata-and-driver-workarounds","grade":"named-only","row":121,"section":"Errata and driver workarounds","state":"To do"}
 {"doc":"devices/mgras/two-re.md#selecting-a-pixel-processor","grade":"named-only","row":123,"section":"Selecting a pixel processor","state":"To do"}
 {"doc":"devices/mgras/board-identity.md#where-the-identity-words-go-and-what-irix-prints","grade":"named-only","row":124,"section":"Where the identity words go and what IRIX prints","state":"To do"}
 {"doc":"devices/mgras/indigo2-second-board.md#probe-as-the-prom-and-the-kernel-make-it","grade":"named-only","row":125,"section":"Probe, as the PROM and the kernel make it","state":"To do"}
@@ -138,7 +138,7 @@
 {"doc":"devices/cmap/behaviour.md#bring-up-sequence","grade":"named-only","row":141,"section":"Bring-up sequence","state":"To do"}
 {"doc":"devices/cmap/README.md#cmap","grade":"named-only","row":142,"section":"cmap","state":"To do"}
 {"doc":"devices/cmap/README.md#cmap","grade":"named-only","row":143,"section":"cmap","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasprobe-in-usrcpusysgenip28bootmgrasamgras_inito-at-0x770","grade":"named-only","row":144,"section":"`MgrasProbe` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x770","state":"To do"}
+{"doc":"devices/cmap/behaviour.md#palette-addressing-and-the-entry-counter","grade":"named-only","row":144,"section":"Palette addressing and the entry counter","state":"To do"}
 {"doc":"devices/mgras/two-re.md#selecting-a-pixel-processor","grade":"named-only","row":145,"section":"Selecting a pixel processor","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"named-only","row":146,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"To do"}
 {"doc":"devices/mgras/two-re.md#every-write-of-the-raster-engine-select-register","grade":"named-only","row":147,"section":"Every write of the raster engine select register","state":"To do"}
@@ -153,7 +153,7 @@
 {"doc":"software/kernel/microcode-download.md#sources-and-grades","grade":"named-only","row":156,"section":"Sources and grades","state":"To do"}
 {"doc":"devices/mgras/board-identity.md#the-ge-revision-read-and-what-a-failed-download-looks-like","grade":"located","row":157,"section":"The GE revision read and what a failed download looks like","state":"Partial"}
 {"doc":"devices/mgras/draw-buffer-pointers.md#the-32db-one-engine-format-the-gl-buffer-words-and-the-swap","grade":"named-only","row":158,"section":"The 32db one-engine format, the GL buffer words and the swap","state":"To do"}
-{"doc":"devices/cmap/behaviour.md#bring-up-sequence","grade":"named-only","row":159,"section":"Bring-up sequence","state":"To do"}
+{"doc":"devices/cmap/behaviour.md#reset-values","grade":"named-only","row":159,"section":"Reset values","state":"To do"}
 {"doc":"software/kernel/microcode-download.md#the-loaders-order","grade":"named-only","row":160,"section":"The loader's order","state":"To do"}
 {"doc":"devices/mgras/draw-buffer-pointers.md#the-32db-one-engine-format-the-gl-buffer-words-and-the-swap","grade":"named-only","row":161,"section":"The 32db one-engine format, the GL buffer words and the swap","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":162,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
@@ -209,7 +209,7 @@
 {"doc":"software/opengl/gl-command-details.md#emitter-addresses-of-the-state-and-enable-calls","grade":"named-only","row":212,"section":"Emitter addresses of the state and enable calls","state":"To do"}
 {"doc":"devices/mgras/two-re.md#texture-path-counts-save-restore-and-passes-on-mxi-and-emxi","grade":"named-only","row":213,"section":"Texture path counts, save, restore and passes on MXI and EMXI","state":"To do"}
 {"doc":"devices/mgras/two-re.md#texture-memory-on-two-engine-boards","grade":"named-only","row":214,"section":"Texture memory on two-engine boards","state":"To do"}
-{"doc":"devices/hq3/token-routing.md#the-user-status-word-bits-0-and-1","grade":"named-only","row":215,"section":"The user status word: bits 0 and 1","state":"To do"}
+{"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":215,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#status-bits-and-waits","grade":"named-only","row":216,"section":"Status bits and waits","state":"To do"}
 {"doc":"devices/ge11/geometry-tokens.md#which-results-the-geometry-engine-produces-for-the-guest","grade":"named-only","row":217,"section":"Which results the geometry engine produces for the guest","state":"To do"}
 {"doc":"software/opengl/visual-texture-and-context-words.md#the-second-texture-mode-word-0x5f-and-the-base-word-0xeb","grade":"named-only","row":218,"section":"The second texture-mode word `0x5f` and the base word `0xeb`","state":"To do"}
@@ -308,7 +308,7 @@
 {"doc":"devices/hq3/token-routing.md#where-the-shipped-code-writes-commands-0x124400-0x120400-and-0x020400","grade":"named-only","row":333,"section":"Where the shipped code writes commands: 0x124400, 0x120400 and 0x020400","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":334,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":335,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
-{"doc":"software/kernel/host-transfer-tables.md#context-switches-requests-and-exit","grade":"named-only","row":336,"section":"Context switches, requests and exit","state":"To do"}
+{"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":336,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":337,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":338,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":339,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
@@ -348,9 +348,9 @@
 {"doc":"","grade":"named-only","row":373,"section":"","state":"To do"}
 {"doc":"devices/mgras/two-re.md#addresses-of-the-select-register-writers","grade":"named-only","row":374,"section":"Addresses of the select-register writers","state":"To do"}
 {"doc":"devices/mgras/two-re.md#every-write-of-the-raster-engine-select-register","grade":"named-only","row":375,"section":"Every write of the raster engine select register","state":"To do"}
-{"doc":"devices/mgras/prom-handoff.md#state-left-in-the-board","grade":"named-only","row":376,"section":"State left in the board","state":"To do"}
+{"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":376,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
 {"doc":"software/kernel/host-transfer-tables.md#table-entries-and-request-lists","grade":"named-only","row":377,"section":"Table entries and request lists","state":"To do"}
-{"doc":"software/kernel/host-transfer-tables.md#context-switches-requests-and-exit","grade":"named-only","row":378,"section":"Context switches, requests and exit","state":"To do"}
+{"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":378,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_dma.o.md#readings-usrcpusysgenip28bootmgrasamgras_dmao","grade":"named-only","row":379,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_dma.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_dma.o.md#readings-usrcpusysgenip28bootmgrasamgras_dmao","grade":"named-only","row":380,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_dma.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_dma.o.md#readings-usrcpusysgenip28bootmgrasamgras_dmao","grade":"named-only","row":381,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_dma.o)`","state":"To do"}
@@ -360,16 +360,16 @@
 {"doc":"software/kernel/host-transfer-tables.md#context-switches-requests-and-exit","grade":"named-only","row":385,"section":"Context switches, requests and exit","state":"To do"}
 {"doc":"software/kernel/host-transfer-tables.md#context-switches-requests-and-exit","grade":"named-only","row":386,"section":"Context switches, requests and exit","state":"To do"}
 {"doc":"software/kernel/host-transfer-tables.md#context-switches-requests-and-exit","grade":"named-only","row":387,"section":"Context switches, requests and exit","state":"To do"}
-{"doc":"software/kernel/host-transfer-tables.md#context-switches-requests-and-exit","grade":"named-only","row":388,"section":"Context switches, requests and exit","state":"To do"}
+{"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":388,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
 {"doc":"software/kernel/host-transfer-tables.md#table-entries-and-request-lists","grade":"named-only","row":389,"section":"Table entries and request lists","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_dma.o.md#readings-usrcpusysgenip28bootmgrasamgras_dmao","grade":"named-only","row":390,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_dma.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_dma.o.md#readings-usrcpusysgenip28bootmgrasamgras_dmao","grade":"named-only","row":391,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_dma.o)`","state":"To do"}
 {"doc":"software/kernel/host-transfer-tables.md#table-entries-and-request-lists","grade":"named-only","row":392,"section":"Table entries and request lists","state":"To do"}
-{"doc":"software/kernel/host-transfer-tables.md#table-entries-and-request-lists","grade":"named-only","row":393,"section":"Table entries and request lists","state":"To do"}
+{"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":393,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_dma.o.md#readings-usrcpusysgenip28bootmgrasamgras_dmao","grade":"named-only","row":394,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_dma.o)`","state":"To do"}
 {"doc":"software/kernel/host-transfer-tables.md#context-switches-requests-and-exit","grade":"named-only","row":395,"section":"Context switches, requests and exit","state":"To do"}
 {"doc":"software/kernel/host-transfer-tables.md#context-switches-requests-and-exit","grade":"named-only","row":396,"section":"Context switches, requests and exit","state":"To do"}
-{"doc":"","grade":"named-only","row":397,"section":"","state":"To do"}
+{"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":397,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":398,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":399,"section":"","state":"To do"}
 {"doc":"devices/te1/texture-traces.md#kernel-and-client-save-and-restore","grade":"named-only","row":400,"section":"Kernel and client save and restore","state":"To do"}
@@ -401,7 +401,7 @@
 {"doc":"devices/cmap/behaviour.md#bring-up-sequence","grade":"named-only","row":426,"section":"Bring-up sequence","state":"To do"}
 {"doc":"devices/cmap/README.md#cmap","grade":"named-only","row":427,"section":"cmap","state":"To do"}
 {"doc":"devices/cmap/README.md#cmap","grade":"named-only","row":428,"section":"cmap","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasprobe-in-usrcpusysgenip28bootmgrasamgras_inito-at-0x770","grade":"named-only","row":429,"section":"`MgrasProbe` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x770","state":"To do"}
+{"doc":"devices/cmap/behaviour.md#palette-addressing-and-the-entry-counter","grade":"named-only","row":429,"section":"Palette addressing and the entry counter","state":"To do"}
 {"doc":"devices/mgras/two-re.md#selecting-a-pixel-processor","grade":"named-only","row":430,"section":"Selecting a pixel processor","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"named-only","row":431,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"To do"}
 {"doc":"devices/mgras/two-re.md#every-write-of-the-raster-engine-select-register","grade":"named-only","row":432,"section":"Every write of the raster engine select register","state":"To do"}
@@ -475,7 +475,7 @@
 {"doc":"software/opengl/gl-command-details.md#emitter-addresses-of-the-state-and-enable-calls","grade":"named-only","row":500,"section":"Emitter addresses of the state and enable calls","state":"To do"}
 {"doc":"devices/mgras/two-re.md#texture-path-counts-save-restore-and-passes-on-mxi-and-emxi","grade":"named-only","row":501,"section":"Texture path counts, save, restore and passes on MXI and EMXI","state":"To do"}
 {"doc":"devices/mgras/two-re.md#texture-memory-on-two-engine-boards","grade":"named-only","row":502,"section":"Texture memory on two-engine boards","state":"To do"}
-{"doc":"devices/hq3/token-routing.md#the-user-status-word-bits-0-and-1","grade":"named-only","row":503,"section":"The user status word: bits 0 and 1","state":"To do"}
+{"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":503,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#status-bits-and-waits","grade":"named-only","row":504,"section":"Status bits and waits","state":"To do"}
 {"doc":"devices/ge11/geometry-tokens.md#which-results-the-geometry-engine-produces-for-the-guest","grade":"named-only","row":505,"section":"Which results the geometry engine produces for the guest","state":"To do"}
 {"doc":"software/opengl/visual-texture-and-context-words.md#the-second-texture-mode-word-0x5f-and-the-base-word-0xeb","grade":"named-only","row":506,"section":"The second texture-mode word `0x5f` and the base word `0xeb`","state":"To do"}
@@ -570,7 +570,7 @@
 {"doc":"devices/hq3/token-routing.md#where-the-shipped-code-writes-commands-0x124400-0x120400-and-0x020400","grade":"named-only","row":597,"section":"Where the shipped code writes commands: 0x124400, 0x120400 and 0x020400","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":598,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":599,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
-{"doc":"software/kernel/host-transfer-tables.md#context-switches-requests-and-exit","grade":"named-only","row":600,"section":"Context switches, requests and exit","state":"To do"}
+{"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":600,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":601,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":602,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":603,"section":"A command cut short","state":"To do"}
@@ -612,9 +612,9 @@
 {"doc":"","grade":"named-only","row":642,"section":"","state":"To do"}
 {"doc":"devices/mgras/two-re.md#addresses-of-the-select-register-writers","grade":"named-only","row":643,"section":"Addresses of the select-register writers","state":"To do"}
 {"doc":"devices/mgras/two-re.md#every-write-of-the-raster-engine-select-register","grade":"named-only","row":644,"section":"Every write of the raster engine select register","state":"To do"}
-{"doc":"devices/mgras/prom-handoff.md#state-left-in-the-board","grade":"named-only","row":645,"section":"State left in the board","state":"To do"}
+{"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":645,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
 {"doc":"software/kernel/host-transfer-tables.md#table-entries-and-request-lists","grade":"named-only","row":646,"section":"Table entries and request lists","state":"To do"}
-{"doc":"software/kernel/host-transfer-tables.md#context-switches-requests-and-exit","grade":"named-only","row":647,"section":"Context switches, requests and exit","state":"To do"}
+{"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":647,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_dma.o.md#readings-usrcpusysgenip28bootmgrasamgras_dmao","grade":"named-only","row":648,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_dma.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_dma.o.md#readings-usrcpusysgenip28bootmgrasamgras_dmao","grade":"named-only","row":649,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_dma.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_dma.o.md#readings-usrcpusysgenip28bootmgrasamgras_dmao","grade":"named-only","row":650,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_dma.o)`","state":"To do"}
@@ -624,16 +624,16 @@
 {"doc":"software/kernel/host-transfer-tables.md#context-switches-requests-and-exit","grade":"named-only","row":654,"section":"Context switches, requests and exit","state":"To do"}
 {"doc":"software/kernel/host-transfer-tables.md#context-switches-requests-and-exit","grade":"named-only","row":655,"section":"Context switches, requests and exit","state":"To do"}
 {"doc":"software/kernel/host-transfer-tables.md#context-switches-requests-and-exit","grade":"named-only","row":656,"section":"Context switches, requests and exit","state":"To do"}
-{"doc":"software/kernel/host-transfer-tables.md#context-switches-requests-and-exit","grade":"named-only","row":657,"section":"Context switches, requests and exit","state":"To do"}
+{"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":657,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
 {"doc":"software/kernel/host-transfer-tables.md#table-entries-and-request-lists","grade":"named-only","row":658,"section":"Table entries and request lists","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_dma.o.md#readings-usrcpusysgenip28bootmgrasamgras_dmao","grade":"named-only","row":659,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_dma.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_dma.o.md#readings-usrcpusysgenip28bootmgrasamgras_dmao","grade":"named-only","row":660,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_dma.o)`","state":"To do"}
 {"doc":"software/kernel/host-transfer-tables.md#table-entries-and-request-lists","grade":"named-only","row":661,"section":"Table entries and request lists","state":"To do"}
-{"doc":"software/kernel/host-transfer-tables.md#table-entries-and-request-lists","grade":"named-only","row":662,"section":"Table entries and request lists","state":"To do"}
+{"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":662,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_dma.o.md#readings-usrcpusysgenip28bootmgrasamgras_dmao","grade":"named-only","row":663,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_dma.o)`","state":"To do"}
 {"doc":"software/kernel/host-transfer-tables.md#context-switches-requests-and-exit","grade":"named-only","row":664,"section":"Context switches, requests and exit","state":"To do"}
 {"doc":"software/kernel/host-transfer-tables.md#context-switches-requests-and-exit","grade":"named-only","row":665,"section":"Context switches, requests and exit","state":"To do"}
-{"doc":"","grade":"named-only","row":666,"section":"","state":"To do"}
+{"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":666,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":667,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":668,"section":"","state":"To do"}
 {"doc":"devices/te1/texture-traces.md#kernel-and-client-save-and-restore","grade":"named-only","row":669,"section":"Kernel and client save and restore","state":"To do"}
@@ -645,7 +645,7 @@
 {"doc":"devices/mgras/board-identity.md#where-the-identity-words-go-and-what-irix-prints","grade":"named-only","row":675,"section":"Where the identity words go and what IRIX prints","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#1-reset-mgrasreset-0x1334-and-0x1248","grade":"named-only","row":676,"section":"1. Reset (`MgrasReset`, 0x1334 and 0x1248)","state":"To do"}
 {"doc":"devices/mgras/board-identity.md#where-the-identity-words-go-and-what-irix-prints","grade":"named-only","row":677,"section":"Where the identity words go and what IRIX prints","state":"To do"}
-{"doc":"software/kernel/hq4-host-interface.md#where-the-boards-interrupt-packets-go","grade":"named-only","row":678,"section":"Where the board's interrupt packets go","state":"To do"}
+{"doc":"devices/xtalk/README.md#errata-and-driver-workarounds","grade":"named-only","row":678,"section":"Errata and driver workarounds","state":"To do"}
 {"doc":"devices/mgras/two-re.md#selecting-a-pixel-processor","grade":"named-only","row":680,"section":"Selecting a pixel processor","state":"To do"}
 {"doc":"devices/mgras/board-identity.md#where-the-identity-words-go-and-what-irix-prints","grade":"named-only","row":681,"section":"Where the identity words go and what IRIX prints","state":"To do"}
 {"doc":"devices/mgras/indigo2-second-board.md#probe-as-the-prom-and-the-kernel-make-it","grade":"named-only","row":682,"section":"Probe, as the PROM and the kernel make it","state":"To do"}
@@ -667,7 +667,7 @@
 {"doc":"devices/cmap/behaviour.md#bring-up-sequence","grade":"named-only","row":698,"section":"Bring-up sequence","state":"To do"}
 {"doc":"devices/cmap/README.md#cmap","grade":"named-only","row":699,"section":"cmap","state":"To do"}
 {"doc":"devices/cmap/README.md#cmap","grade":"named-only","row":700,"section":"cmap","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasprobe-in-usrcpusysgenip28bootmgrasamgras_inito-at-0x770","grade":"named-only","row":701,"section":"`MgrasProbe` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x770","state":"To do"}
+{"doc":"devices/cmap/behaviour.md#palette-addressing-and-the-entry-counter","grade":"named-only","row":701,"section":"Palette addressing and the entry counter","state":"To do"}
 {"doc":"devices/mgras/two-re.md#selecting-a-pixel-processor","grade":"named-only","row":702,"section":"Selecting a pixel processor","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"named-only","row":703,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"To do"}
 {"doc":"devices/mgras/two-re.md#every-write-of-the-raster-engine-select-register","grade":"named-only","row":704,"section":"Every write of the raster engine select register","state":"To do"}
@@ -684,7 +684,7 @@
 {"doc":"devices/mgras/draw-buffer-pointers.md#the-32db-one-engine-format-the-gl-buffer-words-and-the-swap","grade":"named-only","row":715,"section":"The 32db one-engine format, the GL buffer words and the swap","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#21-the-option-bit-and-what-it-selects","grade":"named-only","row":716,"section":"2.1 The option bit and what it selects","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#21-the-option-bit-and-what-it-selects","grade":"named-only","row":717,"section":"2.1 The option bit and what it selects","state":"To do"}
-{"doc":"devices/cmap/behaviour.md#bring-up-sequence","grade":"named-only","row":718,"section":"Bring-up sequence","state":"To do"}
+{"doc":"devices/cmap/behaviour.md#reset-values","grade":"named-only","row":718,"section":"Reset values","state":"To do"}
 {"doc":"software/kernel/microcode-download.md#the-loaders-order","grade":"named-only","row":719,"section":"The loader's order","state":"To do"}
 {"doc":"devices/mgras/draw-buffer-pointers.md#the-32db-one-engine-format-the-gl-buffer-words-and-the-swap","grade":"named-only","row":720,"section":"The 32db one-engine format, the GL buffer words and the swap","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":721,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
@@ -740,7 +740,7 @@
 {"doc":"software/opengl/gl-command-details.md#emitter-addresses-of-the-state-and-enable-calls","grade":"named-only","row":771,"section":"Emitter addresses of the state and enable calls","state":"To do"}
 {"doc":"devices/mgras/two-re.md#texture-path-counts-save-restore-and-passes-on-mxi-and-emxi","grade":"named-only","row":772,"section":"Texture path counts, save, restore and passes on MXI and EMXI","state":"To do"}
 {"doc":"devices/mgras/two-re.md#texture-memory-on-two-engine-boards","grade":"named-only","row":773,"section":"Texture memory on two-engine boards","state":"To do"}
-{"doc":"devices/hq3/token-routing.md#the-user-status-word-bits-0-and-1","grade":"named-only","row":774,"section":"The user status word: bits 0 and 1","state":"To do"}
+{"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":774,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#status-bits-and-waits","grade":"named-only","row":775,"section":"Status bits and waits","state":"To do"}
 {"doc":"devices/ge11/geometry-tokens.md#which-results-the-geometry-engine-produces-for-the-guest","grade":"named-only","row":776,"section":"Which results the geometry engine produces for the guest","state":"To do"}
 {"doc":"software/opengl/visual-texture-and-context-words.md#the-second-texture-mode-word-0x5f-and-the-base-word-0xeb","grade":"named-only","row":777,"section":"The second texture-mode word `0x5f` and the base word `0xeb`","state":"To do"}
@@ -841,7 +841,7 @@
 {"doc":"devices/hq3/token-routing.md#where-the-shipped-code-writes-commands-0x124400-0x120400-and-0x020400","grade":"named-only","row":1119,"section":"Where the shipped code writes commands: 0x124400, 0x120400 and 0x020400","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1120,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1121,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
-{"doc":"software/kernel/host-transfer-tables.md#context-switches-requests-and-exit","grade":"named-only","row":1122,"section":"Context switches, requests and exit","state":"To do"}
+{"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":1122,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":1123,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1124,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":1125,"section":"A command cut short","state":"To do"}
@@ -881,9 +881,9 @@
 {"doc":"","grade":"named-only","row":1162,"section":"","state":"To do"}
 {"doc":"devices/mgras/two-re.md#addresses-of-the-select-register-writers","grade":"named-only","row":1163,"section":"Addresses of the select-register writers","state":"To do"}
 {"doc":"devices/mgras/two-re.md#every-write-of-the-raster-engine-select-register","grade":"named-only","row":1164,"section":"Every write of the raster engine select register","state":"To do"}
-{"doc":"devices/mgras/prom-handoff.md#state-left-in-the-board","grade":"named-only","row":1165,"section":"State left in the board","state":"To do"}
+{"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":1165,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
 {"doc":"software/kernel/host-transfer-tables.md#table-entries-and-request-lists","grade":"named-only","row":1166,"section":"Table entries and request lists","state":"To do"}
-{"doc":"software/kernel/host-transfer-tables.md#context-switches-requests-and-exit","grade":"named-only","row":1167,"section":"Context switches, requests and exit","state":"To do"}
+{"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":1167,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_dma.o.md#readings-usrcpusysgenip28bootmgrasamgras_dmao","grade":"named-only","row":1168,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_dma.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_dma.o.md#readings-usrcpusysgenip28bootmgrasamgras_dmao","grade":"named-only","row":1169,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_dma.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_dma.o.md#readings-usrcpusysgenip28bootmgrasamgras_dmao","grade":"named-only","row":1170,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_dma.o)`","state":"To do"}
@@ -893,16 +893,16 @@
 {"doc":"software/kernel/host-transfer-tables.md#context-switches-requests-and-exit","grade":"named-only","row":1174,"section":"Context switches, requests and exit","state":"To do"}
 {"doc":"software/kernel/host-transfer-tables.md#context-switches-requests-and-exit","grade":"named-only","row":1175,"section":"Context switches, requests and exit","state":"To do"}
 {"doc":"software/kernel/host-transfer-tables.md#context-switches-requests-and-exit","grade":"named-only","row":1176,"section":"Context switches, requests and exit","state":"To do"}
-{"doc":"software/kernel/host-transfer-tables.md#context-switches-requests-and-exit","grade":"named-only","row":1177,"section":"Context switches, requests and exit","state":"To do"}
+{"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":1177,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
 {"doc":"software/kernel/host-transfer-tables.md#table-entries-and-request-lists","grade":"named-only","row":1178,"section":"Table entries and request lists","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_dma.o.md#readings-usrcpusysgenip28bootmgrasamgras_dmao","grade":"named-only","row":1179,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_dma.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_dma.o.md#readings-usrcpusysgenip28bootmgrasamgras_dmao","grade":"named-only","row":1180,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_dma.o)`","state":"To do"}
 {"doc":"software/kernel/host-transfer-tables.md#table-entries-and-request-lists","grade":"named-only","row":1181,"section":"Table entries and request lists","state":"To do"}
-{"doc":"software/kernel/host-transfer-tables.md#table-entries-and-request-lists","grade":"named-only","row":1182,"section":"Table entries and request lists","state":"To do"}
+{"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":1182,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_dma.o.md#readings-usrcpusysgenip28bootmgrasamgras_dmao","grade":"named-only","row":1183,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_dma.o)`","state":"To do"}
 {"doc":"software/kernel/host-transfer-tables.md#context-switches-requests-and-exit","grade":"named-only","row":1184,"section":"Context switches, requests and exit","state":"To do"}
 {"doc":"software/kernel/host-transfer-tables.md#context-switches-requests-and-exit","grade":"named-only","row":1185,"section":"Context switches, requests and exit","state":"To do"}
-{"doc":"","grade":"named-only","row":1186,"section":"","state":"To do"}
+{"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":1186,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1187,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":1188,"section":"","state":"To do"}
 {"doc":"devices/te1/texture-traces.md#kernel-and-client-save-and-restore","grade":"named-only","row":1189,"section":"Kernel and client save and restore","state":"To do"}
@@ -914,7 +914,7 @@
 {"doc":"devices/mgras/board-identity.md#where-the-identity-words-go-and-what-irix-prints","grade":"named-only","row":1195,"section":"Where the identity words go and what IRIX prints","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#1-reset-mgrasreset-0x1334-and-0x1248","grade":"named-only","row":1196,"section":"1. Reset (`MgrasReset`, 0x1334 and 0x1248)","state":"To do"}
 {"doc":"devices/mgras/board-identity.md#where-the-identity-words-go-and-what-irix-prints","grade":"named-only","row":1197,"section":"Where the identity words go and what IRIX prints","state":"To do"}
-{"doc":"software/kernel/hq4-host-interface.md#where-the-boards-interrupt-packets-go","grade":"named-only","row":1198,"section":"Where the board's interrupt packets go","state":"To do"}
+{"doc":"devices/xtalk/README.md#errata-and-driver-workarounds","grade":"named-only","row":1198,"section":"Errata and driver workarounds","state":"To do"}
 {"doc":"devices/mgras/two-re.md#selecting-a-pixel-processor","grade":"named-only","row":1200,"section":"Selecting a pixel processor","state":"To do"}
 {"doc":"devices/mgras/board-identity.md#where-the-identity-words-go-and-what-irix-prints","grade":"named-only","row":1201,"section":"Where the identity words go and what IRIX prints","state":"To do"}
 {"doc":"devices/mgras/indigo2-second-board.md#probe-as-the-prom-and-the-kernel-make-it","grade":"named-only","row":1202,"section":"Probe, as the PROM and the kernel make it","state":"To do"}
@@ -936,7 +936,7 @@
 {"doc":"devices/cmap/behaviour.md#bring-up-sequence","grade":"named-only","row":1218,"section":"Bring-up sequence","state":"To do"}
 {"doc":"devices/cmap/README.md#cmap","grade":"named-only","row":1219,"section":"cmap","state":"To do"}
 {"doc":"devices/cmap/README.md#cmap","grade":"named-only","row":1220,"section":"cmap","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasprobe-in-usrcpusysgenip28bootmgrasamgras_inito-at-0x770","grade":"named-only","row":1221,"section":"`MgrasProbe` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x770","state":"To do"}
+{"doc":"devices/cmap/behaviour.md#palette-addressing-and-the-entry-counter","grade":"named-only","row":1221,"section":"Palette addressing and the entry counter","state":"To do"}
 {"doc":"devices/mgras/two-re.md#selecting-a-pixel-processor","grade":"named-only","row":1222,"section":"Selecting a pixel processor","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"named-only","row":1223,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"To do"}
 {"doc":"devices/mgras/two-re.md#every-write-of-the-raster-engine-select-register","grade":"named-only","row":1224,"section":"Every write of the raster engine select register","state":"To do"}
@@ -951,7 +951,7 @@
 {"doc":"software/kernel/microcode-download.md#sources-and-grades","grade":"named-only","row":1233,"section":"Sources and grades","state":"To do"}
 {"doc":"devices/mgras/board-identity.md#the-ge-revision-read-and-what-a-failed-download-looks-like","grade":"located","row":1234,"section":"The GE revision read and what a failed download looks like","state":"Partial"}
 {"doc":"devices/mgras/draw-buffer-pointers.md#the-32db-one-engine-format-the-gl-buffer-words-and-the-swap","grade":"named-only","row":1235,"section":"The 32db one-engine format, the GL buffer words and the swap","state":"To do"}
-{"doc":"devices/cmap/behaviour.md#bring-up-sequence","grade":"named-only","row":1236,"section":"Bring-up sequence","state":"To do"}
+{"doc":"devices/cmap/behaviour.md#reset-values","grade":"named-only","row":1236,"section":"Reset values","state":"To do"}
 {"doc":"software/kernel/microcode-download.md#the-loaders-order","grade":"named-only","row":1237,"section":"The loader's order","state":"To do"}
 {"doc":"devices/mgras/draw-buffer-pointers.md#the-32db-one-engine-format-the-gl-buffer-words-and-the-swap","grade":"named-only","row":1238,"section":"The 32db one-engine format, the GL buffer words and the swap","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1239,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
@@ -1007,7 +1007,7 @@
 {"doc":"software/opengl/gl-command-details.md#emitter-addresses-of-the-state-and-enable-calls","grade":"named-only","row":1289,"section":"Emitter addresses of the state and enable calls","state":"To do"}
 {"doc":"devices/mgras/two-re.md#texture-path-counts-save-restore-and-passes-on-mxi-and-emxi","grade":"named-only","row":1290,"section":"Texture path counts, save, restore and passes on MXI and EMXI","state":"To do"}
 {"doc":"devices/mgras/two-re.md#texture-memory-on-two-engine-boards","grade":"named-only","row":1291,"section":"Texture memory on two-engine boards","state":"To do"}
-{"doc":"devices/hq3/token-routing.md#the-user-status-word-bits-0-and-1","grade":"named-only","row":1292,"section":"The user status word: bits 0 and 1","state":"To do"}
+{"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":1292,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#status-bits-and-waits","grade":"named-only","row":1293,"section":"Status bits and waits","state":"To do"}
 {"doc":"devices/ge11/geometry-tokens.md#which-results-the-geometry-engine-produces-for-the-guest","grade":"named-only","row":1294,"section":"Which results the geometry engine produces for the guest","state":"To do"}
 {"doc":"software/opengl/visual-texture-and-context-words.md#the-second-texture-mode-word-0x5f-and-the-base-word-0xeb","grade":"named-only","row":1295,"section":"The second texture-mode word `0x5f` and the base word `0xeb`","state":"To do"}
@@ -1106,7 +1106,7 @@
 {"doc":"devices/hq3/token-routing.md#where-the-shipped-code-writes-commands-0x124400-0x120400-and-0x020400","grade":"named-only","row":1410,"section":"Where the shipped code writes commands: 0x124400, 0x120400 and 0x020400","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1411,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1412,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
-{"doc":"software/kernel/host-transfer-tables.md#context-switches-requests-and-exit","grade":"named-only","row":1413,"section":"Context switches, requests and exit","state":"To do"}
+{"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":1413,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":1414,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1415,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":1416,"section":"A command cut short","state":"To do"}
@@ -1148,9 +1148,9 @@
 {"doc":"","grade":"named-only","row":1455,"section":"","state":"To do"}
 {"doc":"devices/mgras/two-re.md#addresses-of-the-select-register-writers","grade":"named-only","row":1456,"section":"Addresses of the select-register writers","state":"To do"}
 {"doc":"devices/mgras/two-re.md#every-write-of-the-raster-engine-select-register","grade":"named-only","row":1457,"section":"Every write of the raster engine select register","state":"To do"}
-{"doc":"devices/mgras/prom-handoff.md#state-left-in-the-board","grade":"named-only","row":1458,"section":"State left in the board","state":"To do"}
+{"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":1458,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
 {"doc":"software/kernel/host-transfer-tables.md#table-entries-and-request-lists","grade":"named-only","row":1459,"section":"Table entries and request lists","state":"To do"}
-{"doc":"software/kernel/host-transfer-tables.md#context-switches-requests-and-exit","grade":"named-only","row":1460,"section":"Context switches, requests and exit","state":"To do"}
+{"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":1460,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_dma.o.md#readings-usrcpusysgenip28bootmgrasamgras_dmao","grade":"named-only","row":1461,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_dma.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_dma.o.md#readings-usrcpusysgenip28bootmgrasamgras_dmao","grade":"named-only","row":1462,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_dma.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_dma.o.md#readings-usrcpusysgenip28bootmgrasamgras_dmao","grade":"named-only","row":1463,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_dma.o)`","state":"To do"}
@@ -1160,16 +1160,16 @@
 {"doc":"software/kernel/host-transfer-tables.md#context-switches-requests-and-exit","grade":"named-only","row":1467,"section":"Context switches, requests and exit","state":"To do"}
 {"doc":"software/kernel/host-transfer-tables.md#context-switches-requests-and-exit","grade":"named-only","row":1468,"section":"Context switches, requests and exit","state":"To do"}
 {"doc":"software/kernel/host-transfer-tables.md#context-switches-requests-and-exit","grade":"named-only","row":1469,"section":"Context switches, requests and exit","state":"To do"}
-{"doc":"software/kernel/host-transfer-tables.md#context-switches-requests-and-exit","grade":"named-only","row":1470,"section":"Context switches, requests and exit","state":"To do"}
+{"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":1470,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
 {"doc":"software/kernel/host-transfer-tables.md#table-entries-and-request-lists","grade":"named-only","row":1471,"section":"Table entries and request lists","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_dma.o.md#readings-usrcpusysgenip28bootmgrasamgras_dmao","grade":"named-only","row":1472,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_dma.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_dma.o.md#readings-usrcpusysgenip28bootmgrasamgras_dmao","grade":"named-only","row":1473,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_dma.o)`","state":"To do"}
 {"doc":"software/kernel/host-transfer-tables.md#table-entries-and-request-lists","grade":"named-only","row":1474,"section":"Table entries and request lists","state":"To do"}
-{"doc":"software/kernel/host-transfer-tables.md#table-entries-and-request-lists","grade":"named-only","row":1475,"section":"Table entries and request lists","state":"To do"}
+{"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":1475,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_dma.o.md#readings-usrcpusysgenip28bootmgrasamgras_dmao","grade":"named-only","row":1476,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_dma.o)`","state":"To do"}
 {"doc":"software/kernel/host-transfer-tables.md#context-switches-requests-and-exit","grade":"named-only","row":1477,"section":"Context switches, requests and exit","state":"To do"}
 {"doc":"software/kernel/host-transfer-tables.md#context-switches-requests-and-exit","grade":"named-only","row":1478,"section":"Context switches, requests and exit","state":"To do"}
-{"doc":"","grade":"named-only","row":1479,"section":"","state":"To do"}
+{"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":1479,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1480,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":1481,"section":"","state":"To do"}
 {"doc":"devices/te1/texture-traces.md#kernel-and-client-save-and-restore","grade":"named-only","row":1482,"section":"Kernel and client save and restore","state":"To do"}
@@ -1181,7 +1181,7 @@
 {"doc":"devices/mgras/board-identity.md#where-the-identity-words-go-and-what-irix-prints","grade":"named-only","row":1488,"section":"Where the identity words go and what IRIX prints","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#1-reset-mgrasreset-0x1334-and-0x1248","grade":"named-only","row":1489,"section":"1. Reset (`MgrasReset`, 0x1334 and 0x1248)","state":"To do"}
 {"doc":"devices/mgras/board-identity.md#where-the-identity-words-go-and-what-irix-prints","grade":"named-only","row":1490,"section":"Where the identity words go and what IRIX prints","state":"To do"}
-{"doc":"software/kernel/hq4-host-interface.md#where-the-boards-interrupt-packets-go","grade":"named-only","row":1491,"section":"Where the board's interrupt packets go","state":"To do"}
+{"doc":"devices/xtalk/README.md#errata-and-driver-workarounds","grade":"named-only","row":1491,"section":"Errata and driver workarounds","state":"To do"}
 {"doc":"devices/mgras/two-re.md#selecting-a-pixel-processor","grade":"named-only","row":1493,"section":"Selecting a pixel processor","state":"To do"}
 {"doc":"devices/mgras/board-identity.md#where-the-identity-words-go-and-what-irix-prints","grade":"named-only","row":1494,"section":"Where the identity words go and what IRIX prints","state":"To do"}
 {"doc":"devices/mgras/indigo2-second-board.md#probe-as-the-prom-and-the-kernel-make-it","grade":"named-only","row":1495,"section":"Probe, as the PROM and the kernel make it","state":"To do"}
@@ -1203,7 +1203,7 @@
 {"doc":"devices/cmap/behaviour.md#bring-up-sequence","grade":"named-only","row":1511,"section":"Bring-up sequence","state":"To do"}
 {"doc":"devices/cmap/README.md#cmap","grade":"named-only","row":1512,"section":"cmap","state":"To do"}
 {"doc":"devices/cmap/README.md#cmap","grade":"named-only","row":1513,"section":"cmap","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasprobe-in-usrcpusysgenip28bootmgrasamgras_inito-at-0x770","grade":"named-only","row":1514,"section":"`MgrasProbe` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x770","state":"To do"}
+{"doc":"devices/cmap/behaviour.md#palette-addressing-and-the-entry-counter","grade":"named-only","row":1514,"section":"Palette addressing and the entry counter","state":"To do"}
 {"doc":"devices/mgras/two-re.md#selecting-a-pixel-processor","grade":"named-only","row":1515,"section":"Selecting a pixel processor","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"named-only","row":1516,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"To do"}
 {"doc":"devices/mgras/two-re.md#every-write-of-the-raster-engine-select-register","grade":"named-only","row":1517,"section":"Every write of the raster engine select register","state":"To do"}
@@ -1220,7 +1220,7 @@
 {"doc":"devices/mgras/draw-buffer-pointers.md#the-32db-one-engine-format-the-gl-buffer-words-and-the-swap","grade":"named-only","row":1528,"section":"The 32db one-engine format, the GL buffer words and the swap","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#21-the-option-bit-and-what-it-selects","grade":"named-only","row":1529,"section":"2.1 The option bit and what it selects","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#21-the-option-bit-and-what-it-selects","grade":"named-only","row":1530,"section":"2.1 The option bit and what it selects","state":"To do"}
-{"doc":"devices/cmap/behaviour.md#bring-up-sequence","grade":"named-only","row":1531,"section":"Bring-up sequence","state":"To do"}
+{"doc":"devices/cmap/behaviour.md#reset-values","grade":"named-only","row":1531,"section":"Reset values","state":"To do"}
 {"doc":"software/kernel/microcode-download.md#the-loaders-order","grade":"named-only","row":1532,"section":"The loader's order","state":"To do"}
 {"doc":"devices/mgras/draw-buffer-pointers.md#the-32db-one-engine-format-the-gl-buffer-words-and-the-swap","grade":"named-only","row":1533,"section":"The 32db one-engine format, the GL buffer words and the swap","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1534,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
@@ -1276,7 +1276,7 @@
 {"doc":"software/opengl/gl-command-details.md#emitter-addresses-of-the-state-and-enable-calls","grade":"named-only","row":1584,"section":"Emitter addresses of the state and enable calls","state":"To do"}
 {"doc":"devices/mgras/two-re.md#texture-path-counts-save-restore-and-passes-on-mxi-and-emxi","grade":"named-only","row":1585,"section":"Texture path counts, save, restore and passes on MXI and EMXI","state":"To do"}
 {"doc":"devices/mgras/two-re.md#texture-memory-on-two-engine-boards","grade":"named-only","row":1586,"section":"Texture memory on two-engine boards","state":"To do"}
-{"doc":"devices/hq3/token-routing.md#the-user-status-word-bits-0-and-1","grade":"named-only","row":1587,"section":"The user status word: bits 0 and 1","state":"To do"}
+{"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":1587,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#status-bits-and-waits","grade":"named-only","row":1588,"section":"Status bits and waits","state":"To do"}
 {"doc":"devices/ge11/geometry-tokens.md#which-results-the-geometry-engine-produces-for-the-guest","grade":"named-only","row":1589,"section":"Which results the geometry engine produces for the guest","state":"To do"}
 {"doc":"software/opengl/visual-texture-and-context-words.md#the-second-texture-mode-word-0x5f-and-the-base-word-0xeb","grade":"named-only","row":1590,"section":"The second texture-mode word `0x5f` and the base word `0xeb`","state":"To do"}
@@ -2300,6 +2300,7 @@
 {"doc":"devices/vc3/cursor-and-did.md#sources-and-grades","grade":"named-only","row":12571,"section":"Sources and grades","state":"To do"}
 {"doc":"devices/vc3/cursor-and-did.md#window-ids-and-clip-ids","grade":"named-only","row":12573,"section":"Window IDs and clip IDs","state":"To do"}
 {"doc":"devices/vc3/cursor-and-did.md#window-ids-and-clip-ids","grade":"named-only","row":12582,"section":"Window IDs and clip IDs","state":"To do"}
+{"doc":"devices/cmap/dac-and-xmap.md#main-mode-words-and-the-colour-map-groups","grade":"named-only","row":12594,"section":"Main mode words and the colour map groups","state":"To do"}
 {"doc":"software/xsgi/screen-copy-and-image-transfer.md#what-the-x-server-does-for-a-screen-copy","grade":"named-only","row":12617,"section":"What the X server does for a screen copy","state":"To do"}
 {"doc":"software/xsgi/screen-copy-and-image-transfer.md#sources-and-grades","grade":"named-only","row":12618,"section":"Sources and grades","state":"To do"}
 {"doc":"software/xsgi/screen-copy-and-image-transfer.md#sources-and-grades","grade":"named-only","row":12619,"section":"Sources and grades","state":"To do"}
@@ -2311,7 +2312,7 @@
 {"doc":"devices/mgras/draw-buffer-pointers.md#reading-the-pointer-word-register-0x16d","grade":"named-only","row":12690,"section":"Reading the pointer word (register 0x16D)","state":"To do"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-impactpc.so.md#readings-usrlibx11dyddximpactpcso","grade":"located","row":12691,"section":"Readings: `usr/lib/X11/dyDDX/impactpc.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-impactpc.so.md#readings-usrlibx11dyddximpactpcso","grade":"located","row":12692,"section":"Readings: `usr/lib/X11/dyDDX/impactpc.so`","state":"Partial"}
-{"doc":"devices/vc3/cursor-and-did.md#sources-and-grades","grade":"named-only","row":12693,"section":"Sources and grades","state":"To do"}
+{"doc":"devices/cmap/dac-and-xmap.md#main-mode-words-and-the-colour-map-groups","grade":"named-only","row":12693,"section":"Main mode words and the colour map groups","state":"To do"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-impactpc.so.md#readings-usrlibx11dyddximpactpcso","grade":"named-only","row":12694,"section":"Readings: `usr/lib/X11/dyDDX/impactpc.so`","state":"To do"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-impactpc.so.md#readings-usrlibx11dyddximpactpcso","grade":"understood","row":12697,"section":"Readings: `usr/lib/X11/dyDDX/impactpc.so`","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-impactpc.so.md#readings-usrlibx11dyddximpactpcso","grade":"located","row":12699,"section":"Readings: `usr/lib/X11/dyDDX/impactpc.so`","state":"Partial"}
