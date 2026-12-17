@@ -1,7 +1,7 @@
 <!-- generated from devices/mgras/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 4a4fed43edd7dc5e73a6703e4226ed2810dcbe3f6a6db3f718737cbf7efcc601 -->
+<!-- input sha256 2a37b064a876336b59a31ad09e002ed4942503ee5ca8b072f3a59266e300b287 -->
 
 # board-level words of the Impact graphics subsystem
 
@@ -61,7 +61,9 @@ the two TRAM fields, bits 6:4 the RB revision on product 0. The RE count
 and the meaning of the TRAM fields depend on the product field of the word at
 0x072488 (BDVERS2): product 0 has two RE unless bits 6:4 are 3 or 7; product 1
 has one RE and no TRAM; products 2 and 3 have one RE per GE, with 0 or 4 TRAMs
-per path. Bit 7 of the byte is not read. Inferred from the kernel object.
+per path. Bit 7 of the byte is not read. The address also takes writes (the
+board configuration word, see BOARD_CONFIG_OFFSET); a read returns the strap
+bits, not the last write (inferred). Inferred from the kernel object.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|

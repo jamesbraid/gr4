@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 4a4fed43edd7dc5e73a6703e4226ed2810dcbe3f6a6db3f718737cbf7efcc601 */
+/* input sha256 2a37b064a876336b59a31ad09e002ed4942503ee5ca8b072f3a59266e300b287 */
 /* board-level words of the Impact graphics subsystem */
 #ifndef MGRAS_GEN_H
 #define MGRAS_GEN_H
@@ -41,7 +41,9 @@
  * 1
  * has one RE and no TRAM; products 2 and 3 have one RE per GE, with 0 or 4
  * TRAMs
- * per path. Bit 7 of the byte is not read. Inferred from the kernel object.
+ * per path. Bit 7 of the byte is not read. The address also takes writes (the
+ * board configuration word, see BOARD_CONFIG_OFFSET); a read returns the strap
+ * bits, not the last write (inferred). Inferred from the kernel object.
  */
 /* word BDVERS1: 32 bits; driver and firmware readings */
 #define MGRAS_BDVERS1_WIDTH                          32 /* inferred */

@@ -180,7 +180,9 @@ the two TRAM fields, bits 6:4 the RB revision on product 0. The RE count
 and the meaning of the TRAM fields depend on the product field of the word at
 0x072488 (BDVERS2): product 0 has two RE unless bits 6:4 are 3 or 7; product 1
 has one RE and no TRAM; products 2 and 3 have one RE per GE, with 0 or 4 TRAMs
-per path. Bit 7 of the byte is not read. Inferred from the kernel object."""
+per path. Bit 7 of the byte is not read. The address also takes writes (the
+board configuration word, see BOARD_CONFIG_OFFSET); a read returns the strap
+bits, not the last write (inferred). Inferred from the kernel object."""
 
 [words.BDVERS1.fields.tram_field_0]
 bits = [25, 24]

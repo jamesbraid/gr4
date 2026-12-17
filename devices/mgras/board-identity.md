@@ -71,6 +71,15 @@ not 0x000000. Which offset a 32-bit load of it takes on the board is unknown;
 a capture of 32-bit reads at 0x00 and 0x04 from one board would settle it
 ([the widget page](../xtalk/README.md#register-map)).
 
+The address 0x072408 also takes writes: it is the board configuration word
+that the timing, genlock and pixel-clock code writes ([video-sync.md](video-sync.md#14-the-board-configuration-word-at-0x072408)).
+The kernel's board initialisation calls the host-interface set-up, which writes
+0x40 there, before it calls the identity gather (call order in
+[the kernel reading](readings/mgras.a-mgras_init.o.md)), and the captured boards still report
+different TRAM fields, so a read returns the strap bits, not the last write
+(inferred; no read-after-write capture exists, and one on a board would
+settle it).
+
 Between steps the kernel waits on the HQ status word and the FIFO level,
 which belong to the host interface, not to this page.
 
