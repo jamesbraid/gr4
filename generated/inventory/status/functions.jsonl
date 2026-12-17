@@ -139,7 +139,7 @@
 {"doc":"devices/cmap/README.md#cmap","grade":"named-only","row":142,"section":"cmap","state":"To do"}
 {"doc":"devices/cmap/README.md#cmap","grade":"named-only","row":143,"section":"cmap","state":"To do"}
 {"doc":"devices/cmap/behaviour.md#palette-addressing-and-the-entry-counter","grade":"named-only","row":144,"section":"Palette addressing and the entry counter","state":"To do"}
-{"doc":"devices/mgras/two-re.md#selecting-a-pixel-processor","grade":"named-only","row":145,"section":"Selecting a pixel processor","state":"To do"}
+{"doc":"devices/mgras/prom-handoff.md#what-the-code-does-in-order","grade":"named-only","row":145,"section":"What the code does, in order","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"named-only","row":146,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"To do"}
 {"doc":"devices/mgras/two-re.md#every-write-of-the-raster-engine-select-register","grade":"named-only","row":147,"section":"Every write of the raster engine select register","state":"To do"}
 {"doc":"devices/hq3/token-routing.md#where-the-shipped-code-writes-commands-0x124400-0x120400-and-0x020400","grade":"named-only","row":148,"section":"Where the shipped code writes commands: 0x124400, 0x120400 and 0x020400","state":"To do"}
@@ -402,7 +402,7 @@
 {"doc":"devices/cmap/README.md#cmap","grade":"named-only","row":427,"section":"cmap","state":"To do"}
 {"doc":"devices/cmap/README.md#cmap","grade":"named-only","row":428,"section":"cmap","state":"To do"}
 {"doc":"devices/cmap/behaviour.md#palette-addressing-and-the-entry-counter","grade":"named-only","row":429,"section":"Palette addressing and the entry counter","state":"To do"}
-{"doc":"devices/mgras/two-re.md#selecting-a-pixel-processor","grade":"named-only","row":430,"section":"Selecting a pixel processor","state":"To do"}
+{"doc":"devices/mgras/prom-handoff.md#what-the-code-does-in-order","grade":"named-only","row":430,"section":"What the code does, in order","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"named-only","row":431,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"To do"}
 {"doc":"devices/mgras/two-re.md#every-write-of-the-raster-engine-select-register","grade":"named-only","row":432,"section":"Every write of the raster engine select register","state":"To do"}
 {"doc":"devices/hq3/token-routing.md#where-the-shipped-code-writes-commands-0x124400-0x120400-and-0x020400","grade":"named-only","row":433,"section":"Where the shipped code writes commands: 0x124400, 0x120400 and 0x020400","state":"To do"}
@@ -668,7 +668,7 @@
 {"doc":"devices/cmap/README.md#cmap","grade":"named-only","row":699,"section":"cmap","state":"To do"}
 {"doc":"devices/cmap/README.md#cmap","grade":"named-only","row":700,"section":"cmap","state":"To do"}
 {"doc":"devices/cmap/behaviour.md#palette-addressing-and-the-entry-counter","grade":"named-only","row":701,"section":"Palette addressing and the entry counter","state":"To do"}
-{"doc":"devices/mgras/two-re.md#selecting-a-pixel-processor","grade":"named-only","row":702,"section":"Selecting a pixel processor","state":"To do"}
+{"doc":"devices/mgras/prom-handoff.md#what-the-code-does-in-order","grade":"named-only","row":702,"section":"What the code does, in order","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"named-only","row":703,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"To do"}
 {"doc":"devices/mgras/two-re.md#every-write-of-the-raster-engine-select-register","grade":"named-only","row":704,"section":"Every write of the raster engine select register","state":"To do"}
 {"doc":"devices/hq3/token-routing.md#where-the-shipped-code-writes-commands-0x124400-0x120400-and-0x020400","grade":"named-only","row":705,"section":"Where the shipped code writes commands: 0x124400, 0x120400 and 0x020400","state":"To do"}
@@ -937,7 +937,7 @@
 {"doc":"devices/cmap/README.md#cmap","grade":"named-only","row":1219,"section":"cmap","state":"To do"}
 {"doc":"devices/cmap/README.md#cmap","grade":"named-only","row":1220,"section":"cmap","state":"To do"}
 {"doc":"devices/cmap/behaviour.md#palette-addressing-and-the-entry-counter","grade":"named-only","row":1221,"section":"Palette addressing and the entry counter","state":"To do"}
-{"doc":"devices/mgras/two-re.md#selecting-a-pixel-processor","grade":"named-only","row":1222,"section":"Selecting a pixel processor","state":"To do"}
+{"doc":"devices/mgras/prom-handoff.md#what-the-code-does-in-order","grade":"named-only","row":1222,"section":"What the code does, in order","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"named-only","row":1223,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"To do"}
 {"doc":"devices/mgras/two-re.md#every-write-of-the-raster-engine-select-register","grade":"named-only","row":1224,"section":"Every write of the raster engine select register","state":"To do"}
 {"doc":"devices/hq3/token-routing.md#where-the-shipped-code-writes-commands-0x124400-0x120400-and-0x020400","grade":"named-only","row":1225,"section":"Where the shipped code writes commands: 0x124400, 0x120400 and 0x020400","state":"To do"}
@@ -1204,7 +1204,7 @@
 {"doc":"devices/cmap/README.md#cmap","grade":"named-only","row":1512,"section":"cmap","state":"To do"}
 {"doc":"devices/cmap/README.md#cmap","grade":"named-only","row":1513,"section":"cmap","state":"To do"}
 {"doc":"devices/cmap/behaviour.md#palette-addressing-and-the-entry-counter","grade":"named-only","row":1514,"section":"Palette addressing and the entry counter","state":"To do"}
-{"doc":"devices/mgras/two-re.md#selecting-a-pixel-processor","grade":"named-only","row":1515,"section":"Selecting a pixel processor","state":"To do"}
+{"doc":"devices/mgras/prom-handoff.md#what-the-code-does-in-order","grade":"named-only","row":1515,"section":"What the code does, in order","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"named-only","row":1516,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"To do"}
 {"doc":"devices/mgras/two-re.md#every-write-of-the-raster-engine-select-register","grade":"named-only","row":1517,"section":"Every write of the raster engine select register","state":"To do"}
 {"doc":"devices/hq3/token-routing.md#where-the-shipped-code-writes-commands-0x124400-0x120400-and-0x020400","grade":"named-only","row":1518,"section":"Where the shipped code writes commands: 0x124400, 0x120400 and 0x020400","state":"To do"}
