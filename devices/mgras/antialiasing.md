@@ -50,7 +50,17 @@ survives. Unknown means nothing held settles it.
   equally bright at every angle (4.4.4.1). The method is not given.
 - **Established.** End-point filtering: the weight is also adjusted along the major
   axis, using the sub-pixel position, so an endpoint fades from one pixel to the
-  next rather than popping (4.4.4.2). The shape of the fade is not given.
+  next rather than popping (4.4.4.2). The shape of the fade is not given. The
+  diagnostic sets the instruction register's two line-endpoint flags exactly when it
+  smooths a line, so they mark the ends for this handling (inferred; the bit positions are
+  not placed, [zoom and line flags](../re4/zoom-and-line-flags.md#line-endpoint-flags)).
+- **Inferred.** The diagnostic's smooth-line test loads a coverage table of 64
+  weights counting down from 255 in steps of 4, twice, and 32 angle entries that are all
+  equal. Read as a linear cross-section by distance in 1/64 pixel, weight `255 - 4k`,
+  it reproduces all 27 stored pixels of its one smooth line; the stored line does not
+  depend on angle. How the index rounds between 1/64 steps and what the second
+  half of the table is for are unknown ([line draw](ide-raster-tests.md#line-draw-0x20897638)). This is one line at one
+  slope, not the board's whole filter.
 
 ## Colour-index points
 
@@ -82,7 +92,7 @@ All three are unset by default, so a stock guest sends the board every smoothed 
 
 | Question | What would settle it |
 | --- | --- |
-| Direction and shape of point and line weights | A readback of a smoothed point and a smoothed diagonal line on a board, compared with the 2 by 2 block and two-pixel line |
+| Direction and shape of point weights, and of line weights beyond the diagnostic's one stored line | A readback of a smoothed point and a smoothed diagonal line on a board, compared with the 2 by 2 block and two-pixel line |
 | Behaviour at point sizes and line widths other than 1 | A readback of smoothed points and lines at widths 1 and 3 on each board |
 | Quantisation of colour-index weights, and whether points use them | A readback of a colour-index smoothed point and line against a known colour ramp |
 | Shape of slope correction and end-point fade | Readbacks of lines at several angles, with endpoints at known sub-pixel positions |
