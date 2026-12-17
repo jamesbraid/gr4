@@ -1,7 +1,7 @@
 <!-- generated from devices/vc3/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 5332e1d8ad5918df1a73f4ddb8eaa842f12062e6d15a188cbfbf53245994f860 -->
+<!-- input sha256 1e2553171dff431f953432445fee062bbff2ba336161b63d9b3f6ff2c867a799 -->
 
 # VC3 video controller registers of the Impact graphics subsystem
 
@@ -209,10 +209,10 @@ Master configuration. The PROM and kernel write 1, or 3 when the pixel clock is 
 |---|---|---|---|---|
 | `CURS_HOTSPOT_OFFSET` | 0x1f | established |  | The kernel adds 31 to both axes when it writes the cursor position, minus the shape's hot spot. That the hardware puts the glyph corner at register value minus 31 is the reading of that arithmetic. |
 | `DCB_DEVICE` | 0x8 | established |  | Display-bus device number of the chip; the window sits at device * 0x400 in the board's display-bus map. The kernel's and the diagnostic's accesses to the index, index_data and data ports land in this device's window on the Octane board map. |
-| `SRAM_CURS_GLYPH` | 0x400 | established |  | Start of the 64 by 64 cursor glyph in SRAM; the glyph must sit on a 256-word boundary. |
+| `SRAM_CURS_GLYPH` | 0x400 | established |  | Start of the cursor glyph in SRAM, on a 256-word boundary. Shipped code loads a 32 by 32 glyph (128 words); a 64 by 64 one would run into the display-ID frame table at 0x500. |
 | `SRAM_DID_FRAMETAB1` | 0x500 | established |  | Start of the first display-ID frame table. The second follows it, then the two line tables fill the rest of SRAM up to SRAM_END. |
 | `SRAM_DID_FRAME_MAX_WORDS` | 0x43e | established |  | Room reserved for each display-ID frame table: 1085 lines plus an end-of-frame entry (the size is sized for HDTV). |
-| `SRAM_END` | 0x2000 | inferred |  | End of SRAM in 16-bit entries, exclusive. Two readings, not settled. The diagnostic's SRAM tests cover entries 0 to 8191 (its VC3_RAMSIZE constant). Its address mask, which the same constants call the last 16-bit entry, means 16384 entries if the address is a byte offset. |
+| `SRAM_END` | 0x2000 | inferred |  | End of SRAM in 16-bit entries, exclusive. Two readings, not settled. The diagnostic's SRAM tests cover entries 0 to 8191 (its VC3_RAMSIZE constant). Its address mask, which the same constants call the last 16-bit entry, means 16384 entries if the address is a byte offset. The header's capacity line gives 32768 x 16 bits (four banks of 8192), which is also the sibling Newport VC2's RAM size (inferred). |
 | `SRAM_FRAMETAB` | 0x380 | established |  | Start of the frame tables in SRAM (128 words). |
 | `SRAM_FRAMETAB_WORDS` | 0x80 | established |  | Size of the frame-table area in words. |
 | `SRAM_LINETAB` | 0x0 | established |  | Start of the horizontal line tables in the chip's 16-bit SRAM (768 words). |

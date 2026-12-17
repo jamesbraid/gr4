@@ -1,7 +1,7 @@
 // @generated from devices/vc3/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 5332e1d8ad5918df1a73f4ddb8eaa842f12062e6d15a188cbfbf53245994f860
+// input sha256 1e2553171dff431f953432445fee062bbff2ba336161b63d9b3f6ff2c867a799
 // VC3 video controller registers of the Impact graphics subsystem
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
