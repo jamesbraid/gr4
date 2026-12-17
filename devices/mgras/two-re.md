@@ -28,7 +28,7 @@ open questions.
 - The `IP27GR532` client library `libGLcore.so` (SHA-256
   `626d6d94fb5ee207139a1dc234bfc0b94e9c9d0d6d0441b43e4c1c9df2fc9d0d`).
 - The public register names `PP1SELECT`, `XMAP_INDEX`, `XMAP_CONFIG` and `XMAP_RE_RAC` come from OpenBSD `impact(4)`
-  (`impactreg.h` above) and from GXemul's IMPACTSR header.
+  (`impactreg.h`, below) and from GXemul's IMPACTSR header.
 - The graphics module of the IRIX 6.5.30 X server, `impactsr.so` (SHA-256
   `726dc1e25b711df84ff67ee9139dc4269551ec41bfe5191e34e2626882602d29`), read as
   disassembly, for which registers it writes. Not in this checkout, so the
@@ -50,6 +50,8 @@ Grades used here:
 - **Inferred**: what the hardware does with a value, and what the diagnostic
   expects of the hardware. A diagnostic's checks are a software expectation.
 - **Unknown**: nothing held settles it. The last section says what would.
+- **Software expectation** and **observed** are used as the repository's other pages use them: what shipped software
+  writes, reads or checks, and what a model run of that software did. Neither is a read of a board.
 
 ## Counts
 
@@ -106,7 +108,7 @@ is **inferred**; it matches the 12 MB and 24 MB of pixel memory Table 4.1 gives 
 
 ## Selecting a pixel processor
 
-The register at `PP1_SELECT_ADDR` picks which pixel processor the XMAP registers
+The register at `PP1_SELECT_ADDR` (`0x071c08`) picks which pixel processor the XMAP registers
 reach. The public driver calls it PP1SELECT. XMAP registers are reached through
 the index byte at `XMAP_INDEX_ADDR` and the data registers it selects.
 
@@ -122,7 +124,8 @@ the index byte at `XMAP_INDEX_ADDR` and the data registers it selects.
   expectation, since no source shows how the board routes them.
 - Per pixel processor, as software sees it: the XMAP index byte and every
   register it reaches. The kernel reads the last of those back under each
-  single-chip selection and waits until that chip's bits 3:0 equal its bits 11:8.
+  single-chip selection and waits until that chip's bits 3:0 equal its bits 11:8
+  (the full condition, a signature of 1, is in the bullet after the `PP1_CONFIG` writers below).
   **Inferred** as a software expectation.
 - Shared, as software sees it: the host interface registers, the command FIFO,
   the video controller, the colour maps, the DACs and the display control bus
@@ -140,6 +143,10 @@ the index byte at `XMAP_INDEX_ADDR` and the data registers it selects.
   first stores `0x0048073f | (count - 1) << 20` (`0x0058073f` for two engines) and
   finishes with the `0x0008073f` form, so bit 22 is set only inside that routine.
   What bit 22 does is unknown.
+- The same per-pixel-processor pass ends by reading the XMAP raster-link register at `0x071f80` and requires a signature
+  of 1, formed from bits 3:0 and 11:8 (bits 19:16 if those differ); it retries with a shifted link timing until it gets it
+  ([PROM hand-off](prom-handoff.md#what-the-code-does-in-order)). Established for the 6.5.7 PROM library source. A model's link register
+  must therefore read with those nibbles equal to 1, and the PROM's version of the loop has no bound. What a board returns is unknown.
 
 ## Scanout and window select bits
 
@@ -184,8 +191,10 @@ or an address bit to choose an engine.
   if bits 3:2 differ from `k`, with `RE4's version is wrong` if bits 7:4 are
   neither 0 nor 2, and with `The RE4 count is wrong` if bits 1:0 plus one differ
   from the engine count the diagnostic holds (the global at `0x209f2e64`). The
-  diagnostic also writes 4 to the select register on several paths. What bit 2
-  means is unknown.
+  diagnostic also writes 4 to the select register on several paths. Bit 2 is
+  inferred to select every engine: the library's raster-state init writes the register's
+  destination-engine field as "all engines" (its constant is not numbered in the held source),
+  and the kernel's value after its per-engine loops is 4. A read-back on a board would settle it.
 - At initialisation the kernel selects engine 0 and then engine 1 through the
   select register, in two loops over the engine count. Under each it reads the
   RDRAM data port and tests bit 0 and bits 31:16. It leaves 4 selected afterwards.
@@ -311,7 +320,8 @@ writes):
 
 So the kernel selects each engine in turn in two initialisation loops and leaves 4 selected; the client and the server's own
 writes never select one. Only `mgras_init.o` and `mgras_ccv.o` hold the header word. Bits 11:3 carry something else (the
-server sets `0xcac`); their meaning is **unknown**. The kernel reads the RDRAM data register `0x02c574` with each engine
+server sets `0xcac`): bit 3 is the row direction (set, top-down; [PROM hand-off](prom-handoff.md)), bit 4 a line-rounding
+option and the rest an iterator bias and fields not placed, so the meaning of bits 5, 7, 10 and 11 is **unknown**. The kernel reads the RDRAM data register `0x02c574` with each engine
 selected (`MgrasSyncPPRDRAMs` inside its loop and `MgrasInitCCR` through its read routines), testing bit 0 and bits 31:16.
 What each engine returns is **unknown**. A per-engine RDRAM model must keep each answer acceptable to these two loops.
 Each per-pixel-processor pass writes XMAP index 1 then `0x071d08` = 8, index 0 then `0x071d00` = `0x0018073f`, `0x071f80`
@@ -676,7 +686,7 @@ software expectations of the board):
 | Bits 7:3 of the pixel processor select register | Hardware, or a diagnostic routine that sets them |
 | Which raster registers are per engine, other than the RDRAM data port | A bus trace of a real two-engine board. The RDRAM data port is per engine as IRIX uses it |
 | What each engine returns from the RDRAM data port | The diagnostic's read with an engine selected, or a bus trace |
-| Bit 2 of the raster select register, and bits 11:3 of the value the kernel writes there | The same sources. The X server writes 0xcac there, which is not explained |
+| Whether bit 2 of the raster select register is "all engines", and bits 5, 7, 10 and 11 of the value the X server writes there (0xcac) | A write of 4 and of 0xcac followed by a draw and read-back on a two-engine board |
 | Which colour slot a select bit shows, for each visual | A real board's scanout of known contents in each slot |
 | How the two engines' rows are assembled on read-back | A read-back from a real board |
 | The load-balancing rule and completion order of the two geometry engines | A bus trace of a real board |
