@@ -2,7 +2,7 @@
 <!-- generated from devices/cmap/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 04cff8c3cb8bb684cc2218fdfac5afec274cd0f893ab6585d556280dcc179536 -->
+<!-- input sha256 c2ff6f6f3e6ad18a27282159dbf43fa0724149187642f1132d7aabdee063963d -->
 <genxml unit="cmap" prefix="CMAP" title="CMAP colour map chips of the Impact graphics subsystem">
   <doc>The two colour map chips (CMAP0 and CMAP1), each a table of 8192 entries of 24-bit colour that
 turns colour-index pixels into RGB. Every register is a port in the chip's display-bus window,
@@ -11,14 +11,14 @@ select and access width. The window address depends on the board's map and is no
 the broadcast window writes both chips at once. The DAC and the XMAP router on the same bus are
 not covered here. Grades follow the repository legend.</doc>
   <struct name="ADDR_LO" size="1" grade="inferred" register="yes" offset="0x8" access="rw" reset="unknown">
-    <doc>Port: low byte of the palette address. Defined next to the sixteen-bit address port; no shipped use of the byte form was read.</doc>
+    <doc>Port: low byte of the palette address, sent first on the wire. The sixteen-bit address port at 0x30 is this port followed by addr_hi in one store. No store to it was found in the diagnostic, the library source or the shipped kernel objects.</doc>
   </struct>
   <struct name="ADDR" size="2" grade="established" register="yes" offset="0x30" access="rw" reset="unknown">
-    <doc>Port: palette entry address. The diagnostic and the loaders write it before a run of colour writes or reads, twice in a row as a workaround for the address being lost at random when the bus turns between writing and reading. The loaders set the address once per run of colour writes, so a write is read as stepping the address (inferred); a comment in the diagnostic says the counter wraps to zero after the last entry, and that the first read right after a write is not guaranteed, so it starts reading at the last entry and discards the first value.</doc>
+    <doc>Port: palette entry address, a sixteen-bit store that the bus splits into the low byte for addr_lo and then the high byte for addr_hi, so software stores the entry number byte-swapped. Every shipped loader (library, diagnostic and kernel) uses this port. The diagnostic and the loaders write it before a run of colour writes or reads, twice in a row as a workaround for the address being lost at random when the bus turns between writing and reading. The loaders set the address once per run of colour writes, so a write is read as stepping the address (inferred); a comment in the diagnostic says the counter wraps to zero after the last entry, and that the first read right after a write is not guaranteed, so it starts reading at the last entry and discards the first value.</doc>
     <field name="entry" start="0" size="13" type="uint" grade="inferred"/>
   </struct>
   <struct name="ADDR_HI" size="1" grade="inferred" register="yes" offset="0x88" access="rw" reset="unknown">
-    <doc>Port: high byte of the palette address. Defined next to the address port; no shipped use was read.</doc>
+    <doc>Port: high byte of the palette address, sent second on the wire. Reached by the second byte of the sixteen-bit address store. No separate store to it was found in the diagnostic, the library source or the shipped kernel objects.</doc>
   </struct>
   <struct name="PAL" size="4" grade="established" register="yes" offset="0x118" access="rw" reset="unknown">
     <doc>Port: palette entry data, a three-byte access. A write stores one entry at the current address and steps it; a read returns one entry. The loaders pack red in bits 31:24, green in 23:16 and blue in 15:8, and the diagnostic's read helper unpacks the same bytes.</doc>
@@ -32,7 +32,7 @@ not covered here. Grades follow the repository legend.</doc>
     </test>
   </struct>
   <struct name="CMD" size="1" grade="established" register="yes" offset="0x188" access="rw" reset="unknown">
-    <doc>Port: command. The diagnostic, the PROM library and the kernel write 3 (the library's name is unmask pipes; the diagnostic says enable the timing pipes) before every palette load; flat-panel builds of the library clear one named bit (reset 1) from it. A read of each chip's own copy is defined. The other bit meanings are unknown.</doc>
+    <doc>Port: command. The diagnostic, the PROM library and the kernel write 3 (the library's name is unmask pipes; the diagnostic says enable the timing pipes) before every palette load; flat-panel builds of the library clear one named bit (reset 1) from it, and the shipped kernels store 1 when blanking and 3 when unblanking, which makes reset 1 bit 1 (inferred). A read of each chip's own copy is defined in the header but no shipped code does it, so what a read returns is unknown. The other bit meanings, and what bit 1 does, are unknown.</doc>
   </struct>
   <struct name="STATUS" size="1" grade="established" register="yes" offset="0x208" access="r" reset="unknown">
     <doc>Port: status, read per chip. The loaders wait on it between runs of palette writes: the older builds wait until bit 3 is set and the Octane build waits until bit 2 is clear. Other bits are not read.</doc>

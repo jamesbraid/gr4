@@ -1,18 +1,18 @@
 // @generated from devices/cmap/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 04cff8c3cb8bb684cc2218fdfac5afec274cd0f893ab6585d556280dcc179536
+// input sha256 c2ff6f6f3e6ad18a27282159dbf43fa0724149187642f1132d7aabdee063963d
 // CMAP colour map chips of the Impact graphics subsystem
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
 #![cfg_attr(rustfmt, rustfmt_skip)]
 
-/// Port: low byte of the palette address. Defined next to the sixteen-bit address port; no shipped use of the byte form was read. (inferred)
+/// Port: low byte of the palette address, sent first on the wire. The sixteen-bit address port at 0x30 is this port followed by addr_hi in one store. No  (inferred)
 pub mod addr_lo {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x8;
 }
-/// Port: palette entry address. The diagnostic and the loaders write it before a run of colour writes or reads, twice in a row as a workaround for the ad (established)
+/// Port: palette entry address, a sixteen-bit store that the bus splits into the low byte for addr_lo and then the high byte for addr_hi, so software sto (established)
 pub mod addr {
     pub const WIDTH: u32 = 16;
     pub const OFFSET: u64 = 0x30;
@@ -27,7 +27,7 @@ pub mod addr {
         }
     }
 }
-/// Port: high byte of the palette address. Defined next to the address port; no shipped use was read. (inferred)
+/// Port: high byte of the palette address, sent second on the wire. Reached by the second byte of the sixteen-bit address store. No separate store to it  (inferred)
 pub mod addr_hi {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x88;

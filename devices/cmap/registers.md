@@ -1,7 +1,7 @@
 <!-- generated from devices/cmap/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 04cff8c3cb8bb684cc2218fdfac5afec274cd0f893ab6585d556280dcc179536 -->
+<!-- input sha256 c2ff6f6f3e6ad18a27282159dbf43fa0724149187642f1132d7aabdee063963d -->
 
 # CMAP colour map chips of the Impact graphics subsystem
 
@@ -31,19 +31,19 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 ### Register `addr_lo`
 
-Port: low byte of the palette address. Defined next to the sixteen-bit address port; no shipped use of the byte form was read.
+Port: low byte of the palette address, sent first on the wire. The sixteen-bit address port at 0x30 is this port followed by addr_hi in one store. No store to it was found in the diagnostic, the library source or the shipped kernel objects.
 
 ### Register `addr`
 
-Port: palette entry address. The diagnostic and the loaders write it before a run of colour writes or reads, twice in a row as a workaround for the address being lost at random when the bus turns between writing and reading. The loaders set the address once per run of colour writes, so a write is read as stepping the address (inferred); a comment in the diagnostic says the counter wraps to zero after the last entry, and that the first read right after a write is not guaranteed, so it starts reading at the last entry and discards the first value.
+Port: palette entry address, a sixteen-bit store that the bus splits into the low byte for addr_lo and then the high byte for addr_hi, so software stores the entry number byte-swapped. Every shipped loader (library, diagnostic and kernel) uses this port. The diagnostic and the loaders write it before a run of colour writes or reads, twice in a row as a workaround for the address being lost at random when the bus turns between writing and reading. The loaders set the address once per run of colour writes, so a write is read as stepping the address (inferred); a comment in the diagnostic says the counter wraps to zero after the last entry, and that the first read right after a write is not guaranteed, so it starts reading at the last entry and discards the first value.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 12:0 | `entry` | inferred |  |  | Palette entry number; the address tests use bit 12 as the top bit. |
+| 12:0 | `entry` | inferred |  |  | Palette entry number as the chip receives it (low byte first); these bit positions are not those of the halfword software stores, which has the two bytes swapped. The address tests use bit 12 as the top bit. |
 
 ### Register `addr_hi`
 
-Port: high byte of the palette address. Defined next to the address port; no shipped use was read.
+Port: high byte of the palette address, sent second on the wire. Reached by the second byte of the sixteen-bit address store. No separate store to it was found in the diagnostic, the library source or the shipped kernel objects.
 
 ### Register `pal`
 
@@ -57,7 +57,7 @@ Port: palette entry data, a three-byte access. A write stores one entry at the c
 
 ### Register `cmd`
 
-Port: command. The diagnostic, the PROM library and the kernel write 3 (the library's name is unmask pipes; the diagnostic says enable the timing pipes) before every palette load; flat-panel builds of the library clear one named bit (reset 1) from it. A read of each chip's own copy is defined. The other bit meanings are unknown.
+Port: command. The diagnostic, the PROM library and the kernel write 3 (the library's name is unmask pipes; the diagnostic says enable the timing pipes) before every palette load; flat-panel builds of the library clear one named bit (reset 1) from it, and the shipped kernels store 1 when blanking and 3 when unblanking, which makes reset 1 bit 1 (inferred). A read of each chip's own copy is defined in the header but no shipped code does it, so what a read returns is unknown. The other bit meanings, and what bit 1 does, are unknown.
 
 ### Register `status`
 

@@ -184,8 +184,9 @@ extern "C" {
 #define XMAP_REG_PP1_SELECT         (MGRAS_DCB_CRS(0) | MGRAS_DCB_DATAWIDTH_1)
 #define XMAP_REG_INDEX              (MGRAS_DCB_CRS(1) | MGRAS_DCB_DATAWIDTH_1)
 #define XMAP_REG_CONFIG             (MGRAS_DCB_CRS(2) | MGRAS_DCB_DATAWIDTH_4)
-#define XMAP_REG_REV                0x24
-#define XMAP_REG_FIFO_CAP           0x28
+/* Index values for XMAP_REG_INDEX; the result is read back through XMAP_REG_CONFIG. */
+#define XMAP_INDEX_REV              0x04
+#define XMAP_INDEX_FIFO_CAP         0x08
 #define XMAP_REG_BUF_SELECT         (MGRAS_DCB_CRS(3) | MGRAS_DCB_DATAWIDTH_4)
 #define XMAP_REG_MAIN_MODE          (MGRAS_DCB_CRS(4) | MGRAS_DCB_DATAWIDTH_4)
 #define XMAP_REG_OVERLAY_MODE       (MGRAS_DCB_CRS(5) | MGRAS_DCB_DATAWIDTH_4)

@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 04cff8c3cb8bb684cc2218fdfac5afec274cd0f893ab6585d556280dcc179536 */
+/* input sha256 c2ff6f6f3e6ad18a27282159dbf43fa0724149187642f1132d7aabdee063963d */
 /* CMAP colour map chips of the Impact graphics subsystem */
 #ifndef CMAP_GEN_H
 #define CMAP_GEN_H
@@ -11,15 +11,20 @@
 
 
 /*
- * Port: low byte of the palette address. Defined next to the sixteen-bit
- * address port; no shipped use of the byte form was read.
+ * Port: low byte of the palette address, sent first on the wire. The
+ * sixteen-bit address port at 0x30 is this port followed by addr_hi in one
+ * store. No store to it was found in the diagnostic, the library source or the
+ * shipped kernel objects.
  */
 /* addr_lo: rw8, reset unknown */
 #define CMAP_ADDR_LO_OFFSET                          0x8u /* inferred */
 
 /*
- * Port: palette entry address. The diagnostic and the loaders write it before a
- * run of colour writes or reads, twice in a row as a workaround for the address
+ * Port: palette entry address, a sixteen-bit store that the bus splits into the
+ * low byte for addr_lo and then the high byte for addr_hi, so software stores
+ * the entry number byte-swapped. Every shipped loader (library, diagnostic and
+ * kernel) uses this port. The diagnostic and the loaders write it before a run
+ * of colour writes or reads, twice in a row as a workaround for the address
  * being lost at random when the bus turns between writing and reading. The
  * loaders set the address once per run of colour writes, so a write is read as
  * stepping the address (inferred); a comment in the diagnostic says the counter
@@ -34,8 +39,9 @@
 #define CMAP_ADDR_ENTRY_INPLACE (CMAP_ADDR_ENTRY_MASK << CMAP_ADDR_ENTRY_SHIFT)
 
 /*
- * Port: high byte of the palette address. Defined next to the address port; no
- * shipped use was read.
+ * Port: high byte of the palette address, sent second on the wire. Reached by
+ * the second byte of the sixteen-bit address store. No separate store to it was
+ * found in the diagnostic, the library source or the shipped kernel objects.
  */
 /* addr_hi: rw8, reset unknown */
 #define CMAP_ADDR_HI_OFFSET                          0x88u /* inferred */
@@ -62,8 +68,10 @@
  * Port: command. The diagnostic, the PROM library and the kernel write 3 (the
  * library's name is unmask pipes; the diagnostic says enable the timing pipes)
  * before every palette load; flat-panel builds of the library clear one named
- * bit (reset 1) from it. A read of each chip's own copy is defined. The other
- * bit meanings are unknown.
+ * bit (reset 1) from it, and the shipped kernels store 1 when blanking and 3
+ * when unblanking, which makes reset 1 bit 1 (inferred). A read of each chip's
+ * own copy is defined in the header but no shipped code does it, so what a read
+ * returns is unknown. The other bit meanings, and what bit 1 does, are unknown.
  */
 /* cmd: rw8, reset unknown */
 #define CMAP_CMD_OFFSET                              0x188u /* established */
