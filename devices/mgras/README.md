@@ -1,6 +1,6 @@
 # mgras
 
-Historic 3D Graphics Architecture for SGI Indigo2 (IP22/IP26/IP28) and Octane (IP30).
+Historic 3D Graphics Architecture for SGI Indigo2 (IP22/IP26/IP28) and Octane (IP30), also fitted in an XIO slot of the Origin 2000 and Origin 200 ([board identity](board-identity.md#octane-and-origin-attachment)).
 
 Board-level words of the Impact graphics subsystem.
 

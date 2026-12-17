@@ -7,7 +7,7 @@ Origin 2000 and the SGI 2100, which this project identifies as a Solid IMPACT bo
 
 - SGI TechPubs manuals, held in the Library under `techpubs`: `007-3453-002` Origin2000 Deskside Owner's Guide
   (© 1997); `007-3456-003` Origin2000 Rackmount Owner's Guide (© 1997); `007-4114-001` SGI 2100 Owner's Guide (© 1999).
-  Quoted by page and in my own words.
+  Paraphrased, with printed page numbers.
 - SGI patch SG0002379, "Origin 2000 SI Viz Console graphics software", for IRIX 6.4 (release note `README.patch.2379`
   and install database `patchSG0002379.idb`, from the SGI FTP patch mirror; the tar's SHA-256 is
   `313a6ed66424bc335c14eb0ed6a060911606c9118886d3026d1cd2bfb9c0aae0`).
@@ -40,16 +40,21 @@ inferred from three agreeing names and the payload. No held manual says the word
   Solid IMPACT, as inferred above, an emulated Origin 2000 with a Solid IMPACT board at an XIO slot is a product configuration,
   not only a model choice, and the hardware transplant objection in the NT design is answered for **Solid** IMPACT. The
   premise is the inference: nothing held says in words that SI Viz Console is Solid IMPACT.
-- Nothing held says High IMPACT or Maximum IMPACT shipped for an Origin. The PROM's table says "SI/MXI", which is the board family, not
-  a product list. Unknown, and the 1600 x 1024 two-engine format file in the patch is the only hint of a larger board.
+- No SGI document held says High IMPACT or Maximum IMPACT shipped for an Origin. The PROM's table says "SI/MXI", which is the board family, not
+  a product list, and the 1600 x 1024 two-engine format file in the patch is the only hint of a larger board. Owner captures do show
+  larger-than-plain-SI hardware on an Origin: an Origin 2000 with an SI with texture board (GM10, 030-0938-003) and an Origin 2000 ESI with
+  texture board (MOT10, 030-1241-002), both in [the captured values](board-identity.md#captured-values), each one GE, one RE and four TRAMs.
+  Whether SGI sold those configurations for an Origin, and whether a two-RE board ever ran in one, is unknown; an SGI Origin price list or
+  a two-engine board's `hinv` from an Origin would settle it.
 - No held manual says which Origin XIO slot numbers map to which crosstalk widget numbers for it. The slot rule above is
   in the manual's numbering (BaseIO in 1, PCI in 2, graphics 3 to 12).
 - The Origin 200 with a GIGAchannel expansion also hosted IMPACT boards according to owner records (an XBOX adapter
-  with an Octane board), but no SGI manual held says so, and the GIGAchannel guides contain no graphics statements. Not
-  established.
+  with an Octane board; the Origin 200 SI with texture capture in [the captured values](board-identity.md#captured-values)), but no
+  SGI manual held says so, and the GIGAchannel guides contain no graphics statements. Not established.
 
 ## Open questions
 
 - Which Origin 2000 module, node and widget number a shipped SI Viz Console used; the manual numbers XIO slots only.
   A published klconfig dump or the patch's `gfxinit` selection of the board would settle it.
-- Whether the 2100 and the Origin 2000 board sets are the same part.
+- Whether the 2100 and the Origin 2000 board sets are the same part. A 2100 owner's `hinv -vm` board record, compared with the
+  Origin 2000 record's part number, would settle it.
