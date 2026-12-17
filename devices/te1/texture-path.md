@@ -352,32 +352,36 @@ Their texture meanings, from the client's and kernel's listings:
 | Whether the board or the geometry engine gives GL_REPLACE its result | a physical render of replace against modulate on one quad |
 | What TEXMODE2 bit 4, TL_MODE bit 8, TEXRBUFFER and TL_WBUFFER do at draw time | a physical multi-buffer hint draw, and the client's writer for the buffer words |
 | Bits outside the diagnostic's masks: TEXMODE1 bit 19, TL_MODE bits 17:16 and 7 and 9 to 11, TXLOD bits 25:21 and 15:10, TEXMODE2 bit 16 | the diagnostic's register tests read on a textured board, or a physical read-back |
-| TXTILE, TRAM_CNTRL, MAX_PIXEL, TEVERSION contents | the client's and diagnostic's writers, read in full; a physical read-back |
+| TXTILE, TRAM_CNTRL, MAX_PIXEL meanings, the value the initialiser writes to TXTILE and what version 0 against 1 in TEVERSION bits 3:0 denotes (the client writes 0x800800 to the first MAX_PIXEL word, a per-board table word to the second and 0x101 to TRAM_CNTRL; the diagnostic's TEVERSION decode is in the register table) | a trace of the initialiser's sends on a textured board, or a physical read-back |
 | Border colour reduction per class, and whether the board samples uploaded border texels | a render with a coloured border on a clamped alpha or luminance texture, and a revision-matched specification |
 | What TXBORDER names physically, and where the board stores border texels | a published layout specification, or controlled texture RAM read-back with a known pattern |
 | What the board does with a wide-level load branch in the client | a physical capture of the same load |
 | Which texture RAM device each select value names for one- and two-component textures | the revision-matched specification, or a physical save after loading four one-component textures to one block with selects 0 to 3 |
 | How the board places each slice of a volume, and the slice layout | a physical texture RAM save of a loaded volume |
 | Placement of a level inside a shared block (TXMIPMAP bit 8) | a physical texture RAM save after loading a mipmapped texture |
-| Words the fast pixel path sends for its own texture load (not read) | reading that routine's set-up in the client, then its use on a physical board |
+| Words the fast pixel path sends for its own texture load (its send routines in the June 1998 client were read, and none could be tied to a texture load) | a trace of a pixel draw with a texture bound on a textured board |
 | Board-side reset of texture state and texture RAM contents | a physical write, reset and read-back |
 
-## Conflicts with the existing headers
+## Header names and this table
 
-These are for the next reviewer. This page follows the client's encodings where
-the two disagree. The headers are not changed here.
+TE1.h is the hand-written header and keeps its own register names. In the register
+table TXTILE is `texture_manager_init`, TRAM_CNTRL is `texture_ram_control`, TXMIPMAP
+is `texture_mipmap_levels` (offset 0xf191, write-only, no fields) and TEVERSION is
+`texture_engine_revision`. The table follows the client's encodings where TE1.h
+disagrees, and TE1.h is not changed here.
 
 - TE1.h gives TEXMODE2 the clamp bits at 2 to 4 and the dimension at bits 9:8, and
   its comment puts the mip-mode field at bits 6:5. The client's encodings above put
   the clamps at 11 to 13, the mip flags at 5, 6 and 19, and the minification
   filter at 8. TE1.h's own caution calls the TEXMODE2, TXSIZE and TXLOD bit
-  positions guesses.
+  positions guesses. The table uses the client's positions.
 - TE1.h describes TXCLAMPSIZE as the T size in bits 11:0 and twice the S size from
   bit 12. The client's arithmetic is width shifted left 13 bits, OR'd with the
-  height, so the height is in bits 12:0 and the width in bits 25:13. The client's
-  arithmetic is followed here.
+  height, so the height is in bits 12:0 and the width in bits 25:13. The table uses
+  the client's arithmetic.
 - TE1.h defines the TXSIZE repeat field 11:8 as log2 R. The client repeats the width
-  there, so the field is a copy of the width, not a depth.
-- devices/te1/registers.toml grades TXMIPMAP bits 15:8 as a bank. Its mask is 9 bits, and bit 8
-  is a per-image flag whose placement is unknown. The bank field is left as it is.
-  Correcting it would change an existing inferred field.
+  there, so the field is a copy of the width, not a depth, and the table names it
+  `width_log2_copy`.
+- TE1.h describes TXMIPMAP as page with a bank at bit 8 and above. The table gives
+  TXMIPMAP no fields: its mask is 9 bits, and bit 8 is a per-image flag whose
+  placement is unknown (see the unknowns table).

@@ -1,7 +1,7 @@
 <!-- generated from devices/te1/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 52d9644ff4a6d6d862d478e12bbd3cb1202c93187d762900e9c3a8c8b7fade5a -->
+<!-- input sha256 6f81d4a6315abdf4128c8369a5d2cfb15e9eb6a6239866cd592ff76d9e5f4432 -->
 
 # texture engine and texture RAM registers of the Impact graphics subsystem
 
@@ -224,8 +224,9 @@ high nibbles of each pair, with the same value. Formerly txsize.
 
 ### Register `texture_manager_init`
 
-Written only by the client's texture-manager initialisation. The diagnostic's
-mask is 26 bits. Its meaning is unknown. Formerly txtile.
+Written only by the client's texture-manager initialisation; the value written
+was not recovered. The diagnostic's mask is 26 bits. Its meaning is unknown.
+Formerly txtile.
 
 ### Register `texture_lod`
 
@@ -270,18 +271,20 @@ kernel's base write is inferred to land here. Formerly txbase.
 
 ### Register `texture_ram_control`
 
-Texture RAM control, 20 bits in the diagnostic's mask. Its meaning is unknown. Formerly tram_cntrl.
+Texture RAM control, 20 bits in the diagnostic's mask. The client's context setup list
+carries the value 0x101. Its meaning is unknown. Formerly tram_cntrl.
 
 ### Register `max_pixel_rg`
 
 Maximum pixel clamp, red and green, 24 bits in the diagnostic's mask. The
-client writes it once in its texture-manager initialisation. Its meaning is
-unknown.
+client writes it once in its texture-manager initialisation, with 0x800800. Its
+meaning is unknown.
 
 ### Register `max_pixel_ba`
 
-Maximum pixel clamp, blue and alpha, 24 bits in the diagnostic's mask. Its
-meaning is unknown.
+Maximum pixel clamp, blue and alpha, 24 bits in the diagnostic's mask. The
+client writes it with a per-board table word in its texture-manager
+initialisation. Its meaning is unknown.
 
 ### Register `multi_dimensional_texture_addressing`
 
@@ -375,9 +378,18 @@ Texture engine context toggle. Role inferred from the hand-written header, not m
 
 ### Register `texture_engine_revision`
 
-Texture engine revision, 29 bits in the diagnostic's mask. The client does not
-write it. The diagnostic identifies revisions by a render checksum instead, see
-the checksum constants below. Formerly tevers.
+Texture engine revision, 29 bits in the diagnostic's mask, read-only. The client
+does not write it. The diagnostic's revision read splits it into a version in bits
+3:0 (it accepts 0 or 1), the texture engine's raster-subsystem number in bits 26:25
+and the number of raster engines less one in bits 24:23. Bits 22:4 and 28:27 are
+not decoded by it. The diagnostic's render checksums, listed below, are a second,
+separate test. Formerly tevers.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 26:25 | `rss_number` | inferred |  | driver readings | which raster subsystem the texture engine sits on, from the diagnostic's decode |
+| 24:23 | `re_count_less_one` | inferred |  | driver readings | number of raster engines less one, from the diagnostic's decode |
+| 3:0 | `version` | inferred |  | driver readings | the diagnostic accepts 0 or 1; what each value means is unknown |
 
 ### Register `texture_loader_write_buffer`
 

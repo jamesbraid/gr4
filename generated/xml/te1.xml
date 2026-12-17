@@ -2,7 +2,7 @@
 <!-- generated from devices/te1/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 52d9644ff4a6d6d862d478e12bbd3cb1202c93187d762900e9c3a8c8b7fade5a -->
+<!-- input sha256 6f81d4a6315abdf4128c8369a5d2cfb15e9eb6a6239866cd592ff76d9e5f4432 -->
 <genxml unit="te1" prefix="TE" title="texture engine and texture RAM registers of the Impact graphics subsystem" from="driver readings">
   <doc>Texture engine and texture RAM registers and loader registers of the Impact graphics subsystem.</doc>
   <space name="te1_regs" unit="reg"/>
@@ -114,8 +114,9 @@ high nibbles of each pair, with the same value. Formerly txsize.</doc>
     <field name="width_log2" start="0" size="4" type="uint" grade="inferred"/>
   </struct>
   <struct name="TEXTURE_MANAGER_INIT" size="4" grade="inferred" from="driver readings" register="yes" offset="0xf182" access="rw" space="te1_regs" reset="unknown">
-    <doc>Written only by the client's texture-manager initialisation. The diagnostic's
-mask is 26 bits. Its meaning is unknown. Formerly txtile.</doc>
+    <doc>Written only by the client's texture-manager initialisation; the value written
+was not recovered. The diagnostic's mask is 26 bits. Its meaning is unknown.
+Formerly txtile.</doc>
   </struct>
   <struct name="TEXTURE_LOD" size="4" grade="inferred" from="driver readings" register="yes" offset="0xf183" access="rw" space="te1_regs" reset="unknown">
     <doc>Level-of-detail clamp. The minimum level is sent as the level times 64, with six
@@ -143,16 +144,18 @@ kernel's base write is inferred to land here. Formerly txbase.</doc>
     <field name="base_block" start="0" size="8" type="uint" grade="inferred"/>
   </struct>
   <struct name="TEXTURE_RAM_CONTROL" size="4" grade="inferred" from="driver readings" register="yes" offset="0xf187" access="rw" space="te1_regs" reset="unknown">
-    <doc>Texture RAM control, 20 bits in the diagnostic's mask. Its meaning is unknown. Formerly tram_cntrl.</doc>
+    <doc>Texture RAM control, 20 bits in the diagnostic's mask. The client's context setup list
+carries the value 0x101. Its meaning is unknown. Formerly tram_cntrl.</doc>
   </struct>
   <struct name="MAX_PIXEL_RG" size="4" grade="inferred" from="driver readings" register="yes" offset="0xf188" access="rw" space="te1_regs" reset="unknown">
     <doc>Maximum pixel clamp, red and green, 24 bits in the diagnostic's mask. The
-client writes it once in its texture-manager initialisation. Its meaning is
-unknown.</doc>
+client writes it once in its texture-manager initialisation, with 0x800800. Its
+meaning is unknown.</doc>
   </struct>
   <struct name="MAX_PIXEL_BA" size="4" grade="inferred" from="driver readings" register="yes" offset="0xf189" access="rw" space="te1_regs" reset="unknown">
-    <doc>Maximum pixel clamp, blue and alpha, 24 bits in the diagnostic's mask. Its
-meaning is unknown.</doc>
+    <doc>Maximum pixel clamp, blue and alpha, 24 bits in the diagnostic's mask. The
+client writes it with a per-board table word in its texture-manager
+initialisation. Its meaning is unknown.</doc>
   </struct>
   <struct name="MULTI_DIMENSIONAL_TEXTURE_ADDRESSING" size="4" grade="inferred" from="driver readings" register="yes" offset="0xf18a" access="rw" space="te1_regs" reset="unknown">
     <doc>Multi-dimensional texture addressing, 29 bits in the diagnostic's mask. Used
@@ -214,9 +217,15 @@ measurements on a real board.</doc>
     <doc>Texture engine context toggle. Role inferred from the hand-written header, not measured.</doc>
   </struct>
   <struct name="TEXTURE_ENGINE_REVISION" size="4" grade="inferred" from="driver readings" register="yes" offset="0xf196" access="r" space="te1_regs" reset="unknown">
-    <doc>Texture engine revision, 29 bits in the diagnostic's mask. The client does not
-write it. The diagnostic identifies revisions by a render checksum instead, see
-the checksum constants below. Formerly tevers.</doc>
+    <doc>Texture engine revision, 29 bits in the diagnostic's mask, read-only. The client
+does not write it. The diagnostic's revision read splits it into a version in bits
+3:0 (it accepts 0 or 1), the texture engine's raster-subsystem number in bits 26:25
+and the number of raster engines less one in bits 24:23. Bits 22:4 and 28:27 are
+not decoded by it. The diagnostic's render checksums, listed below, are a second,
+separate test. Formerly tevers.</doc>
+    <field name="rss_number" start="25" size="2" type="uint" grade="inferred"/>
+    <field name="re_count_less_one" start="23" size="2" type="uint" grade="inferred"/>
+    <field name="version" start="0" size="4" type="uint" grade="inferred"/>
   </struct>
   <struct name="TEXTURE_LOADER_WRITE_BUFFER" size="4" grade="inferred" from="driver readings" register="yes" offset="0xf1a0" access="w" space="te1_regs" reset="unknown">
     <doc>Texture loader write-buffer select, one bit. The client writes it with the

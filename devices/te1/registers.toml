@@ -67,8 +67,9 @@ width = 32
 grade = "inferred"
 space = "te1_regs"
 doc = """
-Written only by the client's texture-manager initialisation. The diagnostic's
-mask is 26 bits. Its meaning is unknown. Formerly txtile."""
+Written only by the client's texture-manager initialisation; the value written
+was not recovered. The diagnostic's mask is 26 bits. Its meaning is unknown.
+Formerly txtile."""
 
 [registers.texture_lod]
 name_source = "ours"
@@ -139,7 +140,8 @@ width = 32
 grade = "inferred"
 space = "te1_regs"
 doc = """
-Texture RAM control, 20 bits in the diagnostic's mask. Its meaning is unknown. Formerly tram_cntrl."""
+Texture RAM control, 20 bits in the diagnostic's mask. The client's context setup list
+carries the value 0x101. Its meaning is unknown. Formerly tram_cntrl."""
 
 [registers.max_pixel_rg]
 name_source = "ours"
@@ -150,8 +152,8 @@ grade = "inferred"
 space = "te1_regs"
 doc = """
 Maximum pixel clamp, red and green, 24 bits in the diagnostic's mask. The
-client writes it once in its texture-manager initialisation. Its meaning is
-unknown."""
+client writes it once in its texture-manager initialisation, with 0x800800. Its
+meaning is unknown."""
 
 [registers.max_pixel_ba]
 name_source = "ours"
@@ -161,8 +163,9 @@ width = 32
 grade = "inferred"
 space = "te1_regs"
 doc = """
-Maximum pixel clamp, blue and alpha, 24 bits in the diagnostic's mask. Its
-meaning is unknown."""
+Maximum pixel clamp, blue and alpha, 24 bits in the diagnostic's mask. The
+client writes it with a per-board table word in its texture-manager
+initialisation. Its meaning is unknown."""
 
 [registers.multi_dimensional_texture_addressing]
 name_source = "ours"
@@ -295,9 +298,17 @@ width = 32
 grade = "inferred"
 space = "te1_regs"
 doc = """
-Texture engine revision, 29 bits in the diagnostic's mask. The client does not
-write it. The diagnostic identifies revisions by a render checksum instead, see
-the checksum constants below. Formerly tevers."""
+Texture engine revision, 29 bits in the diagnostic's mask, read-only. The client
+does not write it. The diagnostic's revision read splits it into a version in bits
+3:0 (it accepts 0 or 1), the texture engine's raster-subsystem number in bits 26:25
+and the number of raster engines less one in bits 24:23. Bits 22:4 and 28:27 are
+not decoded by it. The diagnostic's render checksums, listed below, are a second,
+separate test. Formerly tevers."""
+
+[registers.texture_engine_revision.fields]
+version = { bits = [3, 0], grade = "inferred", doc = "the diagnostic accepts 0 or 1; what each value means is unknown" }
+rss_number = { bits = [26, 25], grade = "inferred", doc = "which raster subsystem the texture engine sits on, from the diagnostic's decode" }
+re_count_less_one = { bits = [24, 23], grade = "inferred", doc = "number of raster engines less one, from the diagnostic's decode" }
 
 [registers.texture_loader_write_buffer]
 name_source = "ours"

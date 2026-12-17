@@ -1,7 +1,7 @@
 // @generated from devices/te1/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 52d9644ff4a6d6d862d478e12bbd3cb1202c93187d762900e9c3a8c8b7fade5a
+// input sha256 6f81d4a6315abdf4128c8369a5d2cfb15e9eb6a6239866cd592ff76d9e5f4432
 // texture engine and texture RAM registers of the Impact graphics subsystem
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -342,7 +342,7 @@ pub mod texture_size {
         }
     }
 }
-/// Written only by the client's texture-manager initialisation. The diagnostic's mask is 26 bits. Its meaning is unknown. Formerly txtile. (inferred)
+/// Written only by the client's texture-manager initialisation; the value written was not recovered. The diagnostic's mask is 26 bits. Its meaning is unk (inferred)
 pub mod texture_manager_init {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xf182;
@@ -447,17 +447,17 @@ pub mod texture_base {
         }
     }
 }
-/// Texture RAM control, 20 bits in the diagnostic's mask. Its meaning is unknown. Formerly tram_cntrl. (inferred)
+/// Texture RAM control, 20 bits in the diagnostic's mask. The client's context setup list carries the value 0x101. Its meaning is unknown. Formerly tram_ (inferred)
 pub mod texture_ram_control {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xf187;
 }
-/// Maximum pixel clamp, red and green, 24 bits in the diagnostic's mask. The client writes it once in its texture-manager initialisation. Its meaning is  (inferred)
+/// Maximum pixel clamp, red and green, 24 bits in the diagnostic's mask. The client writes it once in its texture-manager initialisation, with 0x800800.  (inferred)
 pub mod max_pixel_rg {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xf188;
 }
-/// Maximum pixel clamp, blue and alpha, 24 bits in the diagnostic's mask. Its meaning is unknown. (inferred)
+/// Maximum pixel clamp, blue and alpha, 24 bits in the diagnostic's mask. The client writes it with a per-board table word in its texture-manager initial (inferred)
 pub mod max_pixel_ba {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xf189;
@@ -642,10 +642,40 @@ pub mod texture_toggle_context {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xf195;
 }
-/// Texture engine revision, 29 bits in the diagnostic's mask. The client does not write it. The diagnostic identifies revisions by a render checksum inst (inferred)
+/// Texture engine revision, 29 bits in the diagnostic's mask, read-only. The client does not write it. The diagnostic's revision read splits it into a ve (inferred)
 pub mod texture_engine_revision {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xf196;
+    pub mod rss_number { // bits 26:25, inferred
+        pub const SHIFT: u32 = 25;
+        pub const MASK: u32 = 0x3;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod re_count_less_one { // bits 24:23, inferred
+        pub const SHIFT: u32 = 23;
+        pub const MASK: u32 = 0x3;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod version { // bits 3:0, inferred
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u32 = 0xf;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
 }
 /// Texture loader write-buffer select, one bit. The client writes it with the complement of the read-buffer bit. Formerly tl_wbuffer. (inferred)
 pub mod texture_loader_write_buffer {

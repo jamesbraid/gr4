@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 52d9644ff4a6d6d862d478e12bbd3cb1202c93187d762900e9c3a8c8b7fade5a */
+/* input sha256 6f81d4a6315abdf4128c8369a5d2cfb15e9eb6a6239866cd592ff76d9e5f4432 */
 /* texture engine and texture RAM registers of the Impact graphics subsystem */
 /* Names are MGRAS_TE1_*; name source: ours. */
 /* A register-indexed space has _INDEX numbers, not byte offsets. */
@@ -149,6 +149,9 @@ FIELD(MGRAS_TE1_DETAILSCALE, VALUE, 0, 6) /* inferred */
 #define MGRAS_TE1_TEXTURE_TOGGLE_CONTEXT_INDEX 61845 /* inferred */
 
 #define MGRAS_TE1_TEXTURE_ENGINE_REVISION_INDEX 61846 /* inferred */
+FIELD(MGRAS_TE1_TEXTURE_ENGINE_REVISION, RSS_NUMBER, 25, 2) /* inferred */
+FIELD(MGRAS_TE1_TEXTURE_ENGINE_REVISION, RE_COUNT_LESS_ONE, 23, 2) /* inferred */
+FIELD(MGRAS_TE1_TEXTURE_ENGINE_REVISION, VERSION, 0, 4) /* inferred */
 
 #define MGRAS_TE1_TEXTURE_LOADER_WRITE_BUFFER_INDEX 61856 /* inferred */
 FIELD(MGRAS_TE1_TEXTURE_LOADER_WRITE_BUFFER, BUFFER, 0, 1) /* inferred */

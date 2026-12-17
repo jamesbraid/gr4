@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 52d9644ff4a6d6d862d478e12bbd3cb1202c93187d762900e9c3a8c8b7fade5a */
+/* input sha256 6f81d4a6315abdf4128c8369a5d2cfb15e9eb6a6239866cd592ff76d9e5f4432 */
 /* texture engine and texture RAM registers of the Impact graphics subsystem */
 #ifndef TE_GEN_H
 #define TE_GEN_H
@@ -291,8 +291,10 @@
 #define TE_TEXTURE_SIZE_WIDTH_LOG2_INPLACE (TE_TEXTURE_SIZE_WIDTH_LOG2_MASK << TE_TEXTURE_SIZE_WIDTH_LOG2_SHIFT)
 
 /*
- * Written only by the client's texture-manager initialisation. The diagnostic's
- * mask is 26 bits. Its meaning is unknown. Formerly txtile.
+ * Written only by the client's texture-manager initialisation; the value
+ * written
+ * was not recovered. The diagnostic's mask is 26 bits. Its meaning is unknown.
+ * Formerly txtile.
  */
 /* texture_manager_init: rw32, space te1_regs, reset unknown; driver readings */
 #define TE_TEXTURE_MANAGER_INIT_OFFSET               0xf182u /* inferred */
@@ -355,23 +357,26 @@
 #define TE_TEXTURE_BASE_BASE_BLOCK_INPLACE (TE_TEXTURE_BASE_BASE_BLOCK_MASK << TE_TEXTURE_BASE_BASE_BLOCK_SHIFT)
 
 /*
- * Texture RAM control, 20 bits in the diagnostic's mask. Its meaning is
- * unknown. Formerly tram_cntrl.
+ * Texture RAM control, 20 bits in the diagnostic's mask. The client's context
+ * setup list
+ * carries the value 0x101. Its meaning is unknown. Formerly tram_cntrl.
  */
 /* texture_ram_control: rw32, space te1_regs, reset unknown; driver readings */
 #define TE_TEXTURE_RAM_CONTROL_OFFSET                0xf187u /* inferred */
 
 /*
  * Maximum pixel clamp, red and green, 24 bits in the diagnostic's mask. The
- * client writes it once in its texture-manager initialisation. Its meaning is
- * unknown.
+ * client writes it once in its texture-manager initialisation, with 0x800800.
+ * Its
+ * meaning is unknown.
  */
 /* max_pixel_rg: rw32, space te1_regs, reset unknown; driver readings */
 #define TE_MAX_PIXEL_RG_OFFSET                       0xf188u /* inferred */
 
 /*
- * Maximum pixel clamp, blue and alpha, 24 bits in the diagnostic's mask. Its
- * meaning is unknown.
+ * Maximum pixel clamp, blue and alpha, 24 bits in the diagnostic's mask. The
+ * client writes it with a per-board table word in its texture-manager
+ * initialisation. Its meaning is unknown.
  */
 /* max_pixel_ba: rw32, space te1_regs, reset unknown; driver readings */
 #define TE_MAX_PIXEL_BA_OFFSET                       0xf189u /* inferred */
@@ -508,15 +513,30 @@
 #define TE_TEXTURE_TOGGLE_CONTEXT_OFFSET             0xf195u /* inferred */
 
 /*
- * Texture engine revision, 29 bits in the diagnostic's mask. The client does
- * not
- * write it. The diagnostic identifies revisions by a render checksum instead,
- * see
- * the checksum constants below. Formerly tevers.
+ * Texture engine revision, 29 bits in the diagnostic's mask, read-only. The
+ * client
+ * does not write it. The diagnostic's revision read splits it into a version in
+ * bits
+ * 3:0 (it accepts 0 or 1), the texture engine's raster-subsystem number in bits
+ * 26:25
+ * and the number of raster engines less one in bits 24:23. Bits 22:4 and 28:27
+ * are
+ * not decoded by it. The diagnostic's render checksums, listed below, are a
+ * second,
+ * separate test. Formerly tevers.
  */
 /* texture_engine_revision: r32, space te1_regs, reset unknown; driver readings
  */
 #define TE_TEXTURE_ENGINE_REVISION_OFFSET            0xf196u /* inferred */
+#define TE_TEXTURE_ENGINE_REVISION_RSS_NUMBER_SHIFT  25 /* inferred */
+#define TE_TEXTURE_ENGINE_REVISION_RSS_NUMBER_MASK   0x3u
+#define TE_TEXTURE_ENGINE_REVISION_RSS_NUMBER_INPLACE (TE_TEXTURE_ENGINE_REVISION_RSS_NUMBER_MASK << TE_TEXTURE_ENGINE_REVISION_RSS_NUMBER_SHIFT)
+#define TE_TEXTURE_ENGINE_REVISION_RE_COUNT_LESS_ONE_SHIFT 23 /* inferred */
+#define TE_TEXTURE_ENGINE_REVISION_RE_COUNT_LESS_ONE_MASK 0x3u
+#define TE_TEXTURE_ENGINE_REVISION_RE_COUNT_LESS_ONE_INPLACE (TE_TEXTURE_ENGINE_REVISION_RE_COUNT_LESS_ONE_MASK << TE_TEXTURE_ENGINE_REVISION_RE_COUNT_LESS_ONE_SHIFT)
+#define TE_TEXTURE_ENGINE_REVISION_VERSION_SHIFT     0 /* inferred */
+#define TE_TEXTURE_ENGINE_REVISION_VERSION_MASK      0xfu
+#define TE_TEXTURE_ENGINE_REVISION_VERSION_INPLACE (TE_TEXTURE_ENGINE_REVISION_VERSION_MASK << TE_TEXTURE_ENGINE_REVISION_VERSION_SHIFT)
 
 /*
  * Texture loader write-buffer select, one bit. The client writes it with the
