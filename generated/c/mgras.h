@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 0974faba459ff3d3f48ae99b0cc05bca73b993cd4e1a5800717bab065a14c016 */
+/* input sha256 3d118305377aa75783c5ea2fcbc5dd4e98fc4d3c913641b6fd1adf43eb8b8695 */
 /* board-level words of the Impact graphics subsystem */
 #ifndef MGRAS_GEN_H
 #define MGRAS_GEN_H
@@ -31,8 +31,10 @@
 #define MGRAS_DCB_CTRL_SYNC_ACK_INPLACE (MGRAS_DCB_CTRL_SYNC_ACK_MASK << MGRAS_DCB_CTRL_SYNC_ACK_SHIFT)
 
 /*
- * Second board-version word at address 0x072408, of which the kernel
- * reads only the top byte (bits 31:24). Bits 1:0 and 3:2 of that byte are
+ * Board-version word at address 0x072408 (version byte 0 in the other
+ * numbering), of
+ * which the kernel reads only the top byte (bits 31:24). Bits 1:0 and 3:2 of
+ * that byte are
  * the two TRAM fields, bits 6:4 the RB revision on product 0. The RE count
  * and the meaning of the TRAM fields depend on the product field of the word at
  * 0x072488 (BDVERS2): product 0 has two RE unless bits 6:4 are 3 or 7; product
@@ -65,7 +67,9 @@
  * board's byte has been captured, and the Octane SI boards with texture that
  * were captured report 2 (devices/mgras/board-identity.md).
  * Bits 1:0 and 4:2 of the byte are the GE count and the MGRAS revision (fields
- * below). How board revision numbers map to products is inferred.
+ * below). How board revision numbers map to products is inferred. The board's
+ * version bytes are
+ * also numbered 0 and 1 elsewhere; this is byte 1.
  */
 /* word BDVERS2: 32 bits; driver and firmware readings */
 #define MGRAS_BDVERS2_WIDTH                          32 /* established */
@@ -73,7 +77,7 @@
 #define MGRAS_BDVERS2_PRODUCT_MASK                   0x3u
 #define MGRAS_BDVERS2_PRODUCT_INPLACE (MGRAS_BDVERS2_PRODUCT_MASK << MGRAS_BDVERS2_PRODUCT_SHIFT)
 #define MGRAS_BDVERS2_PRODUCT_INDIGO2_GIO            0 /* inferred */
-#define MGRAS_BDVERS2_PRODUCT_SOLID_IMPACT           1 /* established */
+#define MGRAS_BDVERS2_PRODUCT_SOLID_IMPACT           1 /* inferred */
 #define MGRAS_BDVERS2_PRODUCT_SINGLE_GE_TEXTURED     2 /* inferred */
 #define MGRAS_BDVERS2_PRODUCT_TWO_GE                 3 /* inferred */
 #define MGRAS_BDVERS2_MGRAS_REVISION_SHIFT           26 /* inferred */
@@ -84,8 +88,9 @@
 #define MGRAS_BDVERS2_GE_COUNT_INPLACE (MGRAS_BDVERS2_GE_COUNT_MASK << MGRAS_BDVERS2_GE_COUNT_SHIFT)
 
 /*
- * Byte at address 0x071708: bits 2:0 the CMAP revision (0 is rev A,
- * other values are rev value + 2, so 1 is rev C and 3 is rev E), bits 6:4 the
+ * Byte at address 0x071708: bits 2:0 the CMAP revision (0 is rev A, any other
+ * value prints as the letter 'B' plus the value, so 1 is rev C and 3 is rev E),
+ * bits 6:4 the
  * RA revision, bit 7 clear when a video option board is present. Bit 3 is
  * not read. Inferred from the kernel object and owner captures.
  */
@@ -126,10 +131,11 @@
 #define MGRAS_DCB_ADDR_DATA_WIDTH_THREE_BYTES        3 /* inferred */
 
 /*
- * Read after the GE program download verifies: a 32-bit read of 0x028000, a
- * 13 microsecond wait, then a 32-bit read of 0x028004. The kernel keeps only
- * the
- * low byte of the second read. A GE revision of 2 is the GE11 rev B; 3 or more
+ * Read after the GE program download verifies: a 13 microsecond wait, then a
+ * 32-bit read of 0x028000 (stored, then replaced) and a 32-bit read of
+ * 0x028004.
+ * The kernel keeps only the low byte of the second read. A GE revision of 2 is
+ * the GE11 rev B; 3 or more
  * is the GE12 line, with 3 as rev A. Inferred from the kernel object and owner
  * captures.
  */
@@ -193,9 +199,14 @@
 
 /*
  * Board word at address 0x000000, the first identity read IRIX makes.
- * Bits 31:28 are the HQ revision: 1 is rev A, 2 is rev B. Read by the
- * IRIX kernel's board-information routine; the other bits are not read.
- * Inferred from the kernel object, not a bus measurement.
+ * On an Octane or Origin bits 31:28 are the HQ revision: 1 is rev A, 2 is rev
+ * B;
+ * the kernel reads no other bit, and the Octane IDE diagnostic also matches the
+ * part (27:12) and manufacturer (11:1), as for the widget identification word.
+ * On
+ * an Indigo2 the same load is the GIO identification word and the kernel takes
+ * bits 15:8 (see GIO_ID) as the HQ revision. Inferred from the kernel objects,
+ * not a bus measurement.
  */
 /* word HQ_REVISION: 32 bits; driver and firmware readings */
 #define MGRAS_HQ_REVISION_WIDTH                      32 /* inferred */
@@ -285,8 +296,9 @@
  * on the attached monitor, not on the board. The kernel does not read bits 3:0.
  * The IDE diagnostic's CMAP check reads bits 2:0 as the first CMAP's revision
  * (see CMAP_RA_STATUS). The value
- * 0 means no monitor identified; 0xf is the value every captured Origin and
- * Octane board reported, which the IRIX graphics tools print as an unknown
+ * 0 means no monitor identified; 0xf is the value every captured Origin board
+ * and the R12000 EMXI and ESSI Octane captures reported (the 1997 to 1999 MXI
+ * posts show 0x1 or 0xb), which the IRIX graphics tools print as an unknown
  * monitor assumed to be 19 inches. Whether 0xf is what a board reports with no
  * monitor attached is unknown. Inferred from the kernel object and owner
  * captures.

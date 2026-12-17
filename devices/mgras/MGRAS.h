@@ -113,9 +113,12 @@ typedef union {
  * BDVERS0 bits 1:0 are the RA TRAM field and 3:2 the RB one, each 3 = none
  * and anything else = 4 TRAMs; NumREs = NumGEs and RBPresent stays 0.
  * Names: 1 GE no TRAM "SI", 1 GE + TRAMs "SI with texture option", 2 GEs no
- * TRAM "SSI", 2 GEs + TRAMs "MXI", each prefixed "E" when the GE11 revision
- * is above 2. The serial-number record's name is GM10 for one RE and GM20
- * for two; texture comes on mezzanines (TMEZZ: one for SI, two for MXI).
+ * TRAM "SSI", 2 GEs + TRAMs "MXI", each prefixed "E" when the GE revision
+ * value is above 2 (the GE12 line). The serial-number record's name is GM10
+ * for one RE and GM20 for two, MOT10 and MOT20 on the E-series boards;
+ * texture comes on mezzanines (TMEZZ: one for SI, two for MXI). In the
+ * comments here BDVERS0 is the word at 0x072408 and BDVERS1 the word at
+ * 0x072488; registers.toml names them BDVERS1 and BDVERS2.
  * Board ID strap values (BDVERS0, BDVERS1): SI 0x0F, 0x45; SI with texture
  * 0x0C, 0x45; MXI 0x00, 0x66. gfxinfo then reports "Product ID 0x2, 1 GE,
  * 1 RE, 4 TRAMs" and "Product ID 0x3, 2 GEs, 2 REs, 4 TRAMs".

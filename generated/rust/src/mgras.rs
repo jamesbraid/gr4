@@ -1,7 +1,7 @@
 // @generated from devices/mgras/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 0974faba459ff3d3f48ae99b0cc05bca73b993cd4e1a5800717bab065a14c016
+// input sha256 3d118305377aa75783c5ea2fcbc5dd4e98fc4d3c913641b6fd1adf43eb8b8695
 // board-level words of the Impact graphics subsystem
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -64,7 +64,7 @@ pub mod dcb_ctrl {
         }
     }
 }
-/// Second board-version word at address 0x072408, of which the kernel reads only the top byte (bits 31:24). Bits 1:0 and 3:2 of that byte are the two TRA (inferred)
+/// Board-version word at address 0x072408 (version byte 0 in the other numbering), of which the kernel reads only the top byte (bits 31:24). Bits 1:0 and (inferred)
 pub mod bdvers1 {
     pub const WIDTH: u32 = 32;
     pub mod rb_revision { // bits 30:28, inferred
@@ -111,7 +111,7 @@ pub mod bdvers2 {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
         pub const INDIGO2_GIO: u32 = 0; // inferred
-        pub const SOLID_IMPACT: u32 = 1; // established
+        pub const SOLID_IMPACT: u32 = 1; // inferred
         pub const SINGLE_GE_TEXTURED: u32 = 2; // inferred
         pub const TWO_GE: u32 = 3; // inferred
         #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -164,7 +164,7 @@ pub mod bdvers2 {
         }
     }
 }
-/// Byte at address 0x071708: bits 2:0 the CMAP revision (0 is rev A, other values are rev value + 2, so 1 is rev C and 3 is rev E), bits 6:4 the RA revis (inferred)
+/// Byte at address 0x071708: bits 2:0 the CMAP revision (0 is rev A, any other value prints as the letter 'B' plus the value, so 1 is rev C and 3 is rev  (inferred)
 pub mod cmap_ra_status {
     pub const WIDTH: u32 = 8;
     pub mod video_option { // bits 7:7, inferred
@@ -308,7 +308,7 @@ pub mod dcb_addr {
         }
     }
 }
-/// Read after the GE program download verifies: a 32-bit read of 0x028000, a 13 microsecond wait, then a 32-bit read of 0x028004. The kernel keeps only t (inferred)
+/// Read after the GE program download verifies: a 13 microsecond wait, then a 32-bit read of 0x028000 (stored, then replaced) and a 32-bit read of 0x0280 (inferred)
 #[allow(clippy::module_inception)]
 pub mod ge_revision {
     pub const WIDTH: u32 = 32;
@@ -419,7 +419,7 @@ pub mod hq_ge_select {
         }
     }
 }
-/// Board word at address 0x000000, the first identity read IRIX makes. Bits 31:28 are the HQ revision: 1 is rev A, 2 is rev B. Read by the IRIX kernel's  (inferred)
+/// Board word at address 0x000000, the first identity read IRIX makes. On an Octane or Origin bits 31:28 are the HQ revision: 1 is rev A, 2 is rev B; the (inferred)
 #[allow(clippy::module_inception)]
 pub mod hq_revision {
     pub const WIDTH: u32 = 32;

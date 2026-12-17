@@ -1,7 +1,7 @@
 """generated from devices/mgras/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 0974faba459ff3d3f48ae99b0cc05bca73b993cd4e1a5800717bab065a14c016
+input sha256 3d118305377aa75783c5ea2fcbc5dd4e98fc4d3c913641b6fd1adf43eb8b8695
 board-level words of the Impact graphics subsystem"""
 
 UNIT = 'mgras'
