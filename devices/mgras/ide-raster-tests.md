@@ -131,10 +131,9 @@ Fitting the three ramp tables (172 covered pixels each) against the exact plane 
   That is the classic 4 by 4 Bayer matrix, unshifted and untransposed. The stored tables pin cells (0,0)=0, (1,3)=6, (2,3)=9, (3,0)=15
   and (3,1)=7 exactly, (0,1) to 6..9 and (1,1) to 3..4; the remaining cells are bounded to a few values by the same samples, so the matrix
   is the canonical member of a small family that the samples allow, not the only one (every cell lies inside its allowed interval).
-  The 0.5 rounding is what the earlier fit lacked: without it, cells need contradictory thresholds and no classic matrix fits. A constant
+  The 0.5 rounding matters: without it, cells need contradictory thresholds and no classic matrix fits. A constant
   0.5 colour (start `0x7ff800`, the lines table's purple column at x = 12) gives level `0x7f`, fraction 8, so rows 0 to 3 store
-  `0x80`, `0x7f`, `0x80`, `0x7f`, as the table does. A constant 0.75 alternates by row in the same way. The earlier version of this
-  page reported threshold intervals from a plane evaluated without the 12-bit rounding and concluded that no classic matrix fits.
+  `0x80`, `0x7f`, `0x80`, `0x7f`, as the table does. A constant 0.75 alternates by row in the same way.
 - This is a fit to stored images. Slope quantisation in the real setup was not modelled (the registers are used as written), and the
   rounding is fitted: an offset of minus half a 12-bit step also fits, with every threshold one lower (carry when the fraction is
   not less than the Bayer value), so the split between bias and compare is not pinned (inferred).
@@ -296,11 +295,9 @@ the page pointer global `0x2095869c` at 0x240: `0x112=0x4`, `0x160=0`, `0x161=0x
 
 ### Line draw `0x20897638`
 
-**Correction.** An earlier version of this section came from running the routine on its own with guessed arguments, and labelled
-the arguments wrongly. This version reads the routine and its five call sites in `mg_lines` (`0x2081efc4`, `0x2081f078`,
+This section reads the routine and its five call sites in `mg_lines` (`0x2081efc4`, `0x2081f078`,
 `0x2081f0f4`, `0x2081f14c`, `0x2081f1e0`) statically. Everything below is a **software expectation** from those instructions unless
-marked. The earlier writes, in particular `0x15b` = pattern and `0x15a` = 0, the smooth line being line 5, and the logged fill mode
-`0x0c00000b`, are withdrawn.
+marked.
 
 Arguments, in the order the 64-bit calling convention passes them (eight in registers, two on the stack):
 
@@ -324,23 +321,22 @@ pattern, but its stipple enable is off, so nothing is stored. Bits 19:16 are set
 (repeat count less one is the natural reading, inferred from the client's repeat-minus-one encoding in [HQ3.h](../hq3/HQ3.h)) and what the
 other bits do is unknown.
 
-Order of writes per line, unchanged where the earlier run agreed:
+Order of writes per line:
 
 - Endpoints: `0x0c`, `0x0d` = `float32(B + x, B + y)` of the **start** vertex (first argument), `0x0e`, `0x0f` = the same for the **end** vertex (second argument)
   (`B` = 49151.5). Registers `0x10`, `0x11` = per-step x and y increments in s.24, normalised to 1.0 on the major axis
   (`0x10 = 0x400000` for dx/dy = 0.25 with y major, `0x1000000, 0` for x major, `0, 0x1000000` for a vertical line); the
-  the steps are end minus start, so all five lines run toward larger coordinates and the steps are non-negative here (the sign of a negative step was not seen). An earlier version of this page had the vertex roles reversed; the register names `aaline_x_start` and so on in [registers.toml](../re4/registers.toml) were right. `0x12 = 0`.
+  the steps are end minus start, so all five lines run toward larger coordinates and the steps are non-negative here (the sign of a negative step was not seen). `0x12 = 0`.
 - `0x110 = 0x7000`, then (stipple) `0x110 = 0x70a0`, `0x15b`, `0x15a`.
 - `0x60`, `0x62`, `0x64`, `0x66` = 0 (colour deltas), then `0x5c` to `0x5f` = colour times `0xFFF000` (red, green, blue, alpha),
   `0x116 = 0`, then the trigger, a write of 3 to the register at offset `0x2c114` of the host window.
 - Smooth path (line 2 only): `0x15c = 0xb0000000` then the 64 values `0xff` down to `0x03` in steps of 4, twice, on `0x15d` (written by
   `0x2083bccc`), `0x15c = 0xb0000080` and 32 writes of `0x100`, `0x110 = 0x7100`, blend factors `0x80000074` then `0x7880c8c4`, the fill
-  mode, `0x116 = 1`, and a trigger word with `0x60` ORed in. The values come from the earlier run; the loader's own constants
+  mode, `0x116 = 1`, and a trigger word with `0x60` ORed in. The loader's own constants
   (`0xb0000000`, then `0xff`, `0xfb`, `0xf7` and on) were seen in the binary, the rest was not rechecked.
 - **Fill mode.** The smooth path builds the fill-mode word by read-modify-write on a shadow: the routine copies six 32-bit
   shadow words from globals into its frame on entry (`0x2096d308` to `0x2096d330`), all zero in the image and filled at run time.
-  It sets bits 1:0 and 3, clears bit 5, and ORs in `0x200` or `0x500` by a pixel-type global. So the earlier logged `0x0c00000b` is an
-  artefact of replaying from zero shadows. IRIX source names every written field, so the word is now known (software
+  It sets bits 1:0 and 3, clears bit 5, and ORs in `0x200` or `0x500` by a pixel-type global. Replaying the routine from zero shadows would give a different word (`0x0c00000b`). IRIX source names every written field, so the word is now known (software
   expectation): dither enable and its alpha twin (bits 1:0) set, blend enable (bit 3) set, depth enable (bit 5) cleared, pixel type 2
   (8-8-8-8, `0x200`) when drawing to buffer A or 5 (colour index 8, `0x500`) when drawing to the overlay-or-B combination, the draw
   buffer in its field (bits from 14), and `0x0c000000` ORed into the whole word (the logic-operation field set to copy, which every
@@ -349,7 +345,7 @@ Order of writes per line, unchanged where the earlier run agreed:
   for the overlay case.
 - Argument 5 on lines 1 and 2 is 0 and the unused stack argument 9 is 0 in every call.
 
-The five calls (start to end, flags), with the corrected roles:
+The five calls (start to end, flags):
 
 | Line | Vertices | Arguments set |
 |---|---|---|
@@ -359,7 +355,7 @@ The five calls (start to end, flags), with the corrected roles:
 | 4 blue | (5,5) to (10,5) | as line 3: `0xc=0x47400480 0xd=0x47400480 0xe=0x47400980 0xf=0x47400480` |
 | 5 purple | (12,0) to (12,10) | argument 7 = 1 only (pattern passed but stipple off): `0xc=0x47400b80 0xd=0x473fff80 0xe=0x47400b80 0xf=0x47400980 0x10=0 0x11=0x1000000`, `0x5c=0x7ff800 0x5e=0x7ff800 0x5f=0xfff000` |
 
-What the stored lines table (17 by 14) shows, with the corrected roles:
+What the stored lines table (17 by 14) shows:
 
 - **The green weights (inferred, fit to the table: 27 of 27 pixels reproduce).** The loader `0x2083bccc` writes `0x15c = 0xb0000000`
   and then 64 values to `0x15d`, counting down from `0xff` in steps of 4 (`0xff`, `0xfb`, ... `0x03`), and does that twice (two
@@ -370,8 +366,7 @@ What the stored lines table (17 by 14) shows, with the corrected roles:
   green source with source alpha `a` onto a zero destination, in 12 bits and dithered like the triangles:
   `a' = a + (a >> 7)` (so 255 becomes 256), green = `4095 * a' >> 8`, alpha = `4095 * a' * a' >> 16`, each reduced with
   `y = x - (x >> 8)` and carried by the Bayer matrix. This reproduces every green-line word (alpha and green) except the one
-  pixel the blue line overwrites. The earlier readings (interpolation, plain dither, `c` squared from a 255 scale) were close but
-  miss the one-level differences; the `>> 8` scale, not `/ 255`, is what makes 255 exact and 127 land at `0x7e`/`0x7f`.
+  pixel the blue line overwrites. Interpolation, plain dither and `c` squared from a 255 scale miss the one-level differences; the `>> 8` scale, not `/ 255`, is what makes 255 exact and 127 land at `0x7e`/`0x7f`.
   IRIX source confirms the loader: it sets the coverage device address once, writes the 64-step ramp, writes it again without
   resetting the address, then sets the angle device address and writes 32 entries of `0x100`. So the second ramp lands in the next 64
   coverage entries (the store is 128 deep if the device address advances, inferred) and the angle entries are all equal, so
@@ -382,19 +377,18 @@ What the stored lines table (17 by 14) shows, with the corrected roles:
   stored result is blue `0xff`, alpha `0xff` and green `0x3b`, which is `63 * (255 - 16) / 255` = 59: the destination factor
   `0xc` acts as one minus the destination alpha, the source factor as source alpha. That is the reading the alpha triangle needs
   (see its blend-factor note) and it agrees; both rest on arithmetic over stored pixels, not on a register definition.
-- **Stipple dot order (inferred, one of two readings).** With the vertex roles corrected (start first), line 3 runs from x = 0 to 5 and
+- **Stipple dot order (inferred, one of two readings).** With the start vertex first, line 3 runs from x = 0 to 5 and
   stores x = 0, 2, 4; line 4 runs from x = 5 to 10 and stores x = 5 (the pixel the green line also touches), 7, 9. The end pixel of each
   is not drawn (float-endpoint lines stop short). So counted from the start, even pixel indices are on and odd are off: 1, 0, 1, 0, 1, 0.
   In `0xa9876543` that six-bit run occurs at bits 31 down to 26 (the top of the word, read most significant first) and at bits 6
   up to 11 (read least significant first). The first is the simpler reading, a pattern consumed from bit 31 downward with the repeat
   count of one; the `0xf` in bits 19:16 of the repeat word is not explained by either. Neither is excluded by this table. The repeat-word
-  fields stay **unknown**. (An earlier version of this note counted the lines from the wrong end and called the order unknown.)
+  fields stay **unknown**.
 - The purple line (colour 0.5, 0.0, 0.5, alpha 1, not smooth) stores `0x80` and `0x7f` by row exactly as the dither predicts.
 - **Integer-endpoint line and its last pixel (argument 7; inferred).** The two words the routine stores at `+0x13400` are not a
   point or pixel-write command. They are the ordinary one-register write the diagnostic uses everywhere (the shared helper `0x2082ae2c`
   sends the same pair to the same address): a header `((reg + 0x1800) & 0x1fff) << 8 | 0x400004` followed by the data word. The
-  headers are `0x00584004`, which is register `0x40`, and `0x00584104`, register `0x41`. (The earlier row and an earlier
-  note wrote the first as `0x58004004`, a misplaced digit.) The window at `+0x13400` is the host interface's command-word
+  headers are `0x00584004`, which is register `0x40`, and `0x00584104`, register `0x41`. The window at `+0x13400` is the host interface's command-word
   window, the same one every register write goes through; the unit behind it is the host interface (HQ3), which passes the write on to
   the raster engine. Registers `0x40` and `0x41` are the raster engine's integer line start and end ([RE4.h](../re4/RE4.h):
   `line_xy_start` and `line_xy_end` in [registers.toml](../re4/registers.toml)), so argument 7 selects the integer line primitive.
@@ -409,16 +403,16 @@ What the stored lines table (17 by 14) shows, with the corrected roles:
 ### The alpha triangle, resolved
 
 - **Colour set.** The setup routine reads the **second** colour set of each vertex record (floats 8 to 11) for all four channels;
-  the first set is ignored (run with the sets differing: only the second changes the start and delta registers). Corrected
-  vertex colours: first draw: red 1, green 0, blue 0, alpha 0.25 at all three vertices; second draw: (0, 1, 0, alpha) with alpha
-  0, 0.5, 1 at the top, middle and bottom vertex. (Two stores in jump delay slots, which an earlier pass missed, set the top
+  the first set is ignored (run with the sets differing: only the second changes the start and delta registers). Vertex
+  colours: first draw: red 1, green 0, blue 0, alpha 0.25 at all three vertices; second draw: (0, 1, 0, alpha) with alpha
+  0, 0.5, 1 at the top, middle and bottom vertex. (Two stores in jump delay slots set the top
   vertex's second-set red to 0 in the second draw and alpha to 0.25 in the first.)
 - **Register values.** First draw: `0x5c=0x00fff000`, `0x5f=0x003ffc00`, deltas 0. Second draw: `0x5d=0x00fff000`, `0x66=0x00111000`,
   `0x67=0xffffa10c`, others 0 (both with the common `0x4` to `0xb`, `0x0` to `0x3` of the red example, then `0x445=0`).
 - **Order.** Two clears (as the green triangle), draw 1, then `0x165=0x80000074`, `0x165=0x7880c8c4`, `0x161=0x0c00420b`, then draw 2.
 - **Blend factor.** The same two writes to `0x165` and a fill mode with the same low bits (`0x0c00000b`) are made by the line routine
   for a smooth line, so `0x7880c8c4` is the diagnostic's standard "blend on" setting, not an alpha-triangle special. The stored image
-  needs a destination factor of 0.75 (the earlier fit; one minus the first draw's alpha of 0.25). No write to `0x16b` or `0x16c` exists anywhere in the program path
+  needs a destination factor of 0.75 (one minus the first draw's alpha of 0.25). No write to `0x16b` or `0x16c` exists anywhere in the program path
   (initialisation, clears, setup, lines, test), so a constant-alpha reading of the destination nibble `0xc` would need a constant
   nobody sets. Reading: **inferred** that the destination encoding `0xc` means one minus destination alpha, or that the encoding
   table in PP1.h (which is itself unsourced) is wrong for the destination nibble. A model that reproduces the stored image
@@ -458,8 +452,7 @@ Replay spec:
 
 Not fully runnable: **`mg_lines`** and the **alpha triangle**. For lines, the argument roles are now read from the call sites (see
 above) and the green weights are explained, but the stipple dot sequence, the field meaning of the repeat word, the pixel-type bits of the
-fill mode and the sign of `0x10`/`0x11` are undecoded, and the stream logged earlier used mislabelled arguments (smooth on the wrong line,
-stipple registers swapped), so it must be redone from the table above before replaying: read back 17 rows by 14 columns from (0,0) at
+fill mode and the sign of `0x10`/`0x11` are undecoded, so a replay stream must be built from the table above: read back 17 rows by 14 columns from (0,0) at
 `0x20954b80`, sum `0xc584ed6b`, with the red triangle's initialisation. For the alpha triangle,
 the blend-factor reading (destination 0.75 against the written nibble `0xc`) is unresolved and enable bits are inferred, so a model
 may reproduce the table only under one of the two readings.

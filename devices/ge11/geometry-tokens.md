@@ -147,7 +147,7 @@ The `0x00008c04` and `0x0000ff04` words that `MgrasStart` stores before it clear
 
 ## The six names in GE11.h
 
-`GE11.h` names six protocol tokens. An earlier version of this page graded each **inferred** from the header's label alone. Reading the senders shows that five of the six values are host commands that shipped software does send, but for other purposes than the header's labels; none is a primitive delimiter. The real primitive begin and end tokens are `0x16` to `0x29` ([gl-commands.md](../../software/opengl/gl-commands.md#primitives)); a vertex is the attribute command `0x00`, its format in the control word's high bits. Sender counts are immediate loads of the header word in the disassembly (software expectation).
+`GE11.h` names six protocol tokens. Reading the senders shows that five of the six values are host commands that shipped software does send, but for other purposes than the header's labels; none is a primitive delimiter. The real primitive begin and end tokens are `0x16` to `0x29` ([gl-commands.md](../../software/opengl/gl-commands.md#primitives)); a vertex is the attribute command `0x00`, its format in the control word's high bits. Sender counts are immediate loads of the header word in the disassembly (software expectation).
 
 - `GE11_TOKEN_BGNLINE` (0xE9): **Established** as the save-texture-mode command, not a begin-line token: `libGLcore.so` stores the header `0x0000e910` with 16 payload bytes at 0xdabf42c, and nothing else in the client or kernel sends the value.
 

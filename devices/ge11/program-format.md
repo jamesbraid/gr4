@@ -108,7 +108,7 @@ not decide.
   with that few values is part of the instruction's identity, not an address into a 2,560-word memory.
 - **Established negative.** In the largest class 46 of the 62 three-bit windows use all eight values, and 40 of 62 in the
   second class; the one-hot field is eight bits wide (bits 56..63 in the third class, above), not three.
-- **Control-flow interpreter on the MGRAS image.** The earlier analysis ran the sequencing interpreter on the MGRAS program
+- **Control-flow interpreter on the MGRAS image.** The analysis ran the sequencing interpreter on the MGRAS program
   with its entry-like indices standing in for labels and reports that it fails the same way as on InfiniteReality; for rank 3,
   reading its address-carrying words as not a transfer gave the fewest violations on both families, a conditional call the
   next fewest and a call or a jump more. The margins are small, so rank 3 stays unknown. Not re-run for this page.

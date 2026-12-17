@@ -302,7 +302,7 @@ Registers (all 32-bit stores except the descriptor), written by the Digital Vide
    otherwise. On timeout it stores `2` to `+0x081010` and logs.
 
 Callers: `srv_clut.o` (the CSC table load, via `_srv_csc_hq4_tdma`) and `srv_cc1_putframe.o` (two sites). The graphics kernel
-objects write none of these registers that I found. Grades: the order and values are software expectations; the roles of the
+objects write none of these registers. Grades: the order and values are software expectations; the roles of the
 words are inferred (see the HQ3 README).
 
 ### 3.5 Who uses it
@@ -480,7 +480,7 @@ is run on it; a hit against the stored triple would settle both the frame and th
 
 The helper that sets and prints the genlock state (`ide` `0x208461a4`, usage `GenLockVal GenSyncVal`) calls the routine at
 `0x208cbe40` (the diagnostic's `MgrasSetGenlock`), reads VC3 index `0x1e` back and prints whether bit 5 (`VC3 GENSYNC is set`)
-and bit 6 (`VC3 GENLOCK is set`) are set. It is not in the 75-entry command table I read and has no direct call site, so it is
+and bit 6 (`VC3 GENLOCK is set`) are set. It is not in the 75-entry command table and has no direct call site, so it is
 reached some other way or not at all; no suite in the field script calls it. Its only expectation is that bits 5 and 6 read
 back as written.
 

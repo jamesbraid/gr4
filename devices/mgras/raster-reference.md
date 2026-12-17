@@ -38,7 +38,7 @@ per-PP1 CRC checks). The diagnostic (IRIX 6.4 disc, IP30 build, sha256 `43237354
 read-back pixels with stored expected tables, and its "CRC" values are plain 32-bit sums of those tables. It holds no model
 of the board's arithmetic. What it settles is on [ide-raster-tests.md](ide-raster-tests.md); rows below cite it as "Diag".
 The three TE1 render checksums in [te1/registers.toml](../te1/registers.toml) are in the same program (the one-TRAM revision B
-value is `0xbdfc48fc`, corrected there from a digit transposition).
+value is `0xbdfc48fc`).
 
 ### 1. Vertex snap and setup
 
