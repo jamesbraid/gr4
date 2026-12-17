@@ -55,7 +55,10 @@ count is nonzero. No captured board has an RE count of 0.
 | 9 | byte write 0x1f to 0x072008, then 16-bit read 0x0720b0 | 7:6 | VC3 revision | inferred |
 
 The value written in step 7 is not recorded in the source this was taken
-from. Bits 3:0 of 0x071308 (the kernel; the diagnostic reads bits 2:0, see
+from. The IDE diagnostic also tests bit 6 of 0x071708 as "video board not
+installed" while step 5 reads bits 6:4 as the RA revision; the two cannot both
+hold for a revision of 4 or more, and [the video page](video-sync.md#21-the-option-bit-and-what-it-selects)
+records the conflict and the read that would settle it. Bits 3:0 of 0x071308 (the kernel; the diagnostic reads bits 2:0, see
 revision codes), bit 3 of 0x071708 and bit 7 of 0x072488 are not read by the
 kernel. The word at 0x000000 is the first read. On an Indigo2 it is the GIO
 identification word and the kernel takes its revision byte (bits 15:8, value 1
