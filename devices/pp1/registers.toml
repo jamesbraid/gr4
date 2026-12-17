@@ -1,7 +1,7 @@
 unit = "pp1"
 prefix = "PP"
-title = "display read buffer registers of the Impact graphics"
-doc = "Display read buffer registers of the Impact graphics subsystem."
+title = "PP1 raster state registers of the Impact graphics"
+doc = "Raster state registers of the pixel processor (PP1) of the Impact graphics subsystem: pixel command, blend, stencil, depth, alpha test, display read buffer pointers and size, tag, direct pixel and window registers, written through the command FIFO."
 from = "driver readings"
 public_from = ["driver readings"]
 name_source = "ours"
@@ -168,51 +168,51 @@ doc = "Tag readback mode control. Role inferred from the hand-written header, no
 # role from the PP1 header's register list; the offset is not named by a public source
 name_source = "ours"
 offset = 0xf170
-access = "r"
+access = "w"
 width = 32
 grade = "inferred"
 space = "pp1_regs"
-doc = "Tag readback data, red. Role inferred from the hand-written header, not measured."
+doc = "Tag readback data, red. The header calls it readback data, but the library and diagnostic only store to it at start-up and no read was found in the library or diagnostic source, so the access is the stores seen and a read is unknown. Role inferred from the hand-written header, not measured."
 
 [registers.tag_data_green]
 # role from the PP1 header's register list; the offset is not named by a public source
 name_source = "ours"
 offset = 0xf171
-access = "r"
+access = "w"
 width = 32
 grade = "inferred"
 space = "pp1_regs"
-doc = "Tag readback data, green. Role inferred from the hand-written header, not measured."
+doc = "Tag readback data, green. The header calls it readback data, but the library and diagnostic only store to it at start-up and no read was found in the library or diagnostic source, so the access is the stores seen and a read is unknown. Role inferred from the hand-written header, not measured."
 
 [registers.tag_data_blue]
 # role from the PP1 header's register list; the offset is not named by a public source
 name_source = "ours"
 offset = 0xf172
-access = "r"
+access = "w"
 width = 32
 grade = "inferred"
 space = "pp1_regs"
-doc = "Tag readback data, blue. Role inferred from the hand-written header, not measured."
+doc = "Tag readback data, blue. The header calls it readback data, but the library and diagnostic only store to it at start-up and no read was found in the library or diagnostic source, so the access is the stores seen and a read is unknown. Role inferred from the hand-written header, not measured."
 
 [registers.tag_data_alpha]
 # role from the PP1 header's register list; the offset is not named by a public source
 name_source = "ours"
 offset = 0xf173
-access = "r"
+access = "w"
 width = 32
 grade = "inferred"
 space = "pp1_regs"
-doc = "Tag readback data, alpha. Role inferred from the hand-written header, not measured."
+doc = "Tag readback data, alpha. The header calls it readback data, but the library and diagnostic only store to it at start-up and no read was found in the library or diagnostic source, so the access is the stores seen and a read is unknown. Role inferred from the hand-written header, not measured."
 
 [registers.tag_data_depth]
 # role from the PP1 header's register list; the offset is not named by a public source
 name_source = "ours"
 offset = 0xf174
-access = "r"
+access = "w"
 width = 32
 grade = "inferred"
 space = "pp1_regs"
-doc = "Tag readback data, depth. Role inferred from the hand-written header, not measured."
+doc = "Tag readback data, depth. The header calls it readback data, but the library and diagnostic only store to it at start-up and no read was found in the library or diagnostic source, so the access is the stores seen and a read is unknown. Role inferred from the hand-written header, not measured."
 
 [registers.pixel_coordinate]
 # role from the PP1 header's register list; the offset is not named by a public source

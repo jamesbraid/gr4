@@ -1,11 +1,11 @@
 <!-- generated from devices/pp1/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 e1a18a4b96ad72e5bdae304875b0f08c335204cf50091e4966771a1c1d3a89c5 -->
+<!-- input sha256 52edee96a5b15b3a29774ee6a6e174e22108fec187649dcfd5faa88b1f39d821 -->
 
-# display read buffer registers of the Impact graphics
+# PP1 raster state registers of the Impact graphics
 
-Display read buffer registers of the Impact graphics subsystem.
+Raster state registers of the pixel processor (PP1) of the Impact graphics subsystem: pixel command, blend, stencil, depth, alpha test, display read buffer pointers and size, tag, direct pixel and window registers, written through the command FIFO.
 
 Unit `pp1`, macro prefix `PP`.
 Default source: driver readings.
@@ -34,11 +34,11 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `drb_pointers` | 0xf16d | w | 32 |  | pp1_regs | unknown | inferred | driver readings |
 | `drb_size` | 0xf16e | w | 32 |  | pp1_regs | unknown | inferred | driver readings |
 | `tag_mode` | 0xf16f | w | 32 |  | pp1_regs | unknown | inferred | driver readings |
-| `tag_data_red` | 0xf170 | r | 32 |  | pp1_regs | unknown | inferred | driver readings |
-| `tag_data_green` | 0xf171 | r | 32 |  | pp1_regs | unknown | inferred | driver readings |
-| `tag_data_blue` | 0xf172 | r | 32 |  | pp1_regs | unknown | inferred | driver readings |
-| `tag_data_alpha` | 0xf173 | r | 32 |  | pp1_regs | unknown | inferred | driver readings |
-| `tag_data_depth` | 0xf174 | r | 32 |  | pp1_regs | unknown | inferred | driver readings |
+| `tag_data_red` | 0xf170 | w | 32 |  | pp1_regs | unknown | inferred | driver readings |
+| `tag_data_green` | 0xf171 | w | 32 |  | pp1_regs | unknown | inferred | driver readings |
+| `tag_data_blue` | 0xf172 | w | 32 |  | pp1_regs | unknown | inferred | driver readings |
+| `tag_data_alpha` | 0xf173 | w | 32 |  | pp1_regs | unknown | inferred | driver readings |
+| `tag_data_depth` | 0xf174 | w | 32 |  | pp1_regs | unknown | inferred | driver readings |
 | `pixel_coordinate` | 0xf175 | w | 32 |  | pp1_regs | unknown | inferred | driver readings |
 | `pixel_color_red` | 0xf176 | w | 32 |  | pp1_regs | unknown | inferred | driver readings |
 | `pixel_color_green` | 0xf177 | w | 32 |  | pp1_regs | unknown | inferred | driver readings |
@@ -108,23 +108,23 @@ Tag readback mode control. Role inferred from the hand-written header, not measu
 
 ### Register `tag_data_red`
 
-Tag readback data, red. Role inferred from the hand-written header, not measured.
+Tag readback data, red. The header calls it readback data, but the library and diagnostic only store to it at start-up and no read was found in the library or diagnostic source, so the access is the stores seen and a read is unknown. Role inferred from the hand-written header, not measured.
 
 ### Register `tag_data_green`
 
-Tag readback data, green. Role inferred from the hand-written header, not measured.
+Tag readback data, green. The header calls it readback data, but the library and diagnostic only store to it at start-up and no read was found in the library or diagnostic source, so the access is the stores seen and a read is unknown. Role inferred from the hand-written header, not measured.
 
 ### Register `tag_data_blue`
 
-Tag readback data, blue. Role inferred from the hand-written header, not measured.
+Tag readback data, blue. The header calls it readback data, but the library and diagnostic only store to it at start-up and no read was found in the library or diagnostic source, so the access is the stores seen and a read is unknown. Role inferred from the hand-written header, not measured.
 
 ### Register `tag_data_alpha`
 
-Tag readback data, alpha. Role inferred from the hand-written header, not measured.
+Tag readback data, alpha. The header calls it readback data, but the library and diagnostic only store to it at start-up and no read was found in the library or diagnostic source, so the access is the stores seen and a read is unknown. Role inferred from the hand-written header, not measured.
 
 ### Register `tag_data_depth`
 
-Tag readback data, depth. Role inferred from the hand-written header, not measured.
+Tag readback data, depth. The header calls it readback data, but the library and diagnostic only store to it at start-up and no read was found in the library or diagnostic source, so the access is the stores seen and a read is unknown. Role inferred from the hand-written header, not measured.
 
 ### Register `pixel_coordinate`
 

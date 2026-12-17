@@ -2,8 +2,6 @@
 
 Pixel Processor 1 (PP1), Rambus RDRAM, and RAC Architecture for SGI Impact (GR4).
 
-Display read buffer registers of the Impact graphics subsystem.
-
 Also searched as: PP1, pixel processor, RSS, raster subsystem, RDRAM, Rambus, RAC, RAC control, DRB, display read buffer, DRBpointers, DRBsize, pp1fillmode, pp1winmode, current calibration, CCR, CCV, `MgrasSyncREPP`, `MgrasSyncPPRDRAMs`, `MgrasInitCCR`, the diagnostic's RDRAM and RAC tests, MGRAS, IMPACT, GR4, Solid, High and Maximum Impact.
 
 Source: driver readings.

@@ -2,8 +2,8 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 e1a18a4b96ad72e5bdae304875b0f08c335204cf50091e4966771a1c1d3a89c5 */
-/* display read buffer registers of the Impact graphics */
+/* input sha256 52edee96a5b15b3a29774ee6a6e174e22108fec187649dcfd5faa88b1f39d821 */
+/* PP1 raster state registers of the Impact graphics */
 #ifndef PP_GEN_H
 #define PP_GEN_H
 
@@ -109,38 +109,48 @@
 #define PP_TAG_MODE_OFFSET                           0xf16fu /* inferred */
 
 /*
- * Tag readback data, red. Role inferred from the hand-written header, not
- * measured.
+ * Tag readback data, red. The header calls it readback data, but the library
+ * and diagnostic only store to it at start-up and no read was found in the
+ * library or diagnostic source, so the access is the stores seen and a read is
+ * unknown. Role inferred from the hand-written header, not measured.
  */
-/* tag_data_red: r32, space pp1_regs, reset unknown; driver readings */
+/* tag_data_red: w32, space pp1_regs, reset unknown; driver readings */
 #define PP_TAG_DATA_RED_OFFSET                       0xf170u /* inferred */
 
 /*
- * Tag readback data, green. Role inferred from the hand-written header, not
- * measured.
+ * Tag readback data, green. The header calls it readback data, but the library
+ * and diagnostic only store to it at start-up and no read was found in the
+ * library or diagnostic source, so the access is the stores seen and a read is
+ * unknown. Role inferred from the hand-written header, not measured.
  */
-/* tag_data_green: r32, space pp1_regs, reset unknown; driver readings */
+/* tag_data_green: w32, space pp1_regs, reset unknown; driver readings */
 #define PP_TAG_DATA_GREEN_OFFSET                     0xf171u /* inferred */
 
 /*
- * Tag readback data, blue. Role inferred from the hand-written header, not
- * measured.
+ * Tag readback data, blue. The header calls it readback data, but the library
+ * and diagnostic only store to it at start-up and no read was found in the
+ * library or diagnostic source, so the access is the stores seen and a read is
+ * unknown. Role inferred from the hand-written header, not measured.
  */
-/* tag_data_blue: r32, space pp1_regs, reset unknown; driver readings */
+/* tag_data_blue: w32, space pp1_regs, reset unknown; driver readings */
 #define PP_TAG_DATA_BLUE_OFFSET                      0xf172u /* inferred */
 
 /*
- * Tag readback data, alpha. Role inferred from the hand-written header, not
- * measured.
+ * Tag readback data, alpha. The header calls it readback data, but the library
+ * and diagnostic only store to it at start-up and no read was found in the
+ * library or diagnostic source, so the access is the stores seen and a read is
+ * unknown. Role inferred from the hand-written header, not measured.
  */
-/* tag_data_alpha: r32, space pp1_regs, reset unknown; driver readings */
+/* tag_data_alpha: w32, space pp1_regs, reset unknown; driver readings */
 #define PP_TAG_DATA_ALPHA_OFFSET                     0xf173u /* inferred */
 
 /*
- * Tag readback data, depth. Role inferred from the hand-written header, not
- * measured.
+ * Tag readback data, depth. The header calls it readback data, but the library
+ * and diagnostic only store to it at start-up and no read was found in the
+ * library or diagnostic source, so the access is the stores seen and a read is
+ * unknown. Role inferred from the hand-written header, not measured.
  */
-/* tag_data_depth: r32, space pp1_regs, reset unknown; driver readings */
+/* tag_data_depth: w32, space pp1_regs, reset unknown; driver readings */
 #define PP_TAG_DATA_DEPTH_OFFSET                     0xf174u /* inferred */
 
 /*

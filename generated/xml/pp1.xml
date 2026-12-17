@@ -2,9 +2,9 @@
 <!-- generated from devices/pp1/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 e1a18a4b96ad72e5bdae304875b0f08c335204cf50091e4966771a1c1d3a89c5 -->
-<genxml unit="pp1" prefix="PP" title="display read buffer registers of the Impact graphics" from="driver readings">
-  <doc>Display read buffer registers of the Impact graphics subsystem.</doc>
+<!-- input sha256 52edee96a5b15b3a29774ee6a6e174e22108fec187649dcfd5faa88b1f39d821 -->
+<genxml unit="pp1" prefix="PP" title="PP1 raster state registers of the Impact graphics" from="driver readings">
+  <doc>Raster state registers of the pixel processor (PP1) of the Impact graphics subsystem: pixel command, blend, stencil, depth, alpha test, display read buffer pointers and size, tag, direct pixel and window registers, written through the command FIFO.</doc>
   <space name="pp1_regs" unit="reg"/>
   <struct name="PIXEL_COMMAND" size="4" grade="inferred" from="driver readings" register="yes" offset="0xf160" access="w" space="pp1_regs" reset="unknown">
     <doc>Pixel command: starts a pixel-processor operation. Role inferred from the hand-written header, not measured.</doc>
@@ -77,20 +77,20 @@
   <struct name="TAG_MODE" size="4" grade="inferred" from="driver readings" register="yes" offset="0xf16f" access="w" space="pp1_regs" reset="unknown">
     <doc>Tag readback mode control. Role inferred from the hand-written header, not measured.</doc>
   </struct>
-  <struct name="TAG_DATA_RED" size="4" grade="inferred" from="driver readings" register="yes" offset="0xf170" access="r" space="pp1_regs" reset="unknown">
-    <doc>Tag readback data, red. Role inferred from the hand-written header, not measured.</doc>
+  <struct name="TAG_DATA_RED" size="4" grade="inferred" from="driver readings" register="yes" offset="0xf170" access="w" space="pp1_regs" reset="unknown">
+    <doc>Tag readback data, red. The header calls it readback data, but the library and diagnostic only store to it at start-up and no read was found in the library or diagnostic source, so the access is the stores seen and a read is unknown. Role inferred from the hand-written header, not measured.</doc>
   </struct>
-  <struct name="TAG_DATA_GREEN" size="4" grade="inferred" from="driver readings" register="yes" offset="0xf171" access="r" space="pp1_regs" reset="unknown">
-    <doc>Tag readback data, green. Role inferred from the hand-written header, not measured.</doc>
+  <struct name="TAG_DATA_GREEN" size="4" grade="inferred" from="driver readings" register="yes" offset="0xf171" access="w" space="pp1_regs" reset="unknown">
+    <doc>Tag readback data, green. The header calls it readback data, but the library and diagnostic only store to it at start-up and no read was found in the library or diagnostic source, so the access is the stores seen and a read is unknown. Role inferred from the hand-written header, not measured.</doc>
   </struct>
-  <struct name="TAG_DATA_BLUE" size="4" grade="inferred" from="driver readings" register="yes" offset="0xf172" access="r" space="pp1_regs" reset="unknown">
-    <doc>Tag readback data, blue. Role inferred from the hand-written header, not measured.</doc>
+  <struct name="TAG_DATA_BLUE" size="4" grade="inferred" from="driver readings" register="yes" offset="0xf172" access="w" space="pp1_regs" reset="unknown">
+    <doc>Tag readback data, blue. The header calls it readback data, but the library and diagnostic only store to it at start-up and no read was found in the library or diagnostic source, so the access is the stores seen and a read is unknown. Role inferred from the hand-written header, not measured.</doc>
   </struct>
-  <struct name="TAG_DATA_ALPHA" size="4" grade="inferred" from="driver readings" register="yes" offset="0xf173" access="r" space="pp1_regs" reset="unknown">
-    <doc>Tag readback data, alpha. Role inferred from the hand-written header, not measured.</doc>
+  <struct name="TAG_DATA_ALPHA" size="4" grade="inferred" from="driver readings" register="yes" offset="0xf173" access="w" space="pp1_regs" reset="unknown">
+    <doc>Tag readback data, alpha. The header calls it readback data, but the library and diagnostic only store to it at start-up and no read was found in the library or diagnostic source, so the access is the stores seen and a read is unknown. Role inferred from the hand-written header, not measured.</doc>
   </struct>
-  <struct name="TAG_DATA_DEPTH" size="4" grade="inferred" from="driver readings" register="yes" offset="0xf174" access="r" space="pp1_regs" reset="unknown">
-    <doc>Tag readback data, depth. Role inferred from the hand-written header, not measured.</doc>
+  <struct name="TAG_DATA_DEPTH" size="4" grade="inferred" from="driver readings" register="yes" offset="0xf174" access="w" space="pp1_regs" reset="unknown">
+    <doc>Tag readback data, depth. The header calls it readback data, but the library and diagnostic only store to it at start-up and no read was found in the library or diagnostic source, so the access is the stores seen and a read is unknown. Role inferred from the hand-written header, not measured.</doc>
   </struct>
   <struct name="PIXEL_COORDINATE" size="4" grade="inferred" from="driver readings" register="yes" offset="0xf175" access="w" space="pp1_regs" reset="unknown">
     <doc>Coordinate of the pixel that the direct pixel colour registers address, y in the high half and x in the low half. Role inferred from the hand-written header, not measured.</doc>

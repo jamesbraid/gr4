@@ -1,8 +1,8 @@
 // @generated from devices/pp1/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 e1a18a4b96ad72e5bdae304875b0f08c335204cf50091e4966771a1c1d3a89c5
-// display read buffer registers of the Impact graphics
+// input sha256 52edee96a5b15b3a29774ee6a6e174e22108fec187649dcfd5faa88b1f39d821
+// PP1 raster state registers of the Impact graphics
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
 #![cfg_attr(rustfmt, rustfmt_skip)]
@@ -137,27 +137,27 @@ pub mod tag_mode {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xf16f;
 }
-/// Tag readback data, red. Role inferred from the hand-written header, not measured. (inferred)
+/// Tag readback data, red. The header calls it readback data, but the library and diagnostic only store to it at start-up and no read was found in the li (inferred)
 pub mod tag_data_red {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xf170;
 }
-/// Tag readback data, green. Role inferred from the hand-written header, not measured. (inferred)
+/// Tag readback data, green. The header calls it readback data, but the library and diagnostic only store to it at start-up and no read was found in the  (inferred)
 pub mod tag_data_green {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xf171;
 }
-/// Tag readback data, blue. Role inferred from the hand-written header, not measured. (inferred)
+/// Tag readback data, blue. The header calls it readback data, but the library and diagnostic only store to it at start-up and no read was found in the l (inferred)
 pub mod tag_data_blue {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xf172;
 }
-/// Tag readback data, alpha. Role inferred from the hand-written header, not measured. (inferred)
+/// Tag readback data, alpha. The header calls it readback data, but the library and diagnostic only store to it at start-up and no read was found in the  (inferred)
 pub mod tag_data_alpha {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xf173;
 }
-/// Tag readback data, depth. Role inferred from the hand-written header, not measured. (inferred)
+/// Tag readback data, depth. The header calls it readback data, but the library and diagnostic only store to it at start-up and no read was found in the  (inferred)
 pub mod tag_data_depth {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xf174;
