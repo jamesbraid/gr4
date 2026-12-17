@@ -2,9 +2,9 @@
 
 What the Origin's I/O PROM and the Octane's PROM do to an IMPACT board before the operating system starts, what state
 the text console leaves, and what changes with `console=d`. This is the state a boot-display backend can rely on, and
-the list of registers a driver such as OpenBSD's rewrites after the firmware. The register names are in
-[registers.toml](registers.toml) and the numeric-FIFO write form in
-[2d-transactions.md](../re4/2d-transactions.md).
+the list of registers a driver such as OpenBSD's rewrites after the firmware. The raster register numbers are in
+[RE4.h](../re4/RE4.h) and [PP1.h](../pp1/PP1.h), the board words in [registers.toml](registers.toml) and the
+numeric-FIFO write form in [2d-transactions.md](../re4/2d-transactions.md).
 
 ## Sources and grades
 
@@ -48,6 +48,14 @@ or object says the code does it. Nothing was read from a board.
    colour index, **XMAP window ID 0 set to 8-bit colour index (main mode 0)**, display enabled in the DIB control word,
    then glyphs drawn with `CHAR_H`/`CHAR_L` stores and
    rectangles drawn with `BLOCK_XYSTARTI`/`BLOCK_XYENDI` and `IR`. The palette is the 8-bit colour map. Established.
+
+The raster-engine and pixel-processor synchronisation in step 3 (`MgrasSyncREPP`, once for each pixel processor) is a
+polling loop the board must satisfy. With the pixel processor selected, the code strobes a resync bit in the XMAP's
+display-bus control word, reads the XMAP raster-link register (`0x071f80`) as a word and forms a signature from bits 3:0
+and bits 11:8: bits 3:0 when the two nibbles agree, otherwise bits 19:16. It repeats, nudging the link timing and waiting,
+until the signature is 1. The library build without its manufacturing flag has no bound on the loop, so a link register that
+never reads 1 hangs the PROM. Established for the 6.5.7 source; the register-select value of the signature read is not
+numbered in the held source, and the 6.5.30 kernel object was not re-read for it.
 
 ## Does the board need a context-switch handshake before it takes the PROM's commands?
 
@@ -127,9 +135,9 @@ OpenBSD's setup (`impact_setup` in `sys/arch/sgi/dev/impact.c`, read from the pu
 | `ColorMaskLSBsA/B = 0xffffff`, `ColorMaskMSBs = 0` | LSBs all ones, MSBs 0 | no (the same planes) |
 | `XfrMaskLo/Hi = 0xffffff` | `0xffffffff` | no |
 | `DRBpointers = 0xc8240` | `0x240` in bits 9:0 and 0 above (one-engine table); the DIB word carries the same `0x240` and `0x320` | the draw buffer field of OpenBSD's fills selects bits 9:0, which are identical; no |
-| `Config = 0xcac` | DestRE all, Y flip bottom-to-top, as in the RSS init; the word's value is not decoded here | unknown |
+| `Config = 0xcac` | the RSS init writes 4: its destination-engine field set to all engines and its Y direction bottom-to-top (the library's field names; the numbers are the value 4 the kernel also writes). `0xcac` keeps bits 2:0 and sets bit 3, the opposite row direction (inferred, above), plus bits 5, 7, 10 and 11 that are not decoded | yes for the row direction; the other bits unknown |
 | `XYWIN = (0, 0x3ff)` | 0 | yes, if the window origin matters; the y word differs |
-| XMAP PP1 select 1, index 0, main mode `0x7a4` | PP1 select 0 (all), main mode 0 (8-bit colour index) | yes. Only the main mode word matters for the format change; see [packed-colour.md](packed-colour.md) |
+| XMAP PP1 select 1, index 0, main mode `0x7a4` | PP1 select left at the library's write-to-all value (not numbered in the held source; the kernel's value for every pixel processor is 1, [two-engine boards](two-re.md#selecting-a-pixel-processor)), main mode 0 (8-bit colour index) | yes. Only the main mode word matters for the format change; see [packed-colour.md](packed-colour.md) |
 
 So the minimum a driver must rewrite for 24-bit RGB with the PROM's state is: the XMAP main mode of window ID 0, the
 PP1 fill mode and fill mode of each draw (OpenBSD writes both per rectangle), `PackedColor`, and, if it wants no cursor, the
@@ -170,8 +178,10 @@ probes and times the board as above. So an IMPACT board is left unprogrammed on 
 
 - Whether the shipped Octane PROM 4.17 still behaves as the 6.5.7 library does for `console=d`: the IO6 PROM's console test
   is confirmed in the image, but `pon_morediags` and `pon_graphics` were not found in `IP30prom.bin` (its strings are not
-  reached by a direct address pair; they are likely reached through the global pointer).
-- The decoded meaning of `Config = 0xcac` and of main-mode bit 10.
+  reached by a direct address pair; they are likely reached through the global pointer). A trace of the image's global-pointer
+  loads, or a console=d boot of a board, would settle it.
+- The meaning of `Config` bits 5, 7, 10 and 11 in `0xcac` and of main-mode bit 10 (the library's field names for the rest of
+  the word, a Bresenham rounding and an iterator bias, are not numbered in the held source; the RSS init writes both as 0).
 - What the Origin PROM does to the board before `mgras_install` when `console` is not `d`, in the widget discovery
   (the I/O PROM's classification pass reads the identity words; it writes none that this library shows).
 - Whether the PROM-loaded identity colour map is also what makes block 29 of main mode `0x7a4` an identity for RGB windows
