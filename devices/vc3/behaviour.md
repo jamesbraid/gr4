@@ -45,7 +45,7 @@ Index `0x1f`. Writers set bit 0 always and bit 1 for a pixel clock under 85 MHz.
 | Bit | Written by | Read by | Notes |
 |---|---|---|---|
 | 0 | every writer | the diagnostic prints soft reset when 0 | established |
-| 1 | PROM and kernel for pixel clocks under 85 MHz | the diagnostic's text says "fast mode" when set | the two disagree on polarity; the writers are followed ([registers](registers.md#register-config)) |
+| 1 | PROM and kernel for pixel clocks under 85 MHz | the diagnostic's text says "fast mode" when set | the two disagree on polarity. The writers' store is established as a store and the diagnostic's message as text; which one matches the chip is unknown, and the writers are followed as a software expectation because every board runs them ([registers](registers.md#register-config)) |
 | 2 | no | cursor error: reported as an error when set | |
 | 3, 4 | no | display-ID 1 and 2 FIFO underflow: reported as information when set | the header's name is "buffer collision" |
 | 5 | no | timing generator FIFO underflow: reported as an error when set | the header's name is "sync error" |
@@ -55,7 +55,7 @@ Whether a write of the config register clears the flags is not known; the diagno
 
 ## Interrupts
 
-The VC3 is the source of the retrace interrupt. Bit 0 of the display control register enables it, set by the kernel's retrace enable and skipped when a kernel variable suppresses it. The line table drives one vertical-interrupt output pulse per frame at the end of the last field's active lines, so a two-field format raises one retrace per frame, not one per field. That the line table drives it is a software expectation from the shipped timing files ([signals the line table drives](../../software/kernel/display-timing.md#signals-the-line-table-drives)); that this output is what reaches the host interface as the retrace interrupt, and on which edge, is inferred from the sibling Newport video controller's interrupt enable in the same bit position. The kernel's side is in [the retrace interrupt](../../software/kernel/hq4-host-interface.md#retrace-interrupt). No acknowledge write is known.
+The VC3 is the source of the retrace interrupt. Bit 0 of the display control register enables it, set by the kernel's retrace enable and skipped when a kernel variable suppresses it. The line table drives one vertical-interrupt output pulse per frame at the end of the last field's active lines (software expectation). Whether a two-field format therefore raises one retrace per frame or one per field is unknown, see the unknowns table. That the line table drives it is a software expectation from the shipped timing files ([signals the line table drives](../../software/kernel/display-timing.md#signals-the-line-table-drives)); that this output is what reaches the host interface as the retrace interrupt, and on which edge, is inferred from the sibling Newport video controller's interrupt enable in the same bit position. The kernel's side is in [the retrace interrupt](../../software/kernel/hq4-host-interface.md#retrace-interrupt). No acknowledge write is known.
 
 The diagnostic's cursor position test and frame waits poll the line counter at index `0x0b` instead of using the interrupt. Software expectation.
 
@@ -83,7 +83,7 @@ The cursor position test writes X then Y (Y last), waits two frames at each of a
 
 ## Revision differences
 
-Bits 7:6 of the config register are the revision. The kernel prints it as letters from A. The diagnostic tests only bit 6 (and never bit 7), so values 0 and 2 pass. The one owner capture the Origami datasheet cites prints VC3 revision A. Other revisions of the chip are not recorded anywhere held. Established for the check, unknown for the differences.
+Bits 7:6 of the config register are the revision. The kernel prints it as letters from A. The diagnostic tests only bit 6 (and never bit 7), so values 0 and 2 pass. Every owner capture in the [captured-values table](../mgras/board-identity.md#captured-values) prints VC3 revision A (inferred, from posted `gfxinfo` output, not from a chip read). Other revisions of the chip are not recorded anywhere held. Established for the check, unknown for the differences.
 
 ## Software expectations
 
@@ -106,7 +106,7 @@ None are noted in the source for the VC3 itself. Items a model should know:
 - A board-level reset line from bit 5 of the board configuration word.
 - The VC3 drives the DAC's blank and sync and the XMAP's display-ID (window ID) input, and takes its dot clock from the DAC's PLL at half the pixel clock (inferred from the timing files; the pixel-clock doubler chip on device 1 is not understood). The signal names `VINT_N` and the pin it sits on come from the sibling analogy and are not established.
 - The back end around the VC3 is, per the OCTANE Technical Report (Silicon Graphics, 1997, section 4.2.6, page 4-11): the VC3 timing generator, two VIO1 video interface ASICs (one per colour map, with a bus for an optional video, compression or flat-panel board), two colour maps, one RAMDAC and a 13W3 connector. The VIO1 is not otherwise described in anything held here. of the display control register and by the board word ([video and sync hooks](../mgras/video-sync.md#12-the-genlock-request)).
-- SRAM size: 8192 halfwords are tested and the header calls 32768 the chip's capacity; the registers file records both readings.
+- SRAM size: the diagnostic's memory tests cover 8192 halfwords, its address-bus test masks addresses with `0x7ffe` (named "last 16 bit entry" in its constants), and the header calls 32768 the chip's capacity; the registers file records both readings and [the cursor page](cursor-and-did.md#line-table-entries-frame-tables-and-the-cursor-map-read-from-the-657-diagnostic) the evidence.
 
 ## Still unknown
 

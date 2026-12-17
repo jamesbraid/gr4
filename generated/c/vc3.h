@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 85f55968d47b227e16d25672b574875cae79968133cacd359b8f3441b4d02a91 */
+/* input sha256 5332e1d8ad5918df1a73f4ddb8eaa842f12062e6d15a188cbfbf53245994f860 */
 /* VC3 video controller registers of the Impact graphics subsystem */
 #ifndef VC3_GEN_H
 #define VC3_GEN_H
@@ -276,7 +276,7 @@
 #define VC3_CONFIG_CURSOR_ERROR_SHIFT                2 /* inferred */
 #define VC3_CONFIG_CURSOR_ERROR_MASK                 0x1u
 #define VC3_CONFIG_CURSOR_ERROR_INPLACE (VC3_CONFIG_CURSOR_ERROR_MASK << VC3_CONFIG_CURSOR_ERROR_SHIFT)
-#define VC3_CONFIG_SLOW_CLOCK_SHIFT                  1 /* established */
+#define VC3_CONFIG_SLOW_CLOCK_SHIFT                  1 /* inferred */
 #define VC3_CONFIG_SLOW_CLOCK_MASK                   0x1u
 #define VC3_CONFIG_SLOW_CLOCK_INPLACE (VC3_CONFIG_SLOW_CLOCK_MASK << VC3_CONFIG_SLOW_CLOCK_SHIFT)
 #define VC3_CONFIG_UNRESET_SHIFT                     0 /* established */

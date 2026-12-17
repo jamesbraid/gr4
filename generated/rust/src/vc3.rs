@@ -1,7 +1,7 @@
 // @generated from devices/vc3/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 85f55968d47b227e16d25672b574875cae79968133cacd359b8f3441b4d02a91
+// input sha256 5332e1d8ad5918df1a73f4ddb8eaa842f12062e6d15a188cbfbf53245994f860
 // VC3 video controller registers of the Impact graphics subsystem
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -366,7 +366,7 @@ pub mod config {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod slow_clock { // bits 1:1, established
+    pub mod slow_clock { // bits 1:1, inferred
         pub const SHIFT: u32 = 1;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {

@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "85f55968d47b227e16d25672b574875cae79968133cacd359b8f3441b4d02a91",
+ "input_sha256": "5332e1d8ad5918df1a73f4ddb8eaa842f12062e6d15a188cbfbf53245994f860",
  "schema": "defs-flat/1",
  "source": "devices/vc3/registers.toml",
  "profile": "public",
@@ -552,7 +552,7 @@
    "name": "config.slow_clock",
    "hi": 1,
    "lo": 1,
-   "grade": "established"
+   "grade": "inferred"
   },
   {
    "unit": "vc3",

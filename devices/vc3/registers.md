@@ -1,7 +1,7 @@
 <!-- generated from devices/vc3/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 85f55968d47b227e16d25672b574875cae79968133cacd359b8f3441b4d02a91 -->
+<!-- input sha256 5332e1d8ad5918df1a73f4ddb8eaa842f12062e6d15a188cbfbf53245994f860 -->
 
 # VC3 video controller registers of the Impact graphics subsystem
 
@@ -200,7 +200,7 @@ Master configuration. The PROM and kernel write 1, or 3 when the pixel clock is 
 | 4 | `did_error2` | inferred |  |  | Second display-ID table FIFO underflow: the diagnostic reports it as information when set. The header calls it a buffer collision. |
 | 3 | `did_error1` | inferred |  |  | First display-ID table FIFO underflow: the diagnostic reports it as information when set. The header calls it a buffer collision. |
 | 2 | `cursor_error` | inferred |  |  | Cursor error flag: the diagnostic reports it as an error when set. The header calls it a cursor FIFO underflow. |
-| 1 | `slow_clock` | established |  |  | Written 1 by the PROM and kernel when the monitor's pixel clock is below 85 MHz and 0 otherwise. The diagnostic's message for this bit says set means 85 MHz or more, the opposite of the writers; the writers are followed here. |
+| 1 | `slow_clock` | inferred |  |  | Written 1 by the PROM and kernel when the monitor's pixel clock is below 85 MHz and 0 otherwise. The diagnostic's message for this bit says set means 85 MHz or more, the opposite of the writers; the writers are followed here as a software expectation, and which matches the chip is unknown. |
 | 0 | `unreset` | established |  |  | Release from reset: 0 is a soft reset in the diagnostic's own message, and every writer sets it. |
 
 ## Constants
