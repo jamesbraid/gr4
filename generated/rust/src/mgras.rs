@@ -1,7 +1,7 @@
 // @generated from devices/mgras/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 448085133857e48c3607592cac90d2e0a440c73a225eff274a4911f684633ec4
+// input sha256 0974faba459ff3d3f48ae99b0cc05bca73b993cd4e1a5800717bab065a14c016
 // board-level words of the Impact graphics subsystem
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]

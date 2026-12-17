@@ -1,7 +1,7 @@
 // @generated from devices/ and formats/ by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 31849fda7d444c22a401fe80f90eadedae4853d81a974122119d838f27899183
+// input sha256 5c2c7a416db7cd4c3227837d1aec9a694555866062c450cdeb0e9c659ed5008b
 #![no_std]
 #![cfg_attr(rustfmt, rustfmt_skip)]
 pub mod cmap;

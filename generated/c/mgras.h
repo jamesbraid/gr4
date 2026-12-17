@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 448085133857e48c3607592cac90d2e0a440c73a225eff274a4911f684633ec4 */
+/* input sha256 0974faba459ff3d3f48ae99b0cc05bca73b993cd4e1a5800717bab065a14c016 */
 /* board-level words of the Impact graphics subsystem */
 #ifndef MGRAS_GEN_H
 #define MGRAS_GEN_H
@@ -59,9 +59,11 @@
  * kernel's board-information routine loads it as a word and works only on its
  * top byte (the first byte at that address). Bits 30:29 of the word, bits 6:5
  * of that byte, are the product field. The value 1 takes the path with one
- * engine and no second board, which is how a Solid Impact board is told from
- * the others. Established from the routine's machine words, in the kernel
- * object of the base distribution's graphics module; not a bus measurement.
+ * engine and no second board. Established from the routine's machine words, in
+ * the kernel object of the base distribution's graphics module; not a bus
+ * measurement. That a Solid Impact board reports 1 is inferred: no plain Solid
+ * board's byte has been captured, and the Octane SI boards with texture that
+ * were captured report 2 (devices/mgras/board-identity.md).
  * Bits 1:0 and 4:2 of the byte are the GE count and the MGRAS revision (fields
  * below). How board revision numbers map to products is inferred.
  */
