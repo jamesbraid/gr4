@@ -129,7 +129,7 @@ expected values, would settle it.
 
 The window mode: the kernel builds it from the mask enables in bits 3:0 (mask k sets bit k minus 1) OR `1 << 4`, so
 windows of one to four rectangles get `0x11`, `0x13`, `0x17`, `0x1f`; another path writes `0x23`. Masks combine as
-the union of the enabled rectangles (inferred); gr4's reading of bits 7:4 as one inside flag per mask contradicts the
+the union of the enabled rectangles (inferred); the reading in [RE4.h](RE4.h) (`RE4_WINMODE_INSIDE`, one inside flag per mask in bits 7:4, with the positions for masks 2 to 4 assumed there from mask 1) contradicts the
 kernel's words, which set only bit 4 with four masks enabled.
 
 ## The one-word packet to register 0x268
@@ -145,7 +145,7 @@ The PROM and the kernel both send `0x001a6804` with payload 0 to the main port. 
 | The register field of a header is bits 9:0, bit 10 is execute, bit 11 is set by every public driver | established as the software's use; the board's decode is unknown | the diagnostic's formula, PROM and kernel packets |
 | Whether bit 9 is a register-number bit or selects the paired view of `n & 0x1ff` | unknown, not observable | every defined register behaves identically under either reading |
 | Registers `0x2d0` to `0x3ff` exist | unknown | no source names one; the host window `0x02c000` to `0x02cfff` holds 1,024 slots, so it does not bound the count |
-| One boot sends the packet 10 times: 6 from the PROM (3 from payload offset `0x3f680`, 3 from `0x405f4`; the PROM ran more than once) and 4 from the kernel (two after a context switch has begun); always last in a run that resets raster state to defaults | observed in an emulator run, so inferred | the sender attribution is from guest traffic, not a board |
+| One boot sends the packet 10 times: 6 from the PROM (3 from payload offset `0x3f680`, 3 from `0x405f4`; the PROM ran more than once) and 4 from the kernel (two after a context switch has begun); always last in a run that resets raster state to defaults | emulator-run evidence: model behaviour, not hardware, so inferred | the sender attribution is from guest traffic on an emulated board |
 | The run writes `0x069` but not `0x068`, so `0x268` plausibly supplies the high word | inferred | the run's register list |
 | What a four-byte write to `0x268` does (high word only, or both words with the low zero-extended) | unknown | the diagnostic's header formula always carries one data word |
 | The reset value of `0x268`, `0x068`, `0x069`; whether `0x268` reads back; what a write to an unimplemented register does; whether `0x268` broadcasts to both REs or follows the select in `0x112` bits 1:0 | unknown | no source states them |
