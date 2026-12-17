@@ -57,7 +57,7 @@ The workarounds are established as code and comments in the library and diagnost
 
 ## Revision differences
 
-- The low three bits of the revision port are the revision. 2, 3 and 4 are D, E and F. The kernel prints letters (0 is A, otherwise value plus 2 places after A, so 1 is C); see [revision codes](../mgras/board-identity.md#revision-codes).
+- The low three bits of the revision port are the revision. 2, 3 and 4 are D, E and F. The kernel prints letters (0 is A, otherwise value plus 1 letters after A, so 1 is C, 2 is D, 3 is E and 4 is F); see [revision codes](../mgras/board-identity.md#revision-codes).
 - The diagnostic reads each chip separately (Octane: `0x071308` and `0x071708`), fails a chip below 2 and warns when either is above 4. It never compares the two chips with each other, so two different accepted revisions pass; the text of its error says "mismatch" but the test is against the lowest accepted value. Established for the diagnostic's code.
 - Behaviour that differs by revision: the diagnostic read mode (2.0 parts), and the revision F write loop above. Nothing else is known to differ.
 

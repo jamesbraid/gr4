@@ -16,7 +16,7 @@ name_source = "imported-unchecked"
 DCB_DEVICE_CMAP0 = { value = 4, grade = "established", doc = "Display-bus device number of the first chip. The board's start-up stores give device 4 its own control word, and the chip's revision byte is read from its window." }
 DCB_DEVICE_CMAP1 = { value = 5, grade = "established", doc = "Display-bus device number of the second chip, read the same way." }
 DCB_DEVICE_ALL = { value = 3, grade = "established", doc = "Display-bus device number of the broadcast window that writes both chips: the cmapall window in the diagnostic header. The diagnostic writes the palette and command through it and reads each chip separately." }
-ENTRIES = { value = 8192, grade = "established", doc = "Palette entries per chip. The diagnostic's address tests span all 8192; the entry counter wraps to zero after the last." }
+ENTRIES = { value = 8192, grade = "established", doc = "Palette entries per chip. The diagnostic's address tests span all 8192. A diagnostic comment says the entry counter wraps to zero after the last (software expectation, no measurement)." }
 ENTRY_BITS = { value = 24, grade = "inferred", doc = "Width of a palette entry: the diagnostic compares 24 bits of each entry read back (8 bits each of red, green and blue)." }
 REVISION_MIN = { value = 2, grade = "established", doc = "Lowest revision value the diagnostic accepts; below it the diagnostic fails the check." }
 REVISION_MAX_EXPECTED = { value = 4, grade = "established", doc = "Highest revision value the diagnostic knows; above it the diagnostic warns that the software may not be compatible." }

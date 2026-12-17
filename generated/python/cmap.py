@@ -1,7 +1,7 @@
 """generated from devices/cmap/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 c2ff6f6f3e6ad18a27282159dbf43fa0724149187642f1132d7aabdee063963d
+input sha256 d828c4cdc5f1f6a441233ead3f1dc06a85722eb48a5d7dea0d7f9d3a4c5b86e1
 CMAP colour map chips of the Impact graphics subsystem"""
 
 UNIT = 'cmap'

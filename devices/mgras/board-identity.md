@@ -119,7 +119,7 @@ what a board reports with no monitor attached is unknown.
 The kernel prints revisions as letters, with these codes (inferred):
 
 - HQ: 1 is A, 2 is B.
-- CMAP: 0 is A; 1 is C, 3 is E (value plus 2).
+- CMAP: 0 is A; 1 is C, 3 is E (otherwise value plus 1 letters after A, so 2 is D and 4 is F).
 - RE4, PP1, VC3: 0 is A, then consecutive letters.
 - GE: a value of 2 is GE11 rev B; 3 or more is the GE12 line, with 3 as rev A.
 - A failed GE download makes the kernel store 0xff in the GE revision field.
