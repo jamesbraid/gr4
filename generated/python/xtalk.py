@@ -1,7 +1,7 @@
 """generated from devices/xtalk/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 2acb9fb3fc1da300ba47f352424b83a458e8d4daa0412df277f7b0010108e3df
+input sha256 9e3f811820cee9dcc8186d0d6699415d54a5d0bfc7ad20fca711fcbcfc0b0f76
 expected power-up values of the host interface's crosstalk"""
 
 UNIT = 'xtalk'

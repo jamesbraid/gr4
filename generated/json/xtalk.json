@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "2acb9fb3fc1da300ba47f352424b83a458e8d4daa0412df277f7b0010108e3df",
+ "input_sha256": "9e3f811820cee9dcc8186d0d6699415d54a5d0bfc7ad20fca711fcbcfc0b0f76",
  "schema": "defs-flat/1",
  "source": "devices/xtalk/registers.toml",
  "profile": "public",

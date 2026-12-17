@@ -1,7 +1,7 @@
 <!-- generated from devices/xtalk/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 2acb9fb3fc1da300ba47f352424b83a458e8d4daa0412df277f7b0010108e3df -->
+<!-- input sha256 9e3f811820cee9dcc8186d0d6699415d54a5d0bfc7ad20fca711fcbcfc0b0f76 -->
 
 # expected power-up values of the host interface's crosstalk
 
@@ -90,7 +90,9 @@ ID_EXPECT, which does not decompose to those two numbers under this layout; see 
 
 Interrupt destination, upper word, window offset 0x34 in the widget header's layout (the kernel's stores for the HQ4
 copy of the pair land at 0x30 and 0x38; see the host-interface page). Vector in bits 31:24, target widget in bits
-19:16, address bits 47:32 in bits 15:0.
+19:16, address bits 47:32 in bits 15:0. That is the widget header's layout. The HQ4's own destination
+register in its own register space is a separate register and packs the target widget in bits 27:24
+(inferred, see the MGRAS page); no source shows that the words at 0x30 and 0x38 follow either layout.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|

@@ -2,7 +2,7 @@
 <!-- generated from devices/xtalk/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 2acb9fb3fc1da300ba47f352424b83a458e8d4daa0412df277f7b0010108e3df -->
+<!-- input sha256 9e3f811820cee9dcc8186d0d6699415d54a5d0bfc7ad20fca711fcbcfc0b0f76 -->
 <genxml unit="xtalk" prefix="XTALK" title="expected power-up values of the host interface's crosstalk" from="diagnostic program data">
   <doc>Expected power-up values of the crosstalk widget block on the Octane host interface.</doc>
   <struct name="LLP_CONFIG" size="4" grade="established">
@@ -71,7 +71,9 @@ ID_EXPECT, which does not decompose to those two numbers under this layout; see 
   <struct name="WIDGET_INTDEST_UPPER" size="4" grade="established">
     <doc>Interrupt destination, upper word, window offset 0x34 in the widget header's layout (the kernel's stores for the HQ4
 copy of the pair land at 0x30 and 0x38; see the host-interface page). Vector in bits 31:24, target widget in bits
-19:16, address bits 47:32 in bits 15:0.</doc>
+19:16, address bits 47:32 in bits 15:0. That is the widget header's layout. The HQ4's own destination
+register in its own register space is a separate register and packs the target widget in bits 27:24
+(inferred, see the MGRAS page); no source shows that the words at 0x30 and 0x38 follow either layout.</doc>
     <field name="vector" start="24" size="8" type="uint" grade="established"/>
     <field name="target_widget" start="16" size="4" type="uint" grade="established"/>
     <field name="address_high" start="0" size="16" type="uint" grade="established"/>
