@@ -213,7 +213,7 @@ IMPACT only.
 
 ## No 10-bit visual (10/10/10/2, RGB10_A2, IRIX 6.7.5)
 
-Software expectation, graded established for the table contents: `mgrasAllVisuals` (29 records) and `mgrasAllCapabilityInfo` in the X server's `impact.so`, `impactsr.so` and `impactpc.so` (6.5 base 0x5e85b390 and 0x5e85b9f0; 6.5.30 `impact.so` 0x58acc0 and 0x589830) decode identically in both releases. Component sizes present are 4/4/4/4, 5/5/5/1, 8/8/8/8, 8/8/8 and 12/12/12; nothing at 10 bits, so IMPACT offers no 10/10/10/2 framebuffer visual.
+Software expectation, graded established for the table contents: `mgrasAllVisuals` (29 records) and `mgrasAllCapabilityInfo` in the X server's `impact.so`, `impactsr.so` and `impactpc.so` (6.5 base 0x5e85b390 and 0x5e85b9f0; 6.5.30 `impact.so` 0x58acc0 and 0x589830) decode identically in both releases. Component sizes present are 4/4/4/4, 5/5/5/1, 8/8/8/8, 8/8/8 and 12/12/12, and the visual record table also holds one 3/3/2 visual (below); nothing at 10 bits, so IMPACT offers no 10/10/10/2 framebuffer visual.
 
 IRIX 6.7.5 and later releases are outside the 6.5 binaries held here. Which other
 boards offer 10/10/10/2 visuals, and whether the framebuffer or only video out
