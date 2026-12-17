@@ -52,7 +52,7 @@ The Indigo2 IMPACT board decodes the group below, relative to the board base (`0
 | `0x050010` to `0x05001c` | flag enable set and clear, interrupt enable set and clear | `0x050018` yes: `MgrasInitialize` writes `0x4400e200` |
 | `0x050020` to `0x050034` | command and data FIFO marks and delays | header only |
 | `0x050040`, `0x050044`, `0x050048`, `0x05004c` | geometry engine 0 and 1 diagnostic data and address ports | yes |
-| `0x0500f0`, `0x0500f8`, `0x050100` | privileged command FIFO (64-bit), context switch, context data | header only |
+| `0x050050`, `0x050080`, `0x050100` | context switch, privileged command FIFO (64-bit), context data | `0x050050` yes: one store in the kernel's context switch (established); `0x050080` header only (inferred; the kernel's DMA object also stores doublewords at that offset of a state block, which fits but does not show a board address) |
 | `0x050108` to `0x050114` | buffer FIFO marks and delay, `gio_config` | `0x050114` yes |
 | `0x050200` to `0x0502ff` | raster-interface context RAM; words at `+0x22c`, `+0x230` are the diagnostic read words | yes |
 | `0x050300`, `0x050500` | host address generator and host interface context RAM | header only |
@@ -63,6 +63,10 @@ The Indigo2 IMPACT board decodes the group below, relative to the board base (`0
 | `0x080000` | command FIFO window | header only |
 
 [HQ3.h](HQ3.h) carries the same map with more names. A per-register reset value and the field layouts are not known for this group either.
+
+The diagnostic header's own comments put the privileged command FIFO at `0x0500f0` and the context switch at `0x0500f8` (the context data word at `0x050100` agrees). That placement is superseded: the kernel's context-switch store is at `0x050050` (established) and [HQ3.h](HQ3.h) puts the privileged port at `0x050080` (inferred), and its note calls the earlier placement unevidenced. A model uses `0x050050` and `0x050080`.
+
+This group is the Indigo2 board's (GIO64). An XIO board (Octane, Origin) decodes the HQ4 group instead, at `0x011000`, `0x020000`, `0x040000` and `0x130400`, with the HQ microcode RAM at `0x050000` and the display-bus device windows at `0x060000` to `0x07ffff`; the two groups are paired register by register in [the Indigo2 group against the Octane group](../../software/kernel/interrupts-and-hq3-group.md#the-indigo2-hq3-group-against-the-octane-hq4-group) (established for the kernel's accesses; the pairing of the user flag, user status and bus status words is inferred). So a board model on XIO answers `0x050018`, `0x070008` and `0x070080` as the microcode RAM and device windows, not as the HQ3 flag, interrupt-enable and command ports; an engine written to the HQ3 numbering must be fed through the HQ4 offsets above, with the HQ3 offsets as its internal addresses only.
 
 ## Behaviour checklist
 
