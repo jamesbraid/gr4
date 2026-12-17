@@ -503,7 +503,7 @@ provides them gets the video and sync parts of the suites to finish. Items marke
    observes; its reads still return the product word.
 6. **Display-bus room (`+0x020100` bits 4:0).** Reads low enough that the `(n + 1) >> 1 < 8` test passes, or every VC3 and
    XMAP write stalls.
-7. **Status bytes.** `+0x071308` and `+0x071708` bits 2:0 equal and at least 2 (CMAP revisions), bit 7 of `+0x071708` set for no
+7. **Status bytes.** `+0x071308` and `+0x071708` bits 2:0 at least 2 (CMAP revisions; the diagnostic does not require them equal), bit 7 of `+0x071708` set for no
    option, the option probe at `+0x072c08` failing (reads that differ or an ID outside the accepted set) and `+0x072c08`
    not echoing `0x55` so the flat-panel probe fails.
 8. **DAC signature analyzer.** DAC registers `0x10`, `0x11` and `0x12` return the data sheet's signature of the 10-bit pixel stream
@@ -582,8 +582,8 @@ kernel. These are software expectations of a working board, not silicon measurem
   bring-up path and the kernel decode 1 as one RE4 with no TRAM (the SI). The CMAP revision check (`mg_cmaprev`,
   `0xa800000020824794`) takes bits 2:0 of `0x071308` and of `0x071708`, reports an error and returns -1 when either is below
   2 and warns at 5 or above; the inventory warns when that result is 4 or more, which includes the -1 error return, and
-  continues, so only 2 and 3 pass silently. The board reset and CMAP suite also report "CMAP Revisions Mismatch" when the two
-  differ. Bits 2:0 of `0x071308` are therefore the first CMAP's revision, beside the monitor ID the kernel takes from bits 7:4
+  continues, so only 2 and 3 pass silently. Its "CMAP Revisions Mismatch" text is the message for a revision below 2; the two
+  chips are never compared with each other. Bits 2:0 of `0x071308` are therefore the first CMAP's revision, beside the monitor ID the kernel takes from bits 7:4
   of the same byte. **Established** as software expectation.
 
 ## 7. The pointer's offset in the cursor registers
