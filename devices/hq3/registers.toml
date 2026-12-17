@@ -8,6 +8,7 @@ name_source = "ours"
 
 [spaces.hq3_regs]
 unit = "reg"
+doc = "register indexes; on the Indigo2 board the byte offset from the board base is 0x40000 + 4 * index (index 0x1800, the program counter, is 0x46000 from the base; index 0x4000, the configuration word, is 0x50000; index 0xc000, the user status, is 0x70000)"
 
 [registers.pc]
 name_source = "ours"

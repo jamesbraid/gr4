@@ -1,7 +1,7 @@
 """generated from devices/hq3/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 6fc8dd86574956abb31776adf292d0b63ae889538faf5d4af4db198f258ea23c
+input sha256 9571897a71e22668e8688816ec6ac773a6ae699118ba06209273ea84e0a3c130
 host interface and command processor registers for the Impact graphics subsystem"""
 
 UNIT = 'hq3'
