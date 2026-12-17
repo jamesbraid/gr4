@@ -32,7 +32,9 @@ The PLL registers `0x0c` (reference divide), `0x0f` (feedback divide) and `0x09`
 
 ## Gamma table
 
-The table holds 256 entries of three 10-bit values and is loaded after start-up: address 0, then three halfword writes per entry (red, green, blue). Each value is written as its top eight bits in bits 15:8 and its low two bits in bits 1:0 (`((v & 0x3fc) << 6) | (v & 3)`). The boot ramp is `4 * i + 2` for every channel. Established for the stores; the same table is the DAC's palette RAM in the data sheet, so every pixel, colour-index or direct, passes through it (software expectation, [colour chain](../mgras/visual-buffers.md#colour-chain-depth-colour-map-gamma-and-dac-mgras--impact-octane-and-indigo2)). The diagnostic checks it with an address-uniqueness test (low eight bits, then bits 9:8), a walking-bit test and a pattern test, each comparing 10 bits.
+The table holds 256 entries of three 10-bit values and is loaded after start-up: address 0, then three halfword writes per entry (red, green, blue). Each value is written as its top eight bits in bits 15:8 and its low two bits in bits 1:0 (`((v & 0x3fc) << 6) | (v & 3)`). The boot ramp is `4 * i + 2` for every channel. Established for the stores; the same table is the DAC's palette RAM in the data sheet, so every pixel, colour-index or direct, passes through it (software expectation, [colour chain](../mgras/visual-buffers.md#colour-chain-depth-colour-map-gamma-and-dac-mgras--impact-octane-and-indigo2)). The data sheet's initialisation example loads the palette RAM with a linear ramp and states no power-on contents for it (established for the part: the sheet's power-on reset covers the mode, command and address registers only). So the board's power-on gamma is unknown, and the first load is the kernel's boot ramp above. A model needs no particular default; the QEMU model's identity ramp at reset (eight bits per entry, which matches the top eight bits of the boot ramp) is its own choice, an approximation. What would settle the real contents: a read of the palette before the PROM or kernel writes it.
+
+The diagnostic checks it with an address-uniqueness test (low eight bits, then bits 9:8), a walking-bit test and a pattern test, each comparing 10 bits.
 
 On HQ4 boards the diagnostic can load the table through the host interface's display-bus DMA: a control word for device 6 with select 1. The word layout is inferred.
 
@@ -96,7 +98,7 @@ None of the three has an interrupt line or a DMA master. The DAC and the colour 
 
 | Unknown | What would settle it |
 |---|---|
-| Power-on state of the XMAP (the DAC's is in its data sheet, above) | A read before the PROM writes it, or the XMAP data sheet, which is not held |
+| Power-on contents of the DAC palette RAM and of the XMAP (the DAC's registers are in its data sheet, above) | A read before the PROM writes it, or the XMAP data sheet, which is not held |
 | Bit meanings of main mode bits 11 and 12 and overlay bits 9:8 | Print a DID record for each visual class, or a read-back of a mode written with each bit |
 | Which buffer a select bit shows | A known pattern in each buffer and a read of the screen on a board |
 | The XMAP revision convention on E-series boards | Run the diagnostic's XMAP revision check on such a board |
