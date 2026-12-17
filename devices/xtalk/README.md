@@ -30,6 +30,8 @@ The offsets in the table are the 32-bit register addresses, slot plus 4. The wid
 | `0x4c` | `LLP_CONFIG` | read/write | retry limit 25:16, null timeout 15:10, maximum burst 9:0 |
 | `0x54` | target flush | read only | no fields; the diagnostic only reads it |
 
+The kernel's identity reads ([MGRAS board identity](../mgras/board-identity.md#the-identity-reads-in-the-order-irix-makes-them)) take the HQ revision from bits 31:28 of a 32-bit read at `0x000000`, while the generic layout puts `WIDGET_ID` at `0x04`. The standalone probe and the library read one named widget-ID field and take the revision, part and manufacturer from that single word, so both point at the same register; which offset a 32-bit load of it takes on the board is unknown. A capture of 32-bit reads at `0x00` and `0x04` from one board would settle it.
+
 Sources: the widget header gives every offset and field; the diagnostic's register table gives the access column (it marks the words the board hardware owns read only and the configuration words read/write). The HQ4 store of the interrupt destination uses `0x30` and `0x38`, four bytes below the generic words; see the [errata section](#errata-and-driver-workarounds).
 
 ## Power-up values
