@@ -1705,14 +1705,14 @@
 {"doc":"","grade":"named-only","row":4528,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":4554,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":4564,"section":"","state":"To do"}
-{"doc":"devices/mgras/MGRAS.h:185","grade":"named-only","row":6482,"section":"listvisuals, 2026-10-10; not yet compared with a real board):","state":"To do"}
+{"doc":"devices/mgras/MGRAS.h:188","grade":"named-only","row":6482,"section":"listvisuals, 2026-10-10; not yet compared with a real board):","state":"To do"}
 {"doc":"software/kernel/display-timing.md#retrace","grade":"named-only","row":6483,"section":"Retrace","state":"To do"}
 {"doc":"software/kernel/display-timing.md#retrace","grade":"named-only","row":6484,"section":"Retrace","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#35-who-uses-it","grade":"named-only","row":6487,"section":"3.5 Who uses it","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:1111","grade":"named-only","row":6664,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#further-words-and-values-the-ip27-client-sends","grade":"named-only","row":6670,"section":"Further words and values the IP27 client sends","state":"To do"}
-{"doc":"devices/mgras/MGRAS.h:170","grade":"named-only","row":6675,"section":"","state":"To do"}
-{"doc":"devices/mgras/MGRAS.h:170","grade":"named-only","row":6697,"section":"","state":"To do"}
+{"doc":"devices/mgras/MGRAS.h:173","grade":"named-only","row":6675,"section":"","state":"To do"}
+{"doc":"devices/mgras/MGRAS.h:173","grade":"named-only","row":6697,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":6756,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":6761,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#begin-and-end-emitters","grade":"named-only","row":6764,"section":"Begin and end emitters","state":"To do"}
