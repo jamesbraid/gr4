@@ -14,10 +14,10 @@ and in chips `devices/octane-digital-video/`, and is referred to, not repeated.
 | kernel objects | `mgras.o`, `mgras_init.o`, `mgras_tex.o`, `mgras_retrace.o` in `usr/cpu/sysgen/IP30boot/mgras.a`, and `rrm.o` beside it | the `6.5-base` tree of the extracted "IRIX 6.4 for Origin, Onyx2 and OCTANE" disc image | archive `6b6c19b5db366331489e36f461a5fbd03211ad96deed89957564f44b990772bc`; `mgras_init.o` `a8be0178ab325dd7...`, `mgras.o` `0381500045ddfe73...`, `mgras_tex.o` `326954dc91f36cef...`, `mgras_retrace.o` `21699d9d22c3cb56...`, `rrm.o` `46c7d2bfd0c46e57...` |
 | diagnostic | `usr/stand/ide`, IP30 build of Feb 5, 1997 | same tree | `43237354b4ad84ab9a8328d8b2109b1fccd115c9b00d8f6b5e0f8a10e747659e` (addresses are the low 32 bits of the ELF's virtual addresses; file offset = `0x107000 + address - 0x20917000` for data, `address - 0x20800000` for text) |
 | X server | `usr/lib/X11/dyDDX/impactpc.so`, `glx.so` | same tree | `impactpc.so` `1170547ecffb6c5246192c3e0e46dd2d2abaf64cb6f5888e1d0ef920a16985af`, `glx.so` `e66d346c787a5a1d62392fbc21e60050ca8404ed2993e55aa0596f2cecb5d3aa` |
+| diagnostic, 6.5.30 | `ide.IP30` (`ide.CPUBOARD-IP30` on the 6.5.30 install media), the program section 6 reads | same install media | `19d7a194cb417330475df9a187379404d413c72433cfc97fc9e238f0fe170d69` |
 | video driver | `srv.a` of the 6.5.30 `impactvideo` overlay (`IP30boot/srv.a`) | `owner-media/irix-6.5.30-ovl2/impactvideo_6530m` | `829bae1f9d5c57535068db5196960c641387792439cdfea764f9f2854d6f59fe` |
 
-Kernel object addresses are text offsets within the named object. The Origami firmware registry was not consulted, so no
-registry entry names are given; the paths and hashes above identify the images. The older gr4 pages cite the IP27 and IP28
+Kernel object addresses are text offsets within the named object. The paths and hashes above identify the images. The older gr4 pages cite the IP27 and IP28
 builds of the same objects; the routines read here agree with them where both were read.
 
 ## 1. Swap and sync
@@ -95,7 +95,7 @@ and the PROM library use, the numbers from where those constants are combined:
 | Bit (top byte) | Name in source | Evidence | Grade |
 |---|---|---|---|
 | 0 | pixel-clock oscillator select | the NTSC/PAL token path writes it with bit 3 (value `0x09`) | established name, role of the two oscillators unknown |
-| 1 | force DCB status | every GE11 diagnostic read writes the running value with this bit ORed in, then the running value alone (`0x62`, `0x60`) | established |
+| 1 | force DCB status | every GE11 diagnostic read writes the running value with this bit ORed in, then the running value alone (`0x62`, `0x60`); the same pair of values is the strobe in the pixel-clock programming row above, so one bit serves both | established |
 | 2 | select generated sync | the library's genlock routine ORs it in when genlock source is off, with bit 5; the diagnostic's `0x24` is that pair | inferred from the value match (the constant's number is not in the tree) |
 | 3 | digital sync output | the constant is the bit position 3, and the diagnostic prints `DGTL_SYNC_OUT pulled up` for it | established |
 | 5 | VC3 reset | the constant is the bit position 5; timing set-up writes the running value with this bit XORed out to hold the VC3 in reset | established |
@@ -193,7 +193,7 @@ two separate absent lines, bit 6 for the video board the diagnostic names and bi
 (multi-channel option or flat panel), and that the RA revision field is really bits 5:4 on the boards seen (so bit 6 never
 carries a revision). That reading explains why the diagnostic's own messages never conflict, and why a kernel with no video board
 still probes the option. It is **inferred** from the code only; the other reading (one line, one of the two routines wrong for
-some board revision) cannot be excluded, and no board value is held. Unknown; what would settle it is a read of `0x071708` on an IMPACT board with and without the video board, as the next paragraph says.
+some board revision) cannot be excluded, and no board value is held.
 
 IRIX source for the standalone diagnostic confirms the bit-6 half: it reads the second colour map's revision register (`cmap1.rev`, the byte at `0x071708`), stores bit 6 as the hardware-inventory field `VidBdPresent` and prints "video board not installed" when it is set; it also prints bits 6:4 as the RA board version, so the diagnostic itself reuses bit 6. No source states the kernel's bit-7 reading; that is the shipped object only. The byte is a read-only status register (no software writes it), so there is no initialiser value to read: its idle value is whatever the board straps give. Unknown: whether a base board without the video board reads bit 6 or bit 7 set, would be settled by reading `0x071708` on an IMPACT board with and without the video board.
 
@@ -218,6 +218,10 @@ Software expectation, `mgras_corona_i2c.o` of the same archive. It shares the op
   external status and are not read here.
 
 A model with no panel must make the probe fail: leave `+0x072c08` unreadable as `0x55`, so `mgras_i2cProbe` returns 0.
+
+[The kernel timing notes](../../software/kernel/timing-readback-and-derivation.md) record a second I2C master that uses device 15's
+window (`+0x073c08`, `+0x073c88`) and its own display-bus control word. Which of the two the Octane and Origin kernels probe, and what
+that probe expects back, is unknown; a disassembly of the 6.5.30 IP30 `mgras.a` member that loads those addresses would settle it.
 
 ### 2.3 What is not exposed
 
@@ -368,8 +372,7 @@ every timing token above; a counter held at a constant, or one that never reads 
 
 **Datasheet.** The ADV7160/ADV7162 data sheet (Analog Devices, Rev. 0, 1995; Library manifest path
 `graphics/analog-devices/adv7160_7162.pdf`, sha256 `c8fa1a6dfc222d72655b9a33298198eae8675add875e96690e719b0dec713c24`, held in the
-Origami Library cache and resolving through the Library's `origami-docs` root as `library/cache/graphics/analog-devices/adv7160_7162.pdf`;
-it was already a `have` row, so nothing was fetched) has a signature analyzer in the pixel datapath, just before the DAC
+Origami Library cache as `library/cache/graphics/analog-devices/adv7160_7162.pdf`) has a signature analyzer in the pixel datapath, just before the DAC
 decoders (page 40, Appendix 5, and the Command Register 4 description on page 29). Established from the data sheet:
 
 - **Width and inputs.** 33 cells S0 to S32. The 30-bit pixel (10 bits each of blue, green and red) is the parallel input:
@@ -542,7 +545,9 @@ kernel. These are software expectations of a working board, not silicon measurem
   (normal operation or soft reset, VTG, DID1 and DID2 FIFO underflow, cursor error, pixel-clock range).
 - **DAC register access** (`mg_dacreset`, `0xa800000020854920`). DAC registers are addressed through the halfword at `0x071810`,
   register number in the high byte, and their data moves a byte at a time through `0x071910`. A byte write at `0x071811` sets the
-  register number, not the halfword's low byte: the address test (`mg_dacaddrreg`, `0xa800000020853c2c`) writes a byte there and
+  register number, which the halfword read shows in its high byte, not in its low byte (`registers.toml` and the kernel notes call
+  `0x071811` the low byte of the address, by its offset; which byte lane a byte access uses is not derived, as
+  [the DAC and XMAP page](../cmap/dac-and-xmap.md) says): the address test (`mg_dacaddrreg`, `0xa800000020853c2c`) writes a byte there and
   passes only when it reads back in bits 15:8 of the halfword, then writes the halfword with the pattern in its high byte and
   checks the same bits. The low byte is set only by a halfword write, as in `0x0402`, and is never read back. The reset pulses
   `0x071988` (3, 2, 3), writes `0x89` to command register 1 through the byte port (`0x071811` = 5, then data), writes register
@@ -578,7 +583,7 @@ kernel. These are software expectations of a working board, not silicon measurem
 - **Identity reads in the diagnostic's inventory** (`0xa80000002083e540`). It reads the board version bytes as the top bytes of
   32-bit reads of `0x072408` and `0x072488`. From the second: geometry-engine count in bits 1:0, GD revision in bits 3:2 (the
   kernel and the shared bring-up path take bits 4:2), product ID in bits 6:5. From the first: bits 1:0 equal to 1 mean four
-  TRAMs. The diagnostic decodes product ID 2 as one RE4 and 3 as two and leaves the RE count untouched for 0 and 1; the shared
+  TRAMs (the kernel maps field values 0, 1 and 2 alike to four and 3 to none, [board identity](board-identity.md#product-id-and-what-it-decides); the two decodes agree only for 1). The diagnostic decodes product ID 2 as one RE4 and 3 as two and leaves the RE count untouched for 0 and 1; the shared
   bring-up path and the kernel decode 1 as one RE4 with no TRAM (the SI). The CMAP revision check (`mg_cmaprev`,
   `0xa800000020824794`) takes bits 2:0 of `0x071308` and of `0x071708`, reports an error and returns -1 when either is below
   2 and warns at 5 or above; the inventory warns when that result is 4 or more, which includes the -1 error return, and
@@ -611,6 +616,6 @@ not 31 from 32).
 
 ## 8. The DAC's power-on state
 
-The one chip on the board whose reset behaviour a held document gives is the colour DAC. The Analog Devices ADV7160/ADV7162 data sheet (Rev. 0, 1995, `graphics/analog-devices/adv7160_7162.pdf` in the Origami Library cache, printed and PDF page 24, "Power-On Reset") says the part resets itself when its supply rises, for 1 microsecond, and must not be accessed during it. After it the mode register and command registers 2 and 3 have every bit set, and the address register and command registers 1, 4 and 5 have every bit clear, and the pixel sequence restarts at A. **Established** for the part; that the board's DAC is that part rests on the identity read, which the diagnostic requires to return the ADV7162's value (see [the DAC and XMAP page](../cmap/dac-and-xmap.md)). The data sheet says nothing of how the board's PROM or the host interface resets the DAC afterwards, so what the registers hold when a driver first looks is the PROM's doing (see [state left in the board](prom-handoff.md#state-left-in-the-board)).
+The one chip on the board whose reset behaviour a held document gives is the colour DAC. The Analog Devices ADV7160/ADV7162 data sheet (Rev. 0, 1995, `graphics/analog-devices/adv7160_7162.pdf` in the Origami Library cache, printed and PDF page 24, "Power-On Reset") says the part resets itself when its supply rises, for 1 microsecond, and must not be accessed during it. After it the mode register and command registers 2 and 3 have every bit set, and the address register and command registers 1, 4 and 5 have every bit clear, and the pixel sequence restarts at A. **Established** for the part; that the board's DAC is that part rests on the identity read, which the diagnostic accepts at the ADV7162's value `0x79` (and at the ADV7160's `0x76` with a warning; see [the DAC and XMAP page](../cmap/dac-and-xmap.md)). The data sheet says nothing of how the board's PROM or the host interface resets the DAC afterwards, so what the registers hold when a driver first looks is the PROM's doing (see [state left in the board](prom-handoff.md#state-left-in-the-board)).
 
 Searched the Library for a manual or specification with reset state for the other MGRAS chips (host interface, raster engine, texture engine, video controller, pixel processor) and found none: the Octane Technical Report (section 4.2.1) describes their roles and gives no register values, and the other Impact documents held are product guides. Those chips' reset values stay unknown.
