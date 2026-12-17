@@ -54,7 +54,9 @@ destination comes from the accumulator, not from the tag's offset field, so sect
 The two mapped addresses are host-interface registers; see [HQ4 host interface](../../software/kernel/hq4-host-interface.md).
 
 **Unknown.** Why the operational handler stores the tag's offset divided by three in its descriptor (four times
-the instruction index). A read of the descriptor's consumer would settle it.
+the instruction index). The descriptor's consumer is not in any object held in this repository: the MGRAS loader
+and kernel objects here take flat files, and the container loader is in the InfiniteReality graphics objects
+(inferred from the format). A read of that consumer would settle it.
 
 ## The record and the 72-bit word
 
@@ -97,10 +99,14 @@ opcode values stand out against each image's own entry markers by 2.5 to 3.7 tim
 1.7 times, and the jump predicate fitted on InfiniteReality alone selects 114 of 4040 address-carrying words at
 an entry-marker rate of 0.842 (class rate 0.162), which is the check that the two families share the word.
 
-**Unknown.** The 4920 records (6.5.30) and 5057 (6.5-base) that set pad bits and fall outside the listing. None
-is zero and their constant-bit map is 33 scattered positions, so they are not program words under this layout.
-A 32-byte diagnostic form of the file is also unknown. Both would be settled by a trace of the loader's reads on
-a stock boot, or by the loader's disassembly.
+**Established** for the held 6.5-base file: the 5057 records that set pad bits are all the same value, the
+unused-line fill word `0xbaadcafe` in all three 32-bit words (the fill word the register page lists as
+`UCODE_FILL_WORD`), in two runs, records 17554 to 17663 and 54445 to 59391. They are the assembler's padding
+after the program, not program words, which also explains the scattered constant-bit map. The 4920 of the
+6.5.30 file follow from the same layout (inferred; that file is not held here).
+
+**Unknown.** A 32-byte diagnostic form of the file. A trace of the loader's reads on a stock boot, or the
+loader's disassembly, would settle it.
 
 ## What an implementation must assert
 
@@ -127,7 +133,8 @@ count from the board record, because the loader takes the number of images from 
 | Indigo2 MG10, MG11, MG14 | 1 (host-interface predecessor; context only) |
 | Indigo2 MG21, MG24 | 2 (host-interface predecessor; do not import its host window or clock into HQ4) |
 
-The Origin 200 owner record reports GE11 revision B on one routed SI-with-texture board. That is one
+The Origin 200 row in the [captured values](../mgras/board-identity.md#captured-values) (an owner's `hinv` and
+`gfxinfo` listing of one SI-with-texture board, MOT10 030-1241-002) prints GE11 revision B. That is one
 observation of the revision byte and does not choose the direct-XIO board as a target.
 
 ## Diagnostic upload (software transaction)
@@ -148,5 +155,5 @@ transaction.
 |---|---|---|---|
 | Program word width | 72-bit words in 12-byte records (byte-exact, above) | program memory of 64K to 256K words of 64 bits | The measurement stands; the header figure has no stated source |
 | Sharing work between two engines | published description: load balancing by the fill of each engine's command FIFO | alternating primitives, round robin | Not exclusive: balancing by fill alternates when fills are equal. HQ3 versus HQ4 may differ. No trace of either |
-| Control block address | GE11.h puts a control block at `0x40000` to `0x40038` in HQ3 space | on HQ4, `0x040000` to `0x040030` holds the command and data FIFO thresholds (`0x040008` is the low-water mark) | The ranges overlap, so do not model the GE11.h offsets at HQ4 addresses. Where the control block sits on HQ4 is **unknown**; a register trace of the GE diagnostic on an Octane would settle it |
+| Control block address | GE11.h puts a control block at `0x40000` to `0x40038` in HQ3 space | on HQ4, `0x040000` to `0x040030` holds the command and data FIFO thresholds (`0x040008` is the low-water mark) | **Established** by the 6.5.30 IP30 download routine's stores: the block is not on the host bus at all. Its addresses (`0x40000`, `0x40010`, `0x40018`, `0x40038`) are values stored to the engine's own diagnostic address port, with the data to its data port: `0x058044` and `0x058040` for engine 0, `0x05804c` and `0x058048` for engine 1 on HQ4 (the Indigo2 pair is `0x050044` and `0x050040`). So do not model the GE11.h offsets at host addresses; they overlap the HQ4 threshold block only in number |
 | Context slot size | `0x17c7` words on 6.5.22 | `0x1854` words in one 6.5.30 eviction trace | The slot size depends on the IRIX release |

@@ -1,7 +1,7 @@
 <!-- generated from devices/ge11/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 94379775801ae9e8296093dd58b9f4bdb1c6e2bb3b4406bf5f14451ab443f8e6 -->
+<!-- input sha256 9ee14ff25f8722d81dee60efd376dcf060d712e2f8682acc0eac90b5352f286f -->
 
 # geometry engine control registers for the Impact graphics subsystem
 
@@ -16,7 +16,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 | Space | Offset unit | Description |
 |---|---|---|
-| ge11_regs | register index |  |
+| ge11_regs | register index | register indexes, not host addresses; the engine-internal address of a register is 0x40000 + 4 * (index - 0xd000), inferred from the loader's stores to 0x40010 (index 0xd004) and 0x40038 (index 0xd00e); reached only through the engine's diagnostic address and data ports |
 
 ## Registers
 
