@@ -31,6 +31,7 @@ Grades: a value read from the program is a **software expectation**; a pattern a
 | `0x3800` | 1, 2 | `triflatz`, `trirgbz` | the flat-depth and RGB-depth triangle routines only; what the window carries is not read | unknown |
 | `0x4000`, `0x5000` | 1, 4 and 1, 1 | `fastpix`, `miscl`, `texrestore`; `texload` | bulk streams | unknown |
 | `0x6000`, `0x600c`, `0x6045`, `0x6070`, `0x6071`, `0x6102` | 6, 6 | `ctxSaveRE` only | raster state save: the register numbers are in the low bits | inferred |
+| `0x617e`, `0x617f` | 2, 2 | `sync` only | [registers.toml](../re4/registers.toml) names no raster register `0x17e` or `0x17f`, so what `sync` writes there is unknown; a trace of the stream while a swap is scheduled, or a raster register description for `0x17e` and `0x17f`, would settle it | unknown |
 | `0x6800` to `0x69ff` | 84, 363 | 25 modules, among them `attrib`, `clear`, `copypixels`, `fastpix`, `miscl`, `raster`, `texload`, `triflatz` | register write, `A & 0x1ff` the raster register | inferred |
 | `0x6a00` to `0x6bff` | 4, 19 | `copypixels`, `ctxRestore`, `fastpix`, `miscl`, `texload`, `triflatz`, `trirgbz` | the same registers as 64-bit pairs | inferred |
 | `0x6c00` to `0x6dff` | 2, 16 | `clear`, `copypixels`, `ctxSaveRE`, `fastpix`, `miscl`, `texload` | register write that also executes | inferred |
@@ -44,11 +45,11 @@ Grades: a value read from the program is a **software expectation**; a pattern a
 | `0x6846`, `0x6847` | `block_xy_start`, `block_xy_end` (`0x46`, `0x47`) | 11 each | `clear`, `copypixels`, `fastpix` (blocks) |
 | `0x685c` to `0x685f` | `color_red` to `color_alpha` (`0x5c` to `0x5f`) | 10, 2, 2, 2 | `triflatz`, `trirgbz`, `miscl`, `texload`, `raster` |
 | `0x6a68` | the `0x68`, `0x69` pair, `depth_hi` and `depth_lo` (`0x268`) | 3 | `fastpix`, `miscl`; `triflatz` reaches `0x6a68`, `0x6a6a`, `0x6a6c` as `0x6a5c` plus offsets `0xc`, `0xe`, `0x10` |
-| `0x6910`, `0x6911`, `0x6912` | `fill_mode`, `texture_mode_first`, `config` (`0x110` to `0x112`) | 32, 16, 5 | 25 modules; `config` in `copypixels`, `ge`, `texload` |
+| `0x6910`, `0x6911`, `0x6912` | `fill_mode`, `texture_mode_first`, `config` (`0x110` to `0x112`) | 32, 16, 5 | 9, 7 and 3 modules, among them `attrib`, `clear`, `ge`, `miscl`; `config` in `copypixels`, `ge`, `texload` |
 | `0x6913` to `0x6915` | `scissor_x`, `scissor_y`, `window_origin` | 5, 5, 12 | `attrib`, `ge`, `miscl` |
 | `0x6944`, `0x6945` | `fog_rg`, `fog_b` | 3, 2 | `attrib`, `ge` |
 | `0x6947` to `0x694f` | `screen_mask1_x` to `window_mode` | 3 each | `attrib`, `ge` |
-| `0x6953`, `0x6958`, `0x6959` | `xfer_size`, `xfer_counters`, `xfer_mode` | 11, 13, 8 | `copypixels`, `fastpix`, `texload` |
+| `0x6953`, `0x6958`, `0x6959` | `xfer_size`, `xfer_counters`, `xfer_mode` | 11, 13, 8 | `copypixels`, `fastpix`, `miscl`, `texload` |
 | `0x695e`, `0x695f` | `status`, `toggle_context` | 1, 3 | `sync`; `copypixels`, `ctxRestore`, `ctxSaveRE` |
 | `0x6961` | `pp1_fill_mode` (`0x161`) | 29 | `clear`, `raster`, `attrib`, `copypixels` and others |
 | `0x6b02` | `xfer_control` (`0x302` is the pair view of `0x102`) | 13 | `copypixels`, `fastpix`, `texload`, `ctxRestore` |

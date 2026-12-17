@@ -5,7 +5,8 @@ This page records what the shipped GE11 microcode images show about the
 programs that IRIX loads into the engine: `usr/gfx/ucode/MG/mgras_ge.hex` for MGRAS
 and `usr/gfx/ucode/KONA/ge.hex` with its `ge_symbols` table for InfiniteReality
 (the second file is in the InfiniteReality workspace's tree, not this one).
-The figures below were recomputed from those two files. Every fact here is a
+The figures below were recomputed from those two files, except where one names the 6.5.30 MGRAS
+program: only the six base-set MGRAS programs are held in this workspace, so those figures cannot be rechecked here. Every fact here is a
 measurement about those files, or a reading of one, unless it says otherwise.
 Nothing here says what an instruction computes.
 
@@ -36,7 +37,7 @@ not decide.
 
 | Bits | Grade | What the image shows |
 |---|---|---|
-| 64..71 | Established for the measurement; inferred as an opcode | Knowing these eight bits removes 20.42 of the 53.81 bits of entropy in bits 0..63. Of 256 possible values, 167 occur. Five values cover 55.5% of the nonzero words and 38 cover 90.3%. No single bit in 0..63 is a pure extension of this field. The opcode reading conflicts with `GE11.h`; see below. |
+| 64..71 | Established for the measurement; inferred as an opcode | Knowing these eight bits removes 20.42 of the 53.81 bits of entropy in bits 0..63. Of 256 possible values, 167 occur. Five values cover 55.5% of the nonzero words and 38 cover 90.3%. No single bit in 0..63 is a pure extension of this field. The opcode reading conflicts with `GE11.h`; the per-layout reading below supersedes it as a decoder boundary ([conflicts](#conflicts-with-ge11h)). |
 | 56..63 | Inferred | Within one opcode class, exactly one of these eight bits is set in 97.8% of the class's words. Read as a transfer-mode or unit selector. |
 | 44..55 | Inferred | One coupled block, with neighbouring bits tied together at every join inside it. In two of the three address-carrying classes, one bit in this block separates words that carry a usable address from words whose low field is zero, with no exceptions. In a third class the whole block takes only 8 of its 4096 values across 1061 words, which reads as an instruction identity rather than an operand. |
 | 16..43 | Unknown | No boundary inside this range is pinned by adjacent-bit coupling, by conditional entropy, or by any operand-shape test tried. |
@@ -58,6 +59,8 @@ not decide.
   file can show a value reaching the sequencer.
 
 ## Control flow
+
+The per-layout reading near the end of this page (calls are group 0, returns are indirect transfers in groups 4 and 5, the end of a command is an indirect transfer in group 31) supersedes the rank-based roles below where they differ.
 
 - **Inferred at most.** Classes here are named by frequency rank, the most
   common being rank 1. The static statistics suggest these roles: call for the
@@ -122,8 +125,7 @@ value, because a field value read from a program is payload.
 
 **Container extras.** The 6.5-base copy is 1,276,437 bytes with its second section 608,352 bytes long and the terminating tag at
 offset 755,808; the 6.5.30 image's terminating tag has offset field 755,676. The three regions the loader never reads hold 516,448
-bytes (24.7% printable, 5.47 bits of byte entropy), 286 bytes (25.2%, 6.70 bits) and 8,618 bytes (98.3%, 4.77 bits). The sum
-44 + 69 + 750,276 + 516,448 + 286 + 8,618 gives 1,275,741 plus the 113-byte tag-and-terminator stream, which is the file size.
+bytes (24.7% printable, 5.47 bits of byte entropy), 286 bytes (25.2%, 6.70 bits) and 8,618 bytes (98.3%, 4.77 bits). For the 6.5.30 image the 44-byte header and the five regions of 69, 750,276, 516,448, 286 and 8,618 bytes sum to 1,275,741, the file size; region 2 is the two sections (142,032 and 608,220 bytes) and three 8-byte tags, the last a zero-length terminator.
 Both section lengths divide by 12 (142,032 / 12 = 11,836 and 608,220 / 12 = 50,685; 62,521 records in all), and the sections start
 at word indices 0 and 12,288, leaving a declared 452-word hole that the loader's staging accumulator does not reproduce. Of the
 62,521 words 16,880 (27.0%) are all zero and 24,752 are distinct. The record layout was recovered by computing agreement between
@@ -194,7 +196,7 @@ cannot serve as a hold-out because its only marker follows padding by constructi
 **MGRAS program.** The loaded image is flat: 712,704 bytes, 59,392 records of 12 bytes, of which 54,472 (6.5.30) and 54,335
 (6.5-base) carry no pad bits and are program words. Reconstruction from the listing has 0 mismatches in both; the constant-bit map
 is identical to InfiniteReality's (the same 24 constant-zero positions, no constant-one position). Against InfiniteReality: per-bit set
-fractions r = 0.9880 (largest difference 0.0656); 168 opcode values against 167 with 157 shared; opcode frequency r = 0.9844 and
+fractions r = 0.9880 (largest difference 0.0656); 168 opcode values against 167 with 157 shared (the six base-set programs held here give 169 values each, the count in the first section, so which program the 168 and 157 were measured on is not recorded); opcode frequency r = 0.9844 and
 rank over shared values r = 0.9356; conditional entropy per bit r = 0.9699 (sums 33.15 against 33.39, largest difference 0.122 at bit
 12); adjacent-bit coupling r = 0.8312 with 7 of the 10 strongest joins shared. The three address-carrying classes sit at 2.66, 3.67 and
 2.52 times the image's entry marker on 6.5.30 (2.62, 3.71 and 2.75 on 6.5-base) with every other class between 0.5 and 1.7. The jump
@@ -231,15 +233,19 @@ These are not resolved here. `GE11.h` remains the reading this repository
 ships, and this page does not change it.
 
 - **Form and thread fields.** `GE11.h` gives W[70:67] as a form selector with 15
-  layouts and W[71] as a thread bit, both established by wiring. The field map
-  above reads bits 64..71 as an opcode. Both readings fit the entropy figures,
-  but they cannot both be the decoder's field boundaries. The decoder's reading
-  needs review against both sets of evidence.
+  layouts and W[71] as a thread bit, both established by wiring (each decoded-record
+  field equals a W bit in every word of a form). The field map above reads bits 64..71
+  as one opcode byte. Both fit the entropy figures but cannot both be the decoder's
+  field boundaries. The byte's statistics stand as measurements; as a decoder
+  boundary the per-layout reading (the `ge.u` paragraph above) supersedes the opcode
+  label, because only that reading has wiring evidence.
 - **Address width.** `GE11.h` gives an 18-bit immediate in bits 0..17 for form
   14. The 16-bit correspondence above applies to the mode-selected words of the
   three address-carrying classes. Both may hold for different layouts.
-- **Working memory size.** `GE11.h` gives the working RAM as 2,048 words. A
-  published architecture description used in the source analysis gives 2,560
-  words. That description is not held in this repository, and the image files
-  cannot settle the size. Treat 2,048 as the repository's value until a held
-  source settles it.
+- **Working memory size.** `GE11.h` gives the working RAM as 2,048 words, without a
+  source. A published architecture description used in the source analysis gives
+  2,560 words; it is not held here, and the OCTANE Technical Report (section 4.2.2)
+  gives no memory sizes. The image files cannot settle the size. Treat 2,048 as the
+  repository's unsourced value and 2,560 as secondary; the largest working-memory
+  address a shipped program uses, or the IDE diagnostic's working-memory test range,
+  would settle it.

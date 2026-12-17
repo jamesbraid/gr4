@@ -10,14 +10,24 @@ command grammar is [the GL command stream](../../software/opengl/gl-commands.md)
 ## Pixel program routines
 
 The public gr4 workspace ([techomancer/gr4](https://github.com/techomancer/gr4)
-commit `494e4f78558ecdc06f4f43fa77d5c99fcd95b4a2`, `GE11.h`) gives each
+commit `494e4f78558ecdc06f4f43fa77d5c99fcd95b4a2`, `GE11.h`; "gr4" on this page means that
+workspace, not this repository, whose own [GE11.h](GE11.h) carries the same readings) gives each
 routine address a function, read from the shipped engine program listing
 and checked against 6.5.22 traces of one GL call at a time. The listing
 is the same in the revision-B and HQ4 images it compared. **Inferred**:
 the functions come from the listing's routine boundaries and from what
-the traced parameters do, not from executing the engine.
+the traced parameters do, not from executing the engine. A trace taken
+from a board, or from a decoded run of one routine, would settle each
+function.
 
-| Routine | Function | Parameters from word 5 of its block |
+The client loads a pixel program as pairs of (routine address, state
+address) at engine address `0x13b`, one pair per module in order, the last
+always the hand-off. A module's state sits in engine memory `0x100` to
+`0x1ff` or in ERAM from `0xc00`; the module does not care which. State words
+0 to 4 hold pointers and batch counts, and the parameters start at word 5,
+except the y zoom, whose reciprocal is word 4. **Inferred**, as above.
+
+| Routine | Function | Parameters (state word 5 on, except the zooms) |
 | --- | --- | --- |
 | `0x1f44` | integer to float | one scale: 1/255 for unsigned bytes, 2/255 for signed bytes (then a bias), 1/65535, 2/65535, 2^-31. The element type sits at ERAM `0xdbb`: 0 signed byte, 1 unsigned byte, 2 signed short, 3 unsigned short, 4 32-bit |
 | `0x1865` | shift and add | a signed shift (left when positive) and an integer add: `GL_INDEX_SHIFT` and `GL_INDEX_OFFSET` |
@@ -43,8 +53,8 @@ component type, clamped; colour and stencil indices keep their low bits.
 Read-side transfers run no engine program. gr4 reports that the 6.5.22
 client applies no pixel transfer to `glReadPixels` (scales, biases and
 maps are ignored) and packs packed types on the CPU. **Inferred**; a
-model trace of `glReadPixels` under a non-default `GL_RED_SCALE` would
-confirm it for 6.5.30.
+trace of the 6.5.30 client's command stream for `glReadPixels` under a
+non-default `GL_RED_SCALE` would confirm it for 6.5.30.
 
 ## State words behind queries
 
@@ -54,10 +64,12 @@ non-default value on its emulator and reading it back, then probing the
 answers the client decodes. **Inferred**: the addresses are 6.5.22 HQ3
 microcode addresses and the encodings are what the client decodes, not
 board observations. The matrix indices `0x3a` to `0x49` and the raster
-position words agree with this contract's query answers, so the low
-state addresses look the same on HQ4; gr4 reports the selection words
-`0x8c` higher on HQ4, the same offset that separates the texture
+position words agree with the query answers seen on the HQ4 stream, so
+the low state addresses look the same on HQ4; gr4 reports the selection
+words `0x8c` higher on HQ4, the same offset that separates the texture
 parameter blocks (see [texture traces](../te1/texture-traces.md#further-readings-from-gr4)).
+[The GL command details](../../software/opengl/gl-command-details.md#geometry-engine-state-words-behind-the-queries)
+carry the same table; change both together.
 
 | Word | Contents |
 | --- | --- |
@@ -84,6 +96,7 @@ parameter blocks (see [texture traces](../te1/texture-traces.md#further-readings
 | `0xba4`, `0xbb1`-`0xbb4`, `0xbba`, `0xbbb` | line smooth, point size, line width, cull face, front face, line stipple (pattern bit-reversed, repeat less one) |
 | `0xbbe`-`0xbc1` | blend enable, source, destination, equation |
 | `0xc16`, `0xc18` | polygon offset factor and units |
+| `0xc59`, `0xc60` | selection: the name stack depth (`GL_NAME_STACK_DEPTH`) and the count of record words held; `0xce5` and `0xcec` on HQ4; the records themselves are not decoded |
 
 gr4 also lists departures in the 6.5.22 client, independent of the
 board: `glGetBooleanv` of the line and point polygon-offset enables is
