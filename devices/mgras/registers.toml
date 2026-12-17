@@ -223,7 +223,10 @@ doc = """
 Byte at address 0x071708: bits 2:0 the CMAP revision (0 is rev A, any other
 value prints as the letter 'B' plus the value, so 1 is rev C and 3 is rev E), bits 6:4 the
 RA revision, bit 7 clear when a video option board is present. Bit 3 is
-not read. Inferred from the kernel object and owner captures."""
+not read. The IDE diagnostic also tests bit 6 as "video board not installed",
+which cannot both hold if bit 6 is the top bit of the RA revision; the page
+devices/mgras/video-sync.md records the conflict and what would settle it.
+Inferred from the kernel object and owner captures."""
 
 [words.CMAP_RA_STATUS.fields.cmap_revision]
 bits = [2, 0]

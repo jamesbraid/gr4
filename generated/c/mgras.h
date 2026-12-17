@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 3d118305377aa75783c5ea2fcbc5dd4e98fc4d3c913641b6fd1adf43eb8b8695 */
+/* input sha256 4a4fed43edd7dc5e73a6703e4226ed2810dcbe3f6a6db3f718737cbf7efcc601 */
 /* board-level words of the Impact graphics subsystem */
 #ifndef MGRAS_GEN_H
 #define MGRAS_GEN_H
@@ -92,7 +92,10 @@
  * value prints as the letter 'B' plus the value, so 1 is rev C and 3 is rev E),
  * bits 6:4 the
  * RA revision, bit 7 clear when a video option board is present. Bit 3 is
- * not read. Inferred from the kernel object and owner captures.
+ * not read. The IDE diagnostic also tests bit 6 as "video board not installed",
+ * which cannot both hold if bit 6 is the top bit of the RA revision; the page
+ * devices/mgras/video-sync.md records the conflict and what would settle it.
+ * Inferred from the kernel object and owner captures.
  */
 /* word CMAP_RA_STATUS: 8 bits; driver and firmware readings */
 #define MGRAS_CMAP_RA_STATUS_WIDTH                   8 /* inferred */
