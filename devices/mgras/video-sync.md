@@ -126,8 +126,7 @@ the kernel drives bit 26 from its **sync-output** argument (set when on) while t
 the same IP30 build family and neither tests a revision); the diagnostic is dated February 1997, the kernel archive 1998,
 so a change of the field's meaning between board generations is possible but unsupported. Neither write is masked (each
 stores the whole word). Verdict: **unknown**, graded so: **Unknown: whether bit 2 follows genlock-source or sync-output polarity on the board, would be settled by
-watching the sync output pin while the kernel and the diagnostic each toggle genlock on an IMPACT board**; James's Octane2 is a
-VPro, not IMPACT, so no capture is possible on his systems.
+watching the sync output pin while the kernel and the diagnostic each toggle genlock on an IMPACT board**.
 
 ### 1.5 Interrupts and the X and kernel paths
 
@@ -194,7 +193,7 @@ two separate absent lines, bit 6 for the video board the diagnostic names and bi
 (multi-channel option or flat panel), and that the RA revision field is really bits 5:4 on the boards seen (so bit 6 never
 carries a revision). That reading explains why the diagnostic's own messages never conflict, and why a kernel with no video board
 still probes the option. It is **inferred** from the code only; the other reading (one line, one of the two routines wrong for
-some board revision) cannot be excluded, and no board value is held. Unknown, with no IMPACT capture possible on James's systems.
+some board revision) cannot be excluded, and no board value is held. Unknown; what would settle it is a read of `0x071708` on an IMPACT board with and without the video board, as the next paragraph says.
 
 IRIX source for the standalone diagnostic confirms the bit-6 half: it reads the second colour map's revision register (`cmap1.rev`, the byte at `0x071708`), stores bit 6 as the hardware-inventory field `VidBdPresent` and prints "video board not installed" when it is set; it also prints bits 6:4 as the RA board version, so the diagnostic itself reuses bit 6. No source states the kernel's bit-7 reading; that is the shipped object only. The byte is a read-only status register (no software writes it), so there is no initialiser value to read: its idle value is whatever the board straps give. Unknown: whether a base board without the video board reads bit 6 or bit 7 set, would be settled by reading `0x071708` on an IMPACT board with and without the video board.
 

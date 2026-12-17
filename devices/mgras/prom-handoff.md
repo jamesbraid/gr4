@@ -138,11 +138,10 @@ states are the same because the library is shared.
 
 ## `console=d`
 
-Answer to "does an Origin with IMPACT behave this way, or is it a model gap?": the Origin PROM does program an IMPACT board on a
+On an Origin the PROM does program an IMPACT board on a
 **graphics** console and skips it on a serial one. The install routine for board type `0x53` runs only when the console is not a
 serial one, and it then picks the pipe by the console-output selection (a `console=g` number selects among boards), resets,
-probes and times the board as above. A model that leaves an IMPACT board unprogrammed on `console=d` matches the PROM; one that does so on a graphics
-console is a gap (established for the source; the shipped IO6 image was checked for the serial test only).
+probes and times the board as above. So an IMPACT board is left unprogrammed on `console=d` and programmed on a graphics console (established for the source; the shipped IO6 image was checked for the serial test only).
 
 - **Origin (IO6 PROM).** `kl_graphics_install` returns before it looks for a board when the first character of `console` is `d`
   or `D`. `mgras_install`, and with it `mgrasInitBoard`, runs only from that function, so on a serial console the PROM does
