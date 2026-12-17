@@ -260,7 +260,7 @@ doc = "Display control. The kernel keeps a shadow of the value, never reads the 
 [registers.display_control.fields]
 retrace_interrupt = { bits = [0, 0], grade = "inferred", doc = "Set by the kernel's retrace enable; that it gates the once-per-frame retrace message is inferred." }
 blackout = { bits = [1, 1], grade = "inferred", doc = "Set by the kernel's blackout routine and by the diagnostic's start-timing together with bits 4:2; the polarity of the name is unknown." }
-video_enable = { bits = [2, 2], grade = "inferred", doc = "Named as the master video enable; set by the diagnostic's start-timing." }
+video_enable = { bits = [2, 2], grade = "inferred", doc = "Named as the master video enable (VIDEO_ENAB in the header); set by the diagnostic's start-timing. This is the name of record: the QEMU model's own label for the bit, display, is a local define and stands for the same bit." }
 did_enable1 = { bits = [3, 3], grade = "inferred", doc = "Named as enabling the first display-ID table; set by the diagnostic's start-timing." }
 did_enable2 = { bits = [4, 4], grade = "inferred", doc = "Named as enabling the second display-ID table; set by the diagnostic's start-timing." }
 gensync = { bits = [5, 5], grade = "inferred", doc = "Sync output on: set from the first argument of the genlock request; the diagnostic prints it as GENSYNC." }

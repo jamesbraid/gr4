@@ -1,7 +1,7 @@
 <!-- generated from devices/vc3/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 7c4b62426e0b9fa6ac4458f706c421a9f363b5c774abed16ff0d5196e70b78fc -->
+<!-- input sha256 85f55968d47b227e16d25672b574875cae79968133cacd359b8f3441b4d02a91 -->
 
 # VC3 video controller registers of the Impact graphics subsystem
 
@@ -185,7 +185,7 @@ Display control. The kernel keeps a shadow of the value, never reads the registe
 | 5 | `gensync` | inferred |  |  | Sync output on: set from the first argument of the genlock request; the diagnostic prints it as GENSYNC. |
 | 4 | `did_enable2` | inferred |  |  | Named as enabling the second display-ID table; set by the diagnostic's start-timing. |
 | 3 | `did_enable1` | inferred |  |  | Named as enabling the first display-ID table; set by the diagnostic's start-timing. |
-| 2 | `video_enable` | inferred |  |  | Named as the master video enable; set by the diagnostic's start-timing. |
+| 2 | `video_enable` | inferred |  |  | Named as the master video enable (VIDEO_ENAB in the header); set by the diagnostic's start-timing. This is the name of record: the QEMU model's own label for the bit, display, is a local define and stands for the same bit. |
 | 1 | `blackout` | inferred |  |  | Set by the kernel's blackout routine and by the diagnostic's start-timing together with bits 4:2; the polarity of the name is unknown. |
 | 0 | `retrace_interrupt` | inferred |  |  | Set by the kernel's retrace enable; that it gates the once-per-frame retrace message is inferred. |
 
