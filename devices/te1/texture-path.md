@@ -45,7 +45,7 @@ what would.
 
 The client readings come from the 6.5.30 `IP27GR532` library, which is not in this
 checkout, and the register table comes from the diagnostic, which is not either.
-They were not re-read. The texture register field positions and enumerations that
+Most were not re-read; the items [texture-traces.md](texture-traces.md) marks as re-read were. The texture register field positions and enumerations that
 rest on them are graded inferred in the register tables. The kernel block table
 (256 entries per path, 4 KiB units shifted by the unit count) was seen in the
 6.5.30 `mgras_tex_io.o` member. Treat the format table, block arithmetic and

@@ -394,8 +394,9 @@ carried from the earlier datasheet and were not re-decoded.
   this code: the record fields behind `+0xb5` and P are not named, so what they mean is **unknown**; a trace of a load whose
   P is odd would show which.
 - **TEXMODE1 in the kernel's restore (re-read, `MgrasRestoreTexData`, `mgras_tex_io.o` `0xdb0`-`0xdc4`).** The kernel
-  writes raster register `0x111` (TEXMODE1) as `(byte at record +35) << 3 | (word at +12 of the texture record) << 5`; the
-  earlier names for the two fields are the TRAM word byte count and the size code, from their bit positions. The same routine
+  writes raster register `0x111` (TEXMODE1) as `(byte at record +35) << 3 | (word at +12 of the texture record) << 5`; by bit
+  position the first lands in the layout field (bits 4:3) and the second in the size code (bits 6:5), so the earlier name "TRAM word
+  byte count" for the first is withdrawn (inferred from the positions). The same routine
   builds TL_MODE with `(select) << 3`, `((byte at +36) + 1 & 3) << 5` and bit 14.
 - **Fog colour (re-read).** Two raster registers, `FOG_RG` at `0x144` (diagnostic mask `0xffffff`) and `FOG_B` at `0x145`
   (mask `0xfff`), in the shape of the environment colour pair `0x142`/`0x143`. From the Octane diagnostic's name table
@@ -498,9 +499,9 @@ carried from the earlier datasheet and were not re-decoded.
   together (**established**, PDF page 75). gr4 publishes no width for the sub-texel fraction, the LOD fraction or the
   bilinear and trilinear weights: filter precision is **unknown**.
 
-### Conflicts with gr4
+### Conflicts with TE1.h and the earlier gr4 notes
 
-| Item | This repository | gr4 | Reading |
+| Item | Traced words on this page | `TE1.h` and the earlier gr4 notes | Reading |
 |---|---|---|---|
 | TEXMODE2 bit layout | clamp S, T, R in bits 11 to 13; volume and one-dimensional in 23 and 24 | the comment block agrees on the clamps; its bit definitions put them in bits 2 to 4 and the dimension in bits 9:8 | gr4 calls its definitions guesses and its own traces contradict them; not adopted |
 | TXSIZE depth field | log2 depth in bits 22:19 | definitions put log2 R in bits 11:8; its traces show bits 11:8 repeating the width | not adopted |
