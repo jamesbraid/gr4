@@ -14,6 +14,8 @@ Grades follow the rest of the repository. The register offsets and field positio
 
 The widget layout is the generic crosstalk widget layout. Offsets are into the board's window; each word is 32 bits, and a big-endian processor reaches a 32-bit register at `+4` of its doubleword address in the generic layout (see [software expectations](#software-expectations)).
 
+The offsets in the table are the 32-bit register addresses, slot plus 4. The widget header lays the block out as eight-byte slots at `0x00`, `0x08`, `0x10` and so on, each holding its register in the second word; so `WIDGET_ID` is the slot at `0x00`, `WIDGET_CONTROL` the slot at `0x20`, `LLP_CONFIG` the slot at `0x48`, so a model that keeps slot offsets puts the register at slot plus 4 (established for the header's layout; the board's own conformance to it is a software expectation).
+
 | Offset | Name | Access in the diagnostic | Fields (established from the widget header) |
 |---|---|---|---|
 | `0x04` | `WIDGET_ID` | read only | revision 31:28, part number 27:12, manufacturer 11:1 |
@@ -83,10 +85,10 @@ The widget block holds the interrupt destination words the kernel programs once 
 
 ## Timing and ordering
 
-- Request timeout `0xfffff` expected at power-up: a 20-bit word whose unit is not stated in the sources read.
-- Link layer: null-packet timeout 6 in units the sources do not give, retry limit `0x3ff`, maximum burst 16 (all from the diagnostic's constants and the widget header's field positions).
+- Request timeout `0xfffff` expected at power-up: a 20-bit reload value for the response timer. The Bridge specification gives the same register at the same offset, the same 20 bits and the same `0xfffff` reset, with the timer counting every 960 nanoseconds (32 PCI clocks); the unit for the HQ4's own timer is not stated, and equal reset values make the same tick likely only if its clock is the Bridge's (inferred, by the matching register).
+- Link layer: null-packet timeout 6, retry limit `0x3ff`, maximum burst 16 (the diagnostic's constants and the widget header's field positions). The Crossbow specification (rev 12.0, link control register) defines the null timeout as the idle time in core clocks before a null micropacket is sent, minimum 3, default 6, and the maximum burst as micropackets sent before a null cycle, default 16; the Bridge specification gives the same defaults. The Crossbow core clock is 100 MHz; the HQ4's link clock is not stated, so the null timeout's wall-clock length for the board is unknown (established for the Crossbow and Bridge, inferred for the board by the matching defaults).
 - The diagnostic's register test reads the widget ID between a write and its read-back "to corrupt the interconnection", that is, to put another transaction on the link between them. The test walks ones and zeros on the request timeout (20 bits), the two interrupt destination words (32 bits) and a 10-bit flow-control timeout field, so those hold every bit written.
-- **Unknown: the unit of the request timeout and null timeout; would be settled by the HQ4 or crosstalk widget specification.**
+- **Unknown: the clock the HQ4's request timer and null timeout run from; would be settled by the HQ4 or crosstalk widget specification, or by timing a request that gets no response.**
 
 ## Revision differences
 
@@ -103,7 +105,7 @@ The widget revision is the top nibble of `WIDGET_ID`. The probe treats revision 
 ## Errata and driver workarounds
 
 - **The expected ID word does not decode to the probe's constants.** The diagnostic's identity default is built by a macro that packs the revision, part `0xc003` and manufacturer `0x2aa` in a layout that gives `0x0e001d55`. Decoded with the widget header's layout (manufacturer 11:1, part 27:12), that word reads manufacturer `0x6aa` and part `0xe001`, not `0x2aa` and `0xc003`; the same three fields packed by the header's layout give `0x0c003555` at revision 0 and `0x1c003555` at revision 1 (the diagnostic's macro uses revision 1). The probe extracts the fields with the header's macros and does match `0xc003` and `0x2aa`, and the compare routine never fails, so the table value was never checked against a real board by this software. Which value a real HQ4 returns is **unknown**; **would be settled by a capture of the widget ID word from a real board (the first read after the first word is the one to log)**. The header-layout word is the better-grounded choice for a model until such a capture exists; the macro's value is the only source for the other one.
-- **Interrupt window at `0x30` and `0x38`.** The kernel's stores for the board's window copy of the destination pair use offsets four bytes below the generic words at `0x34` and `0x3c`. Whether this is the board's register layout, or the doubleword-low-half convention seen from a 32-bit store, was not read (**unknown**; see [the interrupt page](../../software/kernel/hq4-host-interface.md#where-the-boards-interrupt-packets-go)).
+- **Interrupt window at `0x30` and `0x38`.** The kernel's stores for the board's window copy of the destination pair use offsets four bytes below the generic words at `0x34` and `0x3c`. Whether this is the board's register layout, or the doubleword-low-half convention seen from a 32-bit store, was not read (**unknown**; see [the interrupt page](../../software/kernel/hq4-host-interface.md#where-the-boards-interrupt-packets-go)). For a model: the register position of record is slot plus 4 (`0x34` and `0x3c`), where the widget header and the Linux copy of it put it (the Bridge specification lists the same registers at the doubleword addresses `0x30` and `0x38`, register in the low half); a 32-bit store at `0x30` or `0x38` does not reach that register by the header's layout, so a model should log it as an access to the slot's other half and not alias it onto `0x34` or `0x3c`. The error interrupt it was meant to program is never observed to fire, so nothing in a guest depends on the choice. What would settle it: a read-back of the window words after the kernel's stores, or a capture of the board raising its error interrupt.
 - **Response-error interrupt left disabled.** The library source compiles out the line that would enable it, under a flag whose name says it does not work (read from the library source).
 
 ## Board wiring
