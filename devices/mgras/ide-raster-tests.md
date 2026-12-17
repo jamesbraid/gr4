@@ -49,7 +49,7 @@ stored in the program.
   buffer is host memory, so the comparison is on what the hardware stored and the DMA returned, not on video output.
 - **Stored sum, option `-d`.** With `-d` the routine also calls `_check_crc_sig` (`0x2084b994`, string `CRC Check`), which
   reads a signature from the board and compares it with a 32-bit value passed by the test. **That stored value is the
-  plain wrapping 32-bit sum of every expected pixel word of the test's table, not a CRC.** It reproduces exactly for
+  plain wrapping 32-bit sum of every expected pixel word of the test's table, not a CRC** (the small tests below hold the unwrapped 64-bit total, whose low 32 bits are the same sum). It reproduces exactly for
   every table checked: colour triangles 0 to 3 give `0x54005595`, `0x5455be00`, `0xa7180000`, `0xf1563e81`; lines (17 rows by
   14 columns) `0xc584ed6b`; stipple triangle (16 by 24) `0xaa0055aa`. Standard CRC-32 and CRC-32C settings (both byte orders,
   both reflections, init and xor-out 0 or all ones, masks 0xffffffff and 0x00ffffff) were tried on the colour tables and none
@@ -100,7 +100,7 @@ blue triangle blue 0.5, 1.0, 0.0; each other channel 0 and alpha 1. These agree 
 per row, green falls by `0x11`, blue rises by 8.5 per column and per row). The alpha triangle's stored table has red `0xbf`
 or `0xc0` (0.75), green falling `0xee` to `0x11` by `0x11` a row, and an alpha channel that falls non-linearly with y (`0xff`,
 `0xef`, `0xd3`, `0xb8`, `0xa2`, `0x8b`, `0x79`, `0x66`, `0x59`, `0x4b`, `0x42`, `0x39`, `0x35`, `0x30` on the first pixel of rows 0
-to 13). The blend state of that triangle was not decoded, so the non-linear alpha is unexplained.
+to 13). The blend state of that triangle is read under "The alpha triangle" below; the non-linear fall of alpha is not reproduced.
 
 ### What the stored images show (fit, inferred)
 
@@ -208,9 +208,10 @@ from `0xff` in steps of 4) twice and then the angle RAM (32 entries of `0x100`),
 ## What the tests do not settle
 
 Depth rounding, stencil saturation, alpha-test width, blend arithmetic and which chip blends, fog, texture LOD and filter
-weights, point footprints and line ownership rules are not settled by anything extracted here. Their expected tables or arrays
-now located only as arrays without a derivation of the rounding (`mg_points`, `mg_logicop`, `mg_dither`, `mg_xblock`; see the
-section above), not decoded (`mg_z_tri`, texture tests), or settled only for the lines' coverage weights.
+weights, point footprints and line ownership rules are not settled by anything extracted here. Their expected data is either held
+only as arrays without a derivation of the rounding (`mg_points`, `mg_logicop`, `mg_dither`, `mg_xblock`; see the section above),
+not decoded (`mg_z_tri`, the texture tests), or settled only for the lines' coverage weights. Decoding the remaining tests' register
+writes and replaying them against a model, as the replay section describes, would settle the rest.
 
 ## Replay
 
@@ -316,7 +317,7 @@ Arguments, in the order the 64-bit calling convention passes them (eight in regi
 The stipple stores are made only when argument 3 is set, in the order `0x15b` then `0x15a`. So **the pattern lives in `0x15a`, the
 repeat and control word in `0x15b`**, which agrees with `line_stipple_pattern` and `line_stipple_repeat` in
 [registers.toml](../re4/registers.toml) and with a real IRIX 6.5.30 recording (a 32-bit pattern in `0x15a` and `0x000f0000` in
-`0x15b`, reported by the iris engine work). The pattern register is 32 bits wide (established: IRIX source declares it as a 32-bit word and the board initialiser writes `0xffffffff` to it); an older header comment calling it 16 bits was wrong. The earlier decode swapped arguments 4 and 5. The purple line also receives the
+`0x15b`, reported by the iris engine work). The pattern register is 32 bits wide (established: IRIX source declares it as a 32-bit word and the board initialiser writes `0xffffffff` to it). The purple line also receives the
 pattern, but its stipple enable is off, so nothing is stored. Bits 19:16 are set to `0xf`; what the field means
 (repeat count less one is the natural reading, inferred from the client's repeat-minus-one encoding in [HQ3.h](../hq3/HQ3.h)) and what the
 other bits do is unknown.
@@ -400,7 +401,7 @@ What the stored lines table (17 by 14) shows:
   decode, the clear skip-last bit and the table; no source states the inclusive rule). The packed order is x high, y low as the routine
   builds it; the gloss "Y:16, X:16" on `RE4_REG_XLINE_XYSTARTI` reads the other way and is unchecked.
 
-### The alpha triangle, resolved
+### The alpha triangle
 
 - **Colour set.** The setup routine reads the **second** colour set of each vertex record (floats 8 to 11) for all four channels;
   the first set is ignored (run with the sets differing: only the second changes the start and delta registers). Vertex
@@ -422,8 +423,8 @@ What the stored lines table (17 by 14) shows:
 ## Replay readiness for a model's acceptance tests
 
 Criterion for "runnable": every input decoded to values, namely vertices and attributes, every register and rendering state
-written, the region, the read-back format and mask, and the stored expected table with address and size. **Two tests meet it**
-(the green and blue colour triangles), under the conditions listed. The register values come from the previous section, which were
+written, the region, the read-back format and mask, and the stored expected table with address and size. **Three tests meet it**
+(the red, green and blue colour triangles), under the conditions listed. The register values come from the previous section, which were
 obtained by running the routines, not by reading every instruction; the formulas there are fitted for one vertex order. The
 remaining tests are ordered by how little is missing.
 
@@ -451,8 +452,8 @@ Replay spec:
    red `0x20953380` sum `0x54005595`; green `0x20953980` sum `0x5455be00`; blue `0x20953f80` sum `0xa7180000`.
 
 Not fully runnable: **`mg_lines`** and the **alpha triangle**. For lines, the argument roles are now read from the call sites (see
-above) and the green weights are explained, but the stipple dot sequence, the field meaning of the repeat word, the pixel-type bits of the
-fill mode and the sign of `0x10`/`0x11` are undecoded, so a replay stream must be built from the table above: read back 17 rows by 14 columns from (0,0) at
+above) and the green weights are explained, but the stipple dot sequence, the field meaning of the repeat word, the sign of `0x10`/`0x11` and
+the state shadows' starting values are undecoded, so a replay stream must be built from the table above: read back 17 rows by 14 columns from (0,0) at
 `0x20954b80`, sum `0xc584ed6b`, with the red triangle's initialisation. For the alpha triangle,
 the blend-factor reading (destination 0.75 against the written nibble `0xc`) is unresolved and enable bits are inferred, so a model
 may reproduce the table only under one of the two readings.
@@ -465,8 +466,7 @@ expectation, all items below).
 
 | Test | Primitives (decoded) | Expected table | Still missing |
 |---|---|---|---|
-| `mg_color_tri` red (check call `0x2081cba8`) | As in the previous section; table `0x20953380`, sum `0x54005595` | (moved to Runnable now) |
-| `mg_lines` (check call `0x2081f244`) | Five lines through `0x20897638`; argument roles and the call table are in the line draw section above (stipple enable, repeat word to `0x15b`, pattern to `0x15a`, smooth enable, an integer-start flag and a mode select). Line 2 (green) is the smooth line; lines 3 and 4 (blue) are stippled; line 5 (purple) has the integer-start flag. Vertex layout x, y, z, w, then two RGBA sets | `0x20954b80`, 17 rows by 14 columns, 952 bytes, sum `0xc584ed6b` | Stipple dot order and the repeat word's fields; the fill mode's pixel-type bits; sign of `0x10`/`0x11`; the integer-start flag's purpose; clear state |
+| `mg_lines` (check call `0x2081f244`) | Five lines through `0x20897638`; argument roles and the call table are in the line draw section above (stipple enable, repeat word to `0x15b`, pattern to `0x15a`, smooth enable, an integer-endpoint flag and a mode select). Line 2 (green) is the smooth line; lines 3 and 4 (blue) are stippled; line 5 (purple) has the integer-endpoint flag. Vertex layout x, y, z, w, then two RGBA sets | `0x20954b80`, 17 rows by 14 columns, 952 bytes, sum `0xc584ed6b` | Stipple dot order and the repeat word's fields; the draw-buffer bits of the fill mode (read-modify-write shadows start at run-time values); sign of `0x10`/`0x11`; clear state |
 | `mg_color_tri` alpha (check call `0x2081d448`) | Same vertices; the draw is followed by blend writes. Register 0x165 (blend factors, source bits 3:0, destination 7:4): first a read-modify-write that forces bits 7:0 to `0x74` (source alpha, one-minus-destination-alpha) and sets bit 31, then a write of `0x7880c8c4` (source alpha, one-minus-constant-alpha). Register 0x161 (fill mode) is modified: bits 10:8 set to 2 (8-8-8-8), bit 9 set, bits 18:14 cleared and `0x0c004008` ORed in (operation field 3, copy). A second draw follows | `0x20954580`, 16 by 24, 1536 bytes, sum `0xf1563e81` | Starting values for the read-modify-writes (shadow copies maintained by the library), per-vertex colours of both draws, the blend-enable bit, constant colour registers 0x16b and 0x16c (no write found in this block), and why the stored alpha falls non-linearly |
 | `mg_stip_tri` (check call `0x2081f99c`) | Not decoded (vertices, stipple pattern) | `0x20954f38`, 16 by 24, 1536 bytes, sum `0xaa0055aa` | Primitive, pattern, state |
 
