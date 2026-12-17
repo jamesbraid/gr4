@@ -54,11 +54,11 @@ whose destination is not traced.
 | \|z\| above 1, not an integer | the geometry engine first replicates each pixel n times (n one of 2, 3, 4, 6, 12, 24 by the size of z); factor trunc(256 n / \|z\|) | 2 |
 
 The client sizes the destination as `(width * factor + 0xff) >> 8` on one path. How RE4 uses the factor under each
-mode is **inferred**. gr4's sampling rule, source pixel floor((2j + 1) f / 512) for destination column j, is
-**unverified**. gr4's traced 6.5.22 values (`0x101423ac`, `0x3bfc00`) fit no row and exceed the 17 bits the diagnostic
+mode is **inferred**. The earlier gr4 workspace's sampling rule (see [raster-state.md](raster-state.md#sources-and-grades)), source pixel floor((2j + 1) f / 512) for destination column j, is
+**unverified**. Its traced 6.5.22 values (`0x101423ac`, `0x3bfc00`) fit no row and exceed the 17 bits the diagnostic
 tests (the diagnostic's register test accepts 17 bits in each); they are stale words, as above. A traced pair of
 `0x155` and `0x154` at zooms 0.5, 2, 1.5 and 3.25 on 6.5.30, compared with this table, would settle the formula.
 
 ## Line endpoint flags
 
-The question was the positions of the first and last endpoint flags in the instruction register. Semantics settled, positions not. The 6.5.7 diagnostic line test sets both flags to 1 exactly when line smoothing is enabled and to 0 otherwise, for the sub-pixel GL line opcode. Inferred: the flags mark the endpoints of an antialiased line for special end handling. The compiled diagnostic is stripped and builds the register with bit-field arithmetic I could not isolate, so the bit numbers are still unknown (bits 3:0 are the opcode and bit 4 is setup; the flags are somewhere above, most likely adjacent). Settling test: issue one smoothed GL line with a candidate bit set at a time in bits 5 to 8 and see which changes the coverage of the end pixels.
+The question was the positions of the first and last endpoint flags in the instruction register. Semantics settled, positions not. The 6.5.7 diagnostic line test sets both flags to 1 exactly when line smoothing is enabled and to 0 otherwise, for the sub-pixel GL line opcode. Inferred: the flags mark the endpoints of an antialiased line for special end handling. The compiled diagnostic is stripped and builds the register with bit-field arithmetic that was not isolated, so the bit numbers are still unknown (bits 3:0 are the opcode and bit 4 is setup; the flags are somewhere above, most likely adjacent). Settling test: issue one smoothed GL line with a candidate bit set at a time in bits 5 to 8 and see which changes the coverage of the end pixels.

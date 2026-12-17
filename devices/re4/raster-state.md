@@ -11,7 +11,7 @@ Which engine takes which row is on [MGRAS two-engine boards](../mgras/two-re.md)
 
 ## Sources and grades
 
-The register layout is from the public gr4 workspace (commit `494e4f78558ecdc06f4f43fa77d5c99fcd95b4a2`, `RE4.h`,
+The register layout is from the public gr4 workspace ("gr4" on this page means that earlier workspace, not this repository; commit `494e4f78558ecdc06f4f43fa77d5c99fcd95b4a2`, `RE4.h`,
 `GE11.h`, `PP1.h`, `MGRAS.h`), which derived it from the diagnostic's host-side routines and traces of IRIX 6.5.22
 on its own Indigo2 emulator, so each row is **inferred** unless marked. Precisions come from the OCTANE Technical
 Report (PDF page 75, page 88) and are **established**. The 6.5.30 values come from the shipped kernel `mgras.a`
@@ -71,7 +71,8 @@ for one known triangle would settle the first two.
 - The buffer layout register `0x16e`: bits 1:0 overlay tiles across (`ceil(width / 768)`), bits 5:2 36-bit tiles
   across (`ceil(width / 192)`), bits 7:6 the RE count less one, bits 9:8 a DMA line-count mask, bit 10 clear enabling
   automatic flushing. IRIX 6.5.22 writes `0x9000031a` on a one-RE board and `0x9000025a` on a two-RE board at 1024 by
-  768. The top byte is **unknown**.
+  768. The top byte is a leftover stack word in the kernel's writer, not a chosen setting (inferred; whether the chip latches it is
+  unknown, see [the DRB size note](../pp1/behaviour.md#drb-size-register-the-top-bits)).
 - Two REs: each lays out its own rows (row y belongs to RE y mod 2) as one RE lays out all rows, so a buffer takes
   half the pages per RE and one pointer names the same buffer on both. Writes broadcast to both, and each draws only
   its own rows.
@@ -139,9 +140,9 @@ The PROM and the kernel both send `0x001a6804` with payload 0 to the main port. 
 
 | Fact | Grade | Basis |
 |---|---|---|
-| The header decodes by the public framing, `0x00180004 \| reg << 8` with execute adding `0x400`, as a state write of one word to register `0x268`: `0x1a68` is `0x1800 \| 0x268`, execute clear, count 4 | established as arithmetic | the two public drivers build the header this way for registers up to 9 bits |
+| The header decodes by the public framing, `0x00180004 \| reg << 8` with execute adding `0x400` to the register field (`0x00040000` in the header word, as in the worked packets on [the 2D transactions page](2d-transactions.md#numeric-fifo-packets)), as a state write of one word to register `0x268`: `0x1a68` is `0x1800 \| 0x268`, execute clear, count 4 | established as arithmetic | the two public drivers build the header this way for registers up to 9 bits |
 | Register `0x268` is named in the diagnostic's table as `Z_HI_LOW`, mask `0x7ff`; the other `0x2xx` entries are the `0x0xx` pair each plus `0x200` | established as a name | the diagnostic's table |
-| `0x268` is the 64-bit view of Z at the first pixel: `0x068` (`Z_HI`, mask `0x7ff`) and `0x069` (`Z_LOW`, mask `0x3ffffff`) | inferred | the diagnostic's labels, gr4's extended register view |
+| The diagnostic writes `0x268` as a double store of two data words, and its register table names it as the double view of `0x068` (`Z_HI`, mask `0x7ff`) with `0x069` (`Z_LOW`, mask `0x3ffffff`) | established for the double store and the name; that the two words land in `0x068` then `0x069` is inferred | the diagnostic's start-up code and table, gr4's extended register view |
 | The register field of a header is bits 9:0, bit 10 is execute, bit 11 is set by every public driver | established as the software's use; the board's decode is unknown | the diagnostic's formula, PROM and kernel packets |
 | Whether bit 9 is a register-number bit or selects the paired view of `n & 0x1ff` | unknown, not observable | every defined register behaves identically under either reading |
 | Registers `0x2d0` to `0x3ff` exist | unknown | no source names one; the host window `0x02c000` to `0x02cfff` holds 1,024 slots, so it does not bound the count |
@@ -170,8 +171,8 @@ by DMA. Register names are those of the public OpenBSD `impactreg.h`.
 - The server's DMA reads instead write XFRCONTROL `8`, XFRMODE `0x1c000` and FILLMODE `0x1000000` and kick through the
   descriptors.
 
-**Inferred.** XFRCONTROL bit 1 selects the data port and bit 3 with it a read (`0xa` is a read through the port, `0x8` a
-DMA read, `0x2` alone a transfer to the screen that starts no read); a unit carries two 4-byte pixels in the DMA read's
+The XFRCONTROL field names (bit 0 DMA start, bit 1 programmed-I/O start, bit 3 read) are established in the [register table](registers.md). **Inferred:** `0xa` is a read through the data port, `0x8` a
+DMA read, `0x2` alone a transfer to the screen that starts no read; a unit carries two 4-byte pixels in the DMA read's
 form (red in bits 7:0); rows run top first. **Unknown:** which of the two reads advances the transfer (software always
 reads in order), and the one-byte form and any XFRMODE other than `0x8000`. A trace of the server reading a box of
 one-byte pixels would settle them.
