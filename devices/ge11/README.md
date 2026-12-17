@@ -33,6 +33,8 @@ diagnostic constants, software expectation). The fail word has the same value as
 (`UCODE_FILL_WORD`, [registers.md](registers.md)); that is a coincidence of constants as far as the files show, and it is no evidence that the
 production program reports `0xbaadcafe`. `0xcafe` appears nowhere else in this repository.
 
+The kernel's load and check path reads no pass or fail word from the production program. Its checks are the read-back of the downloaded image through the engine's diagnostic ports (a mismatch count) and, on a board with no revision yet, the revision probe program's single report word ([the geometry engine program, established](../../software/kernel/microcode-download.md#the-geometry-engine-program-established)); once the production program is started nothing in that routine reads the engine again. Established for that routine in the 6.5.0 and 6.5.30 kernel objects. So no software-visible pass or fail word exists for the production program to report. Whether it reports one for its own use is unknown; a trace of the engine's output FIFO after start-up would settle it.
+
 ## More in this directory
 
 - [GE11 program image: container, records and listing](image-container.md) (file layout, the 12-byte record, engines per board, conflicts with GE11.h)
@@ -65,7 +67,7 @@ production program reports `0xbaadcafe`. `0xcafe` appears nowhere else in this r
 | software expectations | [Kernel tokens and the geometry-engine addresses they reach](geometry-tokens.md#kernel-tokens-and-the-geometry-engine-addresses-they-reach) |
 | pixel formats and arithmetic | Unknown: the arithmetic of the engine's instructions (which operation each opcode performs); would be settled by an operand-level trace of one module with a known answer, or an instruction-set description ([what the images show](program-format.md#unknown-and-out-of-scope)). What is known: [the pixel program routines](pixel-program-and-state-words.md#pixel-program-routines) |
 | algorithms | [What the geometry program does for each class of GL command](geometry-tokens.md#what-the-geometry-program-does-for-each-class-of-gl-command) and [the state words behind queries](pixel-program-and-state-words.md#state-words-behind-queries) |
-| errata and driver workarounds | Unknown: no erratum for the chip is recorded here; would be settled by a Library search of the IRIX release notes and graphics manuals for GE11 or geometry-engine errata. Searched the OCTANE Technical Report (section 4.2) and the Octane IDE Reference Guide (chapters 7, 8, appendix A); neither states it. |
+| errata and driver workarounds | Unknown: none found. The IRIX 6.5.7 standalone diagnostic's geometry-engine tests, the library's download routine and the diagnostic design notes name no workaround for the chip, and no IRIX graphics release notes are held in the Library; would be settled by an errata sheet or the release notes for the graphics software. Also searched the OCTANE Technical Report (section 4.2) and the Octane IDE Reference Guide (chapters 7, 8, appendix A). |
 | board wiring | [Engines per board](image-container.md#engines-per-board); no pin or GPIO assignment is visible to software |
 
 Checklist: complete

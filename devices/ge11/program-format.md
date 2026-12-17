@@ -86,7 +86,10 @@ not decide.
 ## Unknown and out of scope
 
 - **Unknown.** Arithmetic semantics. No operation's effect is established by
-  these files.
+  these files. Searched the kernel's and library's download routines, the IRIX 6.5.7 diagnostic's geometry-engine tests and
+  design notes, and the OCTANE Technical Report: none states what an opcode does, and the diagnostic's only microcode is a
+  precompiled hex image with a symbol table but no assembler or listing. Would be settled by running a module of a shipped image on a board
+  (or an instruction-set model checked against one) with operands of known answer, or by an instruction-set description.
 - **Unknown.** The operand field, bits 16..43.
 - **Established negative.** No contiguous three-bit field selects one of three
   cores in the way a three-core layout would suggest. Within the largest class,
