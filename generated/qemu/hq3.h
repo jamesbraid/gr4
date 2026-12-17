@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 9571897a71e22668e8688816ec6ac773a6ae699118ba06209273ea84e0a3c130 */
+/* input sha256 3fcdfcface2760553b33f74f35436dec4d85bbd9eee23080d5f9080fd173a78a */
 /* host interface and command processor registers for the Impact graphics
  * subsystem */
 /* Names are MGRAS_HQ3_*; name source: ours. */
@@ -111,11 +111,17 @@ FIELD(MGRAS_HQ3_GIO_CONFIG, HOST_BIG_ENDIAN, 0, 1) /* unknown */
 #define MGRAS_HQ3_TLB_VALID_INDEX 16960 /* inferred */
 
 #define MGRAS_HQ3_STATUS_INDEX 49152 /* inferred */
+FIELD(MGRAS_HQ3_STATUS, INTERRUPT_PENDING, 15, 1) /* unknown */
 FIELD(MGRAS_HQ3_STATUS, DMA_BUSY, 12, 1) /* inferred */
+FIELD(MGRAS_HQ3_STATUS, HOST_IDLE, 10, 1) /* unknown */
+FIELD(MGRAS_HQ3_STATUS, RE_BUSY, 9, 1) /* unknown */
 FIELD(MGRAS_HQ3_STATUS, DFIFO_BELOW_LOW, 8, 1) /* inferred */
 FIELD(MGRAS_HQ3_STATUS, DFIFO_ABOVE_HIGH, 7, 1) /* inferred */
+FIELD(MGRAS_HQ3_STATUS, DFIFO_HALF, 6, 1) /* unknown */
+FIELD(MGRAS_HQ3_STATUS, DFIFO_FULL, 5, 1) /* unknown */
 FIELD(MGRAS_HQ3_STATUS, CFIFO_BELOW_LOW, 4, 1) /* inferred */
 FIELD(MGRAS_HQ3_STATUS, CFIFO_ABOVE_HIGH, 3, 1) /* inferred */
+FIELD(MGRAS_HQ3_STATUS, VBLANK, 2, 1) /* unknown */
 FIELD(MGRAS_HQ3_STATUS, PIPE_IDLE, 1, 1) /* inferred */
 FIELD(MGRAS_HQ3_STATUS, COMMANDS_DONE, 0, 1) /* inferred */
 

@@ -8,8 +8,9 @@ the shipped bit values.
 
 Also searched as: HQ endian, big-endian configuration bits, GIO64 byte swap, `0x050114`, little-endian host, lane swap, host-interface byte lanes.
 
-Ratings follow the repository legend in [AGENTS.md](../../AGENTS.md), section 7: established, secondary, inferred,
-unknown. No capture or run backs any claim here.
+Ratings follow [the repository legend](../../AGENTS.md#7-published-documents) (established, inferred, unknown; the page uses
+no secondary-source fact), plus software expectation for what shipped software does as opposed to what the board does. No
+capture or run backs any claim here.
 
 ## Short answer
 

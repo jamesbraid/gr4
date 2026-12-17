@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 9571897a71e22668e8688816ec6ac773a6ae699118ba06209273ea84e0a3c130 */
+/* input sha256 3fcdfcface2760553b33f74f35436dec4d85bbd9eee23080d5f9080fd173a78a */
 /* host interface and command processor registers for the Impact graphics
  * subsystem */
 #ifndef HQ_GEN_H
@@ -215,21 +215,39 @@
 
 /* status: r32, space hq3_regs, reset unknown; driver and diagnostic readings */
 #define HQ_STATUS_OFFSET                             0xc000u /* inferred */
+#define HQ_STATUS_INTERRUPT_PENDING_SHIFT            15 /* unknown */
+#define HQ_STATUS_INTERRUPT_PENDING_MASK             0x1u
+#define HQ_STATUS_INTERRUPT_PENDING_INPLACE (HQ_STATUS_INTERRUPT_PENDING_MASK << HQ_STATUS_INTERRUPT_PENDING_SHIFT)
 #define HQ_STATUS_DMA_BUSY_SHIFT                     12 /* inferred */
 #define HQ_STATUS_DMA_BUSY_MASK                      0x1u
 #define HQ_STATUS_DMA_BUSY_INPLACE (HQ_STATUS_DMA_BUSY_MASK << HQ_STATUS_DMA_BUSY_SHIFT)
+#define HQ_STATUS_HOST_IDLE_SHIFT                    10 /* unknown */
+#define HQ_STATUS_HOST_IDLE_MASK                     0x1u
+#define HQ_STATUS_HOST_IDLE_INPLACE (HQ_STATUS_HOST_IDLE_MASK << HQ_STATUS_HOST_IDLE_SHIFT)
+#define HQ_STATUS_RE_BUSY_SHIFT                      9 /* unknown */
+#define HQ_STATUS_RE_BUSY_MASK                       0x1u
+#define HQ_STATUS_RE_BUSY_INPLACE (HQ_STATUS_RE_BUSY_MASK << HQ_STATUS_RE_BUSY_SHIFT)
 #define HQ_STATUS_DFIFO_BELOW_LOW_SHIFT              8 /* inferred */
 #define HQ_STATUS_DFIFO_BELOW_LOW_MASK               0x1u
 #define HQ_STATUS_DFIFO_BELOW_LOW_INPLACE (HQ_STATUS_DFIFO_BELOW_LOW_MASK << HQ_STATUS_DFIFO_BELOW_LOW_SHIFT)
 #define HQ_STATUS_DFIFO_ABOVE_HIGH_SHIFT             7 /* inferred */
 #define HQ_STATUS_DFIFO_ABOVE_HIGH_MASK              0x1u
 #define HQ_STATUS_DFIFO_ABOVE_HIGH_INPLACE (HQ_STATUS_DFIFO_ABOVE_HIGH_MASK << HQ_STATUS_DFIFO_ABOVE_HIGH_SHIFT)
+#define HQ_STATUS_DFIFO_HALF_SHIFT                   6 /* unknown */
+#define HQ_STATUS_DFIFO_HALF_MASK                    0x1u
+#define HQ_STATUS_DFIFO_HALF_INPLACE (HQ_STATUS_DFIFO_HALF_MASK << HQ_STATUS_DFIFO_HALF_SHIFT)
+#define HQ_STATUS_DFIFO_FULL_SHIFT                   5 /* unknown */
+#define HQ_STATUS_DFIFO_FULL_MASK                    0x1u
+#define HQ_STATUS_DFIFO_FULL_INPLACE (HQ_STATUS_DFIFO_FULL_MASK << HQ_STATUS_DFIFO_FULL_SHIFT)
 #define HQ_STATUS_CFIFO_BELOW_LOW_SHIFT              4 /* inferred */
 #define HQ_STATUS_CFIFO_BELOW_LOW_MASK               0x1u
 #define HQ_STATUS_CFIFO_BELOW_LOW_INPLACE (HQ_STATUS_CFIFO_BELOW_LOW_MASK << HQ_STATUS_CFIFO_BELOW_LOW_SHIFT)
 #define HQ_STATUS_CFIFO_ABOVE_HIGH_SHIFT             3 /* inferred */
 #define HQ_STATUS_CFIFO_ABOVE_HIGH_MASK              0x1u
 #define HQ_STATUS_CFIFO_ABOVE_HIGH_INPLACE (HQ_STATUS_CFIFO_ABOVE_HIGH_MASK << HQ_STATUS_CFIFO_ABOVE_HIGH_SHIFT)
+#define HQ_STATUS_VBLANK_SHIFT                       2 /* unknown */
+#define HQ_STATUS_VBLANK_MASK                        0x1u
+#define HQ_STATUS_VBLANK_INPLACE (HQ_STATUS_VBLANK_MASK << HQ_STATUS_VBLANK_SHIFT)
 #define HQ_STATUS_PIPE_IDLE_SHIFT                    1 /* inferred */
 #define HQ_STATUS_PIPE_IDLE_MASK                     0x1u
 #define HQ_STATUS_PIPE_IDLE_INPLACE (HQ_STATUS_PIPE_IDLE_MASK << HQ_STATUS_PIPE_IDLE_SHIFT)
@@ -253,7 +271,7 @@
 #define HQ_FIFO_STATUS_CFIFO_DEPTH_MASK              0x7fu
 #define HQ_FIFO_STATUS_CFIFO_DEPTH_INPLACE (HQ_FIFO_STATUS_CFIFO_DEPTH_MASK << HQ_FIFO_STATUS_CFIFO_DEPTH_SHIFT)
 
-/* flag_set: w32, space hq3_regs, reset unknown; driver and diagnostic readings
+/* flag_set: rw32, space hq3_regs, reset unknown; driver and diagnostic readings
  */
 #define HQ_FLAG_SET_OFFSET                           0xc002u /* inferred */
 #define HQ_FLAG_SET_CONTEXT_SAVED_SHIFT              19 /* inferred */

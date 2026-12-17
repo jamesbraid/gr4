@@ -67,6 +67,21 @@ The engine module is named by the address the handler sends. Tokens whose handle
 
 32 `ge` tokens send an engine address and no word (counting only paths with no loop or block move): the routine reads state the engine already holds. The forwarded word counts and sources are in `fwd_words` and `fwd_sources` of the table (`r27` is the next payload word; `r28` the matrix words; `r21` a count word; `+blk` a block move; `+loop` a counted loop whose length the program takes from a register).
 
+## Token names against engine modules
+
+The `name` column of the table is the macro name in [HQ3.h](HQ3.h), which records the client or kernel routine that sends the token (software expectation). The `ge_module` column is the module the engine program's own line table puts the routine address in. They are different kinds of label and can read oddly side by side. Three that do:
+
+- `0x82`, named `InitTables` in the header and `CFIFO_CMD_GE_TABLE_LOAD` in [registers.md](registers.md): its handler forwards payload words and a loop, then sends engine address `0x3b2b`, the first word of the `ERAMBlockLoad` module. The role agrees: a block load into engine memory.
+- `0x100`, named for `__glMgrim_CopyPixels` and `__glMgrim_DrawPixels`: it sends `0x893c`, inside `feedback` (`0x88d8` to `0x8dd8`, which token `0x5d` enters at its first word). Inferred reading: in feedback render mode OpenGL returns a pixel token and a transformed raster position for a draw or copy of pixels, so the pixel calls reach the feedback code. That the handler does so only in feedback mode is not shown.
+- `0xcc`, named `END_GENERIC`: it sends `0x5faa`, inside `clear`, the same address that token `0x15` (colour-buffer clear) sends. Why the end of a generic primitive and a clear share one engine routine is **unknown**; the name rests on the sending routine, the module on the address. A program-counter trace of a `0xcc` command in flight, or the engine listing's routine names, would settle which label describes the routine.
+
+## What the handlers of `0x36` and `0xfe` hold
+
+Read from the `hq3_revB_HQ4` image; what each instruction does on the board is inferred, as everywhere on this page.
+
+- `0x36` (flush): slot word 0 jumps to `0x946`. The first word there is a conditional jump to the shared exit `0x8c6`, then a filler word, then at `0x948` the end-of-command word `0x200000` (`op20`). So with no primitive open the command ends there and no word reaches the engine; with one open it re-enters the primitive's routine through `0x8c6`. The block after it at `0x94b` (two moves of the payload register to unit `d5`, then an engine address `0x6636`) belongs to a path this walk does not enter; whether the end word lets the delay words run into it is unknown.
+- `0xfe`: the slot is not a jump. Its words are `0x040000` and `0x200200`, the second an `op20` with the operand that `0x07`, `0x08`, `0xf4` and `0xfa` also carry as their second slot word. Nothing is forwarded, so the command is consumed and dropped by the program as far as the code shows. What `op04` does is unknown.
+
 ## Which tokens reach the raster engine
 
 - **Through the engine.** Every register the engine program writes to the raster engine goes out as a store to the output window, so a token reaches the raster engine through the engine routine it names. `ge_module_windows` in the table counts the distinct window addresses the routine's module loads; [the stream page](../ge11/ge-to-re-stream.md) lists them with the raster register each matches. The modules that load register windows are `attrib`, `clear`, `copypixels`, `fastpix`, `miscl`, `raster`, `texload`, `sync`, the context modules and the triangle, line and point modules. So `0x15` (clear), `0x3a` to `0x44` (stencil, depth, blend and other mode tokens in `raster`), `0x7c` to `0x7f` (raster register records), `0x87` to `0x94` (pixel moves) and the matrix tokens that also set scissor and window registers reach the raster engine this way. **Inferred**: a window-address load is the evidence, not a trace of the store.
@@ -107,7 +122,8 @@ The client address is the kernel's plus `0x4000` on both hosts: `0x124400 = 0x12
 |---|---|---|
 | Command FIFO depth | kernel levels, FIFO field widths, published text | a model or board driven past the high-water mark |
 | Which unit among `d2`, `d16`, `d21`, `d22`, `d24` is the raster interface | destination census over the image; context-save RAM names | the HQ unit map or a trace of one `0x8d` command |
-| What `0xfe`, `0x36` and the end-of-command words (`op20`, `op6c`, `op6d`) do on the board | slot words, shared exit | a program-counter trace |
+| What `0xfe`, `0x36` and the end-of-command words (`op20`, `op6c`, `op6d`) do on the board, and whether `0x36` runs on into its block at `0x94b` | the handler words above, slot words, shared exit | a program-counter trace, or the host-interface instruction set |
+| Why `0xcc` shares engine address `0x5faa` with the colour clear | the engine address and module of both tokens | a program-counter trace of `0xcc` or the engine program's routine names |
 | Whether commands above `0x100` take a hardware path to the raster engine | slot table, kernel use, OCTANE report | a trace of one register write |
 | What clears status bits 0 and 1 | stores in six kernel archives; every `op00` form | a status trace |
 | Why `0x020400` and `0x120400` both exist | store scan, mapping routine, public driver | a bus capture of the two writes |

@@ -85,7 +85,7 @@ extern "C" {
 
 /* Microcode RAM & Command Processor */
 #define HQ3_UCODE_BASE              0x40000
-#define HQ3_UCODE_SIZE              0x06000     /* 24 KB (6K x 32-bit word entries) */
+#define HQ3_UCODE_SIZE              0x06000     /* 24 KB window: 6,144 words, one 32-bit store each, 24 bits kept */
 #define HQ3_PC                      0x46000     /* Microcode Program Counter */
 #define HQ3_CP_DATA                 0x47000     /* Command Processor Data Register */
 #define HQ3_RSS_DIAG                0x4C000     /* RSS Diagnostic Register */
@@ -186,10 +186,9 @@ extern "C" {
  */
 
 /* HQ3 Master Configuration (HQ3_CONFIG: 0x50000) */
-#define HQ3_CONFIG_REV_MASK         0x000000F0  /* ASIC Revision (rev 1 = 0x10) */
-#define HQ3_CONFIG_REV_SHIFT        4
-#define HQ3_CONFIG_ID_MASK          0xFFFFFF00  /* ASIC ID (0x48513300 = "HQ3\0") */
-#define HQ3_CONFIG_ID_VAL           0x48513300
+/* An earlier version of this header defined an ASIC identification (bits 31:8) and a revision (bits 7:4)
+ * here. No source supports them, and they overlap the diagnostic-route and loopback bits below: the
+ * standalone diagnostic's register test writes and reads back bits 14:0 (17:0 on HQ4). Withdrawn. */
 #define HQ3_CONFIG_BIGENDIAN        BIT(2)      /* 1 = Host is Big Endian */
 #define HQ3_CONFIG_UCODE_STALL      BIT(3)      /* 1 = Stall microcode execution */
 #define HQ3_CONFIG_GEDIAG_MASK      0x00000030
@@ -197,7 +196,9 @@ extern "C" {
 #define HQ3_CONFIG_DIAG_READ_GE1    (3 << 4)    /* Route diagnostics to GE1 */
 #define HQ3_CONFIG_DIAG_GIO_CP      BIT(7)      /* Loopback diagnostic path */
 #define HQ3_CONFIG_DEFAULT          0x0000008E  /* Default boot configuration */
-/* The 6.5.22 kernel's init writes 0x00007E8C here (0x00007E8D in the board-information routine) and 0x765B900F to the GIO configuration register. */
+/* Values the kernel stores (software expectation): the reset and board-information routines 0x7E8D, the
+ * start-up routine 0x7E8C ORed with its engine-count argument, the start routine 0x7E8C ORed with the
+ * engine count and with bit 3 cleared; 0x765B900F goes to the GIO configuration register. */
 
 /* GIO Configuration Register (HQ3_GIO_CONFIG: 0x50114) */
 #define HQ3_GIOCFG_GIO_BIGENDIAN    BIT(0)      /* GIO bus big endian */
@@ -235,7 +236,9 @@ extern "C" {
  * pass); the DMA read-back waits spin on the same bit (their polarity was
  * not re-read). A full-FIFO flag would not rise after
  * the pipeline has drained, so the name CFIFO_FULL is wrong; the decode
- * header's name is pipe_idle (polarity established, meaning inferred). */
+ * header's name is pipe_idle (polarity established, meaning inferred).
+ * Bits 2, 5, 6, 9, 10 and 15 are names only: the decompiled kernel and libGLcore tests of this word cover
+ * bits 0, 1, 3, 4, 7 and 8 and no others (registers.toml grades the rest unknown). */
 #define HQ3_STATUS_CFIFO_EMPTY      BIT(0)      /* CFIFO is completely empty */
 #define HQ3_STATUS_CFIFO_FULL       BIT(1)      /* set when the pipeline has drained; not CFIFO full (see above) */
 #define HQ3_STATUS_VBLANK           BIT(2)      /* Vertical blanking active */

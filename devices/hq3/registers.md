@@ -1,7 +1,7 @@
 <!-- generated from devices/hq3/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 9571897a71e22668e8688816ec6ac773a6ae699118ba06209273ea84e0a3c130 -->
+<!-- input sha256 3fcdfcface2760553b33f74f35436dec4d85bbd9eee23080d5f9080fd173a78a -->
 
 # host interface and command processor registers for the Impact graphics subsystem
 
@@ -59,7 +59,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `tlb_valid` | 0x4240 | rw | 32 |  | hq3_regs | unknown | inferred | driver and diagnostic readings |
 | `status` | 0xc000 | r | 32 |  | hq3_regs | unknown | inferred | driver and diagnostic readings |
 | `fifo_status` | 0xc001 | r | 32 |  | hq3_regs | unknown | inferred | driver and diagnostic readings |
-| `flag_set` | 0xc002 | w | 32 |  | hq3_regs | unknown | inferred | driver and diagnostic readings |
+| `flag_set` | 0xc002 | rw | 32 |  | hq3_regs | unknown | inferred | driver and diagnostic readings |
 | `flag_clr` | 0xc003 | w | 32 |  | hq3_regs | unknown | inferred | driver and diagnostic readings |
 | `reg_c004` | 0xc004 | r | 32 |  | hq3_regs | unknown | inferred | driver and diagnostic readings |
 | `reg_c005` | 0xc005 | r | 32 |  | hq3_regs | unknown | inferred | driver and diagnostic readings |
@@ -78,7 +78,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 7 | `diag_loopback` | inferred |  | driver and diagnostic readings |  |
+| 7 | `diag_loopback` | inferred |  | driver and diagnostic readings | The diagnostic names it a path between the GIO side and the command processor. Every start-up store sets it and the context switch clears it with the stall bit; what it does in normal use is unknown. The header's ASIC identification and revision layout of this word (bits 31:8, 7:4) is not supported and is not carried here: the diagnostic's register test writes and reads back bits 14:0. |
 | 5:4 | `diag_route` | inferred | ge0=2, ge1=3 | driver and diagnostic readings |  |
 | 3 | `ucode_stall` | inferred |  | driver and diagnostic readings |  |
 | 2 | `big_endian` | unknown |  | driver and diagnostic readings | Name established (HQ3_CONFIG_BIGENDIAN); every shipped write sets it. Effect when clear unknown (byte-order.md). |
@@ -181,11 +181,17 @@ Array of 32 registers, stride 1.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 12 | `dma_busy` | inferred |  | driver and diagnostic readings | Set while a video DMA is in flight, from the digital video driver's wait loop only; clear means done. Not seen in the graphics kernel driver. |
+| 15 | `interrupt_pending` | unknown |  | driver and diagnostic readings | Name only, from the header's early layout (interrupt asserted to the host). No shipped routine tests it. |
+| 12 | `dma_busy` | inferred |  | driver and diagnostic readings | Set while a video DMA is in flight. Read only on the Octane user status word, the inferred XIO counterpart of this register, by the digital video driver's wait loop; clear means done. No Indigo2 routine reads it; the name is the diagnostic header's. |
+| 10 | `host_idle` | unknown |  | driver and diagnostic readings | Name only, from the header's early layout (host interface idle). No shipped routine tests it. |
+| 9 | `re_busy` | unknown |  | driver and diagnostic readings | Name only, from the header's early layout (raster engine busy). No shipped routine tests it. |
 | 8 | `dfifo_below_low` | inferred |  | driver and diagnostic readings |  |
 | 7 | `dfifo_above_high` | inferred |  | driver and diagnostic readings |  |
+| 6 | `dfifo_half` | unknown |  | driver and diagnostic readings | Name only, from the header's early layout; no shipped routine tests it. |
+| 5 | `dfifo_full` | unknown |  | driver and diagnostic readings | Name only, from the header's early layout. The drivers test the data FIFO marks at bits 7 and 8 instead; no shipped routine tests bit 5. |
 | 4 | `cfifo_below_low` | inferred |  | driver and diagnostic readings |  |
 | 3 | `cfifo_above_high` | inferred |  | driver and diagnostic readings |  |
+| 2 | `vblank` | unknown |  | driver and diagnostic readings | Name only, from the header's early layout (vertical blanking active). No shipped routine tests it. |
 | 1 | `pipe_idle` | inferred |  | driver and diagnostic readings |  |
 | 0 | `commands_done` | inferred |  | driver and diagnostic readings |  |
 
@@ -407,7 +413,7 @@ own context at creation). Formerly CTX_W1.
 | `INIT_CFIFO_DELAY` | 0x64 | established | driver and diagnostic readings |  |
 | `INIT_CFIFO_HIWATER` | 0x20 | established | driver and diagnostic readings |  |
 | `INIT_CFIFO_LOWATER` | 0x14 | established | driver and diagnostic readings |  |
-| `INIT_CONFIG` | 0x7e8c | established | driver and diagnostic readings |  |
+| `INIT_CONFIG` | 0x7e8c | established | driver and diagnostic readings | base of the value the kernel stores in the configuration word in its start-up and start routines (ORed with the engine count). The reset and board-information routines store this with the engine-count bit set; see the README row for the configuration word. |
 | `INIT_DFIFO_DELAY` | 0xfff | established | driver and diagnostic readings |  |
 | `INIT_DFIFO_HIWATER` | 0x28 | established | driver and diagnostic readings |  |
 | `INIT_DFIFO_LOWATER` | 0x14 | established | driver and diagnostic readings |  |
@@ -438,7 +444,7 @@ own context at creation). Formerly CTX_W1.
 | `UCODE_LISTING_READ_BYTES` | 0x82c | established | driver and diagnostic readings | bytes the loader reads from the listing: 11 header words and 512 symbol words |
 | `UCODE_RAM_OFFSET_GIO` | 0x40000 | established | driver and diagnostic readings | host-interface microcode RAM on the Indigo2 group, word i at +4i; 6144 words of 24 bits (software expectation, kernel download routine); software/ucode/microcode-files.md |
 | `UCODE_RAM_OFFSET_XIO` | 0x50000 | established | driver and diagnostic readings | the same RAM on the Octane and Origin group |
-| `UCODE_RAM_WORDS` | 0x1800 | inferred | driver and diagnostic readings | RAM size in words; the shipped images fill the first 5120 |
+| `UCODE_RAM_WORDS` | 0x1800 | inferred | driver and diagnostic readings | RAM size in words (a 24 KB window, one 32-bit store per word); the shipped images fill the first 5120, and the download compare keeps 24 bits of each word |
 | `UCODE_VERIFY_FLAG_WAIT` | 0x40000 | established | driver and diagnostic readings | bit of the privileged flag word that the Indigo2 verify waits for before each read; the Octane verify does not wait |
 | `UCODE_WORD_MASK` | 0xffffff | established | driver and diagnostic readings | mask both sides of the read-back compare after the host-interface download |
 

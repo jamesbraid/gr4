@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "9571897a71e22668e8688816ec6ac773a6ae699118ba06209273ea84e0a3c130",
+ "input_sha256": "3fcdfcface2760553b33f74f35436dec4d85bbd9eee23080d5f9080fd173a78a",
  "schema": "defs-flat/1",
  "source": "devices/hq3/registers.toml",
  "profile": "public",
@@ -655,10 +655,37 @@
   {
    "unit": "hq3",
    "kind": "field",
+   "name": "status.interrupt_pending",
+   "hi": 15,
+   "lo": 15,
+   "grade": "unknown",
+   "from": "driver and diagnostic readings"
+  },
+  {
+   "unit": "hq3",
+   "kind": "field",
    "name": "status.dma_busy",
    "hi": 12,
    "lo": 12,
    "grade": "inferred",
+   "from": "driver and diagnostic readings"
+  },
+  {
+   "unit": "hq3",
+   "kind": "field",
+   "name": "status.host_idle",
+   "hi": 10,
+   "lo": 10,
+   "grade": "unknown",
+   "from": "driver and diagnostic readings"
+  },
+  {
+   "unit": "hq3",
+   "kind": "field",
+   "name": "status.re_busy",
+   "hi": 9,
+   "lo": 9,
+   "grade": "unknown",
    "from": "driver and diagnostic readings"
   },
   {
@@ -682,6 +709,24 @@
   {
    "unit": "hq3",
    "kind": "field",
+   "name": "status.dfifo_half",
+   "hi": 6,
+   "lo": 6,
+   "grade": "unknown",
+   "from": "driver and diagnostic readings"
+  },
+  {
+   "unit": "hq3",
+   "kind": "field",
+   "name": "status.dfifo_full",
+   "hi": 5,
+   "lo": 5,
+   "grade": "unknown",
+   "from": "driver and diagnostic readings"
+  },
+  {
+   "unit": "hq3",
+   "kind": "field",
    "name": "status.cfifo_below_low",
    "hi": 4,
    "lo": 4,
@@ -695,6 +740,15 @@
    "hi": 3,
    "lo": 3,
    "grade": "inferred",
+   "from": "driver and diagnostic readings"
+  },
+  {
+   "unit": "hq3",
+   "kind": "field",
+   "name": "status.vblank",
+   "hi": 2,
+   "lo": 2,
+   "grade": "unknown",
    "from": "driver and diagnostic readings"
   },
   {
@@ -770,7 +824,7 @@
    "kind": "register",
    "name": "flag_set",
    "offset": 49154,
-   "access": "w",
+   "access": "rw",
    "width": 32,
    "count": 1,
    "stride": 1,

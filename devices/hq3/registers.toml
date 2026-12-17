@@ -43,7 +43,7 @@ grade = "inferred"
 space = "hq3_regs"
 
 [registers.config.fields]
-diag_loopback = { bits = [7, 7], grade = "inferred" }
+diag_loopback = { bits = [7, 7], grade = "inferred", doc = "The diagnostic names it a path between the GIO side and the command processor. Every start-up store sets it and the context switch clears it with the stall bit; what it does in normal use is unknown. The header's ASIC identification and revision layout of this word (bits 31:8, 7:4) is not supported and is not carried here: the diagnostic's register test writes and reads back bits 14:0." }
 ucode_stall = { bits = [3, 3], grade = "inferred" }
 big_endian = { bits = [2, 2], grade = "unknown", doc = "Name established (HQ3_CONFIG_BIGENDIAN); every shipped write sets it. Effect when clear unknown (byte-order.md)." }
 
@@ -367,13 +367,19 @@ space = "hq3_regs"
 
 [registers.status.fields]
 # bit 12 is read only by the digital video driver; see MGRAS HQ_GL_STATUS_DMA_BUSY
-dma_busy = { bits = [12, 12], grade = "inferred", doc = "Set while a video DMA is in flight, from the digital video driver's wait loop only; clear means done. Not seen in the graphics kernel driver." }
+dma_busy = { bits = [12, 12], grade = "inferred", doc = "Set while a video DMA is in flight. Read only on the Octane user status word, the inferred XIO counterpart of this register, by the digital video driver's wait loop; clear means done. No Indigo2 routine reads it; the name is the diagnostic header's." }
 dfifo_below_low = { bits = [8, 8], grade = "inferred" }
 dfifo_above_high = { bits = [7, 7], grade = "inferred" }
 cfifo_below_low = { bits = [4, 4], grade = "inferred" }
 cfifo_above_high = { bits = [3, 3], grade = "inferred" }
 pipe_idle = { bits = [1, 1], grade = "inferred" }
 commands_done = { bits = [0, 0], grade = "inferred" }
+vblank = { bits = [2, 2], grade = "unknown", doc = "Name only, from the header's early layout (vertical blanking active). No shipped routine tests it." }
+dfifo_full = { bits = [5, 5], grade = "unknown", doc = "Name only, from the header's early layout. The drivers test the data FIFO marks at bits 7 and 8 instead; no shipped routine tests bit 5." }
+dfifo_half = { bits = [6, 6], grade = "unknown", doc = "Name only, from the header's early layout; no shipped routine tests it." }
+re_busy = { bits = [9, 9], grade = "unknown", doc = "Name only, from the header's early layout (raster engine busy). No shipped routine tests it." }
+host_idle = { bits = [10, 10], grade = "unknown", doc = "Name only, from the header's early layout (host interface idle). No shipped routine tests it." }
+interrupt_pending = { bits = [15, 15], grade = "unknown", doc = "Name only, from the header's early layout (interrupt asserted to the host). No shipped routine tests it." }
 
 [registers.fifo_status]
 # header IMPACT_FIFOSTATUS (impactreg.h:31) matches, but the fields have no public source
@@ -393,7 +399,7 @@ cfifo_depth = { bits = [6, 0], grade = "inferred" }
 [registers.flag_set]
 name_source = "ours"
 offset = 0xc002
-access = "w"
+access = "rw"
 width = 32
 grade = "inferred"
 space = "hq3_regs"
@@ -665,7 +671,7 @@ INIT_BFIFO_LOWATER = { value = 0x2, grade = "established" }
 INIT_CFIFO_DELAY = { value = 0x64, grade = "established" }
 INIT_CFIFO_HIWATER = { value = 0x20, grade = "established" }
 INIT_CFIFO_LOWATER = { value = 0x14, grade = "established" }
-INIT_CONFIG = { value = 0x7e8c, grade = "established" }
+INIT_CONFIG = { value = 0x7e8c, grade = "established", doc = "base of the value the kernel stores in the configuration word in its start-up and start routines (ORed with the engine count). The reset and board-information routines store this with the engine-count bit set; see the README row for the configuration word." }
 INIT_DFIFO_DELAY = { value = 0xfff, grade = "established" }
 INIT_DFIFO_HIWATER = { value = 0x28, grade = "established" }
 INIT_DFIFO_LOWATER = { value = 0x14, grade = "established" }
@@ -686,7 +692,7 @@ TOKEN_TEX_WRITE_SETUP = { value = 0xd8, grade = "established", doc = "kernel tex
 TOKEN_TRANSFER_DONE = { value = 0xda, grade = "established", doc = "ordering, meaning inferred" }
 UCODE_RAM_OFFSET_GIO = { value = 0x040000, grade = "established", doc = "host-interface microcode RAM on the Indigo2 group, word i at +4i; 6144 words of 24 bits (software expectation, kernel download routine); software/ucode/microcode-files.md" }
 UCODE_RAM_OFFSET_XIO = { value = 0x050000, grade = "established", doc = "the same RAM on the Octane and Origin group" }
-UCODE_RAM_WORDS = { value = 6144, grade = "inferred", doc = "RAM size in words; the shipped images fill the first 5120" }
+UCODE_RAM_WORDS = { value = 6144, grade = "inferred", doc = "RAM size in words (a 24 KB window, one 32-bit store per word); the shipped images fill the first 5120, and the download compare keeps 24 bits of each word" }
 UCODE_IMAGE_WORDS = { value = 5120, grade = "established", doc = "words in every hq3 image (20480 bytes); bits 31:24 are zero" }
 UCODE_WORD_MASK = { value = 0xffffff, grade = "established", doc = "mask both sides of the read-back compare after the host-interface download" }
 UCODE_DISPATCH_SLOT_WORDS = { value = 2, grade = "inferred", doc = "words per dispatch slot; the slot of command t is program word 2t and holds a jump to its handler (software expectation, inferred for the board); devices/ge11/geometry-tokens.md" }

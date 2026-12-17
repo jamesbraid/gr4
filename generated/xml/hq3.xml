@@ -2,7 +2,7 @@
 <!-- generated from devices/hq3/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 9571897a71e22668e8688816ec6ac773a6ae699118ba06209273ea84e0a3c130 -->
+<!-- input sha256 3fcdfcface2760553b33f74f35436dec4d85bbd9eee23080d5f9080fd173a78a -->
 <genxml unit="hq3" prefix="HQ" title="host interface and command processor registers for the Impact graphics subsystem" from="driver and diagnostic readings">
   <doc>Host interface and command processor registers of the Impact graphics subsystem.</doc>
   <space name="hq3_regs" unit="reg"/>
@@ -132,11 +132,17 @@
   <struct name="TLB_VALID" size="4" grade="inferred" from="driver and diagnostic readings" register="yes" offset="0x4240" access="rw" space="hq3_regs" reset="unknown">
   </struct>
   <struct name="STATUS" size="4" grade="inferred" from="driver and diagnostic readings" register="yes" offset="0xc000" access="r" space="hq3_regs" reset="unknown">
+    <field name="interrupt_pending" start="15" size="1" type="uint" grade="unknown"/>
     <field name="dma_busy" start="12" size="1" type="uint" grade="inferred"/>
+    <field name="host_idle" start="10" size="1" type="uint" grade="unknown"/>
+    <field name="re_busy" start="9" size="1" type="uint" grade="unknown"/>
     <field name="dfifo_below_low" start="8" size="1" type="uint" grade="inferred"/>
     <field name="dfifo_above_high" start="7" size="1" type="uint" grade="inferred"/>
+    <field name="dfifo_half" start="6" size="1" type="uint" grade="unknown"/>
+    <field name="dfifo_full" start="5" size="1" type="uint" grade="unknown"/>
     <field name="cfifo_below_low" start="4" size="1" type="uint" grade="inferred"/>
     <field name="cfifo_above_high" start="3" size="1" type="uint" grade="inferred"/>
+    <field name="vblank" start="2" size="1" type="uint" grade="unknown"/>
     <field name="pipe_idle" start="1" size="1" type="uint" grade="inferred"/>
     <field name="commands_done" start="0" size="1" type="uint" grade="inferred"/>
   </struct>
@@ -146,7 +152,7 @@
     <field name="cfifo_valid" start="7" size="8" type="uint" grade="inferred"/>
     <field name="cfifo_depth" start="0" size="7" type="uint" grade="inferred"/>
   </struct>
-  <struct name="FLAG_SET" size="4" grade="inferred" from="driver and diagnostic readings" register="yes" offset="0xc002" access="w" space="hq3_regs" reset="unknown">
+  <struct name="FLAG_SET" size="4" grade="inferred" from="driver and diagnostic readings" register="yes" offset="0xc002" access="rw" space="hq3_regs" reset="unknown">
     <field name="context_saved" start="19" size="1" type="uint" grade="inferred"/>
     <field name="ge_diag" start="18" size="1" type="uint" grade="inferred"/>
     <field name="ge_data" start="17" size="1" type="uint" grade="inferred"/>
