@@ -2458,25 +2458,25 @@
   "schema": 1,
   "tables": [
     {
-      "done": 1,
+      "done": 2,
       "grades": {
         "located": 0,
-        "named-only": 58,
+        "named-only": 57,
         "no-software-dependency": 0,
-        "understood": 1,
+        "understood": 2,
         "undocumented": 77
       },
       "out_of_scope": 0,
       "partial": 0,
-      "pct_done": "0.7",
+      "pct_done": "1.5",
       "pct_mentioned": "43.4",
-      "pct_partial_or_done": "0.7",
+      "pct_partial_or_done": "1.5",
       "reused": 0,
       "rows": 136,
       "table": "binaries",
       "templated": 0,
-      "to_do": 135,
-      "understood_distinct": 1,
+      "to_do": 134,
+      "understood_distinct": 2,
       "understood_with_open": 0
     },
     {

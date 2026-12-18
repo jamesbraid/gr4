@@ -79,8 +79,8 @@ The diagnostic `usr/gfx/MGRAS/HQ3/ge11dump.HQ3` (54180 bytes, SHA-256 `4cb946805
 | Release | State | Grade |
 |---|---|---|
 | 6.5 base (June 1998) | all twelve names, hashes above; HQ listings carry a build banner of 30 April 1998 (`uasm 6.0`) | software expectation |
-| 6.5.22 overlay | every name replaced; the two HQ4 host-interface images are byte-identical to the 6.5.30 ones: `hq3_revB_HQ4.bin` `5305381f...3c6d` (full digest in the narrative page), `hq3_revB_HQ4_DB.bin` `94234e97...91b1`. The other ten images and all GE11 images of this release are not held, so not hashed here | software expectation (install record, earlier reading) |
-| 6.5.30 overlay | only the four HQ4 names (`ge11_revB_HQ4`, `ge11_revB_HQ4_DB`, `hq3_revB_HQ4`, `hq3_revB_HQ4_DB`) with their listings and sources are replaced; the GE11 HQ4 images are not held | software expectation (earlier reading) |
+| 6.5.22 overlay | every name replaced; the two HQ4 host-interface images are byte-identical to the 6.5.30 ones: `hq3_revB_HQ4.bin` `5305381f...3c6d` (full digest in the narrative page), `hq3_revB_HQ4_DB.bin` `94234e97...91b1`. The other ten images and all GE11 images of this release are not held, so not hashed here | software expectation: file names, sizes and checksums are from the 6.5.22 install record (`eoe_6522m`); the two HQ4 host-interface images were unpacked from that set and hashed; the other images were not unpacked ([narrative page](../kernel/microcode-download.md#the-files-held)) |
+| 6.5.30 overlay | only the four HQ4 names (`ge11_revB_HQ4`, `ge11_revB_HQ4_DB`, `hq3_revB_HQ4`, `hq3_revB_HQ4_DB`) with their listings and sources are replaced; the GE11 HQ4 images are not held | software expectation: the names are the files listed in the 6.5.30 overlay's `usr/gfx/ucode/`, and the two HQ4 host-interface images in it were hashed; the GE11 HQ4 images are listed but their bytes are not held here ([narrative page](../kernel/microcode-download.md#the-files-held)) |
 
 ## File formats
 
