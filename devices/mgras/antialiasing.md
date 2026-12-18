@@ -73,7 +73,7 @@ survives. Unknown means nothing held settles it.
 
 - `SOFT_WIDE_AA_LINES`: `__glMgrim_LineWidth` (`0xd9601f0`) and the `GL_LINE_SMOOTH` case of `__glMgrim_Enable` draw a smoothed line wider than one pixel on the host. This is the same in 6.4 and 6.5.30.
 - `SOFT_WIDE_AA_POINTS` (6.5.30 only in the reading): when it is set, the size is over a threshold and `GL_POINT_SMOOTH` is enabled, `__glMgrim_PointSize` draws the point on the host, sends no `0x4d04` and sets a flag.
-- `SOFT_AA_POLYS`: read at context creation; what it changes was not read.
+- `SOFT_AA_POLYS`: read at context creation; what it changes is unknown. Settled by finding where the context flag it sets is tested in the client's polygon and enable routines.
 
 All three are unset by default, so a stock guest sends the board every smoothed point size and line width, and the board draws them. How it draws a size or width above one is **unknown**; would be settled by a framebuffer readback of a smoothed point and a smoothed diagonal line of width 1 and 3, or by a description of the board's wide-primitive handling. This bears on the width conflict below.
 

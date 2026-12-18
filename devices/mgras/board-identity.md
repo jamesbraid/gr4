@@ -428,7 +428,7 @@ record prints as E-series. **Established** from the PROM's disassembly (gather r
 name routine `0x9fc3a81c`). The PROM's name strings are `SI`, `SSI`, `MXI`, `SI with texture option` and the long
 names `Solid Impact`, `High Impact` and the rest; the `E` prefix is built at run time. The IO6 PROM 6.156 image
 carries the strings `Solid Impact`, `High Impact`, `High-AA Impact`, `Maximum Impact`, `Unknown Impact` and
-`SGI-Unknown Impact`; the routine that chooses among them was not read. No owner capture of a PROM-level `hinv`
+`SGI-Unknown Impact`; the routine that chooses among them was not read (unknown; settled by reading that PROM routine's use of the board identity word). No owner capture of a PROM-level `hinv`
 for any SI-family board is held.
 
 ### Board serial-number records on Origin

@@ -60,7 +60,7 @@ The match is **inferred**: the register numbers come from our register file, not
 
 **The host's register window uses the same index.** The host's direct raster window at `+0x07c000` is a register file of 4 KiB with an execute alias 4 KiB above it ([HQ3.h](../hq3/HQ3.h)). In word units that alias is `0x400`, the bit-10 difference between the writing prefix `0x6800` and the executing prefix `0x6c00`, and the 10-bit register index of the host window (bits 9:0) is the same field as the program's `A & 0x3ff`, bit 9 selecting the `0x2xx` pair views ([the command stream page](../../software/opengl/gl-commands.md#header-classes)). So the geometry engine reaches the raster register file by the same index and execute convention as the host's direct window. **Inferred**: two independent sources agree on the execute bit and the index width.
 
-**What bit 12 does is unknown.** The `0x7xxx` prefixes appear in the textured triangle, textured point and fog code only. The candidate reading, a path that also reaches the texture engine, is not read from anything.
+**What bit 12 does is unknown.** The `0x7xxx` prefixes appear in the textured triangle, textured point and fog code only. The candidate reading, a path that also reaches the texture engine, is not read from anything. Settled by the raster-engine program's handling of a `0x7xxx` write, or a trace of a textured triangle on a board.
 
 ## The stores
 

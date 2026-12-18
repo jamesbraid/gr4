@@ -37,8 +37,8 @@ The control word (bit 31 clear), as [HQ3.h](../hq3/HQ3.h) and `CFIFO_CTL` in [re
 |---|---|---|
 | 7:0 | payload byte count; the payload follows in whole 32-bit words | the number of words a handler forwards |
 | 20:8 | command; handlers exist for `0x00` to `0x100` | selects the dispatch slot |
-| 21 | sync | not read here |
-| 22 | set by the kernel | not read here |
+| 21 | sync | unknown: not read; settled by finding whether any handler or the formatter tests bit 21 of the control word in the host-interface listing, or by a board write with it set |
+| 22 | set by the kernel | unknown: not read; settled the same way for bit 22 |
 | 29:23 | convert (formatter control) | inferred: converts the payload before the program sees it |
 | 30 | pad flag | inferred |
 

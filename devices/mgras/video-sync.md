@@ -44,7 +44,7 @@ builds of the same objects; the routines read here agree with them where both we
   the screen's "framelock source" and must be 0 or 1, otherwise the X server logs `Illegal framelock_source specified` and
   sends nothing (`impactpc.so` `0x5e2c3570` to `0x5e2c3590`, `0x5e2c35d8`). The source value is held in the video-channel
   private record of the screen and is set through a pair of get and set entries for parameter 0 (`mgrasSetPltParam` and
-  `mgrasQryPltParam`, 8-byte records). Which Xvc request reaches them is not read here. Software expectation.
+  `mgrasQryPltParam`, 8-byte records). Which Xvc request reaches them is not read here. Software expectation. Settled by the request table of the X server's video-control extension module, mapping request numbers to these handlers.
 - **Kernel meaning.** `MgrasSetGenlock(board, a1, a2)` (`mgras_init.o` `0x6c24`): `a1` nonzero sets bit 5 of the kernel's
   16-bit shadow of VC3 register `0x1e`, zero clears it; `a2` does the same for bit 6. It waits for display-bus room
   (`0x020100` bits 4:0, the `(n + 1) >> 1 < 8` test the other VC3 writers use), writes the shadow to the VC3 register through
@@ -202,7 +202,7 @@ unanswered probe (reads back unequal) gets a plain single-monitor board.
 
 Two request handlers test +0x35: one returns error 19 (`ENODEV`) when it is set (`mgras.o` `0x5e68`), another calls
 `mgras_fp_reinit` when it is clear (`0x620c`). Their request numbers were not read; the flat-panel and option requests are
-unexamined here.
+unexamined here. Settled by the same request table as above.
 
 ### 2.2 The flat-panel I2C bus
 
@@ -215,7 +215,7 @@ Software expectation, `mgras_corona_i2c.o` of the same archive. It shares the op
 - Panel ID: an I2C read from address `0x70` (a read of device `0x70 | 1` through `mgras_i2cStart`, `Receive`, `Stop`); the ID is
   bits 7:5 of the byte (`mgras_i2cPanelID`, `0x620`).
 - Other entries (panel on and off, backlight up and down, audio volume, bass, treble and switch) use the same bus. They are not
-  external status and are not read here.
+  external status and are not read here; their routines would be read from the same kernel object.
 
 A model with no panel must make the probe fail: leave `+0x072c08` unreadable as `0x55`, so `mgras_i2cProbe` returns 0.
 
