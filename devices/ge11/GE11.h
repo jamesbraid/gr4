@@ -319,8 +319,10 @@ extern "C" {
 #define GE11_TOKEN_TRISVERTEX           0xE5        /* Triangle Vertex */
 #define GE11_TOKEN_ENDTRIS              0xE4        /* End Triangles */
 
-/* Matrix & Transform Commands. As with the GE11_TOKEN_* values, the 0xC0-0xD1 names below are not the
- * host tokens of those names (0xC4/0xC5 are selection tokens, 0xD0/0xD1 halt slots); see geometry-tokens.md. */
+/* As with the GE11_TOKEN_* values, the 0xC0-0xD1 names below are not the host tokens of those names
+ * (0xC4/0xC5 are selection tokens, 0xD0/0xD1 halt slots); see geometry-tokens.md. */
+
+/* Matrix & Transform Commands */
 #define GE11_CMD_LOAD_MATRIX            0xC0        /* Load 4x4 matrix into top of stack */
 #define GE11_CMD_MULT_MATRIX            0xC1        /* Post-multiply current matrix */
 #define GE11_CMD_PUSH_MATRIX            0xC2        /* Push matrix stack */

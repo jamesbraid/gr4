@@ -50,6 +50,7 @@
 "GE11_CMD_DEPTH_RANGE":["near and far depth scaling"],
 "GE11_CMD_LIGHT_MODEL":["ambient scene local viewer two sided"],
 "GE11_CMD_LIGHT_SOURCE":["position direction ambient diffuse"],
+"GE11_CMD_LOAD_MATRIX":["matrix transform commands load x matrix into top of stack"],
 "GE11_CMD_MATERIAL":["lighting material commands ambient diffuse specular emission"],
 "GE11_CMD_MULT_MATRIX":["post multiply current matrix"],
 "GE11_CMD_VIEWPORT":["viewport scale and translation"],
