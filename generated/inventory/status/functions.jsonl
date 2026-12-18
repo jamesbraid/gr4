@@ -119,7 +119,7 @@
 {"doc":"devices/xtalk/README.md#errata-and-driver-workarounds","grade":"named-only","row":121,"section":"Errata and driver workarounds","state":"To do"}
 {"doc":"devices/mgras/two-re.md#selecting-a-pixel-processor","grade":"named-only","row":123,"section":"Selecting a pixel processor","state":"To do"}
 {"doc":"devices/mgras/board-identity.md#where-the-identity-words-go-and-what-irix-prints","grade":"named-only","row":124,"section":"Where the identity words go and what IRIX prints","state":"To do"}
-{"doc":"devices/mgras/indigo2-second-board.md#probe-as-the-prom-and-the-kernel-make-it","grade":"named-only","row":125,"section":"Probe, as the PROM and the kernel make it","state":"To do"}
+{"doc":"devices/mgras/indigo2-second-board.md#sources-and-grades","grade":"named-only","row":125,"section":"Sources and grades","state":"To do"}
 {"doc":"devices/mgras/board-identity.md#the-monitor-id-read-and-the-default-timing","grade":"located","row":126,"section":"The monitor ID read and the default timing","state":"Partial"}
 {"doc":"devices/mgras/board-identity.md#board-record","grade":"named-only","row":127,"section":"Board record","state":"To do"}
 {"doc":"software/kernel/interrupts-and-hq3-group.md#interrupt-destination-words-on-an-origin-or-onyx2-host","grade":"named-only","row":128,"section":"Interrupt-destination words on an Origin or Onyx2 host","state":"To do"}
@@ -384,7 +384,7 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":409,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"devices/mgras/two-re.md#selecting-a-pixel-processor","grade":"named-only","row":410,"section":"Selecting a pixel processor","state":"To do"}
 {"doc":"devices/mgras/board-identity.md#where-the-identity-words-go-and-what-irix-prints","grade":"named-only","row":411,"section":"Where the identity words go and what IRIX prints","state":"To do"}
-{"doc":"devices/mgras/indigo2-second-board.md#probe-as-the-prom-and-the-kernel-make-it","grade":"named-only","row":412,"section":"Probe, as the PROM and the kernel make it","state":"To do"}
+{"doc":"devices/mgras/indigo2-second-board.md#sources-and-grades","grade":"named-only","row":412,"section":"Sources and grades","state":"To do"}
 {"doc":"devices/mgras/board-identity.md#the-monitor-id-read-and-the-default-timing","grade":"located","row":413,"section":"The monitor ID read and the default timing","state":"Partial"}
 {"doc":"devices/mgras/board-identity.md#board-record","grade":"named-only","row":414,"section":"Board record","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#irix-6522-ip28-archive","grade":"understood","row":415,"section":"IRIX 6.5.22 IP28 archive","state":"Done"}
@@ -648,7 +648,7 @@
 {"doc":"devices/xtalk/README.md#errata-and-driver-workarounds","grade":"named-only","row":678,"section":"Errata and driver workarounds","state":"To do"}
 {"doc":"devices/mgras/two-re.md#selecting-a-pixel-processor","grade":"named-only","row":680,"section":"Selecting a pixel processor","state":"To do"}
 {"doc":"devices/mgras/board-identity.md#where-the-identity-words-go-and-what-irix-prints","grade":"named-only","row":681,"section":"Where the identity words go and what IRIX prints","state":"To do"}
-{"doc":"devices/mgras/indigo2-second-board.md#probe-as-the-prom-and-the-kernel-make-it","grade":"named-only","row":682,"section":"Probe, as the PROM and the kernel make it","state":"To do"}
+{"doc":"devices/mgras/indigo2-second-board.md#sources-and-grades","grade":"named-only","row":682,"section":"Sources and grades","state":"To do"}
 {"doc":"devices/mgras/board-identity.md#the-monitor-id-read-and-the-default-timing","grade":"located","row":683,"section":"The monitor ID read and the default timing","state":"Partial"}
 {"doc":"devices/mgras/board-identity.md#board-record","grade":"named-only","row":684,"section":"Board record","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#taking-the-board-back-after-a-crash-or-a-lost-manager","grade":"named-only","row":685,"section":"Taking the board back after a crash or a lost manager","state":"To do"}
@@ -917,7 +917,7 @@
 {"doc":"devices/xtalk/README.md#errata-and-driver-workarounds","grade":"named-only","row":1198,"section":"Errata and driver workarounds","state":"To do"}
 {"doc":"devices/mgras/two-re.md#selecting-a-pixel-processor","grade":"named-only","row":1200,"section":"Selecting a pixel processor","state":"To do"}
 {"doc":"devices/mgras/board-identity.md#where-the-identity-words-go-and-what-irix-prints","grade":"named-only","row":1201,"section":"Where the identity words go and what IRIX prints","state":"To do"}
-{"doc":"devices/mgras/indigo2-second-board.md#probe-as-the-prom-and-the-kernel-make-it","grade":"named-only","row":1202,"section":"Probe, as the PROM and the kernel make it","state":"To do"}
+{"doc":"devices/mgras/indigo2-second-board.md#sources-and-grades","grade":"named-only","row":1202,"section":"Sources and grades","state":"To do"}
 {"doc":"devices/mgras/board-identity.md#the-monitor-id-read-and-the-default-timing","grade":"located","row":1203,"section":"The monitor ID read and the default timing","state":"Partial"}
 {"doc":"devices/mgras/board-identity.md#board-record","grade":"named-only","row":1204,"section":"Board record","state":"To do"}
 {"doc":"software/kernel/interrupts-and-hq3-group.md#interrupt-destination-words-on-an-origin-or-onyx2-host","grade":"named-only","row":1205,"section":"Interrupt-destination words on an Origin or Onyx2 host","state":"To do"}
@@ -1184,7 +1184,7 @@
 {"doc":"devices/xtalk/README.md#errata-and-driver-workarounds","grade":"named-only","row":1491,"section":"Errata and driver workarounds","state":"To do"}
 {"doc":"devices/mgras/two-re.md#selecting-a-pixel-processor","grade":"named-only","row":1493,"section":"Selecting a pixel processor","state":"To do"}
 {"doc":"devices/mgras/board-identity.md#where-the-identity-words-go-and-what-irix-prints","grade":"named-only","row":1494,"section":"Where the identity words go and what IRIX prints","state":"To do"}
-{"doc":"devices/mgras/indigo2-second-board.md#probe-as-the-prom-and-the-kernel-make-it","grade":"named-only","row":1495,"section":"Probe, as the PROM and the kernel make it","state":"To do"}
+{"doc":"devices/mgras/indigo2-second-board.md#sources-and-grades","grade":"named-only","row":1495,"section":"Sources and grades","state":"To do"}
 {"doc":"devices/mgras/board-identity.md#the-monitor-id-read-and-the-default-timing","grade":"located","row":1496,"section":"The monitor ID read and the default timing","state":"Partial"}
 {"doc":"devices/mgras/board-identity.md#board-record","grade":"named-only","row":1497,"section":"Board record","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#taking-the-board-back-after-a-crash-or-a-lost-manager","grade":"named-only","row":1498,"section":"Taking the board back after a crash or a lost manager","state":"To do"}
@@ -1672,12 +1672,12 @@
 {"doc":"software/kernel/readings/rrm.o.md#readings-usrcpusysgenip28bootrrmo","grade":"understood","row":2227,"section":"Readings: `usr/cpu/sysgen/IP28boot/rrm.o`","state":"Done"}
 {"doc":"software/kernel/readings/rrm.o.md#readings-usrcpusysgenip28bootrrmo","grade":"understood","row":2228,"section":"Readings: `usr/cpu/sysgen/IP28boot/rrm.o`","state":"Done"}
 {"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"named-only","row":2229,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:342","grade":"named-only","row":2230,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:341","grade":"named-only","row":2230,"section":"","state":"To do"}
 {"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"named-only","row":2231,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":2232,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"named-only","row":2242,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:340","grade":"named-only","row":2244,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:342","grade":"named-only","row":2245,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:339","grade":"named-only","row":2244,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:341","grade":"named-only","row":2245,"section":"","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_retrace.o.md#readings-usrcpusysgenip28bootmgrasamgras_retraceo","grade":"named-only","row":2248,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_retrace.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_retrace.o.md#readings-usrcpusysgenip28bootmgrasamgras_retraceo","grade":"named-only","row":2254,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_retrace.o)`","state":"To do"}
 {"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"named-only","row":2258,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"To do"}
@@ -1709,7 +1709,7 @@
 {"doc":"software/kernel/display-timing.md#retrace","grade":"named-only","row":6483,"section":"Retrace","state":"To do"}
 {"doc":"software/kernel/display-timing.md#retrace","grade":"named-only","row":6484,"section":"Retrace","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#35-who-uses-it","grade":"named-only","row":6487,"section":"3.5 Who uses it","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1111","grade":"named-only","row":6664,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1110","grade":"named-only","row":6664,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#further-words-and-values-the-ip27-client-sends","grade":"named-only","row":6670,"section":"Further words and values the IP27 client sends","state":"To do"}
 {"doc":"devices/mgras/MGRAS.h:173","grade":"named-only","row":6675,"section":"","state":"To do"}
 {"doc":"devices/mgras/MGRAS.h:173","grade":"named-only","row":6697,"section":"","state":"To do"}
@@ -1737,55 +1737,55 @@
 {"doc":"software/opengl/gl-command-details.md#emitter-addresses-of-the-state-and-enable-calls","grade":"named-only","row":6794,"section":"Emitter addresses of the state and enable calls","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":6795,"section":"Lighting, materials and further state","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":6796,"section":"Lighting, materials and further state","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:990","grade":"named-only","row":6797,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:933","grade":"named-only","row":6798,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:989","grade":"named-only","row":6797,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:932","grade":"named-only","row":6798,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":6799,"section":"Lighting, materials and further state","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":6800,"section":"Lighting, materials and further state","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:993","grade":"named-only","row":6801,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:992","grade":"named-only","row":6802,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:992","grade":"named-only","row":6801,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:991","grade":"named-only","row":6802,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":6803,"section":"Lighting, materials and further state","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":6804,"section":"3. State for a lit, textured triangle","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:932","grade":"named-only","row":6805,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:931","grade":"named-only","row":6805,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#emitter-addresses-of-the-state-and-enable-calls","grade":"named-only","row":6817,"section":"Emitter addresses of the state and enable calls","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#emitter-addresses-of-the-state-and-enable-calls","grade":"named-only","row":6843,"section":"Emitter addresses of the state and enable calls","state":"To do"}
 {"doc":"devices/ge11/geometry-tokens.md#the-six-names-in-ge11h","grade":"named-only","row":6885,"section":"The six names in GE11.h","state":"To do"}
 {"doc":"software/kernel/indigo2-host-startup.md#command-port-and-packet-framing","grade":"named-only","row":6905,"section":"Command port and packet framing","state":"To do"}
 {"doc":"devices/mgras/two-re.md#addresses-of-the-select-register-writers","grade":"named-only","row":6906,"section":"Addresses of the select-register writers","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#emitter-addresses-of-the-state-and-enable-calls","grade":"named-only","row":6907,"section":"Emitter addresses of the state and enable calls","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:971","grade":"named-only","row":6908,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:970","grade":"named-only","row":6908,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#emitter-addresses-of-the-state-and-enable-calls","grade":"named-only","row":6909,"section":"Emitter addresses of the state and enable calls","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:973","grade":"named-only","row":6910,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:974","grade":"named-only","row":6911,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:997","grade":"named-only","row":6912,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:972","grade":"named-only","row":6910,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:973","grade":"named-only","row":6911,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:996","grade":"named-only","row":6912,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#emitter-addresses-of-the-state-and-enable-calls","grade":"named-only","row":6913,"section":"Emitter addresses of the state and enable calls","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:976","grade":"named-only","row":6914,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:977","grade":"named-only","row":6915,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:978","grade":"named-only","row":6916,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:975","grade":"named-only","row":6914,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:976","grade":"named-only","row":6915,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:977","grade":"named-only","row":6916,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#emitter-addresses-of-the-state-and-enable-calls","grade":"named-only","row":6917,"section":"Emitter addresses of the state and enable calls","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#emitter-addresses-of-the-state-and-enable-calls","grade":"named-only","row":6918,"section":"Emitter addresses of the state and enable calls","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1219","grade":"named-only","row":6919,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1218","grade":"named-only","row":6919,"section":"","state":"To do"}
 {"doc":"devices/mgras/draw-buffer-pointers.md#the-32db-one-engine-format-the-gl-buffer-words-and-the-swap","grade":"named-only","row":6920,"section":"The 32db one-engine format, the GL buffer words and the swap","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#begin-and-end-emitters","grade":"named-only","row":6921,"section":"Begin and end emitters","state":"To do"}
 {"doc":"devices/mgras/draw-buffer-pointers.md#the-32db-one-engine-format-the-gl-buffer-words-and-the-swap","grade":"named-only","row":6922,"section":"The 32db one-engine format, the GL buffer words and the swap","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#draw-buffer-words","grade":"understood","row":6923,"section":"Draw-buffer words","state":"Done"}
 {"doc":"devices/mgras/draw-buffer-pointers.md#the-32db-one-engine-format-the-gl-buffer-words-and-the-swap","grade":"named-only","row":6924,"section":"The 32db one-engine format, the GL buffer words and the swap","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:982","grade":"named-only","row":6925,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:981","grade":"named-only","row":6925,"section":"","state":"To do"}
 {"doc":"devices/mgras/antialiasing.md#what-the-client-library-sends-for-smoothed-points-and-lines","grade":"named-only","row":6927,"section":"What the client library sends for smoothed points and lines","state":"To do"}
 {"doc":"devices/mgras/antialiasing.md#what-the-client-library-sends-for-smoothed-points-and-lines","grade":"named-only","row":6928,"section":"What the client library sends for smoothed points and lines","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#emitter-addresses-of-the-state-and-enable-calls","grade":"named-only","row":6929,"section":"Emitter addresses of the state and enable calls","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#emitter-addresses-of-the-state-and-enable-calls","grade":"named-only","row":6930,"section":"Emitter addresses of the state and enable calls","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#emitter-addresses-of-the-state-and-enable-calls","grade":"named-only","row":6931,"section":"Emitter addresses of the state and enable calls","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:994","grade":"named-only","row":6936,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1231","grade":"named-only","row":6941,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1230","grade":"named-only","row":6943,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1255","grade":"named-only","row":6945,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1255","grade":"named-only","row":6946,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:993","grade":"named-only","row":6936,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1230","grade":"named-only","row":6941,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1229","grade":"named-only","row":6943,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1254","grade":"named-only","row":6945,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1254","grade":"named-only","row":6946,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#emitter-addresses-of-the-state-and-enable-calls","grade":"named-only","row":6950,"section":"Emitter addresses of the state and enable calls","state":"To do"}
 {"doc":"devices/re4/zoom-and-line-flags.md#re4-pixel-zoom-registers-and-line-endpoint-flags","grade":"named-only","row":6960,"section":"RE4 pixel zoom registers and line endpoint flags","state":"To do"}
 {"doc":"devices/mgras/two-re.md#addresses-of-the-select-register-writers","grade":"named-only","row":6961,"section":"Addresses of the select-register writers","state":"To do"}
 {"doc":"software/opengl/client-pixel-read.md#glcopypixels","grade":"named-only","row":6962,"section":"glCopyPixels","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1246","grade":"named-only","row":6964,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1247","grade":"named-only","row":6965,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1245","grade":"named-only","row":6964,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1246","grade":"named-only","row":6965,"section":"","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#7-one-image-transfer","grade":"named-only","row":6967,"section":"7. One image transfer","state":"To do"}
 {"doc":"devices/mgras/two-re.md#addresses-of-the-select-register-writers","grade":"named-only","row":6968,"section":"Addresses of the select-register writers","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#__glmgrasinitdefaultvalues-in-usrgfxarchip28gr432libglcoreso-at-0xda719b8","grade":"understood","row":6969,"section":"`__glMgrasInitDefaultValues` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xda719b8","state":"Done"}
@@ -1821,98 +1821,98 @@
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#begin-routines-and-small-command-writers-irix-650-ip28-libglcore","grade":"understood","row":7085,"section":"Begin routines and small command writers (IRIX 6.5.0 IP28 libGLcore)","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#begin-routines-and-small-command-writers-irix-650-ip28-libglcore","grade":"understood","row":7086,"section":"Begin routines and small command writers (IRIX 6.5.0 IP28 libGLcore)","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#begin-routines-and-small-command-writers-irix-650-ip28-libglcore","grade":"understood","row":7087,"section":"Begin routines and small command writers (IRIX 6.5.0 IP28 libGLcore)","state":"Done"}
-{"doc":"devices/hq3/HQ3.h:945","grade":"named-only","row":7088,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:946","grade":"named-only","row":7089,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:947","grade":"named-only","row":7090,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:948","grade":"named-only","row":7091,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:944","grade":"named-only","row":7088,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:945","grade":"named-only","row":7089,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:946","grade":"named-only","row":7090,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:947","grade":"named-only","row":7091,"section":"","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#4-the-primitive","grade":"named-only","row":7092,"section":"4. The primitive","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:950","grade":"named-only","row":7093,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:951","grade":"named-only","row":7094,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:952","grade":"named-only","row":7095,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:953","grade":"named-only","row":7096,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:954","grade":"named-only","row":7097,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1243","grade":"named-only","row":7098,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:949","grade":"named-only","row":7093,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:950","grade":"named-only","row":7094,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:951","grade":"named-only","row":7095,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:952","grade":"named-only","row":7096,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:953","grade":"named-only","row":7097,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1242","grade":"named-only","row":7098,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#begin-and-end-emitters","grade":"named-only","row":7099,"section":"Begin and end emitters","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#begin-and-end-emitters","grade":"named-only","row":7100,"section":"Begin and end emitters","state":"To do"}
 {"doc":"devices/re4/zoom-and-line-flags.md#pixel-transfer-zoom-registers","grade":"named-only","row":7101,"section":"Pixel transfer zoom registers","state":"To do"}
 {"doc":"devices/re4/zoom-and-line-flags.md#pixel-transfer-zoom-registers","grade":"named-only","row":7102,"section":"Pixel transfer zoom registers","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#begin-and-end-emitters","grade":"named-only","row":7103,"section":"Begin and end emitters","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:925","grade":"named-only","row":7109,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:926","grade":"named-only","row":7110,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:924","grade":"named-only","row":7109,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:925","grade":"named-only","row":7110,"section":"","state":"To do"}
 {"doc":"devices/video-option/behaviour.md#reset-values","grade":"named-only","row":7115,"section":"Reset values","state":"To do"}
 {"doc":"devices/te1/TE1.h:402","grade":"named-only","row":7124,"section":"","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":7126,"section":"3. State for a lit, textured triangle","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":7133,"section":"3. State for a lit, textured triangle","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":7134,"section":"3. State for a lit, textured triangle","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:762","grade":"named-only","row":7136,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:761","grade":"named-only","row":7136,"section":"","state":"To do"}
 {"doc":"devices/te1/TE1.h:209","grade":"named-only","row":7137,"section":"","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":7143,"section":"3. State for a lit, textured triangle","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":7145,"section":"3. State for a lit, textured triangle","state":"To do"}
 {"doc":"devices/te1/TE1.h:415","grade":"named-only","row":7146,"section":"","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#35-who-uses-it","grade":"named-only","row":7147,"section":"3.5 Who uses it","state":"To do"}
 {"doc":"software/opengl/tram-corruption-analysis.md#key-findings","grade":"named-only","row":7149,"section":"Key Findings","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1298","grade":"named-only","row":7156,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1297","grade":"named-only","row":7156,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":7167,"section":"Lighting, materials and further state","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:931","grade":"named-only","row":7168,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:930","grade":"named-only","row":7168,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#begin-and-end-emitters","grade":"named-only","row":7169,"section":"Begin and end emitters","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1254","grade":"named-only","row":7170,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:969","grade":"named-only","row":7171,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1218","grade":"named-only","row":7172,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1218","grade":"named-only","row":7173,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1253","grade":"named-only","row":7170,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:968","grade":"named-only","row":7171,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1217","grade":"named-only","row":7172,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1217","grade":"named-only","row":7173,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#emitter-addresses-of-the-state-and-enable-calls","grade":"named-only","row":7174,"section":"Emitter addresses of the state and enable calls","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:958","grade":"named-only","row":7175,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:957","grade":"named-only","row":7175,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#emitter-addresses-of-the-state-and-enable-calls","grade":"named-only","row":7176,"section":"Emitter addresses of the state and enable calls","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:956","grade":"named-only","row":7177,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:955","grade":"named-only","row":7177,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#emitter-addresses-of-the-state-and-enable-calls","grade":"named-only","row":7178,"section":"Emitter addresses of the state and enable calls","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":7179,"section":"Lighting, materials and further state","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":7180,"section":"Lighting, materials and further state","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":7181,"section":"Lighting, materials and further state","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":7182,"section":"Lighting, materials and further state","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:961","grade":"named-only","row":7183,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:961","grade":"named-only","row":7184,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:962","grade":"named-only","row":7185,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:962","grade":"named-only","row":7186,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:963","grade":"named-only","row":7187,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:963","grade":"named-only","row":7188,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:960","grade":"named-only","row":7183,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:960","grade":"named-only","row":7184,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:961","grade":"named-only","row":7185,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:961","grade":"named-only","row":7186,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:962","grade":"named-only","row":7187,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:962","grade":"named-only","row":7188,"section":"","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":7189,"section":"2.2 First make-current","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#emitter-addresses-of-the-state-and-enable-calls","grade":"named-only","row":7190,"section":"Emitter addresses of the state and enable calls","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1000","grade":"named-only","row":7191,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:999","grade":"named-only","row":7191,"section":"","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#begin-routines-and-small-command-writers-irix-650-ip28-libglcore","grade":"understood","row":7193,"section":"Begin routines and small command writers (IRIX 6.5.0 IP28 libGLcore)","state":"Done"}
 {"doc":"devices/ge11/geometry-tokens.md#the-six-names-in-ge11h","grade":"named-only","row":7194,"section":"The six names in GE11.h","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1000","grade":"named-only","row":7195,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:999","grade":"named-only","row":7195,"section":"","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#begin-routines-and-small-command-writers-irix-650-ip28-libglcore","grade":"understood","row":7197,"section":"Begin routines and small command writers (IRIX 6.5.0 IP28 libGLcore)","state":"Done"}
 {"doc":"devices/ge11/geometry-tokens.md#the-six-names-in-ge11h","grade":"named-only","row":7198,"section":"The six names in GE11.h","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1232","grade":"named-only","row":7199,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1233","grade":"named-only","row":7200,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1234","grade":"named-only","row":7201,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1235","grade":"named-only","row":7202,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1236","grade":"named-only","row":7203,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1231","grade":"named-only","row":7199,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1232","grade":"named-only","row":7200,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1233","grade":"named-only","row":7201,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1234","grade":"named-only","row":7202,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1235","grade":"named-only","row":7203,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":7204,"section":"Lighting, materials and further state","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1228","grade":"named-only","row":7223,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1226","grade":"named-only","row":7226,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1229","grade":"named-only","row":7228,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1227","grade":"named-only","row":7230,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1222","grade":"named-only","row":7242,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1223","grade":"named-only","row":7243,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1220","grade":"named-only","row":7244,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1221","grade":"named-only","row":7245,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1227","grade":"named-only","row":7223,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1225","grade":"named-only","row":7226,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1228","grade":"named-only","row":7228,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1226","grade":"named-only","row":7230,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1221","grade":"named-only","row":7242,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1222","grade":"named-only","row":7243,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1219","grade":"named-only","row":7244,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1220","grade":"named-only","row":7245,"section":"","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":7246,"section":"2.2 First make-current","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1224","grade":"named-only","row":7266,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1224","grade":"named-only","row":7267,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1225","grade":"named-only","row":7268,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1225","grade":"named-only","row":7269,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1224","grade":"named-only","row":7274,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1223","grade":"named-only","row":7266,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1223","grade":"named-only","row":7267,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1224","grade":"named-only","row":7268,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1224","grade":"named-only","row":7269,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1223","grade":"named-only","row":7274,"section":"","state":"To do"}
 {"doc":"devices/ge11/geometry-tokens.md#which-results-the-geometry-engine-produces-for-the-guest","grade":"named-only","row":7275,"section":"Which results the geometry engine produces for the guest","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1099","grade":"named-only","row":7276,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1018","grade":"named-only","row":7277,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1098","grade":"named-only","row":7276,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1017","grade":"named-only","row":7277,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#queries-fences-and-transfers","grade":"named-only","row":7279,"section":"Queries, fences and transfers","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#lighting-light-model-and-per-fragment-state-words-and-the-queries-that-read-them-back","grade":"named-only","row":7280,"section":"Lighting, light-model and per-fragment state words, and the queries that read them back","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:999","grade":"named-only","row":7282,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:998","grade":"named-only","row":7282,"section":"","state":"To do"}
 {"doc":"software/kernel/indigo2-host-startup.md#idle-wait-after-glfinish","grade":"named-only","row":7285,"section":"Idle wait after `glFinish`","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":7287,"section":"Lighting, materials and further state","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1301","grade":"named-only","row":7288,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1300","grade":"named-only","row":7288,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":7289,"section":"Lighting, materials and further state","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1300","grade":"named-only","row":7290,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1299","grade":"named-only","row":7290,"section":"","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#3-state-for-a-lit-textured-triangle","grade":"named-only","row":7307,"section":"3. State for a lit, textured triangle","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#global_tm_interface-in-usrgfxarchip28gr432libglcoreso-at-0xdab6974","grade":"located","row":7308,"section":"`Global_TM_Interface` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdab6974","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_setbasereg-in-usrgfxarchip28gr432libglcoreso-at-0xdab6d80","grade":"located","row":7310,"section":"`mgrTM_SetBasereg` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdab6d80","state":"Partial"}
@@ -1959,25 +1959,25 @@
 {"doc":"devices/mgras/two-re.md#texture-path-counts-save-restore-and-passes-on-mxi-and-emxi","grade":"named-only","row":7370,"section":"Texture path counts, save, restore and passes on MXI and EMXI","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_dotexread-in-usrgfxarchip28gr432libglcoreso-at-0xdac0444","grade":"located","row":7371,"section":"`mgrTM_DoTexRead` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdac0444","state":"Partial"}
 {"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":7372,"section":"2.2 First make-current","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1013","grade":"named-only","row":7382,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1012","grade":"named-only","row":7382,"section":"","state":"To do"}
 {"doc":"devices/mgras/two-re.md#texture-path-counts-save-restore-and-passes-on-mxi-and-emxi","grade":"named-only","row":7387,"section":"Texture path counts, save, restore and passes on MXI and EMXI","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1004","grade":"named-only","row":7392,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1009","grade":"named-only","row":7397,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1003","grade":"named-only","row":7392,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1008","grade":"named-only","row":7397,"section":"","state":"To do"}
 {"doc":"devices/mgras/two-re.md#addresses-of-the-select-register-writers","grade":"named-only","row":7400,"section":"Addresses of the select-register writers","state":"To do"}
 {"doc":"devices/ge11/geometry-tokens.md#which-results-the-geometry-engine-produces-for-the-guest","grade":"named-only","row":7409,"section":"Which results the geometry engine produces for the guest","state":"To do"}
 {"doc":"devices/ge11/geometry-tokens.md#which-results-the-geometry-engine-produces-for-the-guest","grade":"named-only","row":7414,"section":"Which results the geometry engine produces for the guest","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1238","grade":"named-only","row":7418,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1239","grade":"named-only","row":7419,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1240","grade":"named-only","row":7420,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1241","grade":"named-only","row":7421,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:995","grade":"named-only","row":7423,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1237","grade":"named-only","row":7418,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1238","grade":"named-only","row":7419,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1239","grade":"named-only","row":7420,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1240","grade":"named-only","row":7421,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:994","grade":"named-only","row":7423,"section":"","state":"To do"}
 {"doc":"devices/ge11/geometry-tokens.md#which-results-the-geometry-engine-produces-for-the-guest","grade":"named-only","row":7425,"section":"Which results the geometry engine produces for the guest","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:732","grade":"named-only","row":7434,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:731","grade":"named-only","row":7434,"section":"","state":"To do"}
 {"doc":"devices/te1/texture-traces.md#upload","grade":"named-only","row":7436,"section":"Upload","state":"To do"}
 {"doc":"devices/mgras/two-re.md#addresses-of-the-select-register-writers","grade":"named-only","row":7440,"section":"Addresses of the select-register writers","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#begin-and-end-emitters","grade":"named-only","row":7441,"section":"Begin and end emitters","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":7442,"section":"2.2 First make-current","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1011","grade":"named-only","row":7459,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1010","grade":"named-only","row":7459,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#bitmaps","grade":"named-only","row":7460,"section":"Bitmaps","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#bitmaps","grade":"named-only","row":7461,"section":"Bitmaps","state":"To do"}
 {"doc":"software/kernel/host-transfer-tables.md#who-programs-the-display-servers-slot-and-whether-it-restores-it","grade":"named-only","row":7462,"section":"Who programs the display server's slot, and whether it restores it","state":"To do"}
@@ -1993,13 +1993,13 @@
 {"doc":"software/opengl/gl-command-details.md#emitter-addresses-of-the-state-and-enable-calls","grade":"named-only","row":7474,"section":"Emitter addresses of the state and enable calls","state":"To do"}
 {"doc":"software/opengl/client-pixel-read.md#glreadpixels","grade":"named-only","row":7475,"section":"glReadPixels","state":"To do"}
 {"doc":"software/opengl/client-pixel-read.md#glreadpixels","grade":"named-only","row":7476,"section":"glReadPixels","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1251","grade":"named-only","row":7477,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1251","grade":"named-only","row":7478,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:728","grade":"named-only","row":7487,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1251","grade":"named-only","row":7488,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1250","grade":"named-only","row":7477,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1250","grade":"named-only","row":7478,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:727","grade":"named-only","row":7487,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1250","grade":"named-only","row":7488,"section":"","state":"To do"}
 {"doc":"devices/mgras/two-re.md#addresses-of-the-select-register-writers","grade":"named-only","row":7490,"section":"Addresses of the select-register writers","state":"To do"}
 {"doc":"devices/mgras/two-re.md#addresses-of-the-select-register-writers","grade":"named-only","row":7491,"section":"Addresses of the select-register writers","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1302","grade":"named-only","row":7492,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1301","grade":"named-only","row":7492,"section":"","state":"To do"}
 {"doc":"devices/hq3/token-routing.md#where-the-shipped-code-writes-commands-0x124400-0x120400-and-0x020400","grade":"named-only","row":7493,"section":"Where the shipped code writes commands: 0x124400, 0x120400 and 0x020400","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#begin-routines-and-small-command-writers-irix-650-ip28-libglcore","grade":"understood","row":7494,"section":"Begin routines and small command writers (IRIX 6.5.0 IP28 libGLcore)","state":"Done"}
 {"doc":"software/opengl/gl-command-details.md#emitter-addresses-of-the-state-and-enable-calls","grade":"named-only","row":7495,"section":"Emitter addresses of the state and enable calls","state":"To do"}
@@ -2008,12 +2008,12 @@
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#begin-routines-and-small-command-writers-irix-650-ip28-libglcore","grade":"understood","row":7498,"section":"Begin routines and small command writers (IRIX 6.5.0 IP28 libGLcore)","state":"Done"}
 {"doc":"software/opengl/gl-command-details.md#bitmaps","grade":"named-only","row":7499,"section":"Bitmaps","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_dotexread-in-usrgfxarchip28gr432libglcoreso-at-0xdac0444","grade":"located","row":7501,"section":"`mgrTM_DoTexRead` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdac0444","state":"Partial"}
-{"doc":"devices/hq3/HQ3.h:1008","grade":"named-only","row":7512,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1008","grade":"named-only","row":7513,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1008","grade":"named-only","row":7514,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1005","grade":"named-only","row":7515,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1005","grade":"named-only","row":7517,"section":"","state":"To do"}
-{"doc":"devices/ge11/GE11.h:547","grade":"named-only","row":7559,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1007","grade":"named-only","row":7512,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1007","grade":"named-only","row":7513,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1007","grade":"named-only","row":7514,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1004","grade":"named-only","row":7515,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1004","grade":"named-only","row":7517,"section":"","state":"To do"}
+{"doc":"devices/ge11/GE11.h:548","grade":"named-only","row":7559,"section":"","state":"To do"}
 {"doc":"devices/mgras/two-re.md#addresses-of-the-select-register-writers","grade":"named-only","row":7608,"section":"Addresses of the select-register writers","state":"To do"}
 {"doc":"software/opengl/client-pixel-read.md#glreadpixels","grade":"named-only","row":7610,"section":"glReadPixels","state":"To do"}
 {"doc":"devices/mgras/two-re.md#addresses-of-the-select-register-writers","grade":"named-only","row":7619,"section":"Addresses of the select-register writers","state":"To do"}
@@ -2021,8 +2021,8 @@
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_dotexread-in-usrgfxarchip28gr432libglcoreso-at-0xdac0444","grade":"understood","row":7624,"section":"`mgrTM_DoTexRead` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdac0444","state":"Done"}
 {"doc":"software/opengl/gl-command-details.md#lighting-light-model-and-per-fragment-state-words-and-the-queries-that-read-them-back","grade":"named-only","row":7651,"section":"Lighting, light-model and per-fragment state words, and the queries that read them back","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#emitter-addresses-of-the-state-and-enable-calls","grade":"named-only","row":7674,"section":"Emitter addresses of the state and enable calls","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1252","grade":"named-only","row":7675,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1253","grade":"named-only","row":7676,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1251","grade":"named-only","row":7675,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1252","grade":"named-only","row":7676,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#emitter-addresses-of-the-state-and-enable-calls","grade":"named-only","row":7679,"section":"Emitter addresses of the state and enable calls","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_dotexread-in-usrgfxarchip28gr432libglcoreso-at-0xdac0444","grade":"named-only","row":7956,"section":"`mgrTM_DoTexRead` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdac0444","state":"To do"}
 {"doc":"software/opengl/client-pixel-read.md#the-dma-read-in-the-order-the-client-writes-it","grade":"named-only","row":7957,"section":"The DMA read, in the order the client writes it","state":"To do"}
@@ -2061,7 +2061,7 @@
 {"doc":"software/opengl/gl-command-details.md#begin-and-end-emitters","grade":"named-only","row":10938,"section":"Begin and end emitters","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#begin-and-end-emitters","grade":"named-only","row":10940,"section":"Begin and end emitters","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#begin-and-end-emitters","grade":"named-only","row":10942,"section":"Begin and end emitters","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1193","grade":"named-only","row":10944,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1192","grade":"named-only","row":10944,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#attribute-headers","grade":"named-only","row":10946,"section":"Attribute headers","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#begin-and-end-emitters","grade":"named-only","row":10948,"section":"Begin and end emitters","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#attribute-headers","grade":"named-only","row":10952,"section":"Attribute headers","state":"To do"}
@@ -2079,7 +2079,7 @@
 {"doc":"devices/ge11/geometry-tokens.md#how-the-host-interface-program-dispatches-a-token","grade":"named-only","row":11028,"section":"How the host-interface program dispatches a token","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#the-0x00009d10-header-and-what-does-not-use-it","grade":"named-only","row":11029,"section":"The `0x00009d10` header, and what does not use it","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#begin-and-end-emitters","grade":"named-only","row":11032,"section":"Begin and end emitters","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:1194","grade":"named-only","row":11034,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:1193","grade":"named-only","row":11034,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#per-call-arithmetic-the-client-applies","grade":"named-only","row":11042,"section":"Per-call arithmetic the client applies","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#lighting-light-model-and-per-fragment-state-words-and-the-queries-that-read-them-back","grade":"named-only","row":11043,"section":"Lighting, light-model and per-fragment state words, and the queries that read them back","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#per-call-arithmetic-the-client-applies","grade":"named-only","row":11044,"section":"Per-call arithmetic the client applies","state":"To do"}
@@ -2117,7 +2117,7 @@
 {"doc":"software/opengl/gl-command-details.md#per-call-arithmetic-the-client-applies","grade":"understood","row":11107,"section":"Per-call arithmetic the client applies","state":"Done"}
 {"doc":"software/kernel/hq4-host-interface.md#status-bits-and-waits","grade":"named-only","row":11108,"section":"Status bits and waits","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#flag-bit-20-0x100000-in-the-flags-word","grade":"named-only","row":11109,"section":"Flag bit 20 (`0x100000`) in the flags word","state":"To do"}
-{"doc":"devices/ge11/GE11.h:690","grade":"named-only","row":11111,"section":"","state":"To do"}
+{"doc":"devices/ge11/GE11.h:691","grade":"named-only","row":11111,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#per-call-arithmetic-the-client-applies","grade":"named-only","row":11117,"section":"Per-call arithmetic the client applies","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#per-call-arithmetic-the-client-applies","grade":"named-only","row":11119,"section":"Per-call arithmetic the client applies","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#per-call-arithmetic-the-client-applies","grade":"named-only","row":11132,"section":"Per-call arithmetic the client applies","state":"To do"}
@@ -2186,8 +2186,8 @@
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#immediate-mode-attribute-writers-irix-650-ip28-libglcore","grade":"understood","row":11468,"section":"Immediate-mode attribute writers (IRIX 6.5.0 IP28 libGLcore)","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#immediate-mode-attribute-writers-irix-650-ip28-libglcore","grade":"understood","row":11471,"section":"Immediate-mode attribute writers (IRIX 6.5.0 IP28 libGLcore)","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#immediate-mode-attribute-writers-irix-650-ip28-libglcore","grade":"understood","row":11472,"section":"Immediate-mode attribute writers (IRIX 6.5.0 IP28 libGLcore)","state":"Done"}
-{"doc":"devices/hq3/HQ3.h:924","grade":"named-only","row":11473,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:924","grade":"named-only","row":11474,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:923","grade":"named-only","row":11473,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:923","grade":"named-only","row":11474,"section":"","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#immediate-mode-attribute-writers-irix-650-ip28-libglcore","grade":"understood","row":11475,"section":"Immediate-mode attribute writers (IRIX 6.5.0 IP28 libGLcore)","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#immediate-mode-attribute-writers-irix-650-ip28-libglcore","grade":"understood","row":11476,"section":"Immediate-mode attribute writers (IRIX 6.5.0 IP28 libGLcore)","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#immediate-mode-attribute-writers-irix-650-ip28-libglcore","grade":"understood","row":11477,"section":"Immediate-mode attribute writers (IRIX 6.5.0 IP28 libGLcore)","state":"Done"}
@@ -2225,8 +2225,8 @@
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#immediate-mode-attribute-writers-irix-650-ip28-libglcore","grade":"understood","row":11518,"section":"Immediate-mode attribute writers (IRIX 6.5.0 IP28 libGLcore)","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#immediate-mode-attribute-writers-irix-650-ip28-libglcore","grade":"understood","row":11519,"section":"Immediate-mode attribute writers (IRIX 6.5.0 IP28 libGLcore)","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#immediate-mode-attribute-writers-irix-650-ip28-libglcore","grade":"understood","row":11520,"section":"Immediate-mode attribute writers (IRIX 6.5.0 IP28 libGLcore)","state":"Done"}
-{"doc":"devices/hq3/HQ3.h:968","grade":"named-only","row":11521,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:968","grade":"named-only","row":11522,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:967","grade":"named-only","row":11521,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:967","grade":"named-only","row":11522,"section":"","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#immediate-mode-attribute-writers-irix-650-ip28-libglcore","grade":"understood","row":11523,"section":"Immediate-mode attribute writers (IRIX 6.5.0 IP28 libGLcore)","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#immediate-mode-attribute-writers-irix-650-ip28-libglcore","grade":"understood","row":11524,"section":"Immediate-mode attribute writers (IRIX 6.5.0 IP28 libGLcore)","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#immediate-mode-attribute-writers-irix-650-ip28-libglcore","grade":"understood","row":11525,"section":"Immediate-mode attribute writers (IRIX 6.5.0 IP28 libGLcore)","state":"Done"}
@@ -2250,8 +2250,8 @@
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#immediate-mode-attribute-writers-irix-650-ip28-libglcore","grade":"understood","row":11550,"section":"Immediate-mode attribute writers (IRIX 6.5.0 IP28 libGLcore)","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#immediate-mode-attribute-writers-irix-650-ip28-libglcore","grade":"understood","row":11551,"section":"Immediate-mode attribute writers (IRIX 6.5.0 IP28 libGLcore)","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#immediate-mode-attribute-writers-irix-650-ip28-libglcore","grade":"understood","row":11552,"section":"Immediate-mode attribute writers (IRIX 6.5.0 IP28 libGLcore)","state":"Done"}
-{"doc":"devices/hq3/HQ3.h:927","grade":"named-only","row":11553,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:927","grade":"named-only","row":11554,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:926","grade":"named-only","row":11553,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:926","grade":"named-only","row":11554,"section":"","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#immediate-mode-attribute-writers-irix-650-ip28-libglcore","grade":"understood","row":11555,"section":"Immediate-mode attribute writers (IRIX 6.5.0 IP28 libGLcore)","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#immediate-mode-attribute-writers-irix-650-ip28-libglcore","grade":"understood","row":11556,"section":"Immediate-mode attribute writers (IRIX 6.5.0 IP28 libGLcore)","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#immediate-mode-attribute-writers-irix-650-ip28-libglcore","grade":"understood","row":11557,"section":"Immediate-mode attribute writers (IRIX 6.5.0 IP28 libGLcore)","state":"Done"}
@@ -2273,8 +2273,8 @@
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#immediate-mode-attribute-writers-irix-650-ip28-libglcore","grade":"understood","row":11574,"section":"Immediate-mode attribute writers (IRIX 6.5.0 IP28 libGLcore)","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#immediate-mode-attribute-writers-irix-650-ip28-libglcore","grade":"understood","row":11575,"section":"Immediate-mode attribute writers (IRIX 6.5.0 IP28 libGLcore)","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#immediate-mode-attribute-writers-irix-650-ip28-libglcore","grade":"understood","row":11576,"section":"Immediate-mode attribute writers (IRIX 6.5.0 IP28 libGLcore)","state":"Done"}
-{"doc":"devices/hq3/HQ3.h:923","grade":"named-only","row":11577,"section":"","state":"To do"}
-{"doc":"devices/hq3/HQ3.h:923","grade":"named-only","row":11578,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:922","grade":"named-only","row":11577,"section":"","state":"To do"}
+{"doc":"devices/hq3/HQ3.h:922","grade":"named-only","row":11578,"section":"","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#immediate-mode-attribute-writers-irix-650-ip28-libglcore","grade":"understood","row":11579,"section":"Immediate-mode attribute writers (IRIX 6.5.0 IP28 libGLcore)","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#immediate-mode-attribute-writers-irix-650-ip28-libglcore","grade":"understood","row":11580,"section":"Immediate-mode attribute writers (IRIX 6.5.0 IP28 libGLcore)","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#immediate-mode-attribute-writers-irix-650-ip28-libglcore","grade":"understood","row":11581,"section":"Immediate-mode attribute writers (IRIX 6.5.0 IP28 libGLcore)","state":"Done"}

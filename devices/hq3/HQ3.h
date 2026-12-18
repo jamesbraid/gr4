@@ -186,9 +186,9 @@ extern "C" {
  */
 
 /* HQ3 Master Configuration (HQ3_CONFIG: 0x50000) */
-/* An earlier version of this header defined an ASIC identification (bits 31:8) and a revision (bits 7:4)
- * here. No source supports them, and they overlap the diagnostic-route and loopback bits below: the
- * standalone diagnostic's register test writes and reads back bits 14:0 (17:0 on HQ4). Withdrawn. */
+/* No source supports an ASIC id (bits 31:8) or a revision (bits 7:4) here, and those bits overlap
+ * the diagnostic-route and loopback bits below. The standalone diagnostic's register test writes and
+ * reads back bits 14:0 (17:0 on HQ4). */
 #define HQ3_CONFIG_BIGENDIAN        BIT(2)      /* 1 = Host is Big Endian */
 #define HQ3_CONFIG_UCODE_STALL      BIT(3)      /* 1 = Stall microcode execution */
 #define HQ3_CONFIG_GEDIAG_MASK      0x00000030
@@ -307,8 +307,7 @@ extern "C" {
 #define HQ3_FLAG_DMA_DONE           BIT(4)      /* DMA transfer completed */
 #define HQ3_FLAG_CONTEXT_LOADED     BIT(6)      /* Context loaded (phase 2 complete) */
 #define HQ3_FLAG_TLB_MISS           BIT(7)      /* Graphics TLB miss on virtual DMA */
-/* Bit 8: no shipped handler tests it; the old "bus or protocol error" reading
- * had no evidence and is withdrawn (questions/README.md, entry 3). */
+/* Bit 8: no shipped handler tests it (questions/README.md, entry 3). */
 #define HQ3_FLAG_CP0                BIT(10)     /* CP flag 0: buffer swap occurred */
 #define HQ3_FLAG_DONE               BIT(16)     /* Set by 0xE04 command (sync completion) */
 #define HQ3_FLAG_GE_DATA            BIT(17)     /* GE has data waiting for readback */

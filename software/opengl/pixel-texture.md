@@ -135,8 +135,7 @@ the emulated board. The traces show what the client sent, not what a board does 
   `0xd96a004`, bit 0 set at `0xd96a008`, and the word stays in the third argument register to the call at `0xd96a068`,
   which emits `0x18a`. The record's third word is loaded in that call's delay slot at `0xd96a06c` from a lookup table;
   it is not a pointer. The clearing record's word is loaded at `0xd96a1ec` and cleared at `0xd96a1f8`, and its call is
-  at `0xd96a210`. An earlier reading took the argument to be a constant one set before the object load and missed the
-  post-send record; the instruction sequence above replaces it.
+  at `0xd96a210`. The argument is the post-send record, not a constant set before the object load; the instruction sequence above gives it.
 - **The bracket is conditional.** At `0xd969ff4` a zero word at `+0x488` of a client shadow structure skips the whole
   flag-and-`0x18a` block. Before that, `0xd969fd8` compares the current object with the shadow's bound-object pointer
   and on a mismatch calls the texture-binding routine at `0xd99daf0`; only a successful pointer recompare at `0xd96a378`

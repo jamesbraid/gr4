@@ -12,15 +12,13 @@ in [two-re.md](../../devices/mgras/two-re.md).
 ## Sources and grades
 
 - The IRIX 6.5.30 IP27 kernel `unix.IP27` (SHA-256
-  `567474674eaa83d3...`, the copy in the 6.5.30 tree; an earlier version of this page
-  cited a kernel with SHA-256 `cbdb02ea5d334ecac949a6524a363e6c945f94baf438d41e8d9248eda0377bdf` (12,111,512 bytes) that is not held, and the routines
+  `567474674eaa83d3...`, the copy in the 6.5.30 tree; a kernel with SHA-256 `cbdb02ea5d334ecac949a6524a363e6c945f94baf438d41e8d9248eda0377bdf` (12,111,512 bytes) that is not held, and the routines
   were re-read in this one), read as disassembly with names from its symbol
   table. Routine names below come from that table. Re-read here: the interrupt
   dispatch bit masks, the 63-word loop and `0x4fc` write of the context switch,
   and the `0xc8000000`/`0xe8000000` timing writes. The remaining sequences on this
   page were not re-derived.
-- The IRIX 6.5.30 kernel `/unix` that an earlier version of this page cited by
-  SHA-256 `99040083dd5e6073d2b4a951ac72be130a1dd3dc624d9c9e6477f9b181c96c3f` (11,101,168 bytes) is not held; the retrace attach path was read in the
+- The IRIX 6.5.30 kernel `/unix` with SHA-256 `99040083dd5e6073d2b4a951ac72be130a1dd3dc624d9c9e6477f9b181c96c3f` (11,101,168 bytes) is not held; the retrace attach path was read in the
   `unix.IP27` above.
 - The graphics members of the IRIX 6.5.30 IP30 `mgras.a` archive (SHA-256
   `32a535dc595727594b6ddf50897d87fced83202f5f78d271d22d97ab330f4614`) and the IP30 `heart.o`

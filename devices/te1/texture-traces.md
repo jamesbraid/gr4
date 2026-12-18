@@ -395,8 +395,7 @@ carried from the earlier datasheet and were not re-decoded.
   P is odd would show which.
 - **TEXMODE1 in the kernel's restore (re-read, `MgrasRestoreTexData`, `mgras_tex_io.o` `0xdb0`-`0xdc4`).** The kernel
   writes raster register `0x111` (TEXMODE1) as `(byte at record +35) << 3 | (word at +12 of the texture record) << 5`; by bit
-  position the first lands in the layout field (bits 4:3) and the second in the size code (bits 6:5), so the earlier name "TRAM word
-  byte count" for the first is withdrawn (inferred from the positions). The same routine
+  position the first lands in the layout field (bits 4:3) and the second in the size code (bits 6:5) (inferred from the positions). The same routine
   builds TL_MODE with `(select) << 3`, `((byte at +36) + 1 & 3) << 5` and bit 14.
 - **Fog colour (re-read).** Two raster registers, `FOG_RG` at `0x144` (diagnostic mask `0xffffff`) and `FOG_B` at `0x145`
   (mask `0xfff`), in the shape of the environment colour pair `0x142`/`0x143`. From the Octane diagnostic's name table
@@ -420,14 +419,14 @@ carried from the earlier datasheet and were not re-decoded.
 - **Level 0 save.** A save of level 0 read one block more than the level's own: 128 rows for a 64 by 64 level and 320 for a
   128 by 128 one. What the extra block holds is unknown; it may be the border block the client allots after a large level,
   but nothing read shows that.
-- **Colour table.** A table of fewer than 256 entries is expanded by repeating each entry (earlier reading; not re-read).
+- **Colour table.** A table of fewer than 256 entries is expanded by repeating each entry (not re-read).
 - **SGIS_texture_select.** The `DUAL_*` and `QUAD_*` formats are stored as two- or four-component texels, the group
   chosen by TEXMODE1 bits 8:7, and only the four-TRAM board advertises the extension. The client picks one of three
   extension strings by board-record byte `+0x2d`; the strings are in `.rodata` (`SGIS_texture_select` at file offset
   `0x1c9497`), but the code that chooses between them was not found, so which byte value picks which string is **unknown**,
   and would be settled by reading the extension-string query's caller in `libGLcore.so`.
 - **Extension strings.** Each of the three strings advertises these texture extensions
-  (**established** as the strings' text in the client library's `.rodata`; an earlier reading, not re-read for this
+  (**established** as the strings' text in the client library's `.rodata`; not re-read for this
   page):
   - the string for a board with no texture RAM: `EXT_texture`, `EXT_texture3D`, `EXT_texture_object`, `EXT_subtexture`,
     `EXT_copy_texture`, `SGI_texture_color_table`, `SGIS_texture_filter4` and `SGIX_texture_scale_bias`; texturing is done
@@ -439,7 +438,7 @@ carried from the earlier datasheet and were not re-decoded.
   Which byte value selects which string stays **unknown**, as above, and so does where the kernel fills bytes `+0x2d` and
   `+0x2e` (the routine that answers request `0x66`, not read); reading it would settle both. That the third string belongs
   to the four-TRAM board is **inferred** from `SGIS_texture_select` being advertised only there. Beyond the strings
-  (**software expectation**, from the client's behaviour in the earlier reading, not re-read): the library holds
+  (**software expectation**, from the client's behaviour, not re-read): the library holds
   `SGIS_texture4D` without advertising it (**inferred** to be what pixel texture uses), and accepts and stores the
   `SGIX_impact_pixel_texture` Q filters without advertising them. On the textured path it refuses `SGIS_sharpen_texture`
   and `SGIS_texture_edge_clamp`, and `SGIS_texture_filter4` always takes the software renderer.

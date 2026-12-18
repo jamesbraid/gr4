@@ -303,7 +303,7 @@ the row says otherwise.
 
 ### Format words, 0x00009a08
 
-An earlier version of this page put `0x00009a08` in `glRenderMode`. The 6.5.30
+The 6.5.30
 client loads `0x9a08` at three places (`0xd950558`, `0xd9505c4`, `0xd9507d4`), all in
 one routine that runs from `0xd9504d0` to about `0xd9508a0` (re-read). That
 range lies after the end of `__glMgrim_RenderMode` (`0xd94f130`, 0x5f4 bytes),

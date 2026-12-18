@@ -61,7 +61,7 @@ The same container is used by the O2, VPro, InfiniteReality and compositor files
 
 **Established**: a parser written from the layout below reproduces
 `AchievedFrequency`, the `DacPll_*` values and the tables of all 51 files, and
-the stock `1280x1024_60` values quoted in the earlier version of this page.
+the stock `1280x1024_60` values.
 An earlier datasheet counted 2,709 reachable lines in 139 shipped MGRAS `.sdb` files (and 109 files carrying the PLL fields); it named no directory list, so the 51 files this page holds and that wider count are not reconciled.
 
 All words are big-endian. The word at byte 128 is the number of symbols and the
@@ -111,8 +111,7 @@ this order:
 The 6.5.22 and 6.5.30 builds, IP27 and IP30 alike, write `0xc8000000` and then
 `0xe8000000`, or `0xe9000000` when the timing file sets its `RefPixClkSel` field,
 to the same register instead of `0x40000000` and `0x60000000`. Only the older IP30
-disc object above lacks the conditional `0xe9` write (an earlier version of this page
-called it IP27-only). No installed file sets `RefPixClkSel`, so what bit 24 selects is
+disc object above lacks the conditional `0xe9` write. No installed file sets `RefPixClkSel`, so what bit 24 selects is
 **unknown**. The complete write list for those builds, with the DAC, pixel-clock-program and
 VC3 stores and the default tables, is in
 [default video bring-up](default-video-bringup.md).
@@ -287,8 +286,7 @@ In every file the frame table has one long repeat run (the active lines) per
 field, each followed by a single-repeat entry that ends the field: one run in the
 41 one-field files and two in the 10 two-field files.
 
-The 1280 by 1024 two-field files exist where an earlier version of this page said
-none were held: see Sources. The one Smoke 5.0 loads on an MXI,
+The 1280 by 1024 two-field files are held: see Sources. The one Smoke 5.0 loads on an MXI,
 `2RSS/1280x1024_60_2f.sdb`, is 2,133 lines of 840 VC3 clocks (1,791,720 clocks,
 33.41 ms at 107.25 MHz, 29.929 Hz): field 1 is the 1,065 lines of the stock
 frame, field 2 has a 6-line front porch instead of 3, and the two active runs are

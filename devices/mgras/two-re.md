@@ -539,7 +539,7 @@ record's rows, TL_S_LEFT 0, TL_T_BOTTOM 0, XFRMODE, and XFRSIZE and XFRCOUNTERS 
 `0xd80c` with the transfer's word count `(record +8) / 4 x rows` in three 9-bit parts, clears host-interface flag 16, kicks slot 2
 with `(slot << 1) | 0xa1` (`0xa5`), writes the `0x000e0400` fence, polls `0x020010` bit 16, then sends XFRMASKLOW `-1` and
 `0xd300`. A block is 64 words wide and 64 rows tall at 4 bytes a word, 16 KiB (the traced kernel save has rows `0x40` and one
-16 KiB DMA; an earlier reading of 32 rows at 8 bytes a location was dropped because the `0x200` seen beside the client's read
+16 KiB DMA. The `0x200` seen beside the client's read
 is the host-interface pixel-format word sent with `0xc0004`). The immediates `0xd80c` and `0xe300` occur only in
 `mgras_tex_io.o` among the sixteen members and in neither the client nor the X server module as aligned words. No routine
 branches on an engine count of 4, and the diagnostic accepts 1 to 4 (`RE4Count is %d, allowed values are 1-%d`). Which path a
@@ -631,8 +631,7 @@ software expectations of the board):
   to `0x18f4`); then `0xe300` (`0x191c`), `0xd80c` with the word count `(record +8) / 4 x rows` in three 9-bit parts (`0xdc4` to
   `0xe00`), clears HQ flag 16, kicks slot 2 with `(slot << 1) | 0xa1`, `0xa5` (`0xc98` to `0xca4`, `0xd68`), writes the `0x000e0400`
   fence and polls `0x020010` bit 16 (`0xc34` to `0xc40`), then XFRMASKLOW `-1` and `0xd300`. A block is 64 words wide and 64 rows
-  tall at 4 bytes a word, so 16 KiB (the traced kernel save: rows `0x40`, one 16 KiB DMA; an earlier reading of 32 rows at 8 bytes a
-  location is dropped, the `0x200` seen beside the client's read is the HQ pixel-format word sent with `0xc0004`, not a row size).
+  tall at 4 bytes a word, so 16 KiB (the traced kernel save: rows `0x40`, one 16 KiB DMA; the `0x200` seen beside the client's read is the HQ pixel-format word sent with `0xc0004`, not a row size).
 - Diagnostic `mg_dma_tram` (`ide.IP30`): `-n` stores an RSS number (`0xa800000020820a74` to `0xa98`), printed as `RSS-%d, `
   (`0xa800000020820144` to `0x14c`); with two or more engines and an RSS given the transfer routine prints `Setting config to %d`
   and writes raster register `0x112` (PIO `+0x02c448`, mask `0xfff`) with the RSS number, bit 2 clear (`0xa8000000208216b4` to

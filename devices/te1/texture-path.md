@@ -49,7 +49,7 @@ Most were not re-read; the items [texture-traces.md](texture-traces.md) marks as
 rest on them are graded inferred in the register tables. The kernel block table
 (256 entries per path, 4 KiB units shifted by the unit count) was seen in the
 6.5.30 `mgras_tex_io.o` member. Treat the format table, block arithmetic and
-host layout below as carried from earlier readings, not as rechecked facts.
+host layout below as carried, not as rechecked facts.
 
 ## Where texture state lives
 

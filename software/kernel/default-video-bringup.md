@@ -161,8 +161,7 @@ two optional arguments 0 (so the unconditional forms below are the ones taken):
    (the routine's name suggests a programmable clock; an inference from a name only).
 8. wait fill < 7; `0x072408` = **`0xe8000000`**, or `(word | 0xe8) << 24` when the caller passes a
    per-board word (bit 0 of it is set from record flag bit 5, so `0xe9000000`). The same code
-   is in the IP30 object (IP30 0x18a0 to 0x18b8); an earlier version of display-timing.md called the
-   conditional write IP27-only after reading the 6.4 disc object only.
+   is in the IP30 object (IP30 0x18a0 to 0x18b8).
 9. Delay slot of the next call: `0x072038` = `0x1f000100` (VC3 register `0x1f`, value `0x0001`).
 10. `MgrasSetVC3Timing` (0x1d1c; IP30 0x1c80): wait fill < 8; `0x072038` = `0x1f000300` when the
     record's pixel clock byte is below 85 MHz, else `0x1f000100`; load the line sequences at VC3 SRAM
