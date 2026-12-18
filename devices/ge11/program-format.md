@@ -155,7 +155,7 @@ or follows a rank-12 word; 7,391 indices, 11.7% of the space) gives z = 13.8, 11
 | 1, jump (mode-selected words) | 9,518 | a two-bit predicate selects 156 of 4,319 address-carrying words; 100.0% of destinations are labelled entries against 13.5% for the class; followed by padding 53.2% of the time against 14.4% for the program (not independent evidence of a terminator, see below) |
 | 1, conditional branch (near modes) | about 1,000 | grouped by bits 56..63, four values have targets within 64 indices 41.5%, 32.6%, 21.3% and 12.9% of the time; the largest group's local targets run 74 forward and 104 backward, median distance 25 |
 | 1, not a transfer | 3,197 | low bits have a median target distance of 39,994 in a 62,973-word space and land on a labelled entry 2.0% of the time (**established negative**: a uniform 16-bit number) |
-| 12, return | 714 | the opcode most enriched as the last real word before a labelled entry (9.1% of predecessors against 1.56% of the program); 13.0% of its words have a labelled entry as next non-zero word against 2.4% for a random word; 697 of 714 hold a low field past the end of the program; it accounts for 93 of 1,024 predecessors |
+| 12, return | 714 | the opcode most enriched as the last real word before a labelled entry (9.1% of predecessors against 1.56% of the program); 13.0% of its words have a labelled entry as next non-zero word against 2.4% for a random word; 697 of 714 hold a low field past the end of the program; it accounts for 93 of 1,023 predecessors |
 | 3 | 3,106 | targets enriched at z = 43.6; 97.9% followed by ordinary code; no one- or two-bit predicate separates its address-carrying words (best 0.263 against 0.206): **unknown** |
 
 **Partition and boundaries.** Reading the low field as an edge in every word gives 1,964 inferred routine starts, 413 on a label:
@@ -164,7 +164,7 @@ one it does not name 20.5%, against 14.8% for a random non-zero word, and edges 
 program against 75.4% when the same values are dealt to other carrying words. Restricted to the mode-selected words of ranks 1 and
 8 (337 edges instead of 6,261) the partition gives 178 starts, 150 on a label: precision 0.843, recall 0.146. A labelled entry is
 almost never all zero (5 of 1,025, against 27.0% of the program); the word before one is all zero 49.4% of the time (505 of 1,023)
-against 28.9% for a random sample. Zero-run lengths before an entry (518 none, 139 one, 31 two, 196 three, 59 four, 6 five, 4 six, 25
+against 28.9% for a random sample. Of the 1,025 entries, one is at word 0 and one (12,288, the second section's start) follows the declared hole, so 1,023 have a listed predecessor; both the 505 and the counts below use those 1,023 (recomputed from the 6.5.30 `ge.hex` and `ge_symbols`). Zero-run lengths before an entry (518 none, 138 one, 31 two, 196 three, 59 four, 6 five, 4 six, 25
 seven, 46 eight) are as listed above.
 
 **All-zero words are not terminators** (**established negative**). Counting words inside labelled extents (from a label up to the

@@ -386,7 +386,7 @@ the same offset that separates the texture parameter blocks.
 | `0x240` | alpha function 2:0, reference 14:3 as 12 bits over 4095 |
 | `0x29f` | colour write mask, bits 0 to 3 for R, G, B, A (the index mask in colour index) |
 | `0x2a0` | the error word; answering anything but small values makes the client loop |
-| `0x2bf`, `0x2c4`-`0x2d0` | raster distance, w, colour, texture coordinates, x and y plus 49151.5, z, valid in bit 2 of `0x2d0` |
+| `0x2bf`, `0x2c4`-`0x2d0` | raster distance, w, colour, texture coordinates, x and y plus 49151.5, z, and valid in bit 2 of `0x2d0` |
 | `0x32e`-`0x331` | light and material query results, copied there first by the two query tokens |
 | `0x4d2`-`0x4d5`, `0x4df`, `0x4e0` | light-model ambient (sent as RGB only), colour-material parameter and face |
 | `0xafb`-`0xb00`, `0xb01`-`0xb18` | clip plane enables in bit 31, then the planes in eye space |
@@ -397,6 +397,7 @@ the same offset that separates the texture parameter blocks.
 | `0xba4`, `0xbb1`-`0xbb4`, `0xbba`, `0xbbb` | line smooth, point size, line width, cull face, front face, line stipple (pattern bit-reversed, repeat less one) |
 | `0xbbe`-`0xbc1` | blend enable, source, destination, equation |
 | `0xc16`, `0xc18` | polygon offset factor and units |
+| `0xc59`, `0xc60` | selection: the name stack depth (`GL_NAME_STACK_DEPTH`) and the count of record words held; `0xce5` and `0xcec` on HQ4; the records themselves are not decoded |
 
 Departures in the 6.5.22 client, independent of the board: `glGetBooleanv` of the line and point polygon-offset
 enables is an error; the blend colour's query answers zeros; `glGetMap` returns control points transposed.
