@@ -558,8 +558,8 @@ kernel. These are software expectations of a working board, not silicon measurem
   same `0x071810` addresses in the same order before each gamma-table load (`0xd00`, `0x400`, `0x500`, `0x600`, `0x700`, `0x800`,
   `0x402`, then 0), with the same data bytes except `0x0600`, which gets `0xec` there and `0xe4` in the diagnostic. Those
   writes are this register programming followed by address 0 for the table data. **Established** as software expectation from
-  two SGI programs; the DAC part itself is not identified. **Settled by** the part's markings on a board, or a datasheet naming
-  a RAMDAC with ID byte `0x79` (revision 1) or `0x76` (revision 0) at this register pair. The DAC mode test (`dactest`, error
+  two SGI programs. The ADV7160/ADV7162 data sheet gives ID `0x79` to the ADV7162 and `0x76` to the ADV7160, so the DAC is the ADV7162,
+  **inferred** from the ID match alone. **Settled by** the part's markings on a board, or an ID and revision read from one. The DAC mode test (`dactest`, error
   code `DAC005`) writes walking-one, walking-zero and fixed patterns to `0x071988` a byte at a time and requires each to read
   back whole as a byte; what the bits control beyond the reset pulse is unknown.
 - **Screen blanking through the pixel mask.** The X server's screen saver blanks this board by zeroing the DAC pixel mask

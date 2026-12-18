@@ -543,7 +543,7 @@ typedef struct {
 /*
  * TrueColor RAMDAC DCB Interface (0x1F061000 - Device 4)
  *
- * Analog Devices ADV7161 / ADV7162 TrueColor 220 MHz triple 10-bit video RAMDAC.
+ * Analog Devices ADV7162 (inferred from its ID register) TrueColor 220 MHz triple 10-bit video RAMDAC.
  * Contains:
  *   - Video clock generation PLL (registers 0x09, 0x0C, 0x0F)
  *   - GLOBAL SCREEN-WIDE GAMMA LOOK-UP TABLE (LUT):

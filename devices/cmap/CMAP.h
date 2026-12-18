@@ -29,7 +29,7 @@ extern "C" {
  * and a per-pixel window routing engine (XMAP) to drive CRT and video outputs:
  *
  * Data Path:
- *   [RDRAM Framebuffer] -> [PP1 / XMAP Router] --(CI Index)--> [CMAP0/1 8Kx24 CLUT] --(24b RGB)--> [ADV7161/2 RAMDAC] -> Analog RGB
+ *   [RDRAM Framebuffer] -> [PP1 / XMAP Router] --(CI Index)--> [CMAP0/1 8Kx24 CLUT] --(24b RGB)--> [ADV7162 RAMDAC] -> Analog RGB
  *                                              --(Direct RGB)-----------------------------> (Global 256x10 Gamma LUT)
  *
  * Major Subsystems & Exact Hardware Roles:
@@ -43,7 +43,7 @@ extern "C" {
  *    - Outputs 24-bit RGB to the video multiplexer (VIO) / RAMDAC.
  *    - NOTE: CMAP does NOT perform global gamma; it translates index to RGB.
  *
- * 2. TRUECOLOR RAMDAC (Analog Devices ADV7161 / ADV7162, Device 6: 0x61800):
+ * 2. TRUECOLOR RAMDAC (Analog Devices ADV7162, Device 6: 0x61800; inferred from the ID register, see dac-and-xmap.md):
  *    - Triple 10-bit high-speed D/A converters driving analog RGB outputs up to 220 MHz
  *      (established: the ADV7160/ADV7162 data sheet's fastest speed grade; which
  *      grade the boards carry is unknown).
@@ -108,7 +108,7 @@ extern "C" {
 
 /*
  * ============================================================================
- * TRUECOLOR RAMDAC (ADV7161 / ADV7162) & GLOBAL GAMMA TABLE (Device 6: 0x61800)
+ * TRUECOLOR RAMDAC (ADV7162) & GLOBAL GAMMA TABLE (Device 6: 0x61800)
  * ============================================================================
  */
 #define DAC_DCB_OFFSET              0x61800     /* TrueColor RAMDAC (Device 6) */
@@ -137,7 +137,7 @@ extern "C" {
 #define DAC_UNPACK_GAMMA(raw)       ((((raw) & 0xFF00) >> 6) | ((raw) & 0x03))
 
 /* Internal DAC Indirect Register Addresses */
-#define DAC_ADDR_ID                 0x03        /* Product ID (data sheet: 0x79 = ADV7162, 0x76 = ADV7160; the ADV7161 label for 0x76 is unconfirmed) */
+#define DAC_ADDR_ID                 0x03        /* Product ID (data sheet: 0x79 = ADV7162, 0x76 = ADV7160, accepted with a warning; no ADV7161 is documented) */
 #define DAC_ADDR_PIXMASK            0x04        /* Pixel mask register (data sheet: ANDed with each pixel's R, G, B; 0xFF = all planes active, 0 = blank) */
 #define DAC_ADDR_CMD1               0x05        /* Command register 1 (pixel port mode & true color format) */
 #define DAC_ADDR_CMD2               0x06        /* Command register 2 (sync on green & pedestal setup) */
