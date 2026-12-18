@@ -43,7 +43,7 @@ No firmware, microcode or FPGA image is loaded: no routine for it exists in the 
 [README section 4](README.md#4-vgi1-channel-registers-answers-the-8-byte-accesses-at-0x1010-0x2010-0x1200-0x2200-0x1300-0x2300) holds the channel registers, descriptor entries and status bits. [Section 6](README.md#6-interrupt-period-counters-and-the-preroll-stall) holds the interrupt period. Two facts it leaves out:
 
 - The driver reserves its buffer pools in low memory at attach when memory is above 1.5 GiB, which implies the board's DMA reaches only low memory. Established for the driver's action, software expectation for the hardware limit.
-- GIO lines 4, 6 and 7 are allocated at attach and 5 for a second VGI1. The attach path never needs any of them raised; only a transfer does. Established for the driver.
+- GIO lines 4, 6 and 7 are allocated at attach and 5 for a second VGI1 (line 4 is the DMA interrupt, 6 the CC1 field interrupt, 7 is not connected). The attach path never needs any of them raised; only a transfer does. Established for the driver.
 
 ## Error behaviour
 
@@ -80,7 +80,7 @@ No firmware, microcode or FPGA image is loaded: no routine for it exists in the 
 - Smoke 5.0 and Flame/Flint use the board through VL; what they wait for is in README section 6. Established.
 - The `hinv` strings are `GALILEO15 Board: part 030-0931-003 rev C` from the board's one-wire part and `Digital Video: unit 1, revision 4.2, TMI: revision 2, CSC: revision 1`. Established for the format, observed in two public posts for the values.
 - Linux, X.Org and OpenBSD: no driver for the option was found. The X.Org `impact` driver 0.2.0 and OpenBSD's `impact(4)` drive only the graphics board's own registers, and neither touches the video option's blocks. Observed by search of those two sources, not exhaustive.
-- The PROM does not touch the board. Unknown: no PROM trace was read for it; would be settled by a firmware call-graph search for the id store.
+- The stock IP30 PROM 4.17 (`IP30prom.bin`, SHA-256 `ee4722ca...9972`) does not store `0x4210` to the board's id window: the image's executable part (offsets `0` to `0x94000`, plain MIPS code, not compressed; the rest is data and zero fill) holds no immediate `0x4210` and no word `0x4210` or `0x42104210`, while the same scan finds the immediate `0xcc` in the first routines it was checked against. Inferred: a value built another way (loaded from a table, computed) is not excluded by a constant scan, and other PROM revisions are not held.
 
 ## Errata and driver workarounds
 
@@ -106,4 +106,4 @@ No firmware, microcode or FPGA image is loaded: no routine for it exists in the 
 | CSC arithmetic and the setup-word format codes | chip manual, or known-table load with pixel read-back |
 | Which flex-cable lines carry the display control bus | schematic or board photograph with pinout |
 | What the two cache switches and the revision-1 pokes change | trace of the driver's completion path and revision-1 board behaviour |
-| PROM involvement | decompress the IP30 PROM image's sections and search them for a store of `0x4210` at graphics base plus `0x61000`; a flat word search of the compressed image found no load of the constant, which proves nothing about the decompressed code |
+| Whether the PROM writes the video option at all | answered for the stock IP30 PROM 4.17 (see [software expectations](#software-expectations)); other PROM revisions are not held |

@@ -17,11 +17,13 @@ Source: the shipped video driver (`srv.a` of the 6.5.30 `impactvideo` overlay an
 | Path | What | Grade |
 |---|---|---|
 | Display control bus window of the graphics board | Byte registers at graphics base plus `0x70000` to `0x73fff`: board id byte `+0x70008` (must read `0x11`), AB `+0x72800`, CC `+0x73000`, GAL and TMI `+0x73400`, CSC `+0x73800`. Before the id read the driver stores `0x4210` at `+0x61000`. A direct register n of a block is the byte at `block + (n & 7) * 0x80 + 8` | established (driver) |
-| GIO window behind a Bridge in GIO mode | VGI1: a 4 MiB window in GIO slot 0 (a second VGI1, 2 MiB in slot 1, is ignored by default), 8-byte accesses; DMA and the interrupts (GIO lines 4, 6 and 5) | established (driver) |
+| GIO window behind a Bridge in GIO mode | VGI1: a 4 MiB window in GIO slot 0 (a second VGI1, 2 MiB in slot 1, is ignored by default), 8-byte accesses; DMA and the interrupts: GIO line 4 (DMA) and line 6 (CC1 field) are used, line 7 is allocated and not connected, line 5 is allocated only for a second VGI1 ([interrupt delivery](#4-vgi1-channel-registers-answers-the-8-byte-accesses-at-0x1010-0x2010-0x1200-0x2200-0x1300-0x2300)) | established (driver) |
 
 The graphics board therefore must already work: the video driver cannot attach unless the IMPACT driver has attached and registered the board ([video and sync hooks](../mgras/video-sync.md), section 3, for the graphics-side entries it calls).
 
-Indirect register pairs, from the driver and confirmed by the diagnostic's CSC macros: GAL and CSC use direct 0 as the index and direct 1 as the data; CC uses direct 1 and 2; TMI (inside the GAL block) uses GAL direct 6 and 7; AB takes a 16-bit address (high byte to direct 4, low byte to direct 3) then data at direct 1 (registers 0 to 38) or direct 2 (registers 0 to 3). GAL direct 2 is a plain read-only byte: the low nibble is the board revision and the high nibble the CSC and TMI revision, and the diagnostic treats a high nibble of `0xf` as "CSC and TMI absent". Established.
+Indirect register pairs, from the driver and confirmed by the diagnostic's CSC macros: GAL and CSC use direct 0 as the index and direct 1 as the data; CC uses direct 1 and 2; TMI (inside the GAL block) uses GAL direct 6 and 7; AB takes a 16-bit address (high byte to direct 4, low byte to direct 3) then data at direct 1 (registers 0 to 38) or direct 2 (registers 0 to 3). GAL direct 2 is a plain read-only byte: the low nibble is the board revision (the driver tests it against 4) and, in the diagnostic's reading, the high nibble is the CSC and TMI revision, with `0xf` meaning "CSC and TMI absent" (the driver reads those revisions elsewhere; see the identity paragraph below). Established as the register's access and the diagnostic's labels.
+
+**Identity reads at attach, in one place.** The driver stores `0x4210` at `+0x61000` and reads the board id byte at `+0x70008` (must be `0x11`); then three revision bytes: GAL direct 2 (board revision, low nibble tested against 4), TMI indirect 147 and CSC direct 3 (stored plus 1); the VGI1 GIO_ID follows in section 2. Established (driver; [behaviour](behaviour.md#bring-up-sequence), [revisions](behaviour.md#revision-differences)). The two readings of the high nibble of GAL direct 2 differ: the diagnostic's header calls the byte the revision register of the board, TMI and CSC together and treats a high nibble of `0xf` as TMI and CSC absent, while the driver takes the TMI and CSC revisions from their own registers and prints the whole byte as the board's major.minor revision. Nothing held says which is right (inferred for the driver's reading; the diagnostic's is a software expectation). A read of GAL direct 2, TMI indirect 147 and CSC direct 3 together on one board would settle it.
 
 ## 2. Identity and presence (the VGI1 identification register)
 
@@ -129,7 +131,7 @@ Black frames reaching the sink are not caused by the CSC control failure alone: 
 
 | Section | Answer |
 |---|---|
-| register map | [Two register paths, and what must answer](#1-two-register-paths-and-what-must-answer) |
+| register map | [Two register paths, and what must answer](#1-two-register-paths-and-what-must-answer), with the identity and revision reads in its paragraph after the indirect pairs |
 | reset values | Unknown: the power-on contents of the board's registers are not known, only what the driver writes at reset ([Reset values](behaviour.md#reset-values)); would be settled by a read-only capture of those registers from a real Octane with the option before the driver loads |
 | bring-up sequence | [Bring-up sequence](behaviour.md#bring-up-sequence) |
 | interrupts | [Interrupt period, counters and the preroll stall](#6-interrupt-period-counters-and-the-preroll-stall) |
@@ -140,7 +142,7 @@ Black frames reaching the sink are not caused by the CSC control failure alone: 
 | revision differences | [Revision differences](behaviour.md#revision-differences) |
 | software expectations (IRIX, PROM, Linux) | [Software expectations](behaviour.md#software-expectations) |
 | pixel formats and arithmetic | [Pixel formats and arithmetic](behaviour.md#pixel-formats-and-arithmetic) |
-| algorithms | [Interrupt period, counters and the preroll stall](#6-interrupt-period-counters-and-the-preroll-stall) |
+| algorithms | [Interrupt period, counters and the preroll stall](#6-interrupt-period-counters-and-the-preroll-stall) for the driver's timing arithmetic, and [Pixel formats and arithmetic](behaviour.md#pixel-formats-and-arithmetic) for the colour-space converter: its arithmetic is unknown, and only the table and coefficient load sequence ([section 7](#7-colour-space-converter-csc)) is known |
 | errata and driver workarounds | [Errata and driver workarounds](behaviour.md#errata-and-driver-workarounds) |
 | board wiring | [Board wiring](behaviour.md#board-wiring) |
 
