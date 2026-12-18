@@ -111,7 +111,7 @@ The loader opens the listing, reads its first 2092 bytes (`gfxinit` 6.5.30 `0x10
 | 9, 10 | offset, length of the name strings | `0xe19c`, `0x666` | `0xe0ac`, `0x666` |
 | 11 to 522 | 512 32-bit symbol values (loader reads ten of them, below) | | |
 
-Each (offset, length) pair is followed by the next, and the last ends at the file size, in all six files (checked). The earlier note in the disassembler's docstring that header word 4 is an offset is wrong: it is the length of the code section.
+Each (offset, length) pair is followed by the next, and the last ends at the file size, in all six files (checked). Header word 4 is the length of the code section, not an offset.
 
 The code section is a list of segments, each an 8-byte header (byte address, byte length) and then 4-byte records, one per word, so word address = byte address / 4. A final segment of length 0 marks the end. HQ4 listing:
 
