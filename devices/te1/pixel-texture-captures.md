@@ -68,7 +68,7 @@ with distinct alpha values would settle it.
 - `GL_PIXEL_TEX_GEN_Q_CEILING_SGIX` (`0x8184`), `ROUND` (`0x8185`) and `FLOOR` (`0x8186`) are accepted for texture
   parameter `0x2801` and stored at `+0x7c` of the texture object. Round and floor take separate branches that make the
   same update (clear bits 18 and 19, set bit 18 of the word at `+0x58`); ceiling skips it. Why round and floor give
-  identical bits is **unknown**.
+  identical bits is **unknown**: the client's code shows the branches, not the intent, and a draw on a board with a fractional Q coordinate under each mode would show whether the hardware tells them apart.
 - `GL_PIXEL_TEX_GEN_MODE_SGIX` (`0x832b`) returned `GL_INVALID_ENUM` from a get on IRIX 6.5.30, and no enable selector
   was found for the client.
 - `TexImage4DSGIS` accepts targets `0x8134` and `0x8135` and keeps depth and extent in separate image-description state,

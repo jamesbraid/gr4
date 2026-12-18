@@ -282,7 +282,7 @@ client sends; what the board does with them is not.
   `0xd99d85c`). The render-state save routine and the six-word push run at `0xd9a1c28` and `0xd9a1b98`-`0xd9a1c28`.
   TEXMODE2 bit 16 comes from the `+0x14` field of the object at record `+0x4c` being zero (`0xd99e6d0`,
   `0xd99e930`-`0xd99e94c`); it was set on both traced textures, the mipmapped one included. Nothing shows the object is
-  the base image, so the reading "no next level" is not supported and the meaning is **unknown**.
+  the base image, so the reading "no next level" is not supported and the meaning is **unknown**; a trace of a load of a mipmapped texture that shows the object's use, or a texture engine description, would settle it.
 - **Registers not in the first table.** `0x188` and `0x189` (maximum pixel red-green and blue-alpha) are written once per
   context by the texture-manager initialiser, `0x800800` and a per-board table word. `0x187` (TRAM control) carries
   `0x101` in the context setup pair list. The restore helper at `0xd99fe10` also writes TL_MIPMAP, while an ordinary load
@@ -418,7 +418,7 @@ carried from the earlier datasheet and were not re-decoded.
   with 12 in a traced word. The two bits are from traces, not re-read.
 - **Level 0 save.** A save of level 0 read one block more than the level's own: 128 rows for a 64 by 64 level and 320 for a
   128 by 128 one. What the extra block holds is unknown; it may be the border block the client allots after a large level,
-  but nothing read shows that.
+  but nothing read shows that. A physical texture RAM save of a level with a known pattern and border would settle it.
 - **Colour table.** A table of fewer than 256 entries is expanded by repeating each entry (not re-read).
 - **SGIS_texture_select.** The `DUAL_*` and `QUAD_*` formats are stored as two- or four-component texels, the group
   chosen by TEXMODE1 bits 8:7, and only the four-TRAM board advertises the extension. The client picks one of three
@@ -473,7 +473,7 @@ carried from the earlier datasheet and were not re-decoded.
   bit 16 and change TL_MODE bits 10 and 12 together.
 - **Loader border flags.** The diagnostic names four loader border controls (store the border at the outer edge, replicate
   the edge into the border, use border data at the S boundary between texel groups, store the border on top). Their TL_MODE
-  bit positions are **unknown**. TL_MODE bit 14 is set on every load; the diagnostic's word for it reads "bottom-up".
+  bit positions are **unknown**; a trace of a load with each border option set, or the loader's register description, would settle them. TL_MODE bit 14 is set on every load; the diagnostic's word for it reads "bottom-up".
 - **TRAM select as one device a component.** With four TRAMs, each component of a four-component cell lives in a
   different TRAM, so a select slot names one device (one-component textures) or a pair (two). It fits the page counts, the
   absence of slots for RGB and RGBA, the 1 MB board being limited to 16-bit texels, and the report's note that 12-bit
@@ -496,7 +496,7 @@ carried from the earlier datasheet and were not re-decoded.
   8 bits per pixel (**established**, report PDF pages 75 and 83). Texture colour tables are three tables of 256 8-bit
   entries applied after filtering to luminance or RGB textures and shared with the fog table, so the two cannot be used
   together (**established**, PDF page 75). gr4 publishes no width for the sub-texel fraction, the LOD fraction or the
-  bilinear and trilinear weights: filter precision is **unknown**.
+  bilinear and trilinear weights: filter precision is **unknown**; a texture engine data sheet or a rendered gradient on a board would settle it.
 
 ### Conflicts with TE1.h and the earlier gr4 notes
 

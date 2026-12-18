@@ -4,7 +4,7 @@ Texture Engine 1 (TE1), TETRAM Controller (TR1), and Texture Subsystem for SGI I
 
 Texture engine and texture RAM registers and loader registers of the Impact graphics subsystem.
 
-Source: driver readings.
+Source: driver readings. The IRIX 6.5.30 `IP27GR532` OpenGL client (`libGLcore.so`) and the `mgras.a` kernel members `mgras_tex.o`, `mgras_tex_io.o` and `mgras_texsr.o`, read by disassembly and from command-stream traces; IRIX 6.5.22 client traces; the IRIX 6.5.7 standalone diagnostic (its texture register masks and the TRAM revision test); the OCTANE Technical Report section 4.2. Hashes, routines and offsets are in [the traces page](texture-traces.md). Every register is graded inferred or unknown because a client's writes show what software sends, not what the chip does; promoting one needs a chip description or a board read.
 
 Also searched as: TE1, TR1, TRAM, TRAM1, TETRAM Controller, texture engine, texture RAM, texture subsystem, texture mezzanine, TMEZZ, SI+T, MXI texture option, `mgras_tex.o`, `mgras_tex_io.o`, `mgrTM_*`, `libGLcore`.
 
