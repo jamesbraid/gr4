@@ -10,7 +10,7 @@ Texture engine and texture RAM registers and loader registers of the Impact grap
 Unit `te1`, macro prefix `TE`.
 Default source: driver readings.
 
-Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Address spaces
 
