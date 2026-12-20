@@ -498,9 +498,9 @@ carried from the earlier datasheet and were not re-decoded.
   together (**established**, PDF page 75). gr4 publishes no width for the sub-texel fraction, the LOD fraction or the
   bilinear and trilinear weights: filter precision is **unknown**; a texture engine data sheet or a rendered gradient on a board would settle it.
 
-### Conflicts with TE1.h and the earlier gr4 notes
+### Where TE1.h and the other gr4 notes differ
 
-| Item | Traced words on this page | `TE1.h` and the earlier gr4 notes | Reading |
+| Item | Traced words on this page | `TE1.h` and the other gr4 notes | Reading |
 |---|---|---|---|
 | TEXMODE2 bit layout | clamp S, T, R in bits 11 to 13; volume and one-dimensional in 23 and 24 | the comment block agrees on the clamps; its bit definitions put them in bits 2 to 4 and the dimension in bits 9:8 | gr4 calls its definitions guesses and its own traces contradict them; not adopted |
 | TXSIZE depth field | log2 depth in bits 22:19 | definitions put log2 R in bits 11:8; its traces show bits 11:8 repeating the width | not adopted |
