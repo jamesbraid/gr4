@@ -121,8 +121,8 @@ expected values, would settle it.
 | Register | Reading | Grade |
 |---|---|---|
 | `0x140`, `0x141` | background colour for opaque stipples and glyphs; see [2d-transactions.md](2d-transactions.md) for the public driver's byte placement | inferred |
-| `0x147` to `0x14e`, `0x14f` | four screen masks (an x-range then a y-range register each) and the window mode that enables them; see [clipping](../../software/xsgi/clip-and-window-ids.md) | first mask established, masks 2 to 4 inferred |
-| `0x00c` to `0x012`, `0x146` | antialiased-line start, end, deltas, subpixel adjustment and configuration | roles inferred, formats unknown |
+| `0x147` to `0x14e`, `0x14f` | four screen masks (an x-range then a y-range register each) and the window mode that enables them; see [clipping](../../software/xsgi/clip-and-window-ids.md) | established (first mask); inferred (masks 2 to 4) |
+| `0x00c` to `0x012`, `0x146` | antialiased-line start, end, deltas, subpixel adjustment and configuration | inferred (roles); unknown (formats) |
 | `0x040` to `0x044` | integer line start and end (y in 31:16, x in 15:0), two error increments, initial error with octant; RE4 computes these itself when set-up bit is set | inferred |
 | `0x048`, `0x049` | block move delta (dy, dx) and saved octant; block copy's grammar stays unknown | inferred |
 | `0x15a`, `0x15b` | line stipple pattern (16 bits) and repeat | inferred |
