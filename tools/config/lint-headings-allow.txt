@@ -1,0 +1,4 @@
+# Old findings of lint-headings. PATH<TAB>RULE<TAB>COUNT<TAB>REASON; fix the page and lower the count.
+questions/README.md	heading-dated	4	existing when the check was added
+questions/README.md	label-line	1	existing when the check was added
+software/kernel/timing-readback-and-derivation.md	heading-check-record	1	existing when the check was added
