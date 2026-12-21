@@ -1,0 +1,17 @@
+{
+ "labels": [
+  "established",
+  "secondary",
+  "inferred",
+  "unknown",
+  "observed",
+  "software expectation",
+  "approximation"
+ ],
+ "grades": [
+  "established",
+  "inferred",
+  "unknown"
+ ],
+ "partial": false
+}

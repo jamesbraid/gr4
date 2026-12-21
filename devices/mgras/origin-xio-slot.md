@@ -26,8 +26,8 @@ Grades follow [AGENTS.md](../../AGENTS.md#7-published-documents). A published SG
 | Rackmount: graphics interface (SI Viz Console Board Set); the same slot rules (slots 3 to 12, at most one) | 007-3456-003, "XIO Board Slots", printed p. 98 | established |
 | SGI 2100: graphics interface (SI Viz Console Board) is listed among the optional XIO board types. Its Always and Never lists carry no SI Viz Console slot rule: the slots 3 to 12 and one-per-system rules are the Origin2000 guides' | 007-4114-001, "XIO Board Slots", printed p. 25 | established |
 | IRIX 6.4 patch 2379 "introduces support for the SI Viz Console graphics option in Origin 2000 systems", a "new graphics option that was not supported in the IRIX 6.4 release"; the software cannot be installed on other configurations; fixes "Support for SI graphics in Origin 2000" and large physical addresses in the SI graphics driver; a special miniroot is needed for an Origin2000 with an SI Viz Console | patch release note, sections 1.1, 1.3 and 1.5 | established |
-| The patch's install database carries the Origin (IP27) boot objects, the MGRAS libGL and libGLcore, the HQ4 host-interface microcode, the `ge11dump.HQ4` utility and a 1600 x 1024 two-raster-engine video format file | `patchSG0002379.idb` | software expectation |
-| The Origin PROM's board-type table names its MGRAS driver as the "SI/MXI graphics" entry | the Origin graphics I/O module, `prom_gfx_info` | software expectation (source) |
+| The patch's install database carries the Origin (IP27) boot objects, the MGRAS libGL and libGLcore, the HQ4 host-interface microcode, the `ge11dump.HQ4` utility and a 1600 x 1024 two-raster-engine video format file | `patchSG0002379.idb` | established |
+| The Origin PROM's board-type table names its MGRAS driver as the "SI/MXI graphics" entry | the Origin graphics I/O module, `prom_gfx_info` | established (source) |
 
 "SI" is Solid IMPACT's abbreviation throughout the IMPACT documents ([board-identity.md](board-identity.md)); the patch's own
 bug title says "SI graphics", and its payload is the MGRAS driver set above. That the "SI Viz Console" is Solid IMPACT is therefore

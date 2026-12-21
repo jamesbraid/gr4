@@ -2,7 +2,7 @@
 <!-- generated from devices/mgras/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 af950d516bf3d637b589146f036cfd4ea54ea8bb9955b1439d24808461081890 -->
+<!-- input sha256 2a37b064a876336b59a31ad09e002ed4942503ee5ca8b072f3a59266e300b287 -->
 <genxml unit="mgras" prefix="MGRAS" title="board-level words of the Impact graphics subsystem" from="driver and firmware readings">
   <doc>Board-level words of the Impact graphics subsystem.</doc>
   <enum name="bdvers2_product">
@@ -22,21 +22,21 @@
     <value name="three_bytes" value="3" grade="inferred"/>
   </enum>
   <enum name="hq_ge_select_ge_select">
-    <value name="ge0" value="2" grade="software expectation"/>
-    <value name="ge1" value="3" grade="software expectation"/>
+    <value name="ge0" value="2" grade="established"/>
+    <value name="ge1" value="3" grade="established"/>
   </enum>
   <enum name="mco_id_board">
-    <value name="present_single_read" value="4" grade="software expectation"/>
-    <value name="present" value="10" grade="software expectation"/>
+    <value name="present_single_read" value="4" grade="established"/>
+    <value name="present" value="10" grade="established"/>
   </enum>
   <enum name="mco_index_bank">
-    <value name="overlay_dac_a" value="0" grade="software expectation"/>
-    <value name="overlay_dac_b" value="1" grade="software expectation"/>
-    <value name="true_colour_dac_a" value="2" grade="software expectation"/>
-    <value name="true_colour_dac_b" value="3" grade="software expectation"/>
-    <value name="control_1" value="8" grade="software expectation"/>
-    <value name="control_2" value="9" grade="software expectation"/>
-    <value name="control_3" value="10" grade="software expectation"/>
+    <value name="overlay_dac_a" value="0" grade="established"/>
+    <value name="overlay_dac_b" value="1" grade="established"/>
+    <value name="true_colour_dac_a" value="2" grade="established"/>
+    <value name="true_colour_dac_b" value="3" grade="established"/>
+    <value name="control_1" value="8" grade="established"/>
+    <value name="control_2" value="9" grade="established"/>
+    <value name="control_3" value="10" grade="established"/>
   </enum>
   <enum name="monitor_id_monitor">
     <value name="unidentified" value="0" grade="inferred"/>
@@ -96,13 +96,13 @@ bits, not the last write (inferred). Inferred from the kernel object.</doc>
     <field name="tram_field_1" start="26" size="2" type="uint" grade="inferred"/>
     <field name="tram_field_0" start="24" size="2" type="uint" grade="inferred"/>
   </struct>
-  <struct name="BDVERS2" size="4" grade="software expectation" from="driver and firmware readings">
+  <struct name="BDVERS2" size="4" grade="established" from="driver and firmware readings">
     <doc>Second board-version word, read 0x62488 above the board register
 base: the start of device 9's window, register select 1, one-byte width. The
 kernel's board-information routine loads it as a word and works only on its
 top byte (the first byte at that address). Bits 30:29 of the word, bits 6:5
 of that byte, are the product field. The value 1 takes the path with one
-engine and no second board. Software expectation from the routine's machine words, in
+engine and no second board. Established from the routine's machine words, in
 the kernel object of the base distribution's graphics module; not a bus
 measurement. That a Solid Impact board reports 1 is inferred: no plain Solid
 board's byte has been captured, and the Octane SI boards with texture that
@@ -110,7 +110,7 @@ were captured report 2 (devices/mgras/board-identity.md).
 Bits 1:0 and 4:2 of the byte are the GE count and the MGRAS revision (fields
 below). How board revision numbers map to products is inferred. The board's version bytes are
 also numbered 0 and 1 elsewhere; this is byte 1.</doc>
-    <field name="product" start="29" size="2" type="bdvers2_product" grade="software expectation"/>
+    <field name="product" start="29" size="2" type="bdvers2_product" grade="established"/>
     <field name="mgras_revision" start="26" size="3" type="uint" grade="inferred"/>
     <field name="ge_count" start="24" size="2" type="uint" grade="inferred"/>
     <test value="0x20000000" kind="example">
@@ -204,27 +204,27 @@ and 2-13 of the GIO32 specification, 6 May 1992): product ID code in bits
       <expect field="product" value="144"/>
     </test>
   </struct>
-  <struct name="HQ4_NUMERIC_PACKET" size="8" grade="software expectation" from="OpenBSD impact(4) driver register header">
+  <struct name="HQ4_NUMERIC_PACKET" size="8" grade="established" from="OpenBSD impact(4) driver register header">
     <doc>One command written to the normal command FIFO, as the public driver packs it:
 the constant framing 0x0018000400000000, the register selector shifted left 40
 bits, and the 32-bit payload. The execute mark adds 0x0004000000000000 and is
 set on the write that starts a drawing operation. The layout is the driver's
 software expectation; what the board does with each field is not established.</doc>
     <field name="execute" start="50" size="1" type="uint" grade="inferred"/>
-    <field name="selector" start="40" size="9" type="uint" grade="software expectation"/>
-    <field name="payload" start="0" size="32" type="uint" grade="software expectation"/>
+    <field name="selector" start="40" size="9" type="uint" grade="established"/>
+    <field name="payload" start="0" size="32" type="uint" grade="established"/>
     <test value="0x1c450400000018" kind="example">
       <expect field="execute" value="1"/>
       <expect field="selector" value="69"/>
       <expect field="payload" value="24"/>
     </test>
   </struct>
-  <struct name="HQ_GE_SELECT" size="4" grade="software expectation" from="driver and firmware readings">
+  <struct name="HQ_GE_SELECT" size="4" grade="established" from="driver and firmware readings">
     <doc>Host interface control word. Its geometry engine select field chooses which
 geometry engine the next program upload reaches. The kernel sets the field
 before it loads each engine and restores the old word afterwards. The bus
 meaning of each value is inferred.</doc>
-    <field name="ge_select" start="4" size="2" type="hq_ge_select_ge_select" grade="software expectation"/>
+    <field name="ge_select" start="4" size="2" type="hq_ge_select_ge_select" grade="established"/>
   </struct>
   <struct name="HQ_REVISION" size="4" grade="inferred" from="driver and firmware readings">
     <doc>Board word at address 0x000000, the first identity read IRIX makes.
@@ -248,7 +248,7 @@ re-read. The chip family on IMPACT boards is unknown.</doc>
     <field name="done" start="1" size="1" type="uint" grade="inferred"/>
     <field name="level" start="0" size="1" type="uint" grade="inferred"/>
   </struct>
-  <struct name="MCO_ID" size="4" grade="software expectation" from="driver and firmware readings">
+  <struct name="MCO_ID" size="4" grade="established" from="driver and firmware readings">
     <doc>Identification byte of the multi-channel option board (the byte at the
 index port's register select 0). The kernel's probe has two shapes,
 split by the host machine family and not by software release; both give
@@ -262,22 +262,22 @@ not interchangeable.
    nibble is 4. No second write, no match test, and the byte read is at
    a different offset from the byte written; whether those name one
    register is unknown.
-Software expectation from the probe routine's machine words in each held build,
+Established from the probe routine's machine words in each held build,
 not a bus measurement. Not held: an Indigo2-class kernel from the later
 of the two releases, so its shape there is unknown. The build-by-build
 table is in questions/README.md.</doc>
-    <field name="board" start="4" size="4" type="mco_id_board" grade="software expectation"/>
-    <field name="revision" start="0" size="4" type="uint" grade="software expectation"/>
+    <field name="board" start="4" size="4" type="mco_id_board" grade="established"/>
+    <field name="revision" start="0" size="4" type="uint" grade="established"/>
   </struct>
-  <struct name="MCO_INDEX" size="4" grade="software expectation" from="driver and firmware readings">
+  <struct name="MCO_INDEX" size="4" grade="established" from="driver and firmware readings">
     <doc>Index byte of the multi-channel option board, written to the board's
 index port before each access to its data port. The high nibble picks a
 device, the low nibble a port on it. Banks 2 and 3 are the two
 true-colour DACs of the option, banks 0 and 1 its two overlay-palette
 DACs, and banks 8 to 10 its three control registers. Ports on a DAC are
 offsets from its bank base; the full map is in questions/README.md.</doc>
-    <field name="bank" start="4" size="4" type="mco_index_bank" grade="software expectation"/>
-    <field name="port" start="0" size="4" type="uint" grade="software expectation"/>
+    <field name="bank" start="4" size="4" type="mco_index_bank" grade="established"/>
+    <field name="port" start="0" size="4" type="uint" grade="established"/>
     <test value="0x90" kind="vector">
       <expect field="port" value="0"/>
       <expect field="bank" value="9"/>
@@ -300,7 +300,7 @@ monitor attached is unknown. Inferred from the kernel object and owner captures.
 selected. Bits 21:20 hold the raster engine count less one. The kernel writes
 this field to every pixel processor when it initialises the board, so each
 pixel processor learns how many raster engines share the screen. The field
-being written is software expectation; the pixel processor's use of it is inferred.
+being written is established; the pixel processor's use of it is inferred.
 
 The kernel writes it with XMAP index 0 selected as `((raster engine count - 1)
 &amp; 3) &lt;&lt; 20 | 0x0008073f`: 0x0008073f for one engine, 0x0018073f for two. During
@@ -308,7 +308,7 @@ initialisation the first write is 0x0048073f with the same shifted count, and
 the word ends in the 0x0008073f form. Read with the XMAP configuration layout
 (cursor plane mask 9:0, constant alpha 18:11, auto-increment 19), the word has
 mask 0x33f, alpha 0 and auto-increment on, and bit 10 set, which that layout
-does not name; that reading is inferred. Bits 10 and 22 are unknown. The values and where each is written are software expectation; the sites are
+does not name; that reading is inferred. Bits 10 and 22 are unknown. The values and where each is written are established; the sites are
 on the two-engine page.</doc>
     <field name="re_count_less_one" start="20" size="2" type="uint" grade="inferred"/>
   </struct>
@@ -341,69 +341,69 @@ measurement. The revision field is RE4_REVISION.</doc>
 revision. Inferred from the kernel object.</doc>
     <field name="vc3_revision" start="6" size="2" type="uint" grade="inferred"/>
   </struct>
-  <constant name="ADV473_PORT_ADDR" value="0x0" grade="software expectation"/>
-  <constant name="ADV473_PORT_COMMAND" value="0x6" grade="software expectation"/>
+  <constant name="ADV473_PORT_ADDR" value="0x0" grade="established"/>
+  <constant name="ADV473_PORT_COMMAND" value="0x6" grade="established"/>
   <constant name="ADV473_PORT_MASK" value="0x2" grade="inferred"/>
-  <constant name="ADV473_PORT_PALETTE" value="0x1" grade="software expectation"/>
-  <constant name="ADV7162_BLANK_VALUE" value="0x0" grade="software expectation"/>
-  <constant name="ADV7162_ID_VALUE" value="0x79" grade="software expectation"/>
-  <constant name="ADV7162_PORT_DATA" value="0x2" grade="software expectation"/>
-  <constant name="ADV7162_PORT_PALETTE" value="0x1" grade="software expectation"/>
-  <constant name="ADV7162_PORT_POINTER" value="0x0" grade="software expectation"/>
+  <constant name="ADV473_PORT_PALETTE" value="0x1" grade="established"/>
+  <constant name="ADV7162_BLANK_VALUE" value="0x0" grade="established"/>
+  <constant name="ADV7162_ID_VALUE" value="0x79" grade="established"/>
+  <constant name="ADV7162_PORT_DATA" value="0x2" grade="established"/>
+  <constant name="ADV7162_PORT_PALETTE" value="0x1" grade="established"/>
+  <constant name="ADV7162_PORT_POINTER" value="0x0" grade="established"/>
   <constant name="ADV7162_PORT_PROBE" value="0x3" grade="inferred"/>
   <constant name="ADV7162_REG_BLANK" value="0x4" grade="established"/>
-  <constant name="ADV7162_REG_ID" value="0x3" grade="software expectation"/>
-  <constant name="ADV7162_RESTORE_VALUE" value="0xffff" grade="software expectation"/>
-  <constant name="BOARD_CONFIG_AFTER_RESET" value="0x40000000" grade="software expectation"/>
-  <constant name="BOARD_CONFIG_OFFSET" value="0x72408" grade="software expectation"/>
-  <constant name="BOARD_CONFIG_TIMING_RUN" value="0xe8000000" grade="software expectation"/>
-  <constant name="BOARD_CONFIG_TIMING_START" value="0xc8000000" grade="software expectation"/>
-  <constant name="CMAP_ENTRIES" value="0x2000" grade="software expectation"/>
-  <constant name="DAC_ADDR_HIGH_PORT" value="0x71810" grade="software expectation"/>
-  <constant name="DAC_ADDR_LOW_PORT" value="0x71811" grade="software expectation"/>
-  <constant name="DAC_DATA_PORT" value="0x71910" grade="software expectation"/>
-  <constant name="DAC_GAMMA_PORT" value="0x71890" grade="software expectation"/>
-  <constant name="DCBCTRL_DEV15_VALUE" value="0x14a58" grade="software expectation"/>
-  <constant name="DCBCTRL_DEV1_VALUE" value="0x1088" grade="software expectation"/>
-  <constant name="DCBCTRL_DEV3_VALUE" value="0x108c" grade="software expectation"/>
-  <constant name="DCBCTRL_DEV4_VALUE" value="0x108c" grade="software expectation"/>
-  <constant name="DCBCTRL_DEV5_VALUE" value="0x108c" grade="software expectation"/>
-  <constant name="DCBCTRL_DEV6_VALUE" value="0x1084" grade="software expectation"/>
-  <constant name="DCBCTRL_DEV7_VALUE" value="0x318c" grade="software expectation"/>
-  <constant name="DCBCTRL_DEV8_VALUE" value="0x210a" grade="software expectation"/>
-  <constant name="DCBCTRL_DEV9_VALUE" value="0x1090" grade="software expectation"/>
-  <constant name="DCBCTRL_EXTRA_A_OFFSET" value="0x11088" grade="software expectation"/>
-  <constant name="DCBCTRL_EXTRA_A_VALUE" value="0x68f" grade="software expectation"/>
-  <constant name="DCBCTRL_EXTRA_B_OFFSET" value="0x60008" grade="software expectation"/>
-  <constant name="DCBCTRL_EXTRA_B_VALUE" value="0x2" grade="software expectation"/>
-  <constant name="DCBCTRL_OCTANE_BASE" value="0x61000" grade="software expectation"/>
-  <constant name="GE0_UPLOAD_PORT_A" value="0x58040" grade="software expectation"/>
-  <constant name="GE0_UPLOAD_PORT_B" value="0x58044" grade="software expectation"/>
-  <constant name="GE1_UPLOAD_PORT_A" value="0x58048" grade="software expectation"/>
-  <constant name="GE1_UPLOAD_PORT_B" value="0x5804c" grade="software expectation"/>
-  <constant name="GE_READBACK_PORT_A" value="0x5822c" grade="software expectation"/>
-  <constant name="GE_READBACK_PORT_B" value="0x58230" grade="software expectation"/>
+  <constant name="ADV7162_REG_ID" value="0x3" grade="established"/>
+  <constant name="ADV7162_RESTORE_VALUE" value="0xffff" grade="established"/>
+  <constant name="BOARD_CONFIG_AFTER_RESET" value="0x40000000" grade="established"/>
+  <constant name="BOARD_CONFIG_OFFSET" value="0x72408" grade="established"/>
+  <constant name="BOARD_CONFIG_TIMING_RUN" value="0xe8000000" grade="established"/>
+  <constant name="BOARD_CONFIG_TIMING_START" value="0xc8000000" grade="established"/>
+  <constant name="CMAP_ENTRIES" value="0x2000" grade="established"/>
+  <constant name="DAC_ADDR_HIGH_PORT" value="0x71810" grade="established"/>
+  <constant name="DAC_ADDR_LOW_PORT" value="0x71811" grade="established"/>
+  <constant name="DAC_DATA_PORT" value="0x71910" grade="established"/>
+  <constant name="DAC_GAMMA_PORT" value="0x71890" grade="established"/>
+  <constant name="DCBCTRL_DEV15_VALUE" value="0x14a58" grade="established"/>
+  <constant name="DCBCTRL_DEV1_VALUE" value="0x1088" grade="established"/>
+  <constant name="DCBCTRL_DEV3_VALUE" value="0x108c" grade="established"/>
+  <constant name="DCBCTRL_DEV4_VALUE" value="0x108c" grade="established"/>
+  <constant name="DCBCTRL_DEV5_VALUE" value="0x108c" grade="established"/>
+  <constant name="DCBCTRL_DEV6_VALUE" value="0x1084" grade="established"/>
+  <constant name="DCBCTRL_DEV7_VALUE" value="0x318c" grade="established"/>
+  <constant name="DCBCTRL_DEV8_VALUE" value="0x210a" grade="established"/>
+  <constant name="DCBCTRL_DEV9_VALUE" value="0x1090" grade="established"/>
+  <constant name="DCBCTRL_EXTRA_A_OFFSET" value="0x11088" grade="established"/>
+  <constant name="DCBCTRL_EXTRA_A_VALUE" value="0x68f" grade="established"/>
+  <constant name="DCBCTRL_EXTRA_B_OFFSET" value="0x60008" grade="established"/>
+  <constant name="DCBCTRL_EXTRA_B_VALUE" value="0x2" grade="established"/>
+  <constant name="DCBCTRL_OCTANE_BASE" value="0x61000" grade="established"/>
+  <constant name="GE0_UPLOAD_PORT_A" value="0x58040" grade="established"/>
+  <constant name="GE0_UPLOAD_PORT_B" value="0x58044" grade="established"/>
+  <constant name="GE1_UPLOAD_PORT_A" value="0x58048" grade="established"/>
+  <constant name="GE1_UPLOAD_PORT_B" value="0x5804c" grade="established"/>
+  <constant name="GE_READBACK_PORT_A" value="0x5822c" grade="established"/>
+  <constant name="GE_READBACK_PORT_B" value="0x58230" grade="established"/>
   <constant name="GL_CLIENT_FIFO_PROCESS_ADDR" value="0x124400" grade="inferred"/>
-  <constant name="HQ4_NORMAL_FIFO_OFFSET" value="0x20400" grade="software expectation" from="OpenBSD impact(4) driver register header"/>
-  <constant name="HQ_BUS_STATUS_OFFSET" value="0x20100" grade="software expectation"/>
-  <constant name="HQ_CTXSW_RETURN_CMD" value="0xf400" grade="software expectation"/>
-  <constant name="HQ_CTXSW_START_OFFSET" value="0x130500" grade="software expectation"/>
-  <constant name="HQ_CTXSW_START_VALUE" value="0x4fc" grade="software expectation"/>
-  <constant name="HQ_CTXSW_TAIL_OFFSET" value="0x40088" grade="software expectation"/>
-  <constant name="HQ_CTXSW_WAIT_MASK" value="0x1eff" grade="software expectation"/>
-  <constant name="HQ_CTXSW_WAIT_OFFSET" value="0x8000" grade="software expectation"/>
-  <constant name="HQ_CTX_ENAB_CLEAR_OFFSET" value="0x11038" grade="software expectation"/>
-  <constant name="HQ_CTX_ENAB_OFFSET" value="0x11030" grade="software expectation"/>
-  <constant name="HQ_CTX_WORD_OFFSET" value="0x11008" grade="software expectation"/>
+  <constant name="HQ4_NORMAL_FIFO_OFFSET" value="0x20400" grade="established" from="OpenBSD impact(4) driver register header"/>
+  <constant name="HQ_BUS_STATUS_OFFSET" value="0x20100" grade="established"/>
+  <constant name="HQ_CTXSW_RETURN_CMD" value="0xf400" grade="established"/>
+  <constant name="HQ_CTXSW_START_OFFSET" value="0x130500" grade="established"/>
+  <constant name="HQ_CTXSW_START_VALUE" value="0x4fc" grade="established"/>
+  <constant name="HQ_CTXSW_TAIL_OFFSET" value="0x40088" grade="established"/>
+  <constant name="HQ_CTXSW_WAIT_MASK" value="0x1eff" grade="established"/>
+  <constant name="HQ_CTXSW_WAIT_OFFSET" value="0x8000" grade="established"/>
+  <constant name="HQ_CTX_ENAB_CLEAR_OFFSET" value="0x11038" grade="established"/>
+  <constant name="HQ_CTX_ENAB_OFFSET" value="0x11030" grade="established"/>
+  <constant name="HQ_CTX_WORD_OFFSET" value="0x11008" grade="established"/>
   <constant name="HQ_FIFO_CTL0_OFFSET" value="0x40000" grade="inferred"/>
   <constant name="HQ_FIFO_CTL2_OFFSET" value="0x40010" grade="inferred"/>
   <constant name="HQ_FIFO_CTL3_OFFSET" value="0x40020" grade="inferred"/>
   <constant name="HQ_FIFO_CTL4_OFFSET" value="0x40028" grade="inferred"/>
   <constant name="HQ_FIFO_CTL5_OFFSET" value="0x40030" grade="inferred"/>
-  <constant name="HQ_FIFO_LOWATER_OFFSET" value="0x40008" grade="software expectation"/>
+  <constant name="HQ_FIFO_LOWATER_OFFSET" value="0x40008" grade="established"/>
   <constant name="HQ_FIFO_STATUS_OFFSET" value="0x20008" grade="inferred"/>
   <constant name="HQ_FLOW_TIMEOUT_OFFSET" value="0x40078" grade="inferred"/>
-  <constant name="HQ_GE_SELECT_ADDR" value="0x11000" grade="software expectation"/>
+  <constant name="HQ_GE_SELECT_ADDR" value="0x11000" grade="established"/>
   <constant name="HQ_GL_DMA_STATUS_OFFSET" value="0x20200" grade="inferred"/>
   <constant name="HQ_GL_DMA_STATUS_WAIT_MASK" value="0x1eff" grade="inferred"/>
   <constant name="HQ_GL_FLAGS_OFFSET" value="0x20010" grade="inferred"/>
@@ -420,96 +420,96 @@ revision. Inferred from the kernel object.</doc>
   <constant name="HQ_INTR_DEST_LOWER_OFFSET" value="0x11068" grade="inferred"/>
   <constant name="HQ_INTR_DEST_UPPER_OFFSET" value="0x11060" grade="inferred"/>
   <constant name="HQ_INTR_ENAB_CLEAR_OFFSET" value="0x11048" grade="inferred"/>
-  <constant name="HQ_INTR_ENAB_DEFAULT" value="0x3008a200" grade="software expectation"/>
-  <constant name="HQ_INTR_ENAB_SET_OFFSET" value="0x11040" grade="software expectation"/>
+  <constant name="HQ_INTR_ENAB_DEFAULT" value="0x3008a200" grade="established"/>
+  <constant name="HQ_INTR_ENAB_SET_OFFSET" value="0x11040" grade="established"/>
   <constant name="HQ_INTR_LEVEL2_CLEAR_OFFSET" value="0x11058" grade="inferred"/>
-  <constant name="HQ_INTR_LEVEL2_ENAB_OFFSET" value="0x11050" grade="software expectation"/>
-  <constant name="HQ_INTR_LEVEL2_LOWATER" value="0x10" grade="software expectation"/>
+  <constant name="HQ_INTR_LEVEL2_ENAB_OFFSET" value="0x11050" grade="established"/>
+  <constant name="HQ_INTR_LEVEL2_LOWATER" value="0x10" grade="established"/>
   <constant name="HQ_INTR_PENDING_CLEAR_OFFSET" value="0x11028" grade="inferred"/>
-  <constant name="HQ_INTR_SRC_CTX_ACK1" value="0x80000" grade="software expectation"/>
-  <constant name="HQ_INTR_SRC_CTX_ACK2" value="0x10000000" grade="software expectation"/>
-  <constant name="HQ_INTR_SRC_DMA_OVERFLOW" value="0x8000" grade="software expectation"/>
-  <constant name="HQ_INTR_SRC_DMA_RANGE" value="0x2000" grade="software expectation"/>
-  <constant name="HQ_INTR_SRC_FIFO_OVERFLOW" value="0x20000000" grade="software expectation"/>
-  <constant name="HQ_INTR_SRC_PRIV" value="0x4000" grade="software expectation"/>
-  <constant name="HQ_INTR_SRC_PROGRAM_ERROR" value="0x200" grade="software expectation"/>
-  <constant name="HQ_INTR_SRC_RELEASE" value="0x10000" grade="software expectation"/>
-  <constant name="HQ_INTR_SRC_SWAP" value="0x400" grade="software expectation"/>
-  <constant name="HQ_INTR_STATUS_OFFSET" value="0x11020" grade="software expectation"/>
-  <constant name="HQ_INTR_VECTOR_OFFSET" value="0x11070" grade="software expectation"/>
+  <constant name="HQ_INTR_SRC_CTX_ACK1" value="0x80000" grade="established"/>
+  <constant name="HQ_INTR_SRC_CTX_ACK2" value="0x10000000" grade="established"/>
+  <constant name="HQ_INTR_SRC_DMA_OVERFLOW" value="0x8000" grade="established"/>
+  <constant name="HQ_INTR_SRC_DMA_RANGE" value="0x2000" grade="established"/>
+  <constant name="HQ_INTR_SRC_FIFO_OVERFLOW" value="0x20000000" grade="established"/>
+  <constant name="HQ_INTR_SRC_PRIV" value="0x4000" grade="established"/>
+  <constant name="HQ_INTR_SRC_PROGRAM_ERROR" value="0x200" grade="established"/>
+  <constant name="HQ_INTR_SRC_RELEASE" value="0x10000" grade="established"/>
+  <constant name="HQ_INTR_SRC_SWAP" value="0x400" grade="established"/>
+  <constant name="HQ_INTR_STATUS_OFFSET" value="0x11020" grade="established"/>
+  <constant name="HQ_INTR_VECTOR_OFFSET" value="0x11070" grade="established"/>
   <constant name="HQ_SERIAL_MASTER_OFFSET" value="0x11098" grade="inferred"/>
-  <constant name="HQ_SWAP_ACK_VALUE" value="0x401" grade="software expectation"/>
-  <constant name="HQ_SWAP_CMD" value="0x3700" grade="software expectation"/>
-  <constant name="HQ_VC3_RETRACE_OFFSET" value="0x72038" grade="software expectation"/>
+  <constant name="HQ_SWAP_ACK_VALUE" value="0x401" grade="established"/>
+  <constant name="HQ_SWAP_CMD" value="0x3700" grade="established"/>
+  <constant name="HQ_VC3_RETRACE_OFFSET" value="0x72038" grade="established"/>
   <constant name="HQ_VIDEO_DMA_CONTROL_OFFSET" value="0x81010" grade="inferred"/>
   <constant name="HQ_VIDEO_DMA_DESCRIPTOR_OFFSET" value="0x81000" grade="inferred"/>
   <constant name="HQ_VIDEO_DMA_MODE_OFFSET" value="0x81018" grade="inferred"/>
   <constant name="HQ_VIDEO_DMA_SOURCE_OFFSET" value="0x60018" grade="inferred"/>
-  <constant name="MCO_BANK_BASE_CH0" value="0x0" grade="software expectation"/>
-  <constant name="MCO_BANK_BASE_CH1" value="0x20" grade="software expectation"/>
-  <constant name="MCO_BANK_BASE_CH2" value="0x30" grade="software expectation"/>
-  <constant name="MCO_BANK_BASE_CH3" value="0x0" grade="software expectation"/>
-  <constant name="MCO_BANK_BASE_CH4" value="0x10" grade="software expectation"/>
-  <constant name="MCO_DAC_LUT_ENTRIES" value="0x100" grade="software expectation"/>
-  <constant name="MCO_DAC_LUT_ENTRY_BITS" value="0xa" grade="software expectation"/>
-  <constant name="MCO_ID_ABSENT" value="0xff" grade="software expectation"/>
-  <constant name="MCO_ID_PROBE_SINGLE_READ_OFFSET" value="0x70008" grade="software expectation"/>
-  <constant name="MCO_ID_PROBE_SINGLE_TIMING_SELECT_FIRST" value="0x14" grade="software expectation"/>
-  <constant name="MCO_ID_PROBE_SINGLE_TIMING_SELECT_SECOND" value="0x0" grade="software expectation"/>
-  <constant name="MCO_ID_PROBE_SINGLE_WRITE_OFFSET" value="0x72c08" grade="software expectation"/>
-  <constant name="MCO_ID_PROBE_WRITE_FIRST" value="0xff" grade="software expectation"/>
-  <constant name="MCO_ID_PROBE_WRITE_SECOND" value="0x0" grade="software expectation"/>
-  <constant name="MCO_ID_SPECIAL_PRESENT" value="0x1" grade="software expectation"/>
-  <constant name="MCO_LOAD_CTRL_FIRST" value="0xfe" grade="software expectation"/>
-  <constant name="MCO_LOAD_CTRL_SECOND" value="0x1" grade="software expectation"/>
-  <constant name="MCO_LOAD_IMAGE_BYTES" value="0xf688" grade="software expectation"/>
-  <constant name="MCO_LOAD_PAD_BYTES" value="0x14" grade="software expectation"/>
-  <constant name="MCO_LOAD_STATUS_AFTER_SECOND" value="0x6" grade="software expectation"/>
-  <constant name="MCO_LOAD_STATUS_FIRST" value="0x0" grade="software expectation"/>
-  <constant name="MCO_SEL_FPGA_CTRL" value="0x1" grade="software expectation"/>
-  <constant name="MCO_SEL_FPGA_DATA" value="0x0" grade="software expectation"/>
-  <constant name="MCO_SEL_TIMING_DATA" value="0x5" grade="software expectation"/>
-  <constant name="MCO_SEL_TIMING_RAM" value="0x7" grade="software expectation"/>
-  <constant name="MCO_SEL_TIMING_REG" value="0x4" grade="software expectation"/>
-  <constant name="MGRAS_SET_GENLOCK_REQUEST" value="0x6d670014" grade="software expectation"/>
-  <constant name="MGRAS_VIDEO_TEXTURE_XFER_REQUEST" value="0x6d670016" grade="software expectation"/>
-  <constant name="PCD_SERIAL_PORT" value="0x70400" grade="software expectation"/>
-  <constant name="PP1_SELECT_ADDR" value="0x71c08" grade="software expectation"/>
+  <constant name="MCO_BANK_BASE_CH0" value="0x0" grade="established"/>
+  <constant name="MCO_BANK_BASE_CH1" value="0x20" grade="established"/>
+  <constant name="MCO_BANK_BASE_CH2" value="0x30" grade="established"/>
+  <constant name="MCO_BANK_BASE_CH3" value="0x0" grade="established"/>
+  <constant name="MCO_BANK_BASE_CH4" value="0x10" grade="established"/>
+  <constant name="MCO_DAC_LUT_ENTRIES" value="0x100" grade="established"/>
+  <constant name="MCO_DAC_LUT_ENTRY_BITS" value="0xa" grade="established"/>
+  <constant name="MCO_ID_ABSENT" value="0xff" grade="established"/>
+  <constant name="MCO_ID_PROBE_SINGLE_READ_OFFSET" value="0x70008" grade="established"/>
+  <constant name="MCO_ID_PROBE_SINGLE_TIMING_SELECT_FIRST" value="0x14" grade="established"/>
+  <constant name="MCO_ID_PROBE_SINGLE_TIMING_SELECT_SECOND" value="0x0" grade="established"/>
+  <constant name="MCO_ID_PROBE_SINGLE_WRITE_OFFSET" value="0x72c08" grade="established"/>
+  <constant name="MCO_ID_PROBE_WRITE_FIRST" value="0xff" grade="established"/>
+  <constant name="MCO_ID_PROBE_WRITE_SECOND" value="0x0" grade="established"/>
+  <constant name="MCO_ID_SPECIAL_PRESENT" value="0x1" grade="established"/>
+  <constant name="MCO_LOAD_CTRL_FIRST" value="0xfe" grade="established"/>
+  <constant name="MCO_LOAD_CTRL_SECOND" value="0x1" grade="established"/>
+  <constant name="MCO_LOAD_IMAGE_BYTES" value="0xf688" grade="established"/>
+  <constant name="MCO_LOAD_PAD_BYTES" value="0x14" grade="established"/>
+  <constant name="MCO_LOAD_STATUS_AFTER_SECOND" value="0x6" grade="established"/>
+  <constant name="MCO_LOAD_STATUS_FIRST" value="0x0" grade="established"/>
+  <constant name="MCO_SEL_FPGA_CTRL" value="0x1" grade="established"/>
+  <constant name="MCO_SEL_FPGA_DATA" value="0x0" grade="established"/>
+  <constant name="MCO_SEL_TIMING_DATA" value="0x5" grade="established"/>
+  <constant name="MCO_SEL_TIMING_RAM" value="0x7" grade="established"/>
+  <constant name="MCO_SEL_TIMING_REG" value="0x4" grade="established"/>
+  <constant name="MGRAS_SET_GENLOCK_REQUEST" value="0x6d670014" grade="established"/>
+  <constant name="MGRAS_VIDEO_TEXTURE_XFER_REQUEST" value="0x6d670016" grade="established"/>
+  <constant name="PCD_SERIAL_PORT" value="0x70400" grade="established"/>
+  <constant name="PP1_SELECT_ADDR" value="0x71c08" grade="established"/>
   <constant name="RDRAM_ADDR_PORT_ADDR" value="0x2c570" grade="inferred"/>
   <constant name="RDRAM_BUFFER_PORT_ADDR" value="0x2c5b4" grade="inferred"/>
-  <constant name="RDRAM_DATA_PORT_ADDR" value="0x2c574" grade="software expectation"/>
+  <constant name="RDRAM_DATA_PORT_ADDR" value="0x2c574" grade="established"/>
   <constant name="RSS_RE_SELECT_PIO_ADDR" value="0x2c448" grade="inferred"/>
-  <constant name="RSS_RE_SELECT_REG" value="0x112" grade="software expectation"/>
+  <constant name="RSS_RE_SELECT_REG" value="0x112" grade="established"/>
   <constant name="VC3_DISPLAY_GENLOCK" value="0x40" grade="inferred"/>
   <constant name="VC3_DISPLAY_GENSYNC" value="0x20" grade="inferred"/>
   <constant name="VC3_DISPLAY_RETRACE_ENABLE" value="0x1" grade="inferred"/>
   <constant name="VC3_DISPLAY_TIMING_BITS" value="0x1e" grade="inferred"/>
-  <constant name="VC3_FRAME_TABLE_SRAM_ADDR" value="0x380" grade="software expectation"/>
-  <constant name="VC3_REG_CONFIG" value="0x1f" grade="software expectation"/>
-  <constant name="VC3_REG_CURS_CONTROL" value="0x1d" grade="software expectation"/>
-  <constant name="VC3_REG_CURS_EP" value="0x1" grade="software expectation"/>
-  <constant name="VC3_REG_CURS_TBL_PTR" value="0xc" grade="software expectation"/>
-  <constant name="VC3_REG_CURS_X_LOC" value="0x2" grade="software expectation"/>
-  <constant name="VC3_REG_CURS_Y_LOC" value="0x3" grade="software expectation"/>
-  <constant name="VC3_REG_CUR_CURSOR_X" value="0xe" grade="software expectation"/>
-  <constant name="VC3_REG_DID_EP1" value="0x4" grade="software expectation"/>
-  <constant name="VC3_REG_DID_EP2" value="0x5" grade="software expectation"/>
-  <constant name="VC3_REG_DID_FRAMETAB1" value="0x10" grade="software expectation"/>
-  <constant name="VC3_REG_DID_FRAMETAB2" value="0x12" grade="software expectation"/>
-  <constant name="VC3_REG_DID_LINETAB1" value="0x11" grade="software expectation"/>
-  <constant name="VC3_REG_DID_LINETAB2" value="0x13" grade="software expectation"/>
-  <constant name="VC3_REG_DISPLAY_CONTROL" value="0x1e" grade="software expectation"/>
-  <constant name="VC3_REG_RAM_ADDR" value="0x7" grade="software expectation"/>
-  <constant name="VC3_REG_SCAN_LENGTH" value="0x6" grade="software expectation"/>
-  <constant name="VC3_REG_VERT_LINE_COUNT" value="0xb" grade="software expectation"/>
-  <constant name="VC3_REG_VID_EP" value="0x0" grade="software expectation"/>
-  <constant name="VC3_REG_VT_FRAME_TBL_PTR" value="0x8" grade="software expectation"/>
-  <constant name="VC3_REG_VT_LINES_RUN" value="0xa" grade="software expectation"/>
-  <constant name="VC3_REG_VT_LINE_SEQ_PTR" value="0x9" grade="software expectation"/>
-  <constant name="VC3_REG_WORKING_CURS_Y" value="0xd" grade="software expectation"/>
-  <constant name="WIDGET_CONTROL_OFFSET" value="0x20" grade="software expectation"/>
-  <constant name="WINDOW_MODE_MAIN_ADDR" value="0x71e00" grade="software expectation"/>
-  <constant name="WINDOW_MODE_OVERLAY_ADDR" value="0x71e80" grade="software expectation"/>
-  <constant name="WINDOW_SELECT_ADDR" value="0x71d80" grade="software expectation"/>
-  <constant name="XMAP_INDEX_ADDR" value="0x71c88" grade="software expectation"/>
+  <constant name="VC3_FRAME_TABLE_SRAM_ADDR" value="0x380" grade="established"/>
+  <constant name="VC3_REG_CONFIG" value="0x1f" grade="established"/>
+  <constant name="VC3_REG_CURS_CONTROL" value="0x1d" grade="established"/>
+  <constant name="VC3_REG_CURS_EP" value="0x1" grade="established"/>
+  <constant name="VC3_REG_CURS_TBL_PTR" value="0xc" grade="established"/>
+  <constant name="VC3_REG_CURS_X_LOC" value="0x2" grade="established"/>
+  <constant name="VC3_REG_CURS_Y_LOC" value="0x3" grade="established"/>
+  <constant name="VC3_REG_CUR_CURSOR_X" value="0xe" grade="established"/>
+  <constant name="VC3_REG_DID_EP1" value="0x4" grade="established"/>
+  <constant name="VC3_REG_DID_EP2" value="0x5" grade="established"/>
+  <constant name="VC3_REG_DID_FRAMETAB1" value="0x10" grade="established"/>
+  <constant name="VC3_REG_DID_FRAMETAB2" value="0x12" grade="established"/>
+  <constant name="VC3_REG_DID_LINETAB1" value="0x11" grade="established"/>
+  <constant name="VC3_REG_DID_LINETAB2" value="0x13" grade="established"/>
+  <constant name="VC3_REG_DISPLAY_CONTROL" value="0x1e" grade="established"/>
+  <constant name="VC3_REG_RAM_ADDR" value="0x7" grade="established"/>
+  <constant name="VC3_REG_SCAN_LENGTH" value="0x6" grade="established"/>
+  <constant name="VC3_REG_VERT_LINE_COUNT" value="0xb" grade="established"/>
+  <constant name="VC3_REG_VID_EP" value="0x0" grade="established"/>
+  <constant name="VC3_REG_VT_FRAME_TBL_PTR" value="0x8" grade="established"/>
+  <constant name="VC3_REG_VT_LINES_RUN" value="0xa" grade="established"/>
+  <constant name="VC3_REG_VT_LINE_SEQ_PTR" value="0x9" grade="established"/>
+  <constant name="VC3_REG_WORKING_CURS_Y" value="0xd" grade="established"/>
+  <constant name="WIDGET_CONTROL_OFFSET" value="0x20" grade="established"/>
+  <constant name="WINDOW_MODE_MAIN_ADDR" value="0x71e00" grade="established"/>
+  <constant name="WINDOW_MODE_OVERLAY_ADDR" value="0x71e80" grade="established"/>
+  <constant name="WINDOW_SELECT_ADDR" value="0x71d80" grade="established"/>
+  <constant name="XMAP_INDEX_ADDR" value="0x71c88" grade="established"/>
 </genxml>

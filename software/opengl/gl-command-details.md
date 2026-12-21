@@ -15,7 +15,7 @@ catalogue.
 ## Grades and sources
 
 Every fact is read from the listing of that library and shows what the client sends, not what the board does with
-it. **Software expectation** here means the listing (or a captured stream decoded against it) shows the word or the
+it. **Established** here means the listing (or a captured stream decoded against it) shows the word or the
 arithmetic; **inferred** means a reading that another reading survives; **unknown** says what would settle it.
 Addresses are in the client object. Rows marked "model run" come from an emulator running the stock client: they
 show what the client sends, never what a board does.
@@ -24,23 +24,23 @@ show what the client sends, never what a board does.
 
 - Every emitter forms the command port as process address `0x00124400` (`lui 0x12` plus `0x4400`) and stores 32-bit
   words with `sw` or `swc1`. A decoded model-run stream shows the same stores at aperture offset `0x120400`, so the
-  pipe aperture sits at process address `0x4000` (inferred from the two offsets). **Software expectation** for the port.
+  pipe aperture sits at process address `0x4000` (inferred from the two offsets). **Established** for the port.
 - Status and flag words are reached through the current context block at fixed process address `0x1010`: at
   `+0x9f90` it holds the aperture base. The client reads `base + 0x020010` (HQ flags), writes `base + 0x020018`
   (flag clear), polls `base + 0x020000` (HQ status) and `base + 0x020200` (DMA status) and reads the query answer
-  at `base + 0x028004`. **Software expectation** (`__Mgr_ReturnMode` `0xd990d10`, `__glMgrWaitForDMAWrite` `0xd9c2a20`,
+  at `base + 0x028004`. **Established** (`__Mgr_ReturnMode` `0xd990d10`, `__glMgrWaitForDMAWrite` `0xd9c2a20`,
   `__glMgrim_Finish` `0xd95e7c0`, `__glMgrWaitForDMARead` `0xd9c2fe0`).
 - The client uses 32-bit stores only. The kernel mixes widths on the same port: a 64-bit store contributes two
   stream words, high word first (the kernel's bank validation pushes header `0x00009808` in the high word and the
-  first payload word in the low word, then the second payload word with a 32-bit store). **Software expectation.**
+  first payload word in the low word, then the second payload word with a 32-bit store). **Established.**
 - Query protocol, by the client (`0xd990d10`, 124 callers, and the kernel's copy): clear flag `0x20000` through
   `0x020018`; write `0x0000a20c` and three ints; poll `0x020010` bit 17; read `0x028004` (poll routine `0xd9917e0`).
   The poll reads `0x020010` six times back to back, then loops without bound around an indirect call with argument
-  zero (a yield, inferred) and one more read per pass. **Software expectation.** Which answer each index expects is
+  zero (a yield, inferred) and one more read per pass. **Established.** Which answer each index expects is
   unknown (see below). A client whose queries all answer zero still creates contexts and draws: the answers for the
   matrix indices `0x3a` to `0x49` and `0x2a0` do not block context creation (model-run observation).
 - Fence `0x000e0400` then poll `0x020010` bit 16; DMA-read fence `0x000e0100` then poll `0x020200 & 0x1eff == 0`.
-  **Software expectation** as words; which DMA-status bits the mask names is unknown.
+  **Established** as words; which DMA-status bits the mask names is unknown.
 - A client killed in the middle of a packet leaves the kernel's per-slot parser open: a new context in the same slot
   lost its first words until the kernel's context-switch image marked its first delivery. See
   [the kernel context image](gl-commands.md#kernel-context-image-and-eviction).
@@ -49,38 +49,38 @@ show what the client sends, never what a board does.
 
 | Call | What the client does to its arguments | Where | Grade |
 | --- | --- | --- | --- |
-| `glClearDepth(d)` | clamps `d` to [0, 1], multiplies by the double `16777215.0` and truncates to an integer (token `0x0000bc04`); the constants are in the object's data at `gp - 0x3a08` and `gp - 0x3a00` (gp is `0xdadd098`) | `0xd980b10` | software expectation |
-| `glClearIndex(c)` | takes `trunc(c * 16.0) & ((m << 4) | 0xf)` times `0.0625`, where `m` is the index mask at context `+0x7840`: the index to four fraction bits, masked to the index width (token `0x0000bd04`) | `0xd980ba0`, constants at file offsets `0x1d940c`, `0x1d9410` | software expectation |
-| `glIndexMask(mask)` | sends `mask & m` | `0xd95e9d0` | software expectation |
-| `glClearColor` | clamps each of four floats to [0, 1] | `0xd980970` | software expectation |
-| `glClearStencil(s)` | `s` masked to the visual's stencil bits (context `+0xcb0`) | `0xd980c40` | software expectation |
-| `glScissor(x, y, w, h)` | sends `x`, `w - 1`, `y`, `h - 1`; a negative size is the client's error and sends nothing | `0xd97c260` | software expectation |
-| `glViewport(x, y, w, h)` | sends `x`, `y`, `min(w, max)`, `min(h, max)`, `max` a context field | `0xd97d050` | software expectation |
-| `glAlphaFunc(f, ref)` | sends `f - 0x200` and `trunc(clamp(ref) * 4095.0 + 0.5)` sign-extended from 16 bits, a 12-bit fraction; the query `0x2cc` reads it back from bits 14:3 | `0xd95ea40` | software expectation |
-| `glStencilFunc` | sends `func - 0x200`, the reference clamped to [0, 255] and the mask unchanged | `0xd95eec0` | software expectation |
-| `glStencilOp` | maps KEEP 0, ZERO 1, REPLACE 2, INCR 3, DECR 4, INVERT 5; the query path maps them back the same way | `0xd95ef80` (map `0xd95f074`-`0xd95f1b4`), `0xd993294`-`0xd9932e4` | software expectation |
-| `glLogicOp(op)` | sends `op - 0x1500` | `0xd95ee20` | software expectation |
-| `glColorMask` | one word, red bit 0, green 1, blue 2, alpha 3 | `0xd95e8e0` | software expectation |
-| `glLineStipple(factor, pattern)` | sends the factor clamped to [1, 256] less 1 and the pattern with its 16 bits reversed; the queries `0xc46` and `0xc47` undo both | `0xd960010` | software expectation |
-| `glLineWidth`, `glPointSize` | a value not above 0 is the client's `GL_INVALID_VALUE` and sends nothing | `0xd9601f0`, `0xd9603f0` | software expectation |
-| `glCullFace(mode)` | sends the enumerant as passed; the client accepts `0x404` to `0x408`, so `GL_LEFT` and `GL_RIGHT` reach the port too; every context setup sends `GL_BACK` | `0xd95f260` | software expectation |
-| `glFrontFace(dir)` | only `GL_CW` (`0x900`) and `GL_CCW` (`0x901`); anything else raises error `0x500` and sends nothing; every context setup sends `0x901` | `0xd9544b0` | software expectation |
-| `glEnable(GL_CULL_FACE)` | token `0x7200`, bit `0x1000` of the context word at `+0x700` set; the disable (`0x7300`) is written only while the bit is set; a host-culled `glDrawArrays` writes `0x7300` first, so a client that culls on the host turns the board's culling off | `0xd97e300`, `0xd980360`, `0xd9e39a0`, `0xd9e3bc0` | software expectation |
-| `glFogfv` | colour `0x0000b410` four floats; start, end, density `0x0000b504`, `0x0000b604`, `0x0000b704` one float (a negative density is the client's error); index and mode `0x0000b804`, `0x0000b904` truncated to integer, the mode only for `GL_EXP`, `GL_EXP2`, `GL_LINEAR` | `0xd9614c0` | software expectation |
-| `glClipPlane` | the plane enumerant and four doubles converted to float, not transformed | `0xd97c310` | software expectation |
-| `glBlendEquationEXT` | accepts `GL_LOGIC_OP`, `GL_FUNC_ADD`, `GL_MIN`, `GL_MAX`, `GL_FUNC_SUBTRACT`, `GL_FUNC_REVERSE_SUBTRACT` | `0xd95eb20` | software expectation |
-| `glPolygonOffsetEXT(factor, bias)`, `glPolygonOffset(factor, units)` | `0x0000e70c` with factor, bias or units, then a third word, 1.0 for the EXT call and 1.1 for the core call; the third word's meaning is unknown | `0xd9619a0`, `0xd961a10` | software expectation |
-| `glClear(mask)` | for each set bit: `0x1500` (colour; skipped when the draw buffer is none), `0x4c00` (stencil, only when context byte `+0xc9a` is set), `0x4a00` (depth, only when `+0xc99` is set); the accumulation clear is done in the client and sends no token | `0xd9e3560` | software expectation |
-| `glFlush` | `0x00003600`, then the client sets HQ flag `0x100000` through `0x020010` | `0xd95e740` | software expectation |
-| `glFinish` | a query through the `__Mgr_ReturnMode` family, then poll HQ status `0x020000` bit 1; the query index was not read | `0xd95e7c0` | software expectation for the poll; the index is unknown |
-| `glMapGrid1f`, `glMapGrid2f`, `glClearAccum` | `0x0000ae10`, `0x0000af20`, `0x0000bb10`; MapGrid sends `n`, `u1`, `u2` and the step | `0xd990410`, `0xd9905d0`, `0xd980a40` | software expectation |
-| `glOrtho`, `glFrustum` | `0x00003518`, `0x00003418` and the six arguments as floats in order (read from a captured stream, not the listing) | | software expectation |
+| `glClearDepth(d)` | clamps `d` to [0, 1], multiplies by the double `16777215.0` and truncates to an integer (token `0x0000bc04`); the constants are in the object's data at `gp - 0x3a08` and `gp - 0x3a00` (gp is `0xdadd098`) | `0xd980b10` | established |
+| `glClearIndex(c)` | takes `trunc(c * 16.0) & ((m << 4) | 0xf)` times `0.0625`, where `m` is the index mask at context `+0x7840`: the index to four fraction bits, masked to the index width (token `0x0000bd04`) | `0xd980ba0`, constants at file offsets `0x1d940c`, `0x1d9410` | established |
+| `glIndexMask(mask)` | sends `mask & m` | `0xd95e9d0` | established |
+| `glClearColor` | clamps each of four floats to [0, 1] | `0xd980970` | established |
+| `glClearStencil(s)` | `s` masked to the visual's stencil bits (context `+0xcb0`) | `0xd980c40` | established |
+| `glScissor(x, y, w, h)` | sends `x`, `w - 1`, `y`, `h - 1`; a negative size is the client's error and sends nothing | `0xd97c260` | established |
+| `glViewport(x, y, w, h)` | sends `x`, `y`, `min(w, max)`, `min(h, max)`, `max` a context field | `0xd97d050` | established |
+| `glAlphaFunc(f, ref)` | sends `f - 0x200` and `trunc(clamp(ref) * 4095.0 + 0.5)` sign-extended from 16 bits, a 12-bit fraction; the query `0x2cc` reads it back from bits 14:3 | `0xd95ea40` | established |
+| `glStencilFunc` | sends `func - 0x200`, the reference clamped to [0, 255] and the mask unchanged | `0xd95eec0` | established |
+| `glStencilOp` | maps KEEP 0, ZERO 1, REPLACE 2, INCR 3, DECR 4, INVERT 5; the query path maps them back the same way | `0xd95ef80` (map `0xd95f074`-`0xd95f1b4`), `0xd993294`-`0xd9932e4` | established |
+| `glLogicOp(op)` | sends `op - 0x1500` | `0xd95ee20` | established |
+| `glColorMask` | one word, red bit 0, green 1, blue 2, alpha 3 | `0xd95e8e0` | established |
+| `glLineStipple(factor, pattern)` | sends the factor clamped to [1, 256] less 1 and the pattern with its 16 bits reversed; the queries `0xc46` and `0xc47` undo both | `0xd960010` | established |
+| `glLineWidth`, `glPointSize` | a value not above 0 is the client's `GL_INVALID_VALUE` and sends nothing | `0xd9601f0`, `0xd9603f0` | established |
+| `glCullFace(mode)` | sends the enumerant as passed; the client accepts `0x404` to `0x408`, so `GL_LEFT` and `GL_RIGHT` reach the port too; every context setup sends `GL_BACK` | `0xd95f260` | established |
+| `glFrontFace(dir)` | only `GL_CW` (`0x900`) and `GL_CCW` (`0x901`); anything else raises error `0x500` and sends nothing; every context setup sends `0x901` | `0xd9544b0` | established |
+| `glEnable(GL_CULL_FACE)` | token `0x7200`, bit `0x1000` of the context word at `+0x700` set; the disable (`0x7300`) is written only while the bit is set; a host-culled `glDrawArrays` writes `0x7300` first, so a client that culls on the host turns the board's culling off | `0xd97e300`, `0xd980360`, `0xd9e39a0`, `0xd9e3bc0` | established |
+| `glFogfv` | colour `0x0000b410` four floats; start, end, density `0x0000b504`, `0x0000b604`, `0x0000b704` one float (a negative density is the client's error); index and mode `0x0000b804`, `0x0000b904` truncated to integer, the mode only for `GL_EXP`, `GL_EXP2`, `GL_LINEAR` | `0xd9614c0` | established |
+| `glClipPlane` | the plane enumerant and four doubles converted to float, not transformed | `0xd97c310` | established |
+| `glBlendEquationEXT` | accepts `GL_LOGIC_OP`, `GL_FUNC_ADD`, `GL_MIN`, `GL_MAX`, `GL_FUNC_SUBTRACT`, `GL_FUNC_REVERSE_SUBTRACT` | `0xd95eb20` | established |
+| `glPolygonOffsetEXT(factor, bias)`, `glPolygonOffset(factor, units)` | `0x0000e70c` with factor, bias or units, then a third word, 1.0 for the EXT call and 1.1 for the core call; the third word's meaning is unknown | `0xd9619a0`, `0xd961a10` | established |
+| `glClear(mask)` | for each set bit: `0x1500` (colour; skipped when the draw buffer is none), `0x4c00` (stencil, only when context byte `+0xc9a` is set), `0x4a00` (depth, only when `+0xc99` is set); the accumulation clear is done in the client and sends no token | `0xd9e3560` | established |
+| `glFlush` | `0x00003600`, then the client sets HQ flag `0x100000` through `0x020010` | `0xd95e740` | established |
+| `glFinish` | a query through the `__Mgr_ReturnMode` family, then poll HQ status `0x020000` bit 1; the query index was not read | `0xd95e7c0` | established for the poll; the index is unknown |
+| `glMapGrid1f`, `glMapGrid2f`, `glClearAccum` | `0x0000ae10`, `0x0000af20`, `0x0000bb10`; MapGrid sends `n`, `u1`, `u2` and the step | `0xd990410`, `0xd9905d0`, `0xd980a40` | established |
+| `glOrtho`, `glFrustum` | `0x00003518`, `0x00003418` and the six arguments as floats in order (read from a captured stream, not the listing) | | established |
 
 ## The per-capability token map
 
 `glEnable` and `glDisable` (`__glMgrim_Enable` `0xd97d970`, `__glMgrim_Disable` `0xd97f710`) reach each capability
 through a compare tree on the enumerant. A token with a one-or-zero word is sent with 1 by the enable and 0 by
-the disable unless the row says otherwise. **Software expectation** (each store walked in the listing).
+the disable unless the row says otherwise. **Established** (each store walked in the listing).
 
 | Capability | Token and word | Notes |
 | --- | --- | --- |
@@ -106,7 +106,7 @@ that were not read: unknown, settled by reading the rest of the compare tree.
 ## Lighting, light-model and per-fragment state words, and the queries that read them back
 
 Read from the client listing and from decoded model-run streams (what the client sends; the board's use of each word is
-**inferred** from the OpenGL specification). Grammar is **software expectation** unless a row says otherwise.
+**inferred** from the OpenGL specification). Grammar is **established** unless a row says otherwise.
 
 | Word or query | What it carries | Where it comes from |
 | --- | --- | --- |
@@ -119,16 +119,16 @@ Read from the client listing and from decoded model-run streams (what the client
 | `0x0000bf04`, `0x0000c004`, `0x0000c104`; `0x0000c200`, `0x0000c300` | `glColorMaterial` face and parameter, and its enable and disable | |
 | `0x00005604` | `glFrontFace`; it decides which faces culling affects and which colour two-sided lighting gives a polygon | |
 | `0x00007200`, `0x00007300`, `0x00007404` | enable and disable of culling, and `glCullFace` (the client lets `GL_LEFT` through, which has no meaning here) | |
-| `0x0000ef08`, `0x0000ee08` with queries `0x3ba` to `0x3bd` | `glGetLightfv` and `glGetMaterialfv`: the packet names the light or face and the parameter, and the four queries answer that parameter's floats | indices software expectation; that the board keeps one place for the answer is inferred |
-| queries `0x55e` to `0x560`, `0xc1a`, `0xc1b`, `0x56b`, `0x56c` | the light-model ambient's red, green and blue, local viewer, two-sided, and the colour-material parameter and face | indices software expectation, answers inferred |
-| queries `0x83`, `0x922`, `0x923` | the modelview, projection and texture stack depths as `base + 16 (depth - 1)`, with bases `0x925`, `0xb25` and `0xb45`, which the client subtracts before shifting right by 4 and adding 1 | arithmetic and bases software expectation; that the word is an address in the engine's stack is inferred |
-| queries `0x286`, `0x288`, `0x2c6`, `0x2c8`, `0x2ca`, `0x2cc` | raster-state words: `0x286` has the polygon stipple, line stipple and fog enables in bits 0, 5 and 17; `0x288` the dither, stencil and alpha-test enables in bits 0, 4 and 6 and the logic op less `GL_CLEAR` in bits 29:26; `0x2c6` the stencil function, the three operations as `0x420c` numbers them and the reference; `0x2c8` the stencil value and write masks; `0x2ca` the depth function in bits 2:0 and the write mask as bits 27:4 all set; `0x2cc` the alpha function and the reference as the 12-bit fraction `0x3e08` sends. Index `0x3`, `glIsEnabled`'s second fog read, answers 0 | client decoding software expectation; that the board answers the state the client last set is inferred. The bits no query reads keep the setup value's |
+| `0x0000ef08`, `0x0000ee08` with queries `0x3ba` to `0x3bd` | `glGetLightfv` and `glGetMaterialfv`: the packet names the light or face and the parameter, and the four queries answer that parameter's floats | indices established; that the board keeps one place for the answer is inferred |
+| queries `0x55e` to `0x560`, `0xc1a`, `0xc1b`, `0x56b`, `0x56c` | the light-model ambient's red, green and blue, local viewer, two-sided, and the colour-material parameter and face | indices established, answers inferred |
+| queries `0x83`, `0x922`, `0x923` | the modelview, projection and texture stack depths as `base + 16 (depth - 1)`, with bases `0x925`, `0xb25` and `0xb45`, which the client subtracts before shifting right by 4 and adding 1 | arithmetic and bases established; that the word is an address in the engine's stack is inferred |
+| queries `0x286`, `0x288`, `0x2c6`, `0x2c8`, `0x2ca`, `0x2cc` | raster-state words: `0x286` has the polygon stipple, line stipple and fog enables in bits 0, 5 and 17; `0x288` the dither, stencil and alpha-test enables in bits 0, 4 and 6 and the logic op less `GL_CLEAR` in bits 29:26; `0x2c6` the stencil function, the three operations as `0x420c` numbers them and the reference; `0x2c8` the stencil value and write masks; `0x2ca` the depth function in bits 2:0 and the write mask as bits 27:4 all set; `0x2cc` the alpha function and the reference as the 12-bit fraction `0x3e08` sends. Index `0x3`, `glIsEnabled`'s second fog read, answers 0 | client decoding established; that the board answers the state the client last set is inferred. The bits no query reads keep the setup value's |
 | query `0x32b` | `GL_COLOR_WRITEMASK` and `GL_INDEX_WRITEMASK`: the index mask in a colour-index context, `glColorMask`'s channels in the bits `0x3b04` sends in RGBA mode | client decoding at `0xd992858` and `0xd9959f4`; one word for both is inferred |
 | queries `0xc24` to `0xc28` | scissor box as x, y, x + width - 1 and y + height - 1, and the enable | `__glMgrDoGet` returns the last two answers less the first two plus 1 as the width and height (`0xd994f1c` to `0xd994f5c`); answering the width there instead shrank a flight-simulator demo's scissor by 255 columns on every read-back |
 | queries `0xc4a` to `0xc4d`, `0xbce` to `0xbd6` | blend enable, factors and equation; fog colour, start, end, density, index and mode, with `0x286` bit 17 for the enable | |
 | queries `0xc3d` to `0xc40`, `0xc17`, `0xc18`, `0xc30`, `0xc46`, `0xc47` | the line width, point size and stipple query set, with `0x286` bits 0 and 5 | |
-| queries `0xc12`, `0xc13` | the depth clear value in the 24-bit units `0xbc04` sends, which the client divides by 16777215.0, and the index clear value as a float | client decoding software expectation |
-| `0x0000ec10` with `0xc52`, `0xc78`, `0x194` and a value of 1 to `0x1d` or `0x1f` | the context setup's 32 detail-texture table writes (`mgrTM_Init`, `0xd999454`); any other `0xec10` is a texture-table write by the application | words software expectation; texturing is out of scope here |
+| queries `0xc12`, `0xc13` | the depth clear value in the 24-bit units `0xbc04` sends, which the client divides by 16777215.0, and the index clear value as a float | client decoding established |
+| `0x0000ec10` with `0xc52`, `0xc78`, `0x194` and a value of 1 to `0x1d` or `0x1f` | the context setup's 32 detail-texture table writes (`mgrTM_Init`, `0xd999454`); any other `0xec10` is a texture-table write by the application | words established; texturing is out of scope here |
 
 What each lighting word does at the vertex is the specification's rule (**inferred**): emission, the light model's ambient and,
 for each enabled light, its ambient, diffuse and specular terms with attenuation, the spot factor and the local or infinite
@@ -142,7 +142,7 @@ words against the unlit stream.
 
 `__glMgrasDrawBuffer` (`0xd95f810`) sends `0x0000490c` and three words for the enumerant, in one of three variants.
 The variants are read from the listing, with the stereo variant's jump table read from the `.got` word at file
-offset `0x1d5140` (table at `0xdacc18c`). **Software expectation** for the triples. That context bytes `+0xc97` and `+0xc96`
+offset `0x1d5140` (table at `0xdacc18c`). **Established** for the triples. That context bytes `+0xc97` and `+0xc96`
 are the visual's stereo and double-buffer flags, and `+0xcbc` the bits per colour component, is **inferred** from
 which enumerants each variant accepts; nothing in the library stores them, so the GLX context-creation path sets
 them.
@@ -178,7 +178,7 @@ differ in install policy).
 `glBegin(mode)` (`__glMgrim_Begin` `0xd9726e0`) validates, sets the in-primitive flag at `0x1018` and calls a per-mode
 routine through a table at context offset `0x2f34` (resolved from the object's `.got`; table initialiser
 `0xd950030`). Each routine writes one zero-length token and installs the matching `glEnd` routine
-(`__glMgrim_End` `0xd972820`), which writes one zero-length token and restores the default. **Software expectation.**
+(`__glMgrim_End` `0xd972820`), which writes one zero-length token and restores the default. **Established.**
 
 | Mode | Begin token | End token | Emitters (begin, end) |
 | --- | --- | --- | --- |
@@ -210,7 +210,7 @@ Inside `GL_TRIANGLE_STRIP` the client can write a zero-length token `0x0000dc00`
 (`0xd9e36d0` to `0xd9e3734`) first tests a context byte at `+0x9258`. With it set the client keeps the mesh itself
 (it exchanges two vertex pointers at `+0x31c4` and `+0x31c8` and flips a replacement pointer at `+0x2ee4`) and
 sends nothing; with it clear it writes `0xdc00` and leaves the exchange to the board. A capture of a mesh program
-holds 1,518 of them, 23 to a 156-vertex strip, one every 5 to 11 vertices. **Software expectation** for the routine, the
+holds 1,518 of them, 23 to a 156-vertex strip, one every 5 to 11 vertices. **Established** for the routine, the
 token and where it falls. **Inferred** meaning, from the client's own exchange: the mesh keeps three vertices, the
 oldest `a`, the middle `b`, the newest `c`; a vertex normally replaces `a`, giving the strip triangle `b c n`; after
 a swap it replaces `b`, giving `a c n`, so a run of swaps makes a fan around `a`; two swaps between vertices cancel.
@@ -226,12 +226,12 @@ this is the reading of the class bits. **Inferred** from the table: bits 15:13 g
 1 three, 2 two), bits 12:8 the source type (`0x00` float, `0x12` double, `0x18` int, `0x19` short, `0x14` unsigned
 int, `0x15` unsigned short, `0x1c` int as colour, `0x1d` short as colour) and bit 7 marks byte-sized components.
 Payload length is the 8-bit byte length rounded up to whole words, `(len + 3) / 4`: three bytes arrive packed in one
-word, three shorts in two words (the first two in one word, the third in the high half of the second). **Software expectation**
+word, three shorts in two words (the first two in one word, the third in the high half of the second). **Established**
 as emitted for `glColor3ub`, `glColor3b`, `glVertex3s`, `glColor3s` and `glColor3us`; a captured stream with
 such a header would confirm the round-up on the wire (the retained trace had none).
 
 Packed colour bytes are in component order from bit 31 down: red 31:24, green 23:16, blue 15:8 and, for
-`glColor4ub`, alpha 7:0. **Software expectation** for red, green and blue from a colour-bar program's words `0x87878700`,
+`glColor4ub`, alpha 7:0. **Established** for red, green and blue from a colour-bar program's words `0x87878700`,
 `0x87870000`, `0x00878700`, `0x00870000`, `0x87008700`, `0x87000000`, which are white, yellow, cyan, green, magenta
 and red at `0x87` only in that order; alpha in bits 7:0 follows, and a constant `0x00000060` read as black with
 alpha `0x60` is consistent with it but does not settle it.
@@ -245,26 +245,26 @@ class. `glIndexub` as shipped stores its header twice and never the byte (`0xdac
 Small `glBitmap` images (`__glMgrim_Bitmap` `0xd9c1b70`; display-list form `__glMgrRenderBitmap` `0xd9c1e70`): `0x00009420`,
 flags, width, height as ints, floats `xo`, `yo`, `xm`, `ym`, an int `n` (the image length in words,
 `ceil(ceil(w / 8) * h / 4)`), then an inline data block `0x80000000 | n * 4 | (bits & 3) << 22` with `n` words (`n + 1`
-when the offset is not zero) copied in order, then a zero word when the number of words sent is odd. **Software expectation**:
+when the offset is not zero) copied in order, then a zero word when the number of words sent is odd. **Established**:
 the words and order, the block header and word count and the pad (after an odd length on the aligned path
 `0xd9c1e3c`-`0xd9c1e50`, after an even one on the offset path `0xd9c1d00`-`0xd9c1d14`). The client takes this path only
 in render mode, with the unpack swap, least-significant-first, row length, skip rows and skip pixels all zero, the field
 at `+0x4b4` equal to 1 (inferred to be the alignment) and `n` at most 512; the 94 bitmaps of a system monitor
 program all take it, with flags `0x1800f`, width 16, height 1 or 2 and one data word. The flags word is
 `((8 - ceil(w / 8) % 8) % 8) << 14 | 0xf`; the meaning of bits 16:14 and 3:0 is unknown. Rows are `ceil(w / 8)` bytes,
-bottom row first, most significant bit leftmost, first byte in bits 31:24 of its word: byte order software expectation
+bottom row first, most significant bit leftmost, first byte in bits 31:24 of its word: byte order established
 (`__glMgr_PushPixels` stores memory words, big-endian); row and bit order inferred from the OpenGL rules with the
 unpack defaults the path requires. The raster position then moves by `(xm, ym)` on the board (inferred: the client
 does not move its own copy on this path). An empty image sends `0x0000d608` with `xm` and `ym`
 (`__glMgrUpdateRasterPos` `0xd9c9040`). Large images or other unpack state take `0x00009114` (flags, with the
 least-significant-first flag as bit 17), rows through `0x9008` with `0x7c08` records and then `0x00009208` with `xm`
-and `ym` (`func_d9c1530`): headers software expectation, meaning not read.
+and `ym` (`func_d9c1530`): headers established, meaning not read.
 
 ## Pixel-transfer programs and zoom
 
 The client builds a program for the geometry engine from routines, loads each routine's parameters into engine memory
 and sends the image; see the steps in [gl-commands.md](gl-commands.md#pixel-images). The routine addresses are
-engine addresses as the client passes them. Seen programs (**software expectation** as words; that each is the program for
+engine addresses as the client passes them. Seen programs (**established** as words; that each is the program for
 its format at default pixel-transfer state is inferred from which programs drew which images):
 
 | Image | Program words at `0x13b` (routine / parameter address) |
@@ -300,7 +300,7 @@ no pixel transfer to `glReadPixels` (scales, biases and maps are ignored) and pa
 (**inferred**; a read under a non-default red scale would confirm it for 6.5.30).
 
 Destination box and zoom, as the client sends them (model run of a probe drawing a 4 by 3 RGBA image at raster
-position 8.5, 8.5, **software expectation** as words): the words at `0xe34` hold the zoomed destination from the raster
+position 8.5, 8.5, **established** as words): the words at `0xe34` hold the zoomed destination from the raster
 position, corners in the order the image runs; the word at `0xe38` has the destination rows in its high half and the
 source width in its low half (8 at zoom 1.5, which is not the width: unknown); `0x192` is `1 / |y zoom|` and
 `0x191` stayed 0.
@@ -320,7 +320,7 @@ A y zoom other than 1 ends the program with `0x3663` and a fractional x zoom wit
 counts one row's words. A second probe drew a 16 by 4 RGBA image at x zooms 1, 0.5, 2, 1.5 and 3.25 with y zoom 1;
 the x zoom is not carried only by the box width, the client also sends raster records `0x155` and `0x154` with an
 8.8 factor and sets transfer-mode bit 19 or 20 in `0x159` (see [the raster register notes](../../devices/mgras/raster-reference.md)).
-**Software expectation** as words:
+**Established** as words:
 
 | x zoom | Program at `0x13b` | Extra parameter block | Box at `0xe34` | `0x8d20` | Image |
 | --- | --- | --- | --- | --- | --- |
@@ -350,7 +350,7 @@ the x zoom is not carried only by the box width, the client also sends raster re
 The zoomed pixel-texture setup (the branch of `__glMgrInitPixelTexture` taken when the pixel descriptor's `+0x8c` is
 not 5, 6 or 7) reads the raster position with a 49151.5 rounding bias and the zooms from context `+0x2e8` and
 `+0x2ec`, makes each pass's box its zoomed rows times the RE count high and appends a fractional offset and
-`1 / |y zoom|` as floats. **Software expectation** from the listing; a model run with `glPixelZoom(2, 2)` and pixel texgen
+`1 / |y zoom|` as floats. **Established** from the listing; a model run with `glPixelZoom(2, 2)` and pixel texgen
 sent box 0,0 to 7,6 with `0x60004` for a 4 by 3 image on one RE. How the engine rounds a fractional zoom is
 unknown; it is not published.
 
@@ -404,14 +404,14 @@ enables is an error; the blend colour's query answers zeros; `glGetMap` returns 
 
 The raster-position queries `0x350` to `0x35c` are geometry-engine addresses that the pixel-parameter loads write:
 a perfly parameter load writes `0x35c` (the word 4, the raster-position valid mask), `0x350` (1.0) and `0x351`
-(eleven words: raster colour, texture coordinates, x and y plus 49151.5, and z). **Software expectation** for these three
+(eleven words: raster colour, texture coordinates, x and y plus 49151.5, and z). **Established** for these three
 addresses.
 
 ## IRIS GL colour after a normal
 
 In IRIS GL a vertex whose colour came after the last normal is not lit; OpenGL lighting ignores that order. The
 client does not carry the rule; `glIglooInterfaceSGIX` (`0xd9e3860`, LMC routine `0xd9e3740`) sends it to the board
-as words. **Software expectation** from the listing: the routine keeps two context flags, bit 0 LMC_COLOR mode and bit 1 the
+as words. **Established** from the listing: the routine keeps two context flags, bit 0 LMC_COLOR mode and bit 1 the
 colour-normal rule. `GL_IGLOO_COLORNORMAL_SGIX` nonzero sets bit 1 and writes `0x00010200` if bit 0 is set; zero
 clears bit 1 and writes `0x0000df00`. `GL_IGLOO_LMC_COLOR_SGIX` 1 sets bit 0 and writes `0x0000dd00`, then `0x00010200`
 if bit 1 is set, `0x0000df00` if not; any other value clears bit 0 and writes `0x0000de00` or `0x0000df00`, chosen
@@ -444,7 +444,7 @@ settle it.
 ## Context slots, slot reuse and eviction as the kernel does them
 
 Source: the 6.5.30 IP27 `mgras.o` (file offsets) and the kernel's context allocator, read as disassembly, with captured streams
-from a model Origin 2000 running stock GL clients. Software expectation as what software writes; what the board keeps per slot is
+from a model Origin 2000 running stock GL clients. Established as what software writes; what the board keeps per slot is
 **inferred** from the fact that nothing else carries GL state and the clients never re-send it.
 
 - **The image carries no GL state.** The 63-word image written at a context switch differs between two clients at the same
@@ -461,7 +461,7 @@ from a model Origin 2000 running stock GL clients. Software expectation as what 
   the new context, sets image word 0 to -1 and ORs `0xc0000000` into image word 1 (`0x3f38e0` to `0x3f395c`). After writing the 63
   words `MgrasCtxsw` clears bit 27 of image word 1 for every context, and bits 31, 30, 29 and 26 for every context except the one
   saved at its frame's `0x28`, which the captured images show to be the default context (`0x3f8e54` to `0x3f8ea4`). Both of bits
-  31 and 30 set therefore marks a context's first delivery (**software expectation** for the captured run: 207 images, each of the 36
+  31 and 30 set therefore marks a context's first delivery (**established** for the captured run: 207 images, each of the 36
   context openers follows exactly one image with both bits in its slot since that slot's previous opener, and no other image has
   both). The kernel reuses slots across processes: `0x5420` went from one client's context to another's, and `0x3bcd`, `0x5420`
   and `0x6c73` were reused by every client of that run. A client killed partway through a packet leaves that packet open under
@@ -499,7 +499,7 @@ from a model Origin 2000 running stock GL clients. Software expectation as what 
   `0x0a04, 8` colour-index width; `0x9a08, 0x500, 0x500`; viewport and scissor for 100 by 100; the `0x7c08` record
   blocks of 33 and 1 triples with one pad word each; a `0x7f08` block of three pairs; the query `0xa20c, 0x3a, 0, 1`
   after the `0x020018 <- 0x20000` clear). The header framing consumes all 1,041 words and ends exactly on the last
-  (**software expectation**). Opcode `0x9a` is emitted but its effect is unknown.
+  (**established**). Opcode `0x9a` is emitted but its effect is unknown.
 - A 64-bit store contributes two words, high first. The closing word `0x0000f400` is an ordinary class-0 opcode the
   kernel writes after the context-switch tail, only when it switches to its default context; nothing ever closes a
   stream, and the kernel's context switch (`MgrasCtxsw`) never reads `0x120400`.
@@ -511,7 +511,7 @@ from a model Origin 2000 running stock GL clients. Software expectation as what 
 
 Addresses in the stock IRIX 6.5.30 `IP27GR532` client library (SHA-256 `626d6d94fb5ee207139a1dc234bfc0b94e9c9d0d6d0441b43e4c1c9df2fc9d0d`)
 of the routines that write the tokens above, for the calls whose rows above do not name them. Read from the listing
-(**software expectation** as code; a software expectation of the board, not a board measurement). Where a capability has two
+(**established** as code; a software expectation of the board, not a board measurement). Where a capability has two
 addresses they are the enable path (in the enable routine at `0xd97d970`) and the disable path (in the disable routine at
 `0xd97f710`), and the data literals the routines load live in
 the object's data segment at file offset = listing address less `0xd900000`.
@@ -590,7 +590,7 @@ Further addresses read in the same pass:
   parser cannot recognise them by value; they are counted by position after the selection and acknowledgement (see
   [context image](../../devices/hq3/context-image.md)).
 - Bitmaps: the image rows are `ceil(w / 8)` bytes, bottom row first, the most significant bit leftmost, the first byte in bits 31:24
-  of its word (byte order **software expectation**: `__glMgr_PushPixels` stores memory words big-endian; row and bit order **inferred** from
+  of its word (byte order **established**: `__glMgr_PushPixels` stores memory words big-endian; row and bit order **inferred** from
   OpenGL 1.2.1 3.6.4 and 3.7 with the unpack defaults). The other path (`0x9114`, `func_d9c1530`) sends least-significant-first as
   bit 17 of its flags word; it also sends `0x9208` with `xm` and `ym` (`0xd9c1b44` to `0xd9c1b5c`) to move the raster position. The
   host-to-board image blocks of `glDrawPixels` set bit 7 of the last `0x8d20` word only on the DMA path (`0xd966ca0` to `0xd966cbc`).
@@ -603,7 +603,7 @@ Further addresses read in the same pass:
   `__glMgrRestoreTexmode` (`0xd9a17e0`) and `__glMgrLoadRasterPosInfo` (`0xd9c9030`); the raster register blocks go through
   `__glMgrRSSRegShadow` (`0xd9c8e70`) and `__glMgrRSSRegSet` (`0xd9c8f80`) and are flushed by `__glMgrFlushImageRegs` (`0xd9c8de0`).
   The parameter load `0xcd00 | len` (`0xcd24`, `0xcd38`, `0xcd64`) is `__glMgrInitPixelStateERAM` (`0xd9bf260`); the destination words
-  at `0xe34` come from `__glMgrInitHostToRSS` (`0xd9641b0`). **Software expectation** as words; the roles are the **inferred** ones stated above.
+  at `0xe34` come from `__glMgrInitHostToRSS` (`0xd9641b0`). **Established** as words; the roles are the **inferred** ones stated above.
 
 ## Listing offsets behind the clip words, inline blocks and vertex emitters
 
@@ -705,7 +705,7 @@ Added from the client-library readings and emulator traces of the 6.5.30 `IP27GR
 | What the bank token's two words and context-image words 16 and 17 select, and whether the kernel's image restores the bank after a swap | a capture where a context switch falls between a window's swap and its next drawing, and one of a stereo or front-and-back draw buffer |
 | What the GE program keeps in a context's slot and whether GE parameters move with a context | a trace in which a pixel draw spans an eviction of its context |
 | What the board shows in a GL window created but never drawn | the `context` case on hardware; no capture in the corpus reads such a window |
-| Whether the board restores context-image words 2, 3 and 5 to 12 into the window and clip registers, what clip mode 2 does, and what bounds a window of five or more rectangles (`0x10`); the kernel's encoding is software expectation from `MgrasValidateClip` | a capture with a window partly covered by one window and then by several |
+| Whether the board restores context-image words 2, 3 and 5 to 12 into the window and clip registers, what clip mode 2 does, and what bounds a window of five or more rectangles (`0x10`); the kernel's encoding is established from `MgrasValidateClip` | a capture with a window partly covered by one window and then by several |
 | What the GE does with a parameter load's second list; whether `CRAM` and `ERAM` loads address one memory; the meaning of `0x8d20` words after the first; how the GE rounds the raster position of an image | hardware, or the GE program |
 | Programs, parameters and the HQ format word for formats, types, transfer state and zoom the captures did not use | a probe drawing each combination with `glDrawPixels`, reduced to its loads and `0x8d20` |
 | GE table destinations and the meaning of opcodes `0x82`, `0x8c`, `0x06`, `0x9a` | hardware |

@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 c7687a899fdcf864045b72c446093998d913730612d0b2674bf533c76d4765f9 */
+/* input sha256 6f81d4a6315abdf4128c8369a5d2cfb15e9eb6a6239866cd592ff76d9e5f4432 */
 /* texture engine and texture RAM registers of the Impact graphics subsystem */
 /* Names are MGRAS_TE1_*; name source: ours. */
 /* A register-indexed space has _INDEX numbers, not byte offsets. */
@@ -126,7 +126,7 @@ FIELD(MGRAS_TE1_MULTI_DIMENSIONAL_TEXTURE_ADDRESSING, SIZE0_LOG2, 2, 4)
 #define MGRAS_TE1_TEXTURE_READ_BUFFER_INDEX 61835 /* inferred */
 FIELD(MGRAS_TE1_TEXTURE_READ_BUFFER, BUFFER, 0, 1) /* inferred */
 
-#define MGRAS_TE1_TEXTURE_CLAMP_SIZE_INDEX 61836 /* software expectation */
+#define MGRAS_TE1_TEXTURE_CLAMP_SIZE_INDEX 61836 /* established */
 FIELD(MGRAS_TE1_TEXTURE_CLAMP_SIZE, CLAMP_WIDTH, 13, 13) /* inferred */
 FIELD(MGRAS_TE1_TEXTURE_CLAMP_SIZE, CLAMP_HEIGHT, 0, 13) /* inferred */
 
@@ -156,8 +156,8 @@ FIELD(MGRAS_TE1_TEXTURE_ENGINE_REVISION, VERSION, 0, 4) /* inferred */
 #define MGRAS_TE1_TEXTURE_LOADER_WRITE_BUFFER_INDEX 61856 /* inferred */
 FIELD(MGRAS_TE1_TEXTURE_LOADER_WRITE_BUFFER, BUFFER, 0, 1) /* inferred */
 
-#define MGRAS_TE1_TEXTURE_LOADER_MODE_INDEX 61857 /* software expectation */
-FIELD(MGRAS_TE1_TEXTURE_LOADER_MODE, FIXED, 16, 3) /* software expectation */
+#define MGRAS_TE1_TEXTURE_LOADER_MODE_INDEX 61857 /* established */
+FIELD(MGRAS_TE1_TEXTURE_LOADER_MODE, FIXED, 16, 3) /* established */
 FIELD(MGRAS_TE1_TEXTURE_LOADER_MODE, FIELD_14, 14, 1) /* inferred */
 FIELD(MGRAS_TE1_TEXTURE_LOADER_MODE, ENABLES, 9, 4) /* inferred */
 FIELD(MGRAS_TE1_TEXTURE_LOADER_MODE, FIELD_8, 8, 1) /* inferred */
@@ -165,8 +165,7 @@ FIELD(MGRAS_TE1_TEXTURE_LOADER_MODE, COMPONENT_DEPTH, 5, 2) /* inferred */
 FIELD(MGRAS_TE1_TEXTURE_LOADER_MODE, CELL_SLOT, 3, 2) /* inferred */
 FIELD(MGRAS_TE1_TEXTURE_LOADER_MODE, COMPONENTS_MINUS_1, 1, 2) /* inferred */
 
-/* software expectation */
-#define MGRAS_TE1_TEXTURE_LOADER_LEVEL_SPEC_INDEX 61858
+#define MGRAS_TE1_TEXTURE_LOADER_LEVEL_SPEC_INDEX 61858 /* established */
 FIELD(MGRAS_TE1_TEXTURE_LOADER_LEVEL_SPEC, LOG2_HEIGHT, 8, 4) /* inferred */
 FIELD(MGRAS_TE1_TEXTURE_LOADER_LEVEL_SPEC, LOG2_WIDTH, 4, 4) /* inferred */
 FIELD(MGRAS_TE1_TEXTURE_LOADER_LEVEL_SPEC, LEVEL, 0, 4) /* inferred */
@@ -199,12 +198,12 @@ FIELD(MGRAS_TE1_TEXTURE_LOADER_BASE_BLOCK, BASE_BLOCK, 0, 8) /* inferred */
 #define MGRAS_TE1_TE_REV_B_1TRAM_CHECKSUM 0xbdfc48fcu /* inferred */
 #define MGRAS_TE1_TE_REV_B_4TRAM_CHECKSUM 0x236379000ull /* inferred */
 #define MGRAS_TE1_TE_REV_D_CHECKSUM 0x2aa70d210ull /* inferred */
-#define MGRAS_TE1_TRAM_BLOCKS_PER_PATH 0x100u /* software expectation */
-#define MGRAS_TE1_TRAM_BLOCK_SIZE_SHIFT 0xcu /* software expectation */
-#define MGRAS_TE1_TRAM_TEXTURE_BYTES 0x400000u /* software expectation */
-#define MGRAS_TE1_TRAM_WORD_0 0x1c011401u /* software expectation */
-#define MGRAS_TE1_TRAM_WORD_0_HIGH_HALF 0x1c01u /* software expectation */
-#define MGRAS_TE1_TRAM_WORD_0_LOW_HALF 0x1401u /* software expectation */
-#define MGRAS_TE1_TRAM_WORD_1 0xc000400u /* software expectation */
+#define MGRAS_TE1_TRAM_BLOCKS_PER_PATH 0x100u /* established */
+#define MGRAS_TE1_TRAM_BLOCK_SIZE_SHIFT 0xcu /* established */
+#define MGRAS_TE1_TRAM_TEXTURE_BYTES 0x400000u /* established */
+#define MGRAS_TE1_TRAM_WORD_0 0x1c011401u /* established */
+#define MGRAS_TE1_TRAM_WORD_0_HIGH_HALF 0x1c01u /* established */
+#define MGRAS_TE1_TRAM_WORD_0_LOW_HALF 0x1401u /* established */
+#define MGRAS_TE1_TRAM_WORD_1 0xc000400u /* established */
 
 #endif /* HW_MGRAS_TE1_REGS_H */

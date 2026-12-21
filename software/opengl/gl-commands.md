@@ -44,7 +44,7 @@ The client stores each command word to process address `0x124400`, always as a
 window at offset `0x120400` (see [two-engine boards](../../devices/mgras/two-re.md)). The client
 reaches the status and flag words through a pointer to an aperture base, so the
 offsets below are relative to that base. That `0x124400` maps to `0x120400` needs a process mapping base of `0x4000`: the kernel's mapping routine
-and a decoded model-run stream both fit it ([the command FIFO page](../../devices/hq3/token-routing.md)), so it is a software expectation (inferred for the base), software expectation for the client port address.
+and a decoded model-run stream both fit it ([the command FIFO page](../../devices/hq3/token-routing.md)), so it is a software expectation (inferred for the base), established for the client port address.
 
 | Offset | Defs name | Use | Grade |
 | --- | --- | --- | --- |
@@ -111,7 +111,7 @@ and `0x260` to `0x26c` (raster engine), and `0x280` to `0x28a` and `0x2c0` to
 `0x2ca` (texture engine), are the double-load addresses: the register number of a
 single register with bit 9 (`0x200`) added. A write there is one 64-bit load: the
 first word goes to register `n` and the second to register `n + 1`
-(**software expectation**, IRIX source: the IDE raster register test names each entry
+(**established**, IRIX source: the IDE raster register test names each entry
 as its pair, writes the high word then the low word, and reads the pair back
 as `n & 0x1ff` and the next register). So `0x268`, named `Z_HI_LOW`, is the
 double-load address of `0x068` (`Z_HI`, 11 bits) and `0x069` (`Z_LOW`, 26 bits):
@@ -121,7 +121,7 @@ reset value of its own; the reset values of `0x068` and `0x069` are **unknown**
 "is the register field 9 or 10 bits": ten. A state write is a control command:
 byte count in bits 7:0 and a 13-bit command in bits 20:8, the command being
 `0x1800` plus the register number, so register `0x268` needs bit 9 of the
-command's register part (**software expectation** as the software's framing). The public
+command's register part (**established** as the software's framing). The public
 drivers never pass `0x16d`, so their nine-bit view never meets it. Whether the
 board decodes bit 9 as a register bit or as a modifier selecting the paired
 64-bit view of `n & 0x1ff` cannot be told apart, because every `0x2xx` name is its
@@ -140,7 +140,7 @@ That the PROM and kernel send it shows what a guest sends, not what a board does
 
 ## Batched register blocks and table loads
 
-Re-read in the `IP27GR532` client. **Software expectation** as what the routines store;
+Re-read in the `IP27GR532` client. **Established** as what the routines store;
 none of it says what the board does with the words.
 
 - **Triple records, `0x00007c08`.** `__glMgrasWrite` (`0xd9a15f0`) appends three
@@ -189,7 +189,7 @@ none of it says what the board does with the words.
   The five destinations are entries 194, 195, 245, 246 and 247 of that table, listing offsets 820,
   824, 1024, 1028 and 1032, so they depend on the listing and are not constants of the library. Values
   per listing are in [the table of destinations](../ucode/microcode-files.md#table-load-destinations).
-  Software expectation for the copy, the offsets and the values. Each value is the word address of one
+  Established for the copy, the offsets and the values. Each value is the word address of one
   block in the geometry engines' external memory, **inferred**: the engine routine that token `0x082`
   reaches is `ERAMBlockLoad`, the blocks follow each other (`0x634 + 0x80 = 0x6b4`, then three
   `0x9c`-word blocks), and the last block ends `0x10` words below the context-area base that the same
@@ -241,7 +241,7 @@ and alpha in 7:0. `__glMgrim_Color3ub` (`0xdac7b44`) sends `r << 24 | g << 16 |
 b << 8`, low byte zero. `__glMgrim_Color4ub` (`0xdac7df8`) adds alpha in bits 7:0.
 `__glMgrim_Color4ubv` (`0xdac7e38`) loads the four bytes as one big-endian word
 and sends it unchanged, so byte 0 is red. The short form `__glMgrim_Color3s`
-(`0xdac7aec`) sends `r << 16 | g` and then `b << 16`. **Software expectation** as what the
+(`0xdac7aec`) sends `r << 16 | g` and then `b << 16`. **Established** as what the
 routines store; how the board reads the word is unknown.
 
 ## Commands
@@ -314,7 +314,7 @@ to `0xd9504c8`) and the function around the call as `MakeCurrentRead`
 (`0xd950930` to `0xd95317c`). The routine is called once, at `0xd951dec`, right
 after the call to `InitBuffers` at `0xd951ddc`. The 6.5.0 `IP28GR432` client has
 an `InitFormatValues` (`0xda6fc1c`) with the same constants but one `0x9a08`
-store (`0xda6fcbc`) where the 6.5.30 one has three. **Software expectation** for the
+store (`0xda6fcbc`) where the 6.5.30 one has three. **Established** for the
 stores, the words, the names and the caller. What the words mean on the board is
 unknown.
 
@@ -346,7 +346,7 @@ board is unknown.
 
 Read in the `IP27GR532` client (the immediate-mode `__glMgrim_` routines; the
 display-list and `__glMgrlc_` twins store the same headers). Every header, and the
-light, face and parameter words after it, is **software expectation** as what those routines
+light, face and parameter words after it, is **established** as what those routines
 store. The payload length is the header's low byte (see word framing), so a float
 count here follows from it; that every payload word of a scalar parameter is a float
 is **inferred**. A light number is the application's enumerant less `GL_LIGHT0`
@@ -374,7 +374,7 @@ is **inferred**. A light number is the application's enumerant less `GL_LIGHT0`
 **Light position is not transformed by the client.** In the 6.5.0 `IP28GR432` client,
 `__glMgrim_Lightfv` (0x0da7253c, 660 bytes) stores the `GL_POSITION` header `0x4f14`, the light number and four floats loaded
 straight from the caller's array to the port at +0x74080, with no arithmetic between the loads and the
-stores (read in the routine's `GL_POSITION` path). **Software expectation** for that path. OpenGL requires the
+stores (read in the routine's `GL_POSITION` path). **Established** for that path. OpenGL requires the
 position to be transformed by the modelview matrix current at the call, so the board's geometry engine
 must do it, using the matrix it holds at that moment: **inferred** from the GL rule, since no client code
 transforms it.
@@ -391,7 +391,7 @@ depth count and raises no overflow or underflow error. It does report limits to
 client stores the same values 296 bytes earlier (modelview 32 at `+3492`, name stack
 64 at `+3488`, attribute stack 16 at `+3480`) and its `glGet` returns them for
 `0xd36`, `0xd37` and `0xd35`. So IRIX tells applications the modelview stack is 32
-deep and the projection stack 2. That is the library's own value (**software expectation**
+deep and the projection stack 2. That is the library's own value (**established**
 as software); the depth of the board's stack, and what happens past it, are
 unknown.
 
@@ -434,7 +434,7 @@ board does with the token is unknown.
 - **Query.** Clear flag `0x20000` (write to `0x020018`). Write `0x0000a20c` and
   three int words. Poll flags bit 17 until set. Read the answer at `0x028004`.
   `__Mgr_ReturnMode` (`0xd990d10`, re-read) does the first two steps and then
-  calls the poll routine. It is called from more than a hundred sites. In the IP28 build of the client library held in this repository (`IP28GR432`, where the routine is at 0xdaae884) the disassembly has 123 direct call sites. **Software expectation** for that count; the IP27 build above was not recounted.
+  calls the poll routine. It is called from more than a hundred sites. In the IP28 build of the client library held in this repository (`IP28GR432`, where the routine is at 0xdaae884) the disassembly has 123 direct call sites. **Established** for that count; the IP27 build above was not recounted.
 - **Poll routine** (`0xd9917e0`, re-read). It reads flags `0x020010` and tests bit
   17. If the bit is clear it reads again up to four more times on a counter that
   starts at 5, then once more: six reads of `0x020010` with no call between them.
@@ -442,8 +442,8 @@ board does with the token is unknown.
   imported `sginap` (global offset table slot at gp-0x4528, bound by the dynamic
   symbol table) with argument 0, which gives up the processor, and reading the flags
   again. Once the bit is set it reads the answer at `0x028004`.
-- **The query's first word is a microcode-chosen address.** `__Mgr_ReturnMode` (`IP28GR432` `0xdaae884`) stores `0x20000` to the flag-clear word, then the header `0x0000a20c` and its three arguments, then enters the poll. The first argument is not a constant of the library. In the `IP28GR432` client every one of its 151 call sites takes it from `SYMBOL_LOCATION`, the global block filled from the 512-entry symbol-value table of the host-interface listing that `GetBoardInfo` opens (above): 138 sites load a fixed word of the block (101 distinct entries, numbers 2 to 309), and 13 compute an index from a base entry. So the geometry-side address the client reads back is whatever value that listing holds for the entry, and changes with the listing, which is chosen by the board's geometry-engine and host-interface revision and differs between IRIX releases ([the table of values](../ucode/microcode-files.md#table-load-destinations) for entries 194 to 247; the kernel's own call with the literal `0x1fa`, arguments 1 and 1, is the other form). **Software expectation** for the sites and the source of the word; **inferred** that each value addresses a word of geometry-engine or host-interface state, because the token's handler (`0xa2`) names a routine in the engine module `miscl` ([geometry-tokens.md](../../devices/ge11/geometry-tokens.md)).
-- **What state the 151 sites read back.** By routine (counts of call sites): `glGet*` of state, `__glMgrDoGet` 91, plus `GetError` 1, `GetClipPlane` 4, `GetLightfv` and `GetLightiv` 4 each, `GetMaterialfv` and `GetMaterialiv` 4 each (all lights and materials use entry 61, with the parameter as the second argument); the current attributes and enable bits, `__Mgr_GetCurrentAttrState` and the is-enabled routine, 11 (entries 85, 86, 200, 207, 249, 267, 285); selection hits, `__glMgrGetSelectData` 9 (entry 254 and computed); feedback records, `__glMgrGetFeedbackData` 6 (entry 305 and computed); clip box 3 (entries 12, 13, 261); pixel paths, `DoReadPixels`, `CopyTile`, `CopyPixels`, `DrawPixels` and the colour-matrix state, 8 (entry 261, 249, 2 and 3); minmax 1 (entry 118); the texture manager's refresh 1 (entry 275). Reply path in every case: flag `0x020010` bit 17, then the word at `0x028004` ([the poll routine](#queries-fences-and-transfers)). **Software expectation** for the counts and entries. What value each entry holds on a given listing is known for a few entries (the table load destinations and the context base) and **unknown** for the rest: no source names the symbols (the listing carries source-module names only), and reading any other entry needs the listing's own symbol names or a board trace of the answer.
+- **The query's first word is a microcode-chosen address.** `__Mgr_ReturnMode` (`IP28GR432` `0xdaae884`) stores `0x20000` to the flag-clear word, then the header `0x0000a20c` and its three arguments, then enters the poll. The first argument is not a constant of the library. In the `IP28GR432` client every one of its 151 call sites takes it from `SYMBOL_LOCATION`, the global block filled from the 512-entry symbol-value table of the host-interface listing that `GetBoardInfo` opens (above): 138 sites load a fixed word of the block (101 distinct entries, numbers 2 to 309), and 13 compute an index from a base entry. So the geometry-side address the client reads back is whatever value that listing holds for the entry, and changes with the listing, which is chosen by the board's geometry-engine and host-interface revision and differs between IRIX releases ([the table of values](../ucode/microcode-files.md#table-load-destinations) for entries 194 to 247; the kernel's own call with the literal `0x1fa`, arguments 1 and 1, is the other form). **Established** for the sites and the source of the word; **inferred** that each value addresses a word of geometry-engine or host-interface state, because the token's handler (`0xa2`) names a routine in the engine module `miscl` ([geometry-tokens.md](../../devices/ge11/geometry-tokens.md)).
+- **What state the 151 sites read back.** By routine (counts of call sites): `glGet*` of state, `__glMgrDoGet` 91, plus `GetError` 1, `GetClipPlane` 4, `GetLightfv` and `GetLightiv` 4 each, `GetMaterialfv` and `GetMaterialiv` 4 each (all lights and materials use entry 61, with the parameter as the second argument); the current attributes and enable bits, `__Mgr_GetCurrentAttrState` and the is-enabled routine, 11 (entries 85, 86, 200, 207, 249, 267, 285); selection hits, `__glMgrGetSelectData` 9 (entry 254 and computed); feedback records, `__glMgrGetFeedbackData` 6 (entry 305 and computed); clip box 3 (entries 12, 13, 261); pixel paths, `DoReadPixels`, `CopyTile`, `CopyPixels`, `DrawPixels` and the colour-matrix state, 8 (entry 261, 249, 2 and 3); minmax 1 (entry 118); the texture manager's refresh 1 (entry 275). Reply path in every case: flag `0x020010` bit 17, then the word at `0x028004` ([the poll routine](#queries-fences-and-transfers)). **Established** for the counts and entries. What value each entry holds on a given listing is known for a few entries (the table load destinations and the context base) and **unknown** for the rest: no source names the symbols (the listing carries source-module names only), and reading any other entry needs the listing's own symbol names or a board trace of the answer.
 - **Attribute query, `0x0000a104`.** The routine at `0xd9917a0` (re-read) clears
   flag `0x20000` the same way, writes `0x0000a104` and one word (an index), and
   enters the poll routine. All thirteen call sites are in `__Mgr_GetCurrentAttrState`
@@ -509,10 +509,10 @@ processor model, or a trace of one restore. The DMA registers the words after it
 five words to the immediate-mode command port at board +0x74080 (`HQ3_CFIFO_GL`): the header `0x00009d10`, then
 the word count `n` as three fields, bits 26:18, bits 17:9 and bits 8:0, then one word looked
 up in a small table by the routine's third argument. The count is `(row bytes / 4) x rows`, so the
-header plus four payload words is the framing the restore path above shows. **Software expectation.**
+header plus four payload words is the framing the restore path above shows. **Established.**
 The routine has two callers in that library, `__glMgrFastSendPixels` (it follows the pair
 `0x000c0004` and one word, and precedes `__glMgr_WriteDMAHQSetup`; the row byte count it passes is
-rounded up to a multiple of 8) and `mgrTM_SR_TexLoad`. **Software expectation.** The kernel's `mgras_tex_io.o`
+rounded up to a multiple of 8) and `mgrTM_SR_TexLoad`. **Established.** The kernel's `mgras_tex_io.o`
 carries a routine of the same name (0x424) that stores four words to the user port at +0x70080 and is
 called from its texture restore (**inferred**, [reading](../../devices/mgras/readings/mgras.a-mgras_tex_io.o.md)).
 So the header belongs to pixel and texture transfers that ride the host DMA. That the board reads it as "the next `n` DMA words are
@@ -521,7 +521,7 @@ DMA descriptor words; what the board does with the table word is **unknown**.
 
 Vertex arrays do not use it and set up no DMA. In the 6.5.0 library `__glDrawArraysV`
 (0x0dbd0d34, 164 bytes, read in full) calls `glBegin`, then a per-vertex element function
-through a pointer held in the context, once per vertex, then `glEnd`. **Software expectation** for this routine; the other
+through a pointer held in the context, once per vertex, then `glEnd`. **Established** for this routine; the other
 `__glDrawArrays*` routines (from 0x0dbd0dd8) were not read. So a vertex array reaches the board as the same programmed-I/O words an immediate-mode
 vertex sends; that those words match `glVertex3fv` word for word follows if the element
 function is the immediate-mode vertex entry, which the 6.5.30 `IP27GR532` reading names and this
@@ -531,13 +531,13 @@ listing does not trace (**inferred**). No `0x9d10` appears in a vertex-array pat
 
 Only `glCallList` can make the head fetch a buffer. `glDrawArrays` and `glDrawElements` never do: every vertex is re-issued through the command port. Source: the 6.5.0 `IP28GR432` client listing, read as machine code, so the facts are software expectations about what the client sends, graded **inferred** for what the board does. The public statement that the host interface does display-list DMA is the OCTANE Technical Report section 4.2.1 (printed p. 4-7: the HQ4 handles "DMA in and out of display list and texture information"); the OpenGL guide's conditions for it are [board-facts.md fact 22](../../devices/mgras/board-facts.md).
 
-- **`glCallList`: two execution paths, chosen once per list.** When a list is validated (`ValidateRecurse`, `0xda8ce2c`), the client stores one of three execution functions in the list record: an empty one, the interpreter `__glMgrExecuteDlist` (`0xda8c77c`, which replays the recorded calls through `__glSPInterpret`, so every word goes out the command port like a hand-written call), or `__glMgrDLExecuteDMA` (`0xda8f5b4`). The DMA function is chosen only when all three of flag bits 1 to 3 in the list's info word are set and the signed word at offset 4 of that record is not negative; otherwise the interpreter is stored. **Software expectation** for the selection code; the meaning of the flag bits is unknown (they are set by the compile-time pass).
-- **Run time falls back to the interpreter** (`0xda8f5b4` onward) when the context's current call depth plus the list's own nesting depth would reach 64, when bit 4 of the list's info word differs from a byte in the context (read as the colour-mode match, **inferred** from [HQ3.h](../../devices/hq3/HQ3.h)'s "compiled for the other colour mode"), or when the list has calls not yet resolved (`__glMgrDLResolveCalls` fails). A context word and byte at offsets 37468 and 37472 can also force the interpreter; what they hold was not read. **Software expectation** for the tests, as code.
-- **What the DMA path sends.** After flushing any pending pool writes (`__glMgrDLFlushPool`) it stores the header `0x00080c08` to the command port, then two words from the list's pool record (offsets 0 and 4 of the record at offset 56 of the list entry; the first segment's byte offset in the list space and its length in words, per [HQ3.h](../../devices/hq3/HQ3.h)), and marks the pool busy (word at offset 28 set to 1). The header is class `0x0008` (the host-memory DMA descriptor bank above), register `0x0c`, eight payload bytes: the host address generator's display-list jump register, `HAG_REG_DL_JUMP_NO_WAIT` in [HQ3.h](../../devices/hq3/HQ3.h). **Software expectation** for the three stores; **inferred** that the board then reads the list body from host memory itself.
-- **Completion.** `__glMgrDLDMASync` (`0xda8e0d4`), when the pool is marked busy, sends the DMA-read sync `0x000e0100`, then loops on `sginap(0)` while the low four bits of the status word at window offset `0x70104` are nonzero, and clears the busy mark. **Software expectation.** The pool's pages are registered with the kernel through requests `0x6d670024` and `0x6d67000b` (`__glMgrInitDLDMA`, `__glMgrTermDLPool`, `__glMgrDLBreakdownDMA`; [ioctl-requests.md](../kernel/ioctl-requests.md)); the sub-command word at offset 32 of the request is 3 in the terminate path and 4 in the breakdown path.
+- **`glCallList`: two execution paths, chosen once per list.** When a list is validated (`ValidateRecurse`, `0xda8ce2c`), the client stores one of three execution functions in the list record: an empty one, the interpreter `__glMgrExecuteDlist` (`0xda8c77c`, which replays the recorded calls through `__glSPInterpret`, so every word goes out the command port like a hand-written call), or `__glMgrDLExecuteDMA` (`0xda8f5b4`). The DMA function is chosen only when all three of flag bits 1 to 3 in the list's info word are set and the signed word at offset 4 of that record is not negative; otherwise the interpreter is stored. **Established** for the selection code; the meaning of the flag bits is unknown (they are set by the compile-time pass).
+- **Run time falls back to the interpreter** (`0xda8f5b4` onward) when the context's current call depth plus the list's own nesting depth would reach 64, when bit 4 of the list's info word differs from a byte in the context (read as the colour-mode match, **inferred** from [HQ3.h](../../devices/hq3/HQ3.h)'s "compiled for the other colour mode"), or when the list has calls not yet resolved (`__glMgrDLResolveCalls` fails). A context word and byte at offsets 37468 and 37472 can also force the interpreter; what they hold was not read. **Established** for the tests, as code.
+- **What the DMA path sends.** After flushing any pending pool writes (`__glMgrDLFlushPool`) it stores the header `0x00080c08` to the command port, then two words from the list's pool record (offsets 0 and 4 of the record at offset 56 of the list entry; the first segment's byte offset in the list space and its length in words, per [HQ3.h](../../devices/hq3/HQ3.h)), and marks the pool busy (word at offset 28 set to 1). The header is class `0x0008` (the host-memory DMA descriptor bank above), register `0x0c`, eight payload bytes: the host address generator's display-list jump register, `HAG_REG_DL_JUMP_NO_WAIT` in [HQ3.h](../../devices/hq3/HQ3.h). **Established** for the three stores; **inferred** that the board then reads the list body from host memory itself.
+- **Completion.** `__glMgrDLDMASync` (`0xda8e0d4`), when the pool is marked busy, sends the DMA-read sync `0x000e0100`, then loops on `sginap(0)` while the low four bits of the status word at window offset `0x70104` are nonzero, and clears the busy mark. **Established.** The pool's pages are registered with the kernel through requests `0x6d670024` and `0x6d67000b` (`__glMgrInitDLDMA`, `__glMgrTermDLPool`, `__glMgrDLBreakdownDMA`; [ioctl-requests.md](../kernel/ioctl-requests.md)); the sub-command word at offset 32 of the request is 3 in the terminate path and 4 in the breakdown path.
 - **`glCallLists`** is not compiled for DMA in the product documentation (fact 22); its client routine was not read here.
-- **`glDrawArrays` and `glDrawArraysEXT`.** `__glim_DrawArraysEXT` (`0xdba22a8`) checks the arguments, then calls one of 33 `__glDrawArrays*` variants through a table in the context, indexed by a context word (presumably the set of enabled arrays, **inferred**). Each variant calls `glBegin`, a per-vertex element function through a pointer in the context once per vertex, and `glEnd`. None of the 33 stores to the command port itself, calls `ioctl` or sets up DMA (no store to `+0x74080`, no `ioctl`, no descriptor words in the module). **Software expectation** for the code in the listing, and that no `0x9d10` or bank `0x0008` word is sent for vertex arrays.
-- **`glDrawElements`.** `__glim_DrawElements` (`0xdba2b2c`, 460 bytes, read in full) rejects a begin-mode error (`GL_INVALID_OPERATION`), a negative count (`GL_INVALID_VALUE`), a mode of 10 or more or a type other than unsigned byte, short or int (`GL_INVALID_ENUM`), then calls `glBegin`, calls `glArrayElement` once per index (reading bytes, halfwords or words from the index array), and calls `glEnd`. **Software expectation.** So it is re-issued vertex by vertex exactly like immediate mode.
+- **`glDrawArrays` and `glDrawArraysEXT`.** `__glim_DrawArraysEXT` (`0xdba22a8`) checks the arguments, then calls one of 33 `__glDrawArrays*` variants through a table in the context, indexed by a context word (presumably the set of enabled arrays, **inferred**). Each variant calls `glBegin`, a per-vertex element function through a pointer in the context once per vertex, and `glEnd`. None of the 33 stores to the command port itself, calls `ioctl` or sets up DMA (no store to `+0x74080`, no `ioctl`, no descriptor words in the module). **Established** for the code in the listing, and that no `0x9d10` or bank `0x0008` word is sent for vertex arrays.
+- **`glDrawElements`.** `__glim_DrawElements` (`0xdba2b2c`, 460 bytes, read in full) rejects a begin-mode error (`GL_INVALID_OPERATION`), a negative count (`GL_INVALID_VALUE`), a mode of 10 or more or a type other than unsigned byte, short or int (`GL_INVALID_ENUM`), then calls `glBegin`, calls `glArrayElement` once per index (reading bytes, halfwords or words from the index array), and calls `glEnd`. **Established.** So it is re-issued vertex by vertex exactly like immediate mode.
 - **Answer to the question as asked.** The head fetches a buffer for `glCallList` on a list that passed validation. For vertex arrays and element arrays, and for any list the interpreter runs, everything is re-issued through the main port as programmed-I/O words. The per-element function an array draw calls is the immediate-mode attribute entry (inferred, not traced here).
 
 ### Pixel images
@@ -587,7 +587,7 @@ These are the orders the software uses to arm and kick a read or write through
 the raster side. They show what the software does. They do not show which event
 starts the transfer on the board.
 
-**Software expectation**, from the X server module `impactpc.so` (SHA-256 prefix
+**Established**, from the X server module `impactpc.so` (SHA-256 prefix
 `e501c75dc120`), the read routine at `0x5e4a0544` to `0x5e4a05e8`:
 
 - Read: the host kick `0xbf` (slot 3) is sent first, in one 64-bit packet. Then
@@ -606,7 +606,7 @@ Register 6 is the DMA type word. The public driver writes `0xc` for a
 host-to-board transfer. The read paths above write `0xa`, and the listings
 write `0xc` for writes. What the bits select is **unknown**.
 
-**Software expectation**, IRIX source (the IDE diagnostic's raster DMA read, which sets the order
+**Established**, IRIX source (the IDE diagnostic's raster DMA read, which sets the order
 a board is exercised in): XFRCONTROL (`0x102`) bit 0 is the DMA start, bit 1 the
 programmed-I/O start, bit 2 the device (0 pixel processor, 1 texture memory),
 bit 3 the direction (1 read) and bit 4 status, so `8` is "read, not started"
@@ -633,7 +633,7 @@ Indigo2 module's read, `0x1f` for done) have no stated meaning.
 Texture memory moves two ways: the kernel saves and restores it in 16 KiB blocks
 through host DMA, and the client reads it back and restores it through the
 geometry engine. The words below are as the kernel and client routines send
-them. They are graded **software expectation** where the routine's code shows the word,
+them. They are graded **established** where the routine's code shows the word,
 an exception to the page's rule that listing facts are inferred: each entry
 says which routine it came from, so a reviewer can downgrade it. What the words
 do to texture memory is in [two-engine boards](../../devices/mgras/two-re.md#texture-memory-on-two-engine-boards).
@@ -656,7 +656,7 @@ do to texture memory is in [two-engine boards](../../devices/mgras/two-re.md#tex
   5. `0x000a0704` with 0, `0x000c0004` with `0xe00`, `0x0000da00` and
      `0x0000d300`.
   A save block is 64 words wide and 64 rows tall at 4 bytes a word, so 16 KiB.
-  **Software expectation.**
+  **Established.**
 - **Block restore.** The kernel sends:
   1. register writes for TL_MODE, TL_WBUFFER, TEXRBUFFER, TEXMODE2, TEXMODE1,
      TL_ADDR 0, TL_MIPMAP (the block) and TL_SPEC `0xd60`;
@@ -670,14 +670,14 @@ do to texture memory is in [two-engine boards](../../devices/mgras/two-re.md#tex
      (`(slot << 1) | 0xa1`);
   7. the fence `0x000e0400`, then a poll of flags bit 16;
   8. XFRMASKLOW `-1`, then `0x0000d300`.
-  **Software expectation.** Among the sixteen graphics members read, `0xe300` and `0xd80c`
+  **Established.** Among the sixteen graphics members read, `0xe300` and `0xd80c`
   occur as immediates only in the kernel's texture member.
 - **Client read-back.** Each pass runs `0x0000d214`, then asks the kernel for
   `0x0000e50c` with the pass's rows, a format word and `0x0000400d`, and a DMA
   read of those rows. After it the client sends `0x000a0704` with 0, then
   `0x000c0004` with `0xe00`, polls HQ status bit 1, and sends `0x0000da00` and
   `0x0000d300`. The pass limit per engine count is in the two-engine page.
-  **Software expectation.**
+  **Established.**
 - **Client restore.** The client sends `TOKEN_CLIENT_GE_DMA_SETUP` (`0x00009d10`)
   and four words, then the descriptor words `0x00080010` (four words),
   `0x00080504`, `0x00080804`, `0x00080904`, `0x00080704` and `0x00080b04`, then

@@ -13,7 +13,7 @@ queries `0x28c` `0x28e`, raster registers `0x113` `0x114`, draw-pixels clip adju
 ## Polygon stipple upload
 
 The pattern sender at `0xd96d9b0` through `0xd96d9ec` emits header `0x00004e80` followed by 32 consecutive 32-bit
-words: a 128-byte payload sent in ascending memory order. **Software expectation** (read from the binary). The header
+words: a 128-byte payload sent in ascending memory order. **Established** (read from the binary). The header
 decodes as class-zero opcode `0x4e` with a 128-byte (`0x80`) payload; the load loop sends each pair of words in ascending order. A public probe
 using `glPolygonStipple` with unpack alignment one and `GL_UNPACK_LSB_FIRST` true showed these complete packets in a
 model run:
@@ -37,7 +37,7 @@ When pixel texture is enabled the client queries two dynamically indexed table e
 in the captured run they are `0x28c` and `0x28e` (the draw-pixels entry spans `0xd969ab0` to `0xd96a524`). The client
 sign-extends each answer's high and low halves. The second answer participates in Y cropping: for positive unit
 zoom a negative adjustment is `min(low - exclusive_image_end + 1, 0)`, and a positive lower-edge adjustment is
-`max(high - image_start, 0)` (**software expectation** client arithmetic at `0xd969d84`-`0xd969ec4` and from `0xd96a4d8`).
+`max(high - image_start, 0)` (**established** client arithmetic at `0xd969d84`-`0xd969ec4` and from `0xd96a4d8`).
 Parallel X calculations begin at `0xd969ee8`; their effect on the transmitted width is unverified.
 
 A zero Y answer trims a two-row input to one row at raster Y zero and to zero rows at raster Y one: a corner draw

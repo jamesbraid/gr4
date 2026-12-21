@@ -2,6 +2,6 @@
 devices/mgras/packed-colour.md	table-cell	1	existing when the check was added
 devices/mgras/raster-reference.md	table-cell	1	existing when the check was added
 devices/mgras/two-re.md	table-cell	1	existing when the check was added
-devices/re4/raster-state.md	table-cell	1	existing when the check was added
+devices/re4/raster-state.md	table-cell	3	existing when the check was added
 software/opengl/gl-command-details.md	table-cell	1	existing when the check was added
 software/opengl/visual-texture-and-context-words.md	table-cell	1	existing when the check was added

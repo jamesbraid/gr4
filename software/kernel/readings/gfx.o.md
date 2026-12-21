@@ -265,11 +265,11 @@ One entry per routine, filed here from the reading batches by binary.
   Reviewed: 2026-11-12
 
 - `gfxread` in `usr/cpu/sysgen/IP28boot/gfx.o` at 0x2c94
-  **Software expectation.** The whole routine is a return that sets v0 to the constant 0x36 (decimal 54), with no call and no memory access.
+  **Established.** The whole routine is a return that sets v0 to the constant 0x36 (decimal 54), with no call and no memory access.
   Reviewed: 2026-11-12
 
 - `gfxwrite` in `usr/cpu/sysgen/IP28boot/gfx.o` at 0x2c9c
-  **Software expectation.** The whole routine is a return that sets v0 to the constant 0x36 (decimal 54), with no call and no memory access.
+  **Established.** The whole routine is a return that sets v0 to the constant 0x36 (decimal 54), with no call and no memory access.
   Reviewed: 2026-11-12
 
 - `gfxioctl` in `usr/cpu/sysgen/IP28boot/gfx.o` at 0x2ca4
@@ -293,7 +293,7 @@ One entry per routine, filed here from the reading batches by binary.
   Reviewed: 2026-11-12
 
 - `gfx_frs_valid_pipenum` in `usr/cpu/sysgen/IP28boot/gfx.o` at 0x36c4
-  **Inferred.** A 12-byte leaf with no calls. Its return at 0x36c8 has a v0 value the renderer could not resolve, so the facts do not show what it tests or returns. Only the leaf shape is software expectation, and the role is not.
+  **Inferred.** A 12-byte leaf with no calls. Its return at 0x36c8 has a v0 value the renderer could not resolve, so the facts do not show what it tests or returns. Only the leaf shape is established, and the role is not.
   Reviewed: 2026-11-12
 
 - `irix5_to_gfx_getboardinfo_args` in `usr/cpu/sysgen/IP28boot/gfx.o` at 0x36d0

@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "77aab3f14f638dfc9b72e7bb140fb196e78c5bdb54ea2474a17d8e08ccc6975f",
+ "input_sha256": "1e2553171dff431f953432445fee062bbff2ba336161b63d9b3f6ff2c867a799",
  "schema": "defs-flat/1",
  "source": "devices/vc3/registers.toml",
  "profile": "public",
@@ -17,7 +17,7 @@
    "stride": 1,
    "space": null,
    "reset": "unknown",
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "vc3",
@@ -30,7 +30,7 @@
    "stride": 4,
    "space": null,
    "reset": "unknown",
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "vc3",
@@ -38,7 +38,7 @@
    "name": "index_data.register",
    "hi": 31,
    "lo": 24,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "vc3",
@@ -46,7 +46,7 @@
    "name": "index_data.value",
    "hi": 23,
    "lo": 8,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "vc3",
@@ -59,7 +59,7 @@
    "stride": 2,
    "space": null,
    "reset": "unknown",
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "vc3",
@@ -72,7 +72,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "vc3",
@@ -85,7 +85,7 @@
    "stride": 2,
    "space": null,
    "reset": "unknown",
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "vc3",
@@ -98,7 +98,7 @@
    "stride": 1,
    "space": "vc3_index",
    "reset": "unknown",
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "vc3",
@@ -111,7 +111,7 @@
    "stride": 1,
    "space": "vc3_index",
    "reset": "unknown",
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "vc3",
@@ -124,7 +124,7 @@
    "stride": 1,
    "space": "vc3_index",
    "reset": "unknown",
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "vc3",
@@ -137,7 +137,7 @@
    "stride": 1,
    "space": "vc3_index",
    "reset": "unknown",
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "vc3",
@@ -150,7 +150,7 @@
    "stride": 1,
    "space": "vc3_index",
    "reset": "unknown",
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "vc3",
@@ -163,7 +163,7 @@
    "stride": 1,
    "space": "vc3_index",
    "reset": "unknown",
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "vc3",
@@ -176,7 +176,7 @@
    "stride": 1,
    "space": "vc3_index",
    "reset": "unknown",
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "vc3",
@@ -189,7 +189,7 @@
    "stride": 1,
    "space": "vc3_index",
    "reset": "unknown",
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "vc3",
@@ -202,7 +202,7 @@
    "stride": 1,
    "space": "vc3_index",
    "reset": "unknown",
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "vc3",
@@ -215,7 +215,7 @@
    "stride": 1,
    "space": "vc3_index",
    "reset": "unknown",
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "vc3",
@@ -228,7 +228,7 @@
    "stride": 1,
    "space": "vc3_index",
    "reset": "unknown",
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "vc3",
@@ -241,7 +241,7 @@
    "stride": 1,
    "space": "vc3_index",
    "reset": "unknown",
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "vc3",
@@ -254,7 +254,7 @@
    "stride": 1,
    "space": "vc3_index",
    "reset": "unknown",
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "vc3",
@@ -267,7 +267,7 @@
    "stride": 1,
    "space": "vc3_index",
    "reset": "unknown",
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "vc3",
@@ -280,7 +280,7 @@
    "stride": 1,
    "space": "vc3_index",
    "reset": "unknown",
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "vc3",
@@ -306,7 +306,7 @@
    "stride": 1,
    "space": "vc3_index",
    "reset": "unknown",
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "vc3",
@@ -319,7 +319,7 @@
    "stride": 1,
    "space": "vc3_index",
    "reset": "unknown",
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "vc3",
@@ -332,7 +332,7 @@
    "stride": 1,
    "space": "vc3_index",
    "reset": "unknown",
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "vc3",
@@ -345,7 +345,7 @@
    "stride": 1,
    "space": "vc3_index",
    "reset": "unknown",
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "vc3",
@@ -358,7 +358,7 @@
    "stride": 1,
    "space": "vc3_index",
    "reset": "unknown",
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "vc3",
@@ -382,7 +382,7 @@
    "name": "curs_control.display_enable",
    "hi": 1,
    "lo": 1,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "vc3",
@@ -390,7 +390,7 @@
    "name": "curs_control.function_enable",
    "hi": 0,
    "lo": 0,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "vc3",
@@ -403,7 +403,7 @@
    "stride": 1,
    "space": "vc3_index",
    "reset": "unknown",
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "vc3",
@@ -504,7 +504,7 @@
    "stride": 1,
    "space": "vc3_index",
    "reset": "unknown",
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "vc3",
@@ -560,7 +560,7 @@
    "name": "config.unreset",
    "hi": 0,
    "lo": 0,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "vc3",
@@ -568,7 +568,7 @@
    "name": "CURS_HOTSPOT_OFFSET",
    "value": 31,
    "count": 1,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "vc3",
@@ -576,7 +576,7 @@
    "name": "DCB_DEVICE",
    "value": 8,
    "count": 1,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "vc3",
@@ -584,7 +584,7 @@
    "name": "SRAM_CURS_GLYPH",
    "value": 1024,
    "count": 1,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "vc3",
@@ -592,7 +592,7 @@
    "name": "SRAM_DID_FRAMETAB1",
    "value": 1280,
    "count": 1,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "vc3",
@@ -600,7 +600,7 @@
    "name": "SRAM_DID_FRAME_MAX_WORDS",
    "value": 1086,
    "count": 1,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "vc3",
@@ -616,7 +616,7 @@
    "name": "SRAM_FRAMETAB",
    "value": 896,
    "count": 1,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "vc3",
@@ -624,7 +624,7 @@
    "name": "SRAM_FRAMETAB_WORDS",
    "value": 128,
    "count": 1,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "vc3",
@@ -632,7 +632,7 @@
    "name": "SRAM_LINETAB",
    "value": 0,
    "count": 1,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "vc3",
@@ -640,7 +640,7 @@
    "name": "SRAM_LINETAB_WORDS",
    "value": 768,
    "count": 1,
-   "grade": "software expectation"
+   "grade": "established"
   }
  ]
 }

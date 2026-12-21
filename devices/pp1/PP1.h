@@ -282,7 +282,7 @@ extern "C" {
 #define PP1_BLEND_ONE_MINUS_CONST_ALP 0xC
 
 /*
- * Subtract blends on a real High IMPACT (IP28, 6.5.22; inferred, second-hand: reported by
+ * Subtract blends on a real High IMPACT (IP28, 6.5.22; secondary: reported by
  * the public gr4 repository, commit a0dd60c; one cell a legal GL factor pair;
  * ADD, MIN, MAX and the logic ops all follow GL). In GL terms:
  *   SUBTRACT drops the destination term when the source factor is an alpha
@@ -423,7 +423,7 @@ extern "C" {
  *              0x240 (pages 0x240 and 0), DIB 0x1C000240, two banks both
  *              visible and no third. The second 36-bit colour buffer takes
  *              page 0, where the plain file keeps its non-visible bank and
- *              aux pointer (software expectation from the files). That the plain
+ *              aux pointer (established from the files). That the plain
  *              file's bank holds Z and stencil is inferred (entry 15 of
  *              questions/README.md).
  * PP1_REG_DRB_POINTERS takes a buffer's page pointer: which buffer the

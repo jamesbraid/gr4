@@ -1,7 +1,7 @@
 <!-- generated from devices/ge11/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 80fb71ffc9b420fb3e427374dd6202a60ed5ba6c7a9950f5ef9ceef703d65af5 -->
+<!-- input sha256 9ee14ff25f8722d81dee60efd376dcf060d712e2f8682acc0eac90b5352f286f -->
 
 # geometry engine control registers for the Impact graphics subsystem
 
@@ -10,7 +10,7 @@ Geometry engine control registers of the Impact graphics subsystem.
 Unit `ge11`, macro prefix `GE`.
 Default source: driver and diagnostic readings.
 
-Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Address spaces
 
@@ -103,15 +103,15 @@ Every item has a grade: established, observed, software expectation, inferred, a
 | Constant | Value | Grade | Source | Description |
 |---|---|---|---|---|
 | `OFIFO_WATERMARK_DEFAULT` | 0x38 | inferred | driver and diagnostic readings |  |
-| `UCODE_FILL_WORD` | 0xbaadcafe | software expectation | driver and diagnostic readings | each of the three words of a fill line in a ge11 image |
-| `UCODE_IMAGE_LINES` | 0xe800 | software expectation | driver and diagnostic readings | lines in every ge11 image (712704 bytes); unused addresses hold three words 0xbaadcafe |
-| `UCODE_LINE_BYTES` | 0xc | software expectation | driver and diagnostic readings | bytes in one line of a ge11 image: three big-endian words, W[31:0], W[63:32], then W[71:64] in the low byte |
-| `UCODE_LOAD_ADDRESS` | 0x200000 | software expectation | driver and diagnostic readings | value the loader writes to the engine address port to select the program memory before the first line; read from the kernel download routines (software expectation); see software/ucode/microcode-files.md |
-| `UCODE_START_DIAG_SELECT_DATA` | 0x100 | software expectation | driver and diagnostic readings | data-port word written after the address 0x40010 (diag_select) when starting the engine |
-| `UCODE_START_TRIM` | 0x9b61 | software expectation | driver and diagnostic readings | data-port word written after the address 0x40018 (ofifo_tag_config here; the name cram trim is source-derived) when the download routine's sixth argument is zero, which the shipped caller passes for an engine revision of 2 or lower; meaning unknown |
-| `UCODE_START_TRIM_REV_ABOVE_2` | 0x493 | software expectation | driver and diagnostic readings | the same word when the download routine's sixth argument is nonzero; the shipped caller sets that argument to whether the engine revision is above 2 |
-| `UCODE_VERIFY_END_DATA` | 0xd0 | software expectation | driver and diagnostic readings | data-port word written after the address 0x40038 to leave diagnostic mode |
-| `UCODE_VERIFY_MODE_DATA` | 0xd1 | software expectation | driver and diagnostic readings | data-port word written after the address 0x40038 to enter diagnostic mode for the verify: bit 0 diagnostic mode, bits 7:1 watermark 0x68 |
+| `UCODE_FILL_WORD` | 0xbaadcafe | established | driver and diagnostic readings | each of the three words of a fill line in a ge11 image |
+| `UCODE_IMAGE_LINES` | 0xe800 | established | driver and diagnostic readings | lines in every ge11 image (712704 bytes); unused addresses hold three words 0xbaadcafe |
+| `UCODE_LINE_BYTES` | 0xc | established | driver and diagnostic readings | bytes in one line of a ge11 image: three big-endian words, W[31:0], W[63:32], then W[71:64] in the low byte |
+| `UCODE_LOAD_ADDRESS` | 0x200000 | established | driver and diagnostic readings | value the loader writes to the engine address port to select the program memory before the first line; read from the kernel download routines (software expectation); see software/ucode/microcode-files.md |
+| `UCODE_START_DIAG_SELECT_DATA` | 0x100 | established | driver and diagnostic readings | data-port word written after the address 0x40010 (diag_select) when starting the engine |
+| `UCODE_START_TRIM` | 0x9b61 | established | driver and diagnostic readings | data-port word written after the address 0x40018 (ofifo_tag_config here; the name cram trim is source-derived) when the download routine's sixth argument is zero, which the shipped caller passes for an engine revision of 2 or lower; meaning unknown |
+| `UCODE_START_TRIM_REV_ABOVE_2` | 0x493 | established | driver and diagnostic readings | the same word when the download routine's sixth argument is nonzero; the shipped caller sets that argument to whether the engine revision is above 2 |
+| `UCODE_VERIFY_END_DATA` | 0xd0 | established | driver and diagnostic readings | data-port word written after the address 0x40038 to leave diagnostic mode |
+| `UCODE_VERIFY_MODE_DATA` | 0xd1 | established | driver and diagnostic readings | data-port word written after the address 0x40038 to enter diagnostic mode for the verify: bit 0 diagnostic mode, bits 7:1 watermark 0x68 |
 
 ## Test vectors
 

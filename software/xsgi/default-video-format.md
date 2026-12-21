@@ -5,7 +5,7 @@ been configured, how a client such as Smoke 5.0 changes it, and what that means
 for the refresh rate. The arithmetic behind the rates is in
 [display timing](../kernel/display-timing.md).
 
-Grades are the repository's six ratings: established for the guide, software expectation for what shipped code does, and inferred and unknown as in AGENTS.md.
+Grades are the repository's: established, inferred, unknown.
 
 ## Sources
 
@@ -26,7 +26,7 @@ Grades are the repository's six ratings: established for the guide, software exp
 
 ## What the server loads by default
 
-**Software expectation** (disassembly of `mgrasAttachXvc`, `0x5e2c950c` to `0x5e2c9610`
+**Established** (disassembly of `mgrasAttachXvc`, `0x5e2c950c` to `0x5e2c9610`
 and its second copy at `0x5e2c98e4` to `0x5e2c99ac`). When no timing file name
 has been stored for the screen (the name `setmon -x` leaves), the server
 chooses a file from two bytes of the board record the kernel filled in:
@@ -43,10 +43,10 @@ The strings are in `.rodata` at `0x5e40d410`, `0x5e40d428`, `0x5e40d8b0` and
 `2RSS/` subdirectory. No code path in `impactpc.so` names a 76 Hz file, so 76 Hz
 is only ever selected by a stored name.
 
-Byte `+0x2a` is **software expectation** as the rate byte of the timing record the
+Byte `+0x2a` is **established** as the rate byte of the timing record the
 kernel loaded: IP30 `MgrasSetTiming` (`0x180c`) stores record field `+0xc` there
 (see the built-in records in [display timing](../kernel/display-timing.md)).
-Byte `+0x29` is **software expectation** as written by IP30 `MgrasGatherInfo`: the upper
+Byte `+0x29` is **established** as written by IP30 `MgrasGatherInfo`: the upper
 nibble of the byte at offset 4872 of the board (`0xdbc` to `0xddc`), overwritten
 with the panel type from `+0x49` (`0xe7c`) when `mgras_fp_probe` finds a panel.
 `0x82` and `0x83` are the types `mgras_i2cPanelOn` acts on. Which monitor type a real board
@@ -67,7 +67,7 @@ file named there is stored and wins over the default.
   film `Hires 72Hz`, 24p `Hires 60Hz` or `72Hz`. A `Custom` keyword leaves the
   rate to `setmon`. The resolution is not changed: it is what the system was
   set to before smoke started (guide, appendix on 24-inch monitors).
-- **Software expectation** (disassembly of `smoke50`): `VideoInit` (`0x10b5fbe0`, call at `0x10b5fe90`) calls
+- **Established** (disassembly of `smoke50`): `VideoInit` (`0x10b5fbe0`, call at `0x10b5fe90`) calls
   `VideoSetHiresMonitor(true)` (`0x10b60270`), and so does `VideoSetHiresMode`
   when the mode changes. `VideoUninit` and `VideoGfxGenlock` call it with false
   when smoke exits and when genlock is switched off. It builds a format name
@@ -79,16 +79,16 @@ file named there is stored and wins over the default.
   `XSGIvcLoadVideoFormatByName`; `SetmonLoadFormat` is the only caller found,
   which is inferred, not traced). It stores the integer rate in a global that
   `VideoGetHiresRateHz` returns.
-- **Software expectation**: smoke does not use NTSC or PAL locked formats of the graphics
+- **Established**: smoke does not use NTSC or PAL locked formats of the graphics
   board (the base IMPACT board has none). On an Octane MXI with a 1920 by 1080
   display the guide names `1920x1080_60_32db`; the `DLvfo` set of the install
   carries that file, `_48_32db` and `_50_32db` and `1600x1024_50`, `_50_2f`, `_60`
   and `_60_2f` (see display timing).
-- **Software expectation**: when smoke cannot get a double-buffered RGBA visual it prints
+- **Established**: when smoke cannot get a double-buffered RGBA visual it prints
   that the video format should be changed with
   `/usr/gfx/setmon -x 1280x1024_60_32db` and graphics restarted. It does not run
   that command itself.
-- **Software expectation** (disassembly): swap pacing. `PlScreen` builds a `PlSwapTable`
+- **Established** (disassembly): swap pacing. `PlScreen` builds a `PlSwapTable`
   from `VideoGetHiresRateHz()` (`0x10e463cc`); `PlSwapTable::_build` (`0x10e65aa0`)
   divides that rate by the playback frame rate and emits a table of
   per-frame retrace counts, an integer when it divides exactly and a pattern of

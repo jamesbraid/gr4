@@ -33,7 +33,7 @@ published pixel texture text), and [devices/re4/registers.toml](../../devices/re
   `SGIX_impact_pixel_texture` are stored in `references/documents/opengl-extensions/`.
   They name the modes and enum values. They are not hardware sources.
   The Khronos text for `SGIS_texture4D` is not stored here.
-- **Grades.** A word that the client's code emits is **software expectation** as code,
+- **Grades.** A word that the client's code emits is **established** as code,
   the same grade the [texture transfers section](gl-commands.md#texture-transfers)
   gives words a routine shows. What a bit means is **inferred** or **unknown**.
   A listing shows what software sends, not what the board does with it.
@@ -54,7 +54,7 @@ object. The client changes it in these places:
   0 and emits `0x18a` with the word (code at `0xd96a004` to `0xd96a068`). After
   the send, it clears bit 0 and emits `0x18a` again (code at `0xd96a1ec` to
   `0xd96a210`). A successful enabled draw is bracketed by a set record and a
-  clear record. The code is software expectation (re-read in `IP28GR432`). Calling bit 0 the pixel texture enable
+  clear record. The code is established (re-read in `IP28GR432`). Calling bit 0 the pixel texture enable
   is **inferred** from that bracket.
 - **Alpha bit.** When the client's alpha setting is nonzero (the setting the
   least-significant alpha token produces), the DrawPixels path sets bit 22 (code
@@ -64,7 +64,7 @@ object. The client changes it in these places:
 - **Q filter bits.** The client reads the texture's Q filter before the send
   (code at `0xd96a044`). Round and floor both clear bits 18 and 19 and then set
   bit 18, with mask `0xfff3ffff` and OR `0x00040000` (code at `0xd96a048` and
-  `0xd96a050`). Ceiling skips that update. The code is software expectation (re-read in `IP28GR432`). Why round
+  `0xd96a050`). Ceiling skips that update. The code is established (re-read in `IP28GR432`). Why round
   and floor give the same bits, and what ceiling leaves in bits 18 and 19, is
   **unknown**.
 - **Bit 1.** Depending on client state, the draw path can set bit 1 (code at

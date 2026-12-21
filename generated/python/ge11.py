@@ -1,7 +1,7 @@
 """generated from devices/ge11/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 80fb71ffc9b420fb3e427374dd6202a60ed5ba6c7a9950f5ef9ceef703d65af5
+input sha256 9ee14ff25f8722d81dee60efd376dcf060d712e2f8682acc0eac90b5352f286f
 geometry engine control registers for the Impact graphics subsystem"""
 
 UNIT = 'ge11'

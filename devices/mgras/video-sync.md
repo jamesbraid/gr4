@@ -3,7 +3,7 @@
 What the IMPACT graphics side offers for swap and sync, external status, video into the framebuffer, and what the shipped
 diagnostic checks. It is written for someone modelling the board so that SGI's own diagnostic and the shipped drivers run.
 Everything here is a **software expectation** (what shipped code writes, reads, waits for or prints) unless a line says
-otherwise; no board was read. Grades are the repository's six ratings: established for the data sheets, software expectation for what shipped code does, and inferred and unknown as in AGENTS.md. The video
+otherwise; no board was read. Grades are the repository's: established, software expectation, inferred, unknown. The video
 board side (VGI1, the TMI and CSC paths, the Digital Video driver) is on [the video option page](../video-option/README.md)
 and in chips `devices/octane-digital-video/`, and is referred to, not repeated.
 
@@ -26,18 +26,18 @@ builds of the same objects; the routines read here agree with them where both we
 
 | Feature | Present on IMPACT? | Grade | Basis |
 |---|---|---|---|
-| Swap at retrace | yes, by software ordering plus the XMAP buffer select | software expectation | gr4 [HQ4 host interface](../../software/kernel/hq4-host-interface.md#buffer-swap-command) and [retrace](../../software/kernel/hq4-host-interface.md#retrace-interrupt) |
+| Swap at retrace | yes, by software ordering plus the XMAP buffer select | established | gr4 [HQ4 host interface](../../software/kernel/hq4-host-interface.md#buffer-swap-command) and [retrace](../../software/kernel/hq4-host-interface.md#retrace-interrupt) |
 | A hardware swap-ready line or swap barrier | no sign of one | inferred | `glxQueryMaxSwapBarriersSGIX` (`glx.so` `0x5feebf78`) compares four characters of a name in the screen record with `kona` (the compare routine is called through the GOT and was not identified, so a string compare is inferred) and reports one barrier on a match, zero otherwise; no MGRAS routine reads or writes a swap-ready status |
 | Swap groups | software only, in the X server's double-buffer layer | inferred | `glx.so` advertises `GLX_SGIX_swap_group`; `impactpc.so` imports `dbcNoticeSwapInitiated` and `dbcDelayedSwapBufferDone` from the server core (the call sites were not read); no routine of the driver names a group |
 | Video sync counter (`GLX_SGI_video_sync`) | yes, served from the retrace handler | software expectation | `rrm.o` `RRM_WaitVideoSync` and `rrmWaitVideoSync` queue a waiter with a count and a remainder; `rrmValidateVideoSync` wakes it, and `MgrasRetraceHandler` (`mgras_retrace.o` `0xc4`) calls it from both of its validation paths (`0x4ec`, `0x638`) |
-| Genlock (slave to an external reference) and sync output | yes, one request | software expectation | below |
+| Genlock (slave to an external reference) and sync output | yes, one request | established | below |
 | Framelock across boards | only the same request, driven by the X video-channel extension | inferred | below |
 | External sync input status (locked or not) | no readable status found | unknown | below |
 
 ### 1.2 The genlock request
 
 - **Request number.** `0x6d670014`. The X server names it in an error string, `MGRAS_SET_GENLOCK Failed %d`, in
-  `mgrasSetScrnGlock` (`impactpc.so` `0x5e2c3534`). Software expectation: the kernel's request switch compares against it and
+  `mgrasSetScrnGlock` (`impactpc.so` `0x5e2c3534`). Established: the kernel's request switch compares against it and
   branches to a handler that copies in eight bytes (`mgras.o` `0x6170` to `0x6198`) and calls `MgrasSetGenlock`
   (`mgras.o` `0x6d38`) under the board mutex (id `0x19`).
 - **Argument record.** Two words. The first is 1 when the caller's second argument is not -1 and 0 otherwise; the second is
@@ -49,7 +49,7 @@ builds of the same objects; the routines read here agree with them where both we
   16-bit shadow of VC3 register `0x1e`, zero clears it; `a2` does the same for bit 6. It waits for display-bus room
   (`0x020100` bits 4:0, the `(n + 1) >> 1 < 8` test the other VC3 writers use), writes the shadow to the VC3 register through
   the index-data port at `0x072038` as `0x1e000000 | (shadow << 8)`, then, again after room, writes the board configuration
-  word at `0x072408`: `0x64000000` when `a1` is nonzero, `0x60000000` when it is zero. Software expectation as the routine's words.
+  word at `0x072408`: `0x64000000` when `a1` is nonzero, `0x60000000` when it is zero. Established as the routine's words.
   So the first word of the record is the sync-output side (VC3 bit 5) and the second is the genlock-slave side (VC3 bit 6).
   What the X server's value 1 for the second word means on the wire (lock to the external input) follows from that and is
   inferred.
@@ -84,21 +84,21 @@ The word read for the product ID (see [board identity](board-identity.md)) also 
 
 | Writer | Values (top byte shown) | Role | Grade |
 |---|---|---|---|
-| kernel timing set-up | `0xc8`, then `0xe8` or `0xe9` | display-clock set-up, see [display timing](../../software/kernel/display-timing.md) | software expectation as words |
-| kernel `MgrasSetGenlock` | `0x64` or `0x60` | after the VC3 bit write | software expectation as words |
-| diagnostic genlock helper (`ide` `0x208cbf30` to `0x208cbf44`) | `0x20` when its genlock argument is nonzero, `0x24` when zero | after the VC3 bit write | software expectation as words |
+| kernel timing set-up | `0xc8`, then `0xe8` or `0xe9` | display-clock set-up, see [display timing](../../software/kernel/display-timing.md) | established as words |
+| kernel `MgrasSetGenlock` | `0x64` or `0x60` | after the VC3 bit write | established as words |
+| diagnostic genlock helper (`ide` `0x208cbf30` to `0x208cbf44`) | `0x20` when its genlock argument is nonzero, `0x24` when zero | after the VC3 bit write | established as words |
 | diagnostic pixel-clock programming (`ide` `0x20864270` and neighbours) | `0x62` then `0x60`, each followed by a short delay call (argument 50) | strobes bit 25 around serial writes to the pixel-clock doubler | inferred |
 
-The word is board control register 1 in IRIX source, and its bit names are **software expectation** from the constants the diagnostic
+The word is board control register 1 in IRIX source, and its bit names are **established** from the constants the diagnostic
 and the PROM library use, the numbers from where those constants are combined:
 
 | Bit (top byte) | Name in source | Evidence | Grade |
 |---|---|---|---|
-| 0 | pixel-clock oscillator select | the NTSC/PAL token path writes it with bit 3 (value `0x09`) | software expectation name, role of the two oscillators unknown |
-| 1 | force DCB status | every GE11 diagnostic read writes the running value with this bit ORed in, then the running value alone (`0x62`, `0x60`); the same pair of values is the strobe in the pixel-clock programming row above, so one bit serves both | software expectation |
+| 0 | pixel-clock oscillator select | the NTSC/PAL token path writes it with bit 3 (value `0x09`) | established name, role of the two oscillators unknown |
+| 1 | force DCB status | every GE11 diagnostic read writes the running value with this bit ORed in, then the running value alone (`0x62`, `0x60`); the same pair of values is the strobe in the pixel-clock programming row above, so one bit serves both | established |
 | 2 | select generated sync | the library's genlock routine ORs it in when genlock source is off, with bit 5; the diagnostic's `0x24` is that pair | inferred from the value match (the constant's number is not in the tree) |
-| 3 | digital sync output | the constant is the bit position 3, and the diagnostic prints `DGTL_SYNC_OUT pulled up` for it | software expectation |
-| 5 | VC3 reset | the constant is the bit position 5; timing set-up writes the running value with this bit XORed out to hold the VC3 in reset | software expectation |
+| 3 | digital sync output | the constant is the bit position 3, and the diagnostic prints `DGTL_SYNC_OUT pulled up` for it | established |
+| 5 | VC3 reset | the constant is the bit position 5; timing set-up writes the running value with this bit XORed out to hold the VC3 in reset | established |
 | 6 (and 7) | RE/PP reset, and the running default | `0x40` alone is the first write of reset (RE and PP released) and the running default is `0x60`; the constants for these are not numbered in the tree | inferred |
 
 The IRIX PROM library's genlock routine (the one the diagnostic's helper calls, enable first, then source) sets or clears the VC3
@@ -164,16 +164,16 @@ a line the board has but the software never reads would not appear here).
 | `0x071708` | byte | 6 | the diagnostic prints `MGRAS video board not installed` when it is set and `MGRAS video board found.` when clear | diagnostic `0x2084a024` to `0x2084a05c` | software expectation; conflicts with the row above, see open question 2 in the questions ledger's video and sync section |
 | `0x072488` | word | top byte | GE count, product ID, MGRAS revision ([board identity](board-identity.md)); bit 7 is read by neither | kernel, diagnostic `0x2084a0cc` | software expectation |
 | `0x072408` | word | top byte | RE count, TRAM fields, RB revision (reads); the same address takes the board configuration writes of section 1.4 | kernel, diagnostic | software expectation |
-| `0x070008` | byte | high nibble | after a `0xff` write to `0x072c08`, the option board's ID nibble, accepted when it is 4 (single-read builds) | option probe, see [questions](../../questions/README.md#1-multi-channel-option-register-map) | software expectation as the routine's words |
-| `0x072c08` | byte | all | option board data port; the probe in this archive's IP30 build (`mgras_mco.o` `0x0`, an older shape than the 6.5.22 and 6.5.30 IP30 builds, which use the single read above) writes `0xff`, reads, writes 0, reads, requires equal reads and accepts 1 or a high nibble of `0xa`, returning the low nibble | `mgras_mco_probe` | software expectation as the routine's words |
-| `0x070008` | byte | all | the Digital Video driver's presence byte: `0x11` is a video board, `0xff` none (chips section 8.3); the option probe reads the same byte | srv probe, not the graphics driver | software expectation for the reader, inferred for the byte |
+| `0x070008` | byte | high nibble | after a `0xff` write to `0x072c08`, the option board's ID nibble, accepted when it is 4 (single-read builds) | option probe, see [questions](../../questions/README.md#1-multi-channel-option-register-map) | established as the routine's words |
+| `0x072c08` | byte | all | option board data port; the probe in this archive's IP30 build (`mgras_mco.o` `0x0`, an older shape than the 6.5.22 and 6.5.30 IP30 builds, which use the single read above) writes `0xff`, reads, writes 0, reads, requires equal reads and accepts 1 or a high nibble of `0xa`, returning the low nibble | `mgras_mco_probe` | established as the routine's words |
+| `0x070008` | byte | all | the Digital Video driver's presence byte: `0x11` is a video board, `0xff` none (chips section 8.3); the option probe reads the same byte | srv probe, not the graphics driver | established for the reader, inferred for the byte |
 | VC3 index `0x0b`, 16 bit | read via `0x072008` and `0x0720b0` | all | vertical line counter, read by the Digital Video driver and the diagnostic | srv `_srvWaitForVertLineCnt`; `mgras_tex.o` `MgrasGetVertLineCnt` (`0x810`); diagnostic spins (section 4) | software expectation |
-| `0x020100` | word | 4:0 | display-bus room (not a status of the outside world; every VC3 and XMAP write waits for it) | kernel, diagnostic | software expectation as the kernel's wait |
+| `0x020100` | word | 4:0 | display-bus room (not a status of the outside world; every VC3 and XMAP write waits for it) | kernel, diagnostic | established as the kernel's wait |
 
 ### 2.1 The option bit and what it selects
 
 At attach the kernel's board record has three related bytes: +0x35, the option-attached flag from bit 7 above; +0x49, a flat-panel
-type; +0x40, the multi-channel option's presence. The sequence (`mgras_init.o` `0xe44` to `0xeb4`), software expectation as the routine's
+type; +0x40, the multi-channel option's presence. The sequence (`mgras_init.o` `0xe44` to `0xeb4`), established as the routine's
 words:
 
 1. If the option flag is **set** (bit 7 clear): +0x49 becomes `0xff` and `mgras_mco_probe` (which first sets the device's display-bus control word) runs; its result goes to +0x40.
@@ -254,14 +254,14 @@ two steps, both through texture memory, or through a separate DMA that does not 
 ### 3.2 The video-texture request (`0x6d670016`)
 
 - **Kernel entry.** `MgrasVidTextureXfer` (`mgras_tex.o` `0x658`). It copies in a 0x28-byte record, calls the video driver's
-  `srvVidTextureXfer`, and copies the record back. Software expectation.
+  `srvVidTextureXfer`, and copies the record back. Established.
   - If the word at +4 is zero, it calls the driver at once with a zero second argument (a query: the driver reports the board's
-    current state, below). Software expectation.
+    current state, below). Established.
   - If it is nonzero, it validates the window's fault state (`RRM_CheckValidFault`), takes a per-board semaphore at +0x7a8 of
     the device structure (priority `0x51a`) and calls the driver with a small record (device, board, and the user record's
     last word at +0x24). If taking the semaphore is interrupted it retries in one-tick timeouts, and it fails with -1 when a
     flag in the board's block (+0x44 of the block at +0xc8) is set. The semaphore is released by `MgrasVidTextureXferDone`
-    (`0x890`), which the driver calls when the transfer finishes. Software expectation as the routine's words; the flag's meaning is
+    (`0x890`), which the driver calls when the transfer finishes. Established as the routine's words; the flag's meaning is
     unknown.
 - **What the driver checks** (`srv_tmi.o` `srvVidTextureXfer`, `0x192c`): the record's words +8, +0xc, +0x10 and +0x14 must equal
   the driver's current TMI geometry (start and size words from its channel, a bit from its register `0xfe`, and the GL type for
@@ -274,7 +274,7 @@ two steps, both through texture memory, or through a separate DMA that does not 
   the raster command-FIFO word `0x9300` to `+0x120400`, when the record's last word (+0x24) is nonzero, or the TE1 loader
   register `0x1a6` (`texture_loader_video_capture_start`) with 1 through `__glMgrasSet`, when it is zero. So the last word
   chooses between starting the capture in order with queued rendering (command FIFO, token `0x93`, not in gr4's token list) and
-  starting it at once. Software expectation for the two writes; the choice rule is inferred.
+  starting it at once. Established for the two writes; the choice rule is inferred.
 - **Line alignment.** The driver aligns a transfer to a scanline of the graphics display: `_srvWaitForVertLineCnt` (`srv_tmi.o`
   `0x290`) reads VC3's line counter (`MgrasGetVertLineCnt`, below) until it is outside the window of 5 lines either side of a reference
   line of 27 or 34 (`_srvCheckVertLineCnt`, `0x260`: 27 when a flag byte in its board record at +0x104 is nonzero, 34 when zero),
@@ -287,7 +287,7 @@ two steps, both through texture memory, or through a separate DMA that does not 
 `MgrasGetVertLineCnt` (`mgras_tex.o` `0x810`): a byte write of `0x0b` to `+0x072008`, then a 16-bit read of `+0x0720b0`; it
 returns the value shifted so that the line number is in the low bits (`dsra32` by 16 of the 16-bit load). So VC3 index `0x0b`
 must read as a counter that advances with display timing. Its range is not stated by any code seen: the driver compares with
-27 or 34 and the diagnostic with 0 and 200 (section 4), so the counter runs at least from 0 to 200. Software expectation for the
+27 or 34 and the diagnostic with 0 and 200 (section 4), so the counter runs at least from 0 to 200. Established for the
 access; the counter's exact line origin and wrap are unknown (see [display timing](../../software/kernel/display-timing.md)).
 
 ### 3.4 The HQ4 video DMA block
@@ -382,7 +382,7 @@ decoders (page 40, Appendix 5, and the Command Register 4 description on page 29
 - **Structure.** Each cell is the exclusive-or of its input with the NAND of the feedback enable and the previous cell (cell 0's
   previous cell is S32): a rotating chain with the single extra tap S19 into S0, so the feedback polynomial has taps at stages 33
   and 20. The figure labels the enable `CR42` where the text says CR47; the text is used here. The figure does not show whether the gate after the NAND is an
-  exclusive-or or its complement; IRIX source settles it (**software expectation**): the diagnostic's own software model of the analyzer
+  exclusive-or or its complement; IRIX source settles it (**established**): the diagnostic's own software model of the analyzer
   writes the rule as new signature = old signature exclusive-or present word, and notes that the hardware's NOT-then-XNOR form is the
   same thing. The model rotates the old signature by one place (old bits 31:0 become bits 32:1, old bit 32 becomes bit 0), takes
   the extra tap from signature bit 19, packs red into bits 30:21, green into 20:11 and blue into 10:1, and holds bits 32 and 31 of
@@ -404,7 +404,7 @@ reads `0x13`. The three 10-bit values are stored into one host word as `(S30..S2
 (`0x2084d3b4` to `0x2084d478`), and `0x2084cf74` compares that word field by field against an expected word and returns the
 number of fields that differ.
 
-**What it compares against.** Not frame against frame, and not the stored table sums (IRIX source, **software expectation**):
+**What it compares against.** Not frame against frame, and not the stored table sums (IRIX source, **established**):
 
 - The raster tests' `-d` option take their expected values from a table of 42 fixed red, green and blue triples (10 bits each),
   indexed by the test: the diagnostic fills the table with constants at start-up. The constants were captured from real boards: the
@@ -557,13 +557,13 @@ kernel. These are software expectations of a working board, not silicon measurem
   `0x0800` = `0x06` and cursor register `0x0402` = `0x01`. A captured desktop session writes `0x071811` = 5 and `0x89`, then the
   same `0x071810` addresses in the same order before each gamma-table load (`0xd00`, `0x400`, `0x500`, `0x600`, `0x700`, `0x800`,
   `0x402`, then 0), with the same data bytes except `0x0600`, which gets `0xec` there and `0xe4` in the diagnostic. Those
-  writes are this register programming followed by address 0 for the table data. **Software expectation** from
+  writes are this register programming followed by address 0 for the table data. **Established** as software expectation from
   two SGI programs. The ADV7160/ADV7162 data sheet gives ID `0x79` to the ADV7162 and `0x76` to the ADV7160, so the DAC is the ADV7162,
   **inferred** from the ID match alone. **Settled by** the part's markings on a board, or an ID and revision read from one. The DAC mode test (`dactest`, error
   code `DAC005`) writes walking-one, walking-zero and fixed patterns to `0x071988` a byte at a time and requires each to read
   back whole as a byte; what the bits control beyond the reset pulse is unknown.
 - **Screen blanking through the pixel mask.** The X server's screen saver blanks this board by zeroing the DAC pixel mask
-  (**software expectation** as software behaviour): `nfbSaveScreen` (`0x56b090`) calls the screen's blank hook with a flag that is 1
+  (**established** as software behaviour): `nfbSaveScreen` (`0x56b090`) calls the screen's blank hook with a flag that is 1
   when the saver turns on, and `mgrasBlankScreen` (`0x57efc0`) issues one ioctl, `0x6d670028`, carrying two byte writes,
   `0x071811` = 4 (DAC register `0x0400`, the pixel mask) then `0x071910` = 0 to blank or `0xff` to unblank. That is the
   path when the screen record's word at `+0xa0` is 0; when it is nonzero a helper (`0x58bcc0`) is called with 0 or `0xff`, a
@@ -589,7 +589,7 @@ kernel. These are software expectations of a working board, not silicon measurem
   2 and warns at 5 or above; the inventory warns when that result is 4 or more, which includes the -1 error return, and
   continues, so only 2 and 3 pass silently. Its "CMAP Revisions Mismatch" text is the message for a revision below 2; the two
   chips are never compared with each other. Bits 2:0 of `0x071308` are therefore the first CMAP's revision, beside the monitor ID the kernel takes from bits 7:4
-  of the same byte. **Software expectation.**
+  of the same byte. **Established** as software expectation.
 
 ## 7. The pointer's offset in the cursor registers
 

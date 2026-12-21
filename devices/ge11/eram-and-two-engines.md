@@ -10,7 +10,7 @@ program image is in [image-container.md](image-container.md).
 ## Sources and grades
 
 Kernel graphics objects of IRIX 6.5.22 and 6.5.30, read by disassembly, and the gr4 traces of 6.5.22 on an
-Indigo2 emulator (each engine pair behaves as the kernel code does; they are not board observations). **Software expectation**
+Indigo2 emulator (each engine pair behaves as the kernel code does; they are not board observations). **Established**
 means the kernel code does it; **inferred** means the traces fit and another reading survives.
 
 ## Context slots in ERAM
@@ -23,7 +23,7 @@ memory outside the slots and are re-sent before each use.
 
 ## The kernel repeats each transfer once per engine
 
-**Software expectation.** `MgrasEramRead` (text offset 0x1058) loops once per engine, taking the count from the board record's
+**Established.** `MgrasEramRead` (text offset 0x1058) loops once per engine, taking the count from the board record's
 engine byte, and advances the host buffer by the word count times four each pass. `MgrasEramWrite` loops the same
 way. No word it writes names the engine: the command words of the two passes are identical, so order alone selects
 the engine, and which engine answers which pass is the host-interface program's choice (not derived).

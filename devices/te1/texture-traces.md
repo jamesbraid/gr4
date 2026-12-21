@@ -12,7 +12,7 @@ filter encodings are on [texture-path.md](texture-path.md); the register invento
 
 The client and kernel readings come from the IRIX 6.5.30 `IP27GR532` OpenGL client and the `mgras.a` kernel members
 (`mgras_tex.o`, `mgras_tex_io.o`, `mgras_texsr.o`), read by disassembly and from command-stream traces of an SI board
-with texture in an emulator running IRIX 6.5.30. **Software expectation** means the code or the trace shows the word; what a
+with texture in an emulator running IRIX 6.5.30. **Established** means the code or the trace shows the word; what a
 word makes the board do is **inferred** unless stated, because an emulator trace shows what software sent, not what
 a board does. The gr4 readings (public gr4 workspace commit `494e4f78558ecdc06f4f43fa77d5c99fcd95b4a2`, `TE1.h`)
 come from IRIX 6.5.22 traces on its own Indigo2 emulator and are **inferred**.
@@ -20,7 +20,7 @@ come from IRIX 6.5.22 traces on its own Indigo2 emulator and are **inferred**.
 ## Detecting texture RAM
 
 `MgrasGatherInfo` reads two 32-bit words once each at attach and keeps only the top byte of each: `0x072488`
-(board version 1, `bdvers1`) and `0x072408` (board version 0, `bdvers0`), each shifted right by 24. **Software expectation.**
+(board version 1, `bdvers1`) and `0x072408` (board version 0, `bdvers0`), each shifted right by 24. **Established.**
 `bdvers1` bits 1:0 are the geometry-engine count, bits 6:5 the product ID, bits 4:2 the revision. This is a **software expectation**: it is how the kernel decodes the words, not a hardware description.
 
 | Product ID (`bdvers1` bits 6:5) | Raster paths | TRAM units, path 0 | TRAM units, path 1 |
@@ -39,7 +39,7 @@ allocation blocks is `count << 12` bytes, so four units give 4 MiB in 256 blocks
 from the kernel's arithmetic; the OCTANE Technical Report independently gives 4 MB per texture engine, **established**). `MgrasInitBoardGfx` also reports it in the
 IRIX inventory: `add_to_inventory(7, 0xf, 0, unit, state)` with `state` equal to `flag | GE count << 16 | raster
 paths << 8 | path-0 TRAM units`, where the flag is `0x2000000` or `0x1000000` by a board-info byte read from `0x028004`
-after the GE11 download (`0xff` if the download fails). **Software expectation.** The Octane IDE guide's sample output
+after the GE11 download (`0xff` if the download fails). **Established.** The Octane IDE guide's sample output
 ("numTRAMS : 4", "No Texture Subsystem in the Graphics Board") fits four per path and none.
 
 An owner `gfxinfo` capture of an SI board with texture prints product ID 2, revision 1, one GE and four TRAMs, which
@@ -55,7 +55,7 @@ inferred for the earlier board.
 
 ### Who writes `0x072408`
 
-The same word is written with different top bytes, so it is not plain storage. **Software expectation** from disassembly
+The same word is written with different top bytes, so it is not plain storage. **Established** from disassembly
 (and trace, except genlock).
 
 | Writer | Value |
@@ -82,7 +82,7 @@ or a diagnostic that decodes them would settle that.
 
 ## No texture window in the aperture
 
-**Software expectation.** No kernel or client routine reads or writes a texture register by memory-mapped access. The
+**Established.** No kernel or client routine reads or writes a texture register by memory-mapped access. The
 kernel's texture objects touch only the command FIFO (`0x120400`), the source-mapping port (`0x130400`), HQ status
 and flags (`0x020000`, `0x020008`, `0x020010`, `0x020018`, `0x020200`, `0x028004`), the DMA set-up words `0x040918` to
 `0x040928`, and the VC3 byte port for the line count (`0x072008`, `0x0720b0`). The diagnostic numbers the texture
@@ -92,7 +92,7 @@ aperture: **unknown**, settled by the diagnostic's register trace on a textured 
 ## Allocation of texture memory
 
 The kernel divides each path's TRAM into 256 blocks and gives each context a run, set on the board as a base block.
-**Software expectation** unless marked.
+**Established** unless marked.
 
 1. At context creation the client's `mgrTM_SetBasereg` calls `ioctl(fd, 0x6d670010, &count)` with the block count.
 2. The kernel entry (inferred to be `MgrasAddTexSpace`) writes texture base 0, saves the blocks of any context whose
@@ -117,7 +117,7 @@ each large level (a 256 by 256 RGB4 texture takes 8 blocks, border block 8, next
 
 The words below are what the 6.5.30 client and kernel sent for one program that created a texture, loaded it and
 drew one textured quad on an SI board with texture (a four-by-two RGBA image, then the same with three mipmap levels).
-They are **software expectation** as sent. The image's texel `i` is R `0x10+i`, G `0x40+i`, B `0x80+i`, A `0xc0+i`.
+They are **established** as sent. The image's texel `i` is R `0x10+i`, G `0x40+i`, B `0x80+i`, A `0xc0+i`.
 
 ### Upload
 
@@ -152,7 +152,7 @@ it. On a reload of the image loaded last, TL_MODE is not re-sent, so it persists
 TL_SPEC bits 3:0 are the level (it also selects the level's image record), bits 7:4 and 11:8 the log2 width and
 height. TL_MODE bits 9 to 11 were set only on that load; their meaning is **unknown**. The load uses the pixel program
 `glDrawPixels` uses for four unsigned bytes (`0x1f44`, `0x3e65`, `0x156a`, `0x352d`), with four differences from the
-image path (**software expectation** as words, meaning unknown): the draw word names engine routine `0x511a` where
+image path (**established** as words, meaning unknown): the draw word names engine routine `0x511a` where
 `glDrawPixels` names `0x49d0`; its flags are `0x98` rather than `0x99` except on the 1 by 1 level; XFRMODE is
 `0xc00080` (the image path's value for three bytes a pixel) and `0xc10080` only on the 1 by 1 level; and the
 destination at `0xe34` is `0, 0, w, h` where the image path loads inclusive corners (a 100-pixel row as `0, 0, 99, 0`).
@@ -161,7 +161,7 @@ from XFRMODE on a load. The kick `0xa7` is slot 3 with bit 4 clear, the engine's
 transfer into the texture side is **inferred** from the `0x9b00` and `0x9c00` bracket.
 
 Host texel bytes: the DMA source held the application's bytes in R, G, B, A order with no conversion, padding or
-reordering (**software expectation** for RGBA unsigned bytes). The same bytes went out for the `RGBA4` texture, so the
+reordering (**established** for RGBA unsigned bytes). The same bytes went out for the `RGBA4` texture, so the
 conversion to the kept depth happens after the DMA (inferred). The mipmapped scene's 1 by 1 level read the truncated
 mean of the texels, as GLU's box filter makes on the host. `__glMgr_FormatTexels` is not the upload packer: it is
 reached only from `mgrTM_DoTexRead`, the `glGetTexImage` path.
@@ -196,7 +196,7 @@ A volume loads slice by slice. The traced 64-deep volume used TEXMODE2 `0x8101c4
 Texture data moves by the host DMA described in [HQ4 host interface](../../software/kernel/hq4-host-interface.md).
 Slots: 0 and 3 are X server image transfers; 1 is `MgrasDmaUpdateTMTLB`, which writes slot 1's base pair
 (`0x00482208`) after five `0x000e0100` tokens (the name "texture manager page table" is inferred from the routine
-name); 2 is the kernel's TRAM save buffer (`mgrasReadDMAPageSetup`), one 16 KiB block a call. **Software expectation.**
+name); 2 is the kernel's TRAM save buffer (`mgrasReadDMAPageSetup`), one 16 KiB block a call. **Established.**
 
 | Item | Words |
 |---|---|
@@ -220,12 +220,12 @@ rows cover is **unknown**.
 
 ## Detail level and texture coordinates in the traces
 
-The detail level code in TXSIZE bits 18:16 is `clamp(L + 6, 0, 4)` (client arithmetic, software expectation). The board's
+The detail level code in TXSIZE bits 18:16 is `clamp(L + 6, 0, 4)` (client arithmetic, established). The board's
 use of the word is inferred.
 
 ## Software texturing without texture RAM
 
-**Software expectation** from command-stream traces of an SI board with no texture. The client textures on the host and sends
+**Established** from command-stream traces of an SI board with no texture. The client textures on the host and sends
 each textured fragment as a point. `tex_cube` (whole window coordinates, one frame) sent 7,200 colour and vertex pairs
 in 840 `GL_POINTS` pairs; `ivview` on a textured Inventor model sent 34,397 pairs in 5,258 pairs; `perfly` on a flight
 model sent 21,029 point begins for two textures. No texture register, `0x0b00`, `0x9c00` or image transfer appears.
@@ -244,13 +244,13 @@ behaves differently with TRAM present is **unknown**.
 
 On attach the kernel builds its texture manager (`MgrasInitGblTexMgr`); `MgrasCleanTexBdata` frees every save buffer,
 zeroes the block table and recomputes the TRAM size from the board info. `MgrasReset` touches no texture register.
-**Software expectation.** What a board reset does to TE1 state, TRAM contents and the base is **unknown**; writing a known
+**Established.** What a board reset does to TE1 state, TRAM contents and the base is **unknown**; writing a known
 texture, resetting and reading back through the kernel's save path would settle it.
 
 ## Client routine addresses behind the traced words
 
 Software expectation, read from the shipped OpenGL client library (the IP27 6.5 build, listing addresses; file offset is
-the listing address less `0xd900000` for the data words noted). The words themselves are **software expectation** as what the
+the listing address less `0xd900000` for the data words noted). The words themselves are **established** as what the
 client sends; what the board does with them is not.
 
 - **Page-list save and restore path.** The kernel-side save and restore routine in the client writes the HQ page-list
@@ -426,7 +426,7 @@ carried from the earlier datasheet and were not re-decoded.
   `0x1c9497`), but the code that chooses between them was not found, so which byte value picks which string is **unknown**,
   and would be settled by reading the extension-string query's caller in `libGLcore.so`.
 - **Extension strings.** Each of the three strings advertises these texture extensions
-  (**software expectation** as the strings' text in the client library's `.rodata`; not re-read for this
+  (**established** as the strings' text in the client library's `.rodata`; not re-read for this
   page):
   - the string for a board with no texture RAM: `EXT_texture`, `EXT_texture3D`, `EXT_texture_object`, `EXT_subtexture`,
     `EXT_copy_texture`, `SGI_texture_color_table`, `SGIS_texture_filter4` and `SGIX_texture_scale_bias`; texturing is done
@@ -456,7 +456,7 @@ carried from the earlier datasheet and were not re-decoded.
 
 - **Load parameter blocks and tokens.** The client's 6.5.22 sub-image block is at engine address `0xda8` and its
   destination block at `0xdb1`; the 6.5.30 trace above has them at `0xe34` and `0xe3d`, exactly `0x8c` higher, the same
-  offset gr4 reports for HQ4 elsewhere (**software expectation** as an arithmetic match). The sub-image block holds the x and y
+  offset gr4 reports for HQ4 elsewhere (**established** as an arithmetic match). The sub-image block holds the x and y
   origin, width and height, then the transfer size `rows << 16 | columns`; the destination block holds the level width,
   an unknown word, the level, `page | bank << 8`, the border page and the pages the level was given (0 for levels that
   share a page). The host element type is the fifth word of the block at `0xdb7` (at `0xdbb`): 1 bytes, 3 16-bit units

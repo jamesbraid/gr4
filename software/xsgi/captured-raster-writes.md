@@ -11,23 +11,23 @@ colour-map selector, FILLCOLOR, RE_POINT, RE_LINE, 12-bit PseudoColor, 12-bit Tr
 Every statement here is read from what shipped software wrote in captured IRIX sessions (greeter, desktop, popup and Toolchest
 menus, an icon-catalog pane, a 12-bit colour-map viewer) and from the shipped X server module's code; the sessions ran against
 an emulated board, so they show what the guest writes and intends, never what a board does. Each fact carries one of
-**software expectation** (a store or table read in the binary, or a write seen in every capture), **inferred** (the reading that fits
+**established** (a store or table read in the binary, or a write seen in every capture), **inferred** (the reading that fits
 every capture, with another surviving) or **unknown**. A rule that draws a conclusion about the display from guest intent is
 inferred at best. Public references for names only: OpenBSD `impactreg.h` and the X.Org IMPACT driver for register names and
 header framing, Linux `include/video/newport.h` and MAME's Newport model for the VC2 sibling.
 
 ## Colour-map writes
 
-- **Selector and entry** (**software expectation** for what the guest intends). A selector write names the colour map in bits 4:0 and the
+- **Selector and entry** (**established** for what the guest intends). A selector write names the colour map in bits 4:0 and the
   first entry in bits 15:8; the n-th data-port write after it stores at `map * 256 + ((start + n) & 0xff)`; a selector write
   resets the count. Bits 7:5 are zero in every selector the guest writes. Runs longer than 32 writes and wrap past entry 255 are
   unobserved. The literal selectors `0xe00f` and `0xe01d` address entries 4080 and 7664 because their bits 12:8 are zero.
 - **Entry packing** (**inferred** from guest behaviour): each 32-bit data write is left-justified `0xRRGGBB00`; all 24,708
   writes observed have a zero low byte, and reading bits 31:8 recovers an exact ramp with no rounding. The low byte's meaning is
   unknown, and hardware that latched bits 23:0 would display near-black, which no capture rules out.
-- **Displayed channel order** (**software expectation** for what the guest intends): entry bits 31:24, 23:16 and 15:8 are red, green and
+- **Displayed channel order** (**established** for what the guest intends): entry bits 31:24, 23:16 and 15:8 are red, green and
   blue; the guest's own palette reads as an exact IRIS default set in that order. The DAC's byte lanes are unknown.
-- **Capacity.** The guest addresses 8,192 entries (**software expectation** for intent: the server's group table places one 4,096-entry
+- **Capacity.** The guest addresses 8,192 entries (**established** for intent: the server's group table places one 4,096-entry
   map at entries 0 to 4095 and 256-entry maps from 4096 up); physical capacity is unknown.
 
 ## Display-ID tables and the overlay plane
@@ -61,7 +61,7 @@ kick `0xb7`, DRBPOINTERS `0x101c0`, COLORMASKMSBS `0xf0` and COLORMASKLSBSA 0. T
 inferred from the byte count (89 bytes a row for an 89-pixel box) and from the round trip restoring the screen; no capture moves
 a wider pixel in the overlay form. The board's encoding is unknown; **settled by** a board's read-back of a known overlay pattern.
 
-**Clip IDs** (**software expectation** for the server and kernel, the board's use inferred). A pixel also carries a two-bit clip ID that
+**Clip IDs** (**established** for the server and kernel, the board's use inferred). A pixel also carries a two-bit clip ID that
 is never displayed. The server writes it with rectangle fills under DRBPOINTERS `0x90240`, COLORMASKMSBS `0xff`, COLORMASKLSBSA
 and COLORMASKLSBSB 0, PP1FILLMODE `0x142600`, register `0x17b` `0xc00` and the ID in FILLCOLOR_R. Its fill routine
 (`0x54e310` to `0x54e5a0` in the 6.5.30 module) sends FILLCOLOR_R as the ID when the ID is at most 3 and as 0 otherwise, and
@@ -93,7 +93,7 @@ and the server moves a window holding a GL drawable that way, frame included.
   thousands of draws. Reading RE_POINT as a moveto that also paints and RE_LINE as a lineto from the pen explains 2,861 of the
   2,862 line executes (the exception's predecessor lies outside the recording). No capture carries a FIFO-form point or line
   execute, so how a FIFO execute token's payload feeds the pen is unknown.
-- **XYWIN (`0x115`) as the window origin** (field split software expectation from the OpenBSD header: low 16 bits x, high 16 bits y;
+- **XYWIN (`0x115`) as the window origin** (field split established from the OpenBSD header: low 16 bits x, high 16 bits y;
   the y sense inferred). The line and point draws use a per-window screen origin carried in XYWIN, which `mgrasLineSS` writes
   before either register and `mgrasPolyFillRectSolid` never writes. The origin applies only when its x field is nonzero: the
   dominant value in the greeter is `0x03ff0000` (zero x, `y` of 1023), and 1,456 of 1,953 line executes carry it while already
@@ -108,7 +108,7 @@ and the server moves a window holding a GL drawable that way, frame included.
   applied (so the box is in screen coordinates). Only 0 and `0x11` appear in `0x14f`, so which bit enables the clip is unknown.
   The server also uses the box to trim padded byte transfers (a transfer one or two columns wider than its box), and to keep
   icon shadows from painting through a panel stacked over them. Whether DMA writes are clipped is untested.
-- **Stippled lines** (**software expectation** for the colour roles, inferred for the pattern alignment). The server draws stippled spans
+- **Stippled lines** (**established** for the colour roles, inferred for the pattern alignment). The server draws stippled spans
   and polygons as one-row RE_LINEs under FILLMODE `0x20` or `0x60`, writing a 32-bit pattern to register `0x15a` before each row;
   `0x60` also loads BKGRD_RG and BKGRD_BA and `0x20` does not. A set pattern bit paints the line colour (RED bits 19:12 under
   CI8, PACKEDCOLOR under RGB); a clear bit paints the background under FILLMODE bit 6 and leaves the pixel alone otherwise. The
@@ -157,7 +157,7 @@ when the word is read with red low. The board's own byte lanes are unknown.
   `mgrasValidateMode` (`0x486080`) are in the [question list](../../questions/README.md); in short, `mgrasValidateMode` shifts a
   record's base right by 8 into mode bits 9:5 (main IDs) or 7:3 (overlay IDs). When the 12-bit viewer opens it writes `0x403`
   under XMAP index byte `0x20` (display ID 8) and `loadmap` of a saved map writes 4,096 selectors `(e & 0xff) << 8 | e >> 8`, one
-  data word each, so index `e` lands at colour-map entry `e` (software expectation as writes). A pixel under a display ID whose main
+  data word each, so index `e` lands at colour-map entry `e` (established as writes). A pixel under a display ID whose main
   mode's low field is 3 resolves through `cmap[(((mode >> 5) & 0x1f) * 256 + (pixel & 0xfff)) % 8192]` whatever its tag, and
   under low field 1 the low 8 bits (**inferred**; that the low field is the depth is inferred from `0x403` being the only
   programmed main mode with low field 3 and display ID 8 the only main ID with a 4,096-entry group, and the wrap is a choice,
@@ -183,7 +183,7 @@ or the VC3 and XMAP specification (none held in the Library).
 ## Host reads through the data port
 
 The server reads a small box (such as the pixel under the pointer) through the raster engine's data port instead of by DMA.
-Register names are OpenBSD's. The sequence (**software expectation** as the server's stores in the `mgrasReadPixels` routine, `0x58a680`;
+Register names are OpenBSD's. The sequence (**established** as the server's stores in the `mgrasReadPixels` routine, `0x58a680`;
 214 reads of two pixels each in one session) waits for RESTATUS (`0x02c578`) bit 8, writes CONFIG (`0x112`) `0xca4`, XYWIN 0,
 PIXCMD (`0x160`) 2, PP1FILLMODE `0x500`, the colour masks, DRBPOINTERS `0x90240`, the box in BLOCKXYSTARTI and BLOCKXYENDI in
 hardware rows, XFRSIZE (`0x153`) and XFRCOUNTERS (`0x158`) as `height << 16 | width`, XFRMODE (`0x159`) `0x8000`, FILLMODE
@@ -278,13 +278,13 @@ listings. They locate the code behind the writes above; they say nothing about t
 
 The PROM and the kernel both send the one-word packet `0x001a6804` with payload 0 to the main port. It decodes by the public
 framing (`0x00180004 | reg << 8`, execute adding `0x400`) as a one-word state write to register `0x268` (`0x1a68` is `0x1800 |
-0x268`; **software expectation** as arithmetic). The Octane diagnostic's register table names `0x268` as the joined entry `Z_HI_LOW`,
-mask `0x7ff` (**software expectation** as the table; the table's other `0x2xx` entries are `0x200` to `0x210`, `0x242`, `0x244`, `0x25c`,
+0x268`; **established** as arithmetic). The Octane diagnostic's register table names `0x268` as the joined entry `Z_HI_LOW`,
+mask `0x7ff` (**established** as the table; the table's other `0x2xx` entries are `0x200` to `0x210`, `0x242`, `0x244`, `0x25c`,
 `0x25e`, `0x260` to `0x26c` for the raster engine and `0x280` to `0x28a`, `0x2c0` to `0x2ca` for the texture engine, each the
 `0x0xx` pair it names plus `0x200`). That `0x268` is the 64-bit view of Z at the first pixel, the pair `0x068` (`Z_HI`, mask
 `0x7ff`) and `0x069` (`Z_LOW`, mask `0x3ffffff`), is **inferred** from the diagnostic's labels and gr4's extended register view;
 nothing measured shows that a write reaches either. The register field of a command header is then ten bits (bit 10 the
-execute bit and bit 11 set by every public driver), **software expectation** as the software's use (the diagnostic's formula, the PROM's
+execute bit and bit 11 set by every public driver), **established** as the software's use (the diagnostic's formula, the PROM's
 and kernel's packets all carry bit 9); the board's decode is unknown, and whether bit 9 is a register-number bit or a modifier
 selecting the paired view is not observable, because every defined `0x2xx` register behaves as `0x0xx` plus `0x200`.
 Registers `0x2d0` to `0x3ff` are unknown: no source names one, and the direct window `0x02c000` to `0x02cfff` has 1,024
@@ -309,7 +309,7 @@ Software expectations from the emulated desktop, greeter and PROM-console traces
 - **XMAP main-mode file.** The server programs windows 0 to 13 (13 distinct words, since windows 9 and 13 both get `0x7a4`) and leaves entries 14 to 31 at the `8` written to all 32 entries first, so bit 10 is clear there.
 - **Icon Catalog pane.** Display ID 14 covers x 97 to 651, y 93 to 415 (the 555 by 323 pane).
 - **Clip box evidence.** The Icon Catalog's diamond shadow (x 293 to 332, y 176 to 194) is drawn three times at one point of the trace, under boxes x 129 to 683 by y 125 to 127, x 129 to 151 by y 128 to 447 and x 500 to 683 by y 128 to 447: the pane's strips around the panel at x 152 to 499, which the diamond does not meet. The server also uses the box to trim padded byte transfers (radio labels sent one or two columns wider than their box, for example x 384 to 386 under box x 385 to 386), and 1,709 clipped overlay-form executes all meet their box. No capture ran a DMA image draw with the clip on. gxemul's Impact header names `0x14f` as the window-mode command and `0x05f` as the alpha command (names only, inferred); no public source names `0x147` or `0x148`.
-- **Register-write framing.** The two public drivers build `0x00180004 | reg << 8` for registers up to `0x16d`; bit 9 of the register number is the one bit neither sets. The diagnostic's register table carries two separator entries for an undefined register `0x999` with mask 0 between its groups and ends at the last pixel-processor register; a direct-window read of `0x268` would sit at `0x02c9a0` (`0x02c000 + 4 * reg`). Software expectation as the table.
+- **Register-write framing.** The two public drivers build `0x00180004 | reg << 8` for registers up to `0x16d`; bit 9 of the register number is the one bit neither sets. The diagnostic's register table carries two separator entries for an undefined register `0x999` with mask 0 between its groups and ends at the last pixel-processor register; a direct-window read of `0x268` would sit at `0x02c9a0` (`0x02c000 + 4 * reg`). Established as the table.
 - **DMA read order, store widths.** On the Octane 6.5.22 server the kick header `0x00080b04` is a 32-bit store and the kick word `0xb9` a 64-bit store that also carries the next header, with XFRCONTROL 9 in the same store group. The GL client write path from the decompiled 6.5.0 library sends register 6 = `0xc`, register 5 = a mode word, the page-list words, the kick and the sync token (the decompiler's store order, not a trace).
 - **Display-ID walk source.** The VC3 display-ID line layout follows MAME's VC2 model (`src/devices/bus/gio64/newport.cpp`, `vc2_device::begin_did_line` and `next_did_line_entry`, MAME commit `b1da4a1b278cf41300e95cce35b4d1f03a22023e`) and matched every table the stock 6.5.30 server builds on the VC3. For the timing clock, `vc2_device::decode_vt_line` counts a duration as `(word & 0x7f00) >> 7`, twice the field, two pixels per clock; that corroborates the ratio on a related part and does not prove it for the VC3. Inferred.
 - **Opaque-text background.** OpenBSD's `impact_putchar()` packs the opaque-text background with red's top nibble in BKGRD_RG bits 11:8, green in bits 23:16 and blue's top nibble in BKGRD_BA bits 11:8. The greeter's login icon bodies are spans of `0x60` pixels with PACKEDCOLOR `0xaaaaaa`, a white background and stipple patterns `0xaaaaaaaa` and `0x55555555`.

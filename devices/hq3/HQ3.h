@@ -91,7 +91,7 @@ extern "C" {
 #define HQ3_RSS_DIAG                0x4C000     /* RSS Diagnostic Register */
 
 /* Privileged Control Registers (0x50000 - 0x5FFFF) */
-/* Software expectation as code: master configuration word. In the IRIX 6.5.0 Indigo2 kernel (`mgras_init.o` of
+/* Established as code: master configuration word. In the IRIX 6.5.0 Indigo2 kernel (`mgras_init.o` of
  * the base-set graphics archive) `MgrasReset` at 0xee8 clears and sets a bit of a port-configuration byte
  * around a 10 microsecond delay, then stores 0x7e8d here at 0xf8c; `MgrasProbe` (0x770) tests the
  * address with `badaddr` at 0x820. The driver does not write the default below. That the byte pulse is a
@@ -129,7 +129,7 @@ extern "C" {
 #define HQ3_BFIFO_HW                0x50108     /* BFIFO High Watermark */
 #define HQ3_BFIFO_LW                0x5010C     /* BFIFO Low Watermark */
 #define HQ3_BFIFO_DELAY             0x50110     /* BFIFO Delay Count */
-/* Software expectation as code: GIO interface configuration. `MgrasReset` (`mgras_init.o`, 6.5.0 base set) stores
+/* Established as code: GIO interface configuration. `MgrasReset` (`mgras_init.o`, 6.5.0 base set) stores
  * 0x765b900f here at 0xf94 straight after the 0x7e8d store to +0x50000; `MgrasProbe` tests the address
  * with `badaddr` at 0x848. What bits 0 to 3 mean (GIO and display-bus big endian, external pipeline
  * register, TLB update) is a software expectation. */
@@ -153,7 +153,7 @@ extern "C" {
 #define HQ3_FLAG_CLR                0x7000C     /* User Flag Clear Register */
 #define HQ3_REBUS_READ_HI           0x70010     /* RE Bus Readback High 32 bits */
 #define HQ3_REBUS_READ_LO           0x70014     /* RE Bus Readback Low 32 bits */
-/* Software expectation as code: written with `sd` (two words, high word first). In the 6.5.0 base-set
+/* Established as code: written with `sd` (two words, high word first). In the 6.5.0 base-set
  * kernel `MgrasInitCCR` (`mgras_ccv.o`, 0x54c) stores three command doublewords here: 0x0019610400004300
  * at 0x5b0 (value inferred: it is a literal-pool slot under an inferred global-pointer base, as the
  * object has no `.reginfo` section), 0x0019120400000000 or-ed with the loop index (0 up to the count byte at
@@ -162,11 +162,11 @@ extern "C" {
  * read helpers read the answer back from +0x7c574. `MgrasInitRSS` (`mgras_init.o`, 0x31d8) has 109
  * doubleword stores to it. What the board does with the words is a software expectation. */
 #define HQ3_CFIFO_USER              0x70080     /* User CFIFO port (64-bit; word at +4) */
-/* Software expectation as code: the word port libGLcore writes every command to (`lui 7; ori 0x4080`, then `sw`). In
+/* Established as code: the word port libGLcore writes every command to (`lui 7; ori 0x4080`, then `sw`). In
  * the 6.5.0 IP28 library `MakeCurrentRead` at 0xda70048 stores 0x600 (the context opener) at 0xda70f8c,
  * 0x8c04 at 0xda70f94 and a per-board byte, shifted right by one, at 0xda70fa4. */
 #define HQ3_CFIFO_GL                0x74080     /* libGLcore immediate-mode command words */
-/* Software expectation as code: polled status word. The 6.5.0 base-set kernel polls its low five bits around
+/* Established as code: polled status word. The 6.5.0 base-set kernel polls its low five bits around
  * display-bus stores: `MgrasBlankScreen` (`mgras_init.o`, 0x4f0c) waits for a depth below 4,
  * `MgrasLoadVC3SRAM` (0x3ebc) and `MgrasEnableVideoTiming` (0x41b0) wait for a depth below 6, and the
  * load loop spins until it reads 0 after the address store (0x3f08 to 0x3f24) and again at some
@@ -236,7 +236,7 @@ extern "C" {
  * pass); the DMA read-back waits spin on the same bit (their polarity was
  * not re-read). A full-FIFO flag would not rise after
  * the pipeline has drained, so the name CFIFO_FULL is wrong; the decode
- * header's name is pipe_idle (polarity software expectation, meaning inferred).
+ * header's name is pipe_idle (polarity established, meaning inferred).
  * Bits 2, 5, 6, 9, 10 and 15 are names only: the decompiled kernel and libGLcore tests of this word cover
  * bits 0, 1, 3, 4, 7 and 8 and no others (registers.toml grades the rest unknown). */
 #define HQ3_STATUS_CFIFO_EMPTY      BIT(0)      /* CFIFO is completely empty */
@@ -441,7 +441,7 @@ extern "C" {
  *                2-15 changed, bit 27 words 18-39 carry the X server's
  *                raster shadow (latched by the driver into a board-global
  *                copy before the switch), bit 26 the bank selection in words
- *                16-17 changed (software expectation: mgras.o MgrasValidateBanks,
+ *                16-17 changed (established: mgras.o MgrasValidateBanks,
  *                text offset 0x3390, sets it when it writes those words into
  *                an image that is not loaded), bit 28 unknown (see below).
  *                The kernel clears bits 31, 30, 29 and 26 after a load (not
@@ -449,7 +449,7 @@ extern "C" {
  *   words 2-15   window state (HQ_TOK_KERN_WINDOW); masks that word 3
  *                (window mode) leaves disabled can hold junk (traced:
  *                mask 2 = 0x3955EFA8 / 0x20D37000 with mode 0x11)
- *   words 16-17  bank selection (software expectation, same routine): each is the
+ *   words 16-17  bank selection (established, same routine): each is the
  *                inverse (xor 1) of one field of the context's two draw
  *                surface descriptors, the same pair a loaded context sends
  *                as the two VALIDATE_BANKS arguments (0x098, below) and the
@@ -578,7 +578,7 @@ extern "C" {
 #define HAG_REG_DMA_PG_RANGE_IM3    0x2D        /* Image 3 page count */
 #define HAG_REG_DMA_PG_RANGE_GL     0x2E        /* GL table page count */
 #define HAG_REG_DMA_PG_RANGE_DL     0x2F        /* Display list page count */
-/* Inferred, second-hand (public gr4 repository, commit a0dd60c, IP28 6.5.22): a ~400 KB
+/* Secondary (public gr4 repository, commit a0dd60c, IP28 6.5.22): a ~400 KB
  * glReadPixels through image pool 1 with
  * DMA_PG_RANGE_IM1 = 2 and MAX_IM1_PTR_OFFSET = 4, table entries 0..3
  * filled and 4 on zero, LINE_CNT 256 lines of 1542 bytes, ROW_START
@@ -1279,7 +1279,7 @@ extern "C" {
  *   0x096 / 0x097 (0 bytes)  start and end of a pixel read-back (glReadPixels,
  *                    colour-table copy, slow copy path; glCopyPixels and
  *                    glCopyTexImage2D go through the same routine).
- *                    SOFTWARE EXPECTATION from the library's call order.
+ *                    ESTABLISHED from the library's call order.
  *   0x0DA (0 bytes) sent after a board-to-host transfer is set up and the
  *                    host has waited on user status bit 1; the texture read
  *                    path does the same, then restores the raster state.

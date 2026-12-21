@@ -1,7 +1,7 @@
 <!-- generated from devices/xtalk/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 91a5e57e9ff9813078368e1d2860dfcc709ce760941f84abb0f65cb2ba68a4c0 -->
+<!-- input sha256 9e3f811820cee9dcc8186d0d6699415d54a5d0bfc7ad20fca711fcbcfc0b0f76 -->
 
 # expected power-up values of the host interface's crosstalk
 
@@ -10,18 +10,18 @@ Expected power-up values of the crosstalk widget block on the Octane host interf
 Unit `xtalk`, macro prefix `XTALK`.
 Default source: diagnostic program data.
 
-Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Words
 
 | Word | Width | Grade | Source |
 |---|---|---|---|
-| `LLP_CONFIG` | 32 | software expectation |  |
-| `WIDGET_CONTROL` | 32 | software expectation |  |
-| `WIDGET_ERR_CMD` | 32 | software expectation |  |
-| `WIDGET_ID` | 32 | software expectation |  |
-| `WIDGET_INTDEST_UPPER` | 32 | software expectation |  |
-| `WIDGET_STATUS` | 32 | software expectation |  |
+| `LLP_CONFIG` | 32 | established |  |
+| `WIDGET_CONTROL` | 32 | established |  |
+| `WIDGET_ERR_CMD` | 32 | established |  |
+| `WIDGET_ID` | 32 | established |  |
+| `WIDGET_INTDEST_UPPER` | 32 | established |  |
+| `WIDGET_STATUS` | 32 | established |  |
 
 ### Word `LLP_CONFIG`
 
@@ -31,9 +31,9 @@ timeout of 6, a retry limit of 0x3ff and a maximum burst of 16.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 25:16 | `retry_limit` | software expectation |  |  |  |
-| 15:10 | `null_timeout` | software expectation |  |  |  |
-| 9:0 | `max_burst` | software expectation |  |  |  |
+| 25:16 | `retry_limit` | established |  |  |  |
+| 15:10 | `null_timeout` | established |  |  |  |
+| 9:0 | `max_burst` | established |  |  |  |
 
 ### Word `WIDGET_CONTROL`
 
@@ -44,13 +44,13 @@ power-up value is 0x32f. The standalone graphics library saves this word when it
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 16 | `force_bad_packet` | software expectation |  |  |  |
-| 15:12 | `crossbar_credit` | software expectation |  |  |  |
-| 11 | `clear_receive_count` | software expectation |  |  |  |
-| 10 | `clear_transmit_count` | software expectation |  |  |  |
+| 16 | `force_bad_packet` | established |  |  |  |
+| 15:12 | `crossbar_credit` | established |  |  |  |
+| 11 | `clear_receive_count` | established |  |  |  |
+| 10 | `clear_transmit_count` | established |  |  |  |
 | 9 | `system_endian` | inferred |  |  |  |
-| 8:4 | `max_transactions` | software expectation |  |  |  |
-| 3:0 | `widget_number` | software expectation |  |  |  |
+| 8:4 | `max_transactions` | established |  |  |  |
+| 3:0 | `widget_number` | established |  |  |  |
 
 ### Word `WIDGET_ERR_CMD`
 
@@ -61,16 +61,16 @@ The diagnostic expects 0 at power-up.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 31:28 | `destination_id` | software expectation |  |  |  |
-| 27:24 | `source_id` | software expectation |  |  |  |
-| 23:20 | `packet_type` | software expectation |  |  |  |
-| 19:15 | `transaction_number` | software expectation |  |  |  |
-| 14 | `coherent` | software expectation |  |  |  |
-| 13:12 | `data_size` | software expectation |  |  |  |
-| 11 | `bandwidth_reservation` | software expectation |  |  |  |
-| 10 | `valid_byte_per_message` | software expectation |  |  |  |
-| 9 | `error` | software expectation |  |  |  |
-| 8 | `barrier` | software expectation |  |  |  |
+| 31:28 | `destination_id` | established |  |  |  |
+| 27:24 | `source_id` | established |  |  |  |
+| 23:20 | `packet_type` | established |  |  |  |
+| 19:15 | `transaction_number` | established |  |  |  |
+| 14 | `coherent` | established |  |  |  |
+| 13:12 | `data_size` | established |  |  |  |
+| 11 | `bandwidth_reservation` | established |  |  |  |
+| 10 | `valid_byte_per_message` | established |  |  |  |
+| 9 | `error` | established |  |  |  |
+| 8 | `barrier` | established |  |  |  |
 
 ### Word `WIDGET_ID`
 
@@ -82,9 +82,9 @@ ID_EXPECT, which does not decompose to those two numbers under this layout; see 
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 31:28 | `revision` | software expectation |  |  |  |
-| 27:12 | `part` | software expectation |  |  |  |
-| 11:1 | `manufacturer` | software expectation |  |  |  |
+| 31:28 | `revision` | established |  |  |  |
+| 27:12 | `part` | established |  |  |  |
+| 11:1 | `manufacturer` | established |  |  |  |
 
 ### Word `WIDGET_INTDEST_UPPER`
 
@@ -96,9 +96,9 @@ register in its own register space is a separate register and packs the target w
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 31:24 | `vector` | software expectation |  |  |  |
-| 19:16 | `target_widget` | software expectation |  |  |  |
-| 15:0 | `address_high` | software expectation |  |  |  |
+| 31:24 | `vector` | established |  |  |  |
+| 19:16 | `target_widget` | established |  |  |  |
+| 15:0 | `address_high` | established |  |  |  |
 
 ### Word `WIDGET_STATUS`
 
@@ -108,25 +108,25 @@ power-up.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 31:24 | `llp_receive_count` | software expectation |  |  |  |
-| 23:16 | `llp_transmit_count` | software expectation |  |  |  |
-| 4:0 | `pending` | software expectation |  |  |  |
+| 31:24 | `llp_receive_count` | established |  |  |  |
+| 23:16 | `llp_transmit_count` | established |  |  |  |
+| 4:0 | `pending` | established |  |  |  |
 
 ## Constants
 
 | Constant | Value | Grade | Source | Description |
 |---|---|---|---|---|
-| `CONTROL_EXPECT` | 0x32f | software expectation | diagnostic program data | diagnostic |
-| `ERR_ADDR_HI_EXPECT` | 0x0 | software expectation | diagnostic program data | diagnostic |
-| `ERR_ADDR_LO_EXPECT` | 0x0 | software expectation | diagnostic program data | diagnostic |
-| `ERR_CMD_EXPECT` | 0x0 | software expectation | diagnostic program data | diagnostic |
-| `ID_EXPECT` | 0xe001d55 | software expectation | diagnostic program data | diagnostic |
-| `INTR_DEST_HI_EXPECT` | 0x0 | software expectation | diagnostic program data | diagnostic |
-| `INTR_DEST_LO_EXPECT` | 0x0 | software expectation | diagnostic program data | diagnostic |
-| `LLP_CONFIG_EXPECT` | 0x3ff1810 | software expectation | diagnostic program data | diagnostic |
-| `REQ_TIMEOUT_EXPECT` | 0xfffff | software expectation | diagnostic program data | diagnostic |
-| `STATUS_EXPECT` | 0x0 | software expectation | diagnostic program data | diagnostic |
-| `TARGET_FLUSH_EXPECT` | 0x0 | software expectation | diagnostic program data | diagnostic |
+| `CONTROL_EXPECT` | 0x32f | established | diagnostic program data | diagnostic |
+| `ERR_ADDR_HI_EXPECT` | 0x0 | established | diagnostic program data | diagnostic |
+| `ERR_ADDR_LO_EXPECT` | 0x0 | established | diagnostic program data | diagnostic |
+| `ERR_CMD_EXPECT` | 0x0 | established | diagnostic program data | diagnostic |
+| `ID_EXPECT` | 0xe001d55 | established | diagnostic program data | diagnostic |
+| `INTR_DEST_HI_EXPECT` | 0x0 | established | diagnostic program data | diagnostic |
+| `INTR_DEST_LO_EXPECT` | 0x0 | established | diagnostic program data | diagnostic |
+| `LLP_CONFIG_EXPECT` | 0x3ff1810 | established | diagnostic program data | diagnostic |
+| `REQ_TIMEOUT_EXPECT` | 0xfffff | established | diagnostic program data | diagnostic |
+| `STATUS_EXPECT` | 0x0 | established | diagnostic program data | diagnostic |
+| `TARGET_FLUSH_EXPECT` | 0x0 | established | diagnostic program data | diagnostic |
 
 ## Test vectors
 

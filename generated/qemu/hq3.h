@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 a78f91b4c444b7f1a491c4cfb69e6246c26e9212896e441db5fae3cd8a2e0cf2 */
+/* input sha256 3fcdfcface2760553b33f74f35436dec4d85bbd9eee23080d5f9080fd173a78a */
 /* host interface and command processor registers for the Impact graphics
  * subsystem */
 /* Names are MGRAS_HQ3_*; name source: ours. */
@@ -28,21 +28,19 @@ FIELD(MGRAS_HQ3_CONFIG, BIG_ENDIAN, 2, 1) /* unknown */
 
 #define MGRAS_HQ3_FLAG_CTX_INDEX 16385 /* inferred */
 
-#define MGRAS_HQ3_FLAG_SET_PRIV_INDEX 16386 /* software expectation */
+#define MGRAS_HQ3_FLAG_SET_PRIV_INDEX 16386 /* established */
 
 #define MGRAS_HQ3_FLAG_CLR_PRIV_INDEX 16387 /* inferred */
 
-#define MGRAS_HQ3_FLAG_ENAB_SET_INDEX 16388 /* software expectation */
+#define MGRAS_HQ3_FLAG_ENAB_SET_INDEX 16388 /* established */
 
 #define MGRAS_HQ3_FLAG_ENAB_CLR_INDEX 16389 /* inferred */
 
-#define MGRAS_HQ3_INTR_ENAB_SET_INDEX 16390 /* software expectation */
-FIELD(MGRAS_HQ3_INTR_ENAB_SET, DFIFO_BELOW_LOW, 31, 1) /* software expectation */
-/* software expectation */
-FIELD(MGRAS_HQ3_INTR_ENAB_SET, DFIFO_ABOVE_HIGH, 30, 1)
-FIELD(MGRAS_HQ3_INTR_ENAB_SET, CFIFO_BELOW_LOW, 27, 1) /* software expectation */
-/* software expectation */
-FIELD(MGRAS_HQ3_INTR_ENAB_SET, CFIFO_ABOVE_HIGH, 26, 1)
+#define MGRAS_HQ3_INTR_ENAB_SET_INDEX 16390 /* established */
+FIELD(MGRAS_HQ3_INTR_ENAB_SET, DFIFO_BELOW_LOW, 31, 1) /* established */
+FIELD(MGRAS_HQ3_INTR_ENAB_SET, DFIFO_ABOVE_HIGH, 30, 1) /* established */
+FIELD(MGRAS_HQ3_INTR_ENAB_SET, CFIFO_BELOW_LOW, 27, 1) /* established */
+FIELD(MGRAS_HQ3_INTR_ENAB_SET, CFIFO_ABOVE_HIGH, 26, 1) /* established */
 
 #define MGRAS_HQ3_INTR_ENAB_CLR_INDEX 16391 /* inferred */
 
@@ -138,13 +136,11 @@ FIELD(MGRAS_HQ3_FLAG_SET, CONTEXT_SAVED, 19, 1) /* inferred */
 FIELD(MGRAS_HQ3_FLAG_SET, GE_DIAG, 18, 1) /* inferred */
 FIELD(MGRAS_HQ3_FLAG_SET, GE_DATA, 17, 1) /* inferred */
 FIELD(MGRAS_HQ3_FLAG_SET, DONE, 16, 1) /* inferred */
-/* software expectation */
-FIELD(MGRAS_HQ3_FLAG_SET, DMA_ACCESS_OR_STACK_OVERFLOW, 15, 1)
-/* software expectation */
-FIELD(MGRAS_HQ3_FLAG_SET, CFIFO_PRIVILEGE_VIOLATION, 14, 1)
-FIELD(MGRAS_HQ3_FLAG_SET, DMA_ADDRESS_ERROR, 13, 1) /* software expectation */
+FIELD(MGRAS_HQ3_FLAG_SET, DMA_ACCESS_OR_STACK_OVERFLOW, 15, 1) /* established */
+FIELD(MGRAS_HQ3_FLAG_SET, CFIFO_PRIVILEGE_VIOLATION, 14, 1) /* established */
+FIELD(MGRAS_HQ3_FLAG_SET, DMA_ADDRESS_ERROR, 13, 1) /* established */
 FIELD(MGRAS_HQ3_FLAG_SET, BUFFER_SWAP, 10, 1) /* inferred */
-FIELD(MGRAS_HQ3_FLAG_SET, UCODE_ERROR, 9, 1) /* software expectation */
+FIELD(MGRAS_HQ3_FLAG_SET, UCODE_ERROR, 9, 1) /* established */
 FIELD(MGRAS_HQ3_FLAG_SET, TLB_MISS, 7, 1) /* inferred */
 FIELD(MGRAS_HQ3_FLAG_SET, CONTEXT_LOADED, 6, 1) /* inferred */
 FIELD(MGRAS_HQ3_FLAG_SET, DMA_DONE, 4, 1) /* inferred */
@@ -178,13 +174,13 @@ FIELD(MGRAS_HQ3_DMA_BUSY, SYNC, 0, 1) /* inferred */
 #define MGRAS_HQ3_CFIFO_GL_INDEX 53280 /* inferred */
 
 #define MGRAS_HQ3_CFIFO_CTL_WIDTH 32 /* inferred; word */
-FIELD(MGRAS_HQ3_CFIFO_CTL, PIXEL, 31, 1) /* software expectation */
+FIELD(MGRAS_HQ3_CFIFO_CTL, PIXEL, 31, 1) /* established */
 FIELD(MGRAS_HQ3_CFIFO_CTL, PAD_FLAG, 30, 1) /* inferred */
-FIELD(MGRAS_HQ3_CFIFO_CTL, CONVERT, 23, 7) /* software expectation */
-FIELD(MGRAS_HQ3_CFIFO_CTL, KERNEL, 22, 1) /* software expectation */
-FIELD(MGRAS_HQ3_CFIFO_CTL, SYNC, 21, 1) /* software expectation */
-FIELD(MGRAS_HQ3_CFIFO_CTL, COMMAND, 8, 13) /* software expectation */
-FIELD(MGRAS_HQ3_CFIFO_CTL, BYTES, 0, 8) /* software expectation */
+FIELD(MGRAS_HQ3_CFIFO_CTL, CONVERT, 23, 7) /* established */
+FIELD(MGRAS_HQ3_CFIFO_CTL, KERNEL, 22, 1) /* established */
+FIELD(MGRAS_HQ3_CFIFO_CTL, SYNC, 21, 1) /* established */
+FIELD(MGRAS_HQ3_CFIFO_CTL, COMMAND, 8, 13) /* established */
+FIELD(MGRAS_HQ3_CFIFO_CTL, BYTES, 0, 8) /* established */
 
 #define MGRAS_HQ3_CFIFO_INLINE_WIDTH 32 /* inferred; word */
 FIELD(MGRAS_HQ3_CFIFO_INLINE, INLINE, 31, 1) /* inferred */
@@ -196,12 +192,12 @@ FIELD(MGRAS_HQ3_CTX_FLAGS_WORD, FIRST_LOAD, 31, 1) /* inferred */
 FIELD(MGRAS_HQ3_CTX_FLAGS_WORD, NOTHING_SAVED, 30, 1) /* inferred */
 FIELD(MGRAS_HQ3_CTX_FLAGS_WORD, WINDOW_CHANGED, 29, 1) /* inferred */
 FIELD(MGRAS_HQ3_CTX_FLAGS_WORD, FIELD_28, 28, 1) /* unknown */
-FIELD(MGRAS_HQ3_CTX_FLAGS_WORD, XSERVER_SHADOW, 27, 1) /* software expectation */
-FIELD(MGRAS_HQ3_CTX_FLAGS_WORD, BANKS_CHANGED, 26, 1) /* software expectation */
+FIELD(MGRAS_HQ3_CTX_FLAGS_WORD, XSERVER_SHADOW, 27, 1) /* established */
+FIELD(MGRAS_HQ3_CTX_FLAGS_WORD, BANKS_CHANGED, 26, 1) /* established */
 
-#define MGRAS_HQ3_BFIFO_DELAY_DEFAULT 0x64u /* software expectation */
-#define MGRAS_HQ3_BFIFO_HIWATER_DEFAULT 0x8u /* software expectation */
-#define MGRAS_HQ3_BFIFO_LOWATER_DEFAULT 0x2u /* software expectation */
+#define MGRAS_HQ3_BFIFO_DELAY_DEFAULT 0x64u /* established */
+#define MGRAS_HQ3_BFIFO_HIWATER_DEFAULT 0x8u /* established */
+#define MGRAS_HQ3_BFIFO_LOWATER_DEFAULT 0x2u /* established */
 #define MGRAS_HQ3_BFIFO_MAX 0x10u /* inferred */
 #define MGRAS_HQ3_CFIFO_CLASS_DMA_BANK_HOST 0x8u /* inferred */
 #define MGRAS_HQ3_CFIFO_CLASS_DMA_BANK_SECOND 0xau /* inferred */
@@ -277,59 +273,55 @@ FIELD(MGRAS_HQ3_CTX_FLAGS_WORD, BANKS_CHANGED, 26, 1) /* software expectation */
 #define MGRAS_HQ3_CFIFO_CMD_VALIDATE_BANKS 0x98u /* inferred */
 #define MGRAS_HQ3_CFIFO_CMD_VIEWPORT 0x33u /* inferred */
 #define MGRAS_HQ3_CFIFO_CMD_WINDOW_CLIP_PACKET 0xe4u /* inferred */
-#define MGRAS_HQ3_CFIFO_DELAY_DEFAULT 0x64u /* software expectation */
-#define MGRAS_HQ3_CFIFO_HIWATER_DEFAULT 0x28u /* software expectation */
-#define MGRAS_HQ3_CFIFO_LOWATER_DEFAULT 0x14u /* software expectation */
-#define MGRAS_HQ3_CTX_BANK_WORD_FIRST 0x10u /* software expectation */
-#define MGRAS_HQ3_CTX_BANK_WORD_SECOND 0x11u /* software expectation */
+#define MGRAS_HQ3_CFIFO_DELAY_DEFAULT 0x64u /* established */
+#define MGRAS_HQ3_CFIFO_HIWATER_DEFAULT 0x28u /* established */
+#define MGRAS_HQ3_CFIFO_LOWATER_DEFAULT 0x14u /* established */
+#define MGRAS_HQ3_CTX_BANK_WORD_FIRST 0x10u /* established */
+#define MGRAS_HQ3_CTX_BANK_WORD_SECOND 0x11u /* established */
 #define MGRAS_HQ3_CTX_XSERVER_WORD_FIRST 0x12u /* inferred */
 #define MGRAS_HQ3_CTX_XSERVER_WORD_LAST 0x27u /* inferred */
-#define MGRAS_HQ3_DFIFO_DELAY_DEFAULT 0x64u /* software expectation */
-#define MGRAS_HQ3_DFIFO_HIWATER_DEFAULT 0x28u /* software expectation */
-#define MGRAS_HQ3_DFIFO_LOWATER_DEFAULT 0x14u /* software expectation */
-#define MGRAS_HQ3_INIT_BFIFO_DELAY 0x8cu /* software expectation */
-#define MGRAS_HQ3_INIT_BFIFO_HIWATER 0x6u /* software expectation */
-#define MGRAS_HQ3_INIT_BFIFO_LOWATER 0x2u /* software expectation */
-#define MGRAS_HQ3_INIT_CFIFO_DELAY 0x64u /* software expectation */
-#define MGRAS_HQ3_INIT_CFIFO_HIWATER 0x20u /* software expectation */
-#define MGRAS_HQ3_INIT_CFIFO_LOWATER 0x14u /* software expectation */
-#define MGRAS_HQ3_INIT_CONFIG 0x7e8cu /* software expectation */
-#define MGRAS_HQ3_INIT_DFIFO_DELAY 0xfffu /* software expectation */
-#define MGRAS_HQ3_INIT_DFIFO_HIWATER 0x28u /* software expectation */
-#define MGRAS_HQ3_INIT_DFIFO_LOWATER 0x14u /* software expectation */
-#define MGRAS_HQ3_INIT_FLAG_ENABLE 0x11000fu /* software expectation */
-#define MGRAS_HQ3_INIT_GIO_CONFIG 0x765b900fu /* software expectation */
-#define MGRAS_HQ3_INIT_INTR_ENABLE 0x4400e200u /* software expectation */
-#define MGRAS_HQ3_TLB_ENTRIES 0x20u /* software expectation */
-#define MGRAS_HQ3_TLB_PAGE_SHIFT 0xcu /* software expectation */
-#define MGRAS_HQ3_TOKEN_CLIENT_GE_DMA_SETUP 0x9du /* software expectation */
+#define MGRAS_HQ3_DFIFO_DELAY_DEFAULT 0x64u /* established */
+#define MGRAS_HQ3_DFIFO_HIWATER_DEFAULT 0x28u /* established */
+#define MGRAS_HQ3_DFIFO_LOWATER_DEFAULT 0x14u /* established */
+#define MGRAS_HQ3_INIT_BFIFO_DELAY 0x8cu /* established */
+#define MGRAS_HQ3_INIT_BFIFO_HIWATER 0x6u /* established */
+#define MGRAS_HQ3_INIT_BFIFO_LOWATER 0x2u /* established */
+#define MGRAS_HQ3_INIT_CFIFO_DELAY 0x64u /* established */
+#define MGRAS_HQ3_INIT_CFIFO_HIWATER 0x20u /* established */
+#define MGRAS_HQ3_INIT_CFIFO_LOWATER 0x14u /* established */
+#define MGRAS_HQ3_INIT_CONFIG 0x7e8cu /* established */
+#define MGRAS_HQ3_INIT_DFIFO_DELAY 0xfffu /* established */
+#define MGRAS_HQ3_INIT_DFIFO_HIWATER 0x28u /* established */
+#define MGRAS_HQ3_INIT_DFIFO_LOWATER 0x14u /* established */
+#define MGRAS_HQ3_INIT_FLAG_ENABLE 0x11000fu /* established */
+#define MGRAS_HQ3_INIT_GIO_CONFIG 0x765b900fu /* established */
+#define MGRAS_HQ3_INIT_INTR_ENABLE 0x4400e200u /* established */
+#define MGRAS_HQ3_TLB_ENTRIES 0x20u /* established */
+#define MGRAS_HQ3_TLB_PAGE_SHIFT 0xcu /* established */
+#define MGRAS_HQ3_TOKEN_CLIENT_GE_DMA_SETUP 0x9du /* established */
 #define MGRAS_HQ3_TOKEN_CLIENT_POLYGON_STIPPLE_LOAD 0x4eu /* inferred */
-#define MGRAS_HQ3_TOKEN_READBACK_BEGIN 0x96u /* software expectation */
-#define MGRAS_HQ3_TOKEN_READBACK_END 0x97u /* software expectation */
-#define MGRAS_HQ3_TOKEN_SECOND_TEXMODE 0x5fu /* software expectation */
-#define MGRAS_HQ3_TOKEN_START_GE_COUNT 0xffu /* software expectation */
-#define MGRAS_HQ3_TOKEN_TEX_BASE_WRITE 0xebu /* software expectation */
-#define MGRAS_HQ3_TOKEN_TEX_READ_SETUP 0xe5u /* software expectation */
-#define MGRAS_HQ3_TOKEN_TEX_RESTORE_PREP 0xe3u /* software expectation */
-#define MGRAS_HQ3_TOKEN_TEX_WRITE_SETUP 0xd8u /* software expectation */
-#define MGRAS_HQ3_TOKEN_TRANSFER_DONE 0xdau /* software expectation */
-#define MGRAS_HQ3_UCODE_CONFIG_DEFAULT_GIO 0x7e8cu /* software expectation */
-#define MGRAS_HQ3_UCODE_CONFIG_DEFAULT_XIO 0x108cu /* software expectation */
+#define MGRAS_HQ3_TOKEN_READBACK_BEGIN 0x96u /* established */
+#define MGRAS_HQ3_TOKEN_READBACK_END 0x97u /* established */
+#define MGRAS_HQ3_TOKEN_SECOND_TEXMODE 0x5fu /* established */
+#define MGRAS_HQ3_TOKEN_START_GE_COUNT 0xffu /* established */
+#define MGRAS_HQ3_TOKEN_TEX_BASE_WRITE 0xebu /* established */
+#define MGRAS_HQ3_TOKEN_TEX_READ_SETUP 0xe5u /* established */
+#define MGRAS_HQ3_TOKEN_TEX_RESTORE_PREP 0xe3u /* established */
+#define MGRAS_HQ3_TOKEN_TEX_WRITE_SETUP 0xd8u /* established */
+#define MGRAS_HQ3_TOKEN_TRANSFER_DONE 0xdau /* established */
+#define MGRAS_HQ3_UCODE_CONFIG_DEFAULT_GIO 0x7e8cu /* established */
+#define MGRAS_HQ3_UCODE_CONFIG_DEFAULT_XIO 0x108cu /* established */
 #define MGRAS_HQ3_UCODE_DISPATCH_SLOT_WORDS 0x2u /* inferred */
-/* software expectation */
-#define MGRAS_HQ3_UCODE_FORCE_STATUS_SET_GIO 0x62000000u
-/* software expectation */
-#define MGRAS_HQ3_UCODE_FORCE_STATUS_SET_XIO 0xea000000u
-#define MGRAS_HQ3_UCODE_IMAGE_WORDS 0x1400u /* software expectation */
-/* software expectation */
-#define MGRAS_HQ3_UCODE_LISTING_CONTEXT_BASE_OFFSET 0x380u
-/* software expectation */
-#define MGRAS_HQ3_UCODE_LISTING_CONTEXT_SIZE_OFFSET 0x384u
-#define MGRAS_HQ3_UCODE_LISTING_READ_BYTES 0x82cu /* software expectation */
-#define MGRAS_HQ3_UCODE_RAM_OFFSET_GIO 0x40000u /* software expectation */
-#define MGRAS_HQ3_UCODE_RAM_OFFSET_XIO 0x50000u /* software expectation */
+#define MGRAS_HQ3_UCODE_FORCE_STATUS_SET_GIO 0x62000000u /* established */
+#define MGRAS_HQ3_UCODE_FORCE_STATUS_SET_XIO 0xea000000u /* established */
+#define MGRAS_HQ3_UCODE_IMAGE_WORDS 0x1400u /* established */
+#define MGRAS_HQ3_UCODE_LISTING_CONTEXT_BASE_OFFSET 0x380u /* established */
+#define MGRAS_HQ3_UCODE_LISTING_CONTEXT_SIZE_OFFSET 0x384u /* established */
+#define MGRAS_HQ3_UCODE_LISTING_READ_BYTES 0x82cu /* established */
+#define MGRAS_HQ3_UCODE_RAM_OFFSET_GIO 0x40000u /* established */
+#define MGRAS_HQ3_UCODE_RAM_OFFSET_XIO 0x50000u /* established */
 #define MGRAS_HQ3_UCODE_RAM_WORDS 0x1800u /* inferred */
-#define MGRAS_HQ3_UCODE_VERIFY_FLAG_WAIT 0x40000u /* software expectation */
-#define MGRAS_HQ3_UCODE_WORD_MASK 0xffffffu /* software expectation */
+#define MGRAS_HQ3_UCODE_VERIFY_FLAG_WAIT 0x40000u /* established */
+#define MGRAS_HQ3_UCODE_WORD_MASK 0xffffffu /* established */
 
 #endif /* HW_MGRAS_HQ3_REGS_H */

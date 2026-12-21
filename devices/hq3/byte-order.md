@@ -8,27 +8,27 @@ the shipped bit values.
 
 Also searched as: HQ endian, big-endian configuration bits, GIO64 byte swap, `0x050114`, little-endian host, lane swap, host-interface byte lanes.
 
-Ratings follow [the repository legend](../../AGENTS.md#7-published-documents) (the six ratings; the page uses
-established for published specifications, software expectation for what shipped software does as opposed to what the board does, inferred and unknown). No
+Ratings follow [the repository legend](../../AGENTS.md#7-published-documents) (established, inferred, unknown; the page uses
+no secondary-source fact), plus software expectation for what shipped software does as opposed to what the board does. No
 capture or run backs any claim here.
 
 ## Short answer
 
 | Question | Answer | Rating |
 |---|---|---|
-| What does `host_big_endian` (bit 0) do? | Not stated by any source. Named for the host's byte order; every shipped writer sets it. | unknown (name software expectation) |
-| What does `display_bus_big_endian` (bit 1) do? | Not stated. Named for the display bus (DCB). The one diagnostic that clears it only reads the register back. | unknown (name software expectation) |
+| What does `host_big_endian` (bit 0) do? | Not stated by any source. Named for the host's byte order; every shipped writer sets it. | unknown (name established) |
+| What does `display_bus_big_endian` (bit 1) do? | Not stated. Named for the display bus (DCB). The one diagnostic that clears it only reads the register back. | unknown (name established) |
 | Does the driver have to clear them for a little-endian host? | Not for the Octane: with them set, as shipped, the board decodes the wire as a big-endian host's, which is the fixed-lane rule below. For the Indigo2 it is unknown whether the GIO64 endian bit overrides them. | inferred (Octane), unknown (Indigo2) |
 | 64-bit `sd` of value `V` | Octane: one Crosstalk doubleword write whose data is `V`, byte for byte as a big-endian `sd` of `V` would send it. Indigo2: the same 64 data bits on AD[63:0], with the bus's little-endian bit set. | inferred |
 | 32-bit `sw` of value `V` at address `a` | Octane: the same doubleword packet, `V` in the half a big-endian host reaches at `a XOR 4`. Indigo2: `V` on AD[31:0] for `a` mod 8 = 0 and AD[63:32] for 4, the opposite of a big-endian host. | inferred |
-| Formatter for host pixel data | Its mode word has an endian field (0 = BE_TO_BE, 1 = LE_TO_BE, 2 = BE_TO_LE) that no shipped software sets to anything but 0. What 1 and 2 do is unknown. | software expectation (field), unknown (effect) |
+| Formatter for host pixel data | Its mode word has an endian field (0 = BE_TO_BE, 1 = LE_TO_BE, 2 = BE_TO_LE) that no shipped software sets to anything but 0. What 1 and 2 do is unknown. | established (field), unknown (effect) |
 
 ## The bits
 
 - Bit 0 and bit 1 of the GIO configuration word are named for GIO-bus big-endian and DCB-bus big-endian in the
   standalone graphics diagnostic (its constants header, `gio_be`, `dcb_be`,
   and the "GIO_CONFIG reset conditions" block). The same diagnostic is built for the Octane with `-DHQ4`
-  (the diagnostic's makefile), so the names cover both chips. Software expectation for names and positions.
+  (the diagnostic's makefile), so the names cover both chips. Established for names and positions.
 - Every write the scan found sets both. The diagnostic's default is `0xf` (its hardware-structure header); its GE download path writes
   `0x765b104f`; the Indigo2 kernel (6.5.0 `mgras_init.o`, sha256 `8369b6d4a250d395...`) writes `0x765B900F` at board
   `+0x50114` in `MgrasGatherInfo`, `MgrasReset` and `MgrasInitHQ`; the Octane kernel (`mgras_init.o` from the 6.5.30 IP30
@@ -37,13 +37,13 @@ capture or run backs any claim here.
   PROM (sha256 `ee4722ca6f9b821f...`) does so at file offsets `0x3b494`, `0x3b8a8` and `0x3b91c`, next to a word at
   `+0x11000` (`0x108d` or `0x108c`, bit 2 set). The kernel's context switch saves and restores the word, and its GE
   download reads it, sets bit 6 and writes the saved value back. No write site read in these objects clears bit 0 or
-  bit 1. Software expectation for the writes the scan read: 32-bit stores at `+0x1000` and `+0x1008` of the base the Octane objects
+  bit 1. Established for the writes the scan read: 32-bit stores at `+0x1000` and `+0x1008` of the base the Octane objects
   use, not every store in every object.
 - That `+0x11008` is the HQ4 counterpart of the HQ3 word at `+0x50114` is inferred: the same constant, written beside a
   host-interface control word, saved and restored by the switch (`registers.md` lists it as the per-context word).
 - The only test that touches them is the host bus test (`mgras_HQGIObus`, "XIO Bus Test" in the HQ4 build): it clears bit 1
   and then bit 3, writes the TLB valid word between, and reads the register back. That shows bit 1 is a stored,
-  writable bit and nothing else; no DCB access happens while it is clear. No test clears bit 0. Software expectation for what the
+  writable bit and nothing else; no DCB access happens while it is clear. No test clears bit 0. Established for what the
   test does.
 - The diagnostic's init check expects both bits set, but runs after the diagnostic's own graphics reset, so it is not a
   power-on state, and its other expected word (host-interface config `0x89`, bit 2 clear) disagrees with what the
@@ -82,7 +82,7 @@ two numbering rules above.
 | | `sw V`, `a` mod 8 = 0 | Doubleword packet at `a`, `V` on bits 31:0 (DS4 to DS7). A big-endian `sw` at `a` puts `V` on DS0 to DS3. | inferred |
 | | `sw V`, `a` mod 8 = 4 | Doubleword packet at `a - 4`, `V` on bits 63:32 (DS0 to DS3), the lanes a big-endian `sw` at `a - 4` uses. | inferred |
 | | `sb`, `sh` | Lane `a XOR 7`, `a XOR 6`, as above. | inferred |
-| Indigo2 (R4x00 or R10000, MC, GIO64 slot) | `sd V` | 8-byte transfer, little-endian bit set, AD[63:0] = `V` (byte 0 on AD[7:0]). A big-endian `sd` sends the same 64 bits with the bit clear. | inferred (the MC performs 64-bit CPU transfers to a slot once `GIO64_ARB` size is set, software expectation in the PROM graphics library's init module) |
+| Indigo2 (R4x00 or R10000, MC, GIO64 slot) | `sd V` | 8-byte transfer, little-endian bit set, AD[63:0] = `V` (byte 0 on AD[7:0]). A big-endian `sd` sends the same 64 bits with the bit clear. | inferred (the MC performs 64-bit CPU transfers to a slot once `GIO64_ARB` size is set, established in the PROM graphics library's init module) |
 | | `sw V` | 4-byte transfer, little-endian bit set; `V` on AD[31:0] for `a` mod 8 = 0 and AD[63:32] for 4. Whether the MC and the MUX chip also copy the word to the other half is unknown. | inferred / unknown |
 
 The board's side, with bits 0 and 1 left at their shipped value of 1 (inferred, reading the bits as "host is big
@@ -125,8 +125,8 @@ reused by a test file; none of the control words IRIX programs for IMPACT (`0x10
 
 The pixel-format word (`HQ_FC_ADDR_PIXEL_FORMAT_MODE`, sent as a command-FIFO header `0x000c0004` plus the word) has
 the endian field in bits 5:4: 0 BE_TO_BE, 1 LE_TO_BE, 2 BE_TO_LE; bit 6 swaps bytes, bit 7 swizzles components
-(the diagnostic's constants header, names and positions software expectation). Software leaves the field at 0: libGLcore sends `0xE00`
-(canonical), `0xE8D` and `0xE8E` (swizzled ABGR loads) and the PROM writes the canonical mode, software expectation from the shipped
+(the diagnostic's constants header, names and positions established). Software leaves the field at 0: libGLcore sends `0xE00`
+(canonical), `0xE8D` and `0xE8E` (swizzled ABGR loads) and the PROM writes the canonical mode, established from the shipped
 binaries; the Linux driver writes `0xe00`, `0x200` and `0x600`, inferred from the public driver. The diagnostic plan lists tests for the BE-BE, BE-LE and LE-BE
 cases (the diagnostic's level-2 test plan), but no held source or `ide.IP30` string contains them. Reading LE_TO_BE as
 "little-endian host data converted for the big-endian board" is inferred from the names. Unknown: whether the
@@ -135,12 +135,12 @@ each component size.
 
 ## More from the 6.5.22 and 6.5.30 objects and the X server
 
-Read for the little-endian question after the rest of this page was written (gr4 `a33c43a` is the base). All **software expectation** as stores or constants.
+Read for the little-endian question after the rest of this page was written (gr4 `a33c43a` is the base). All **established** as stores or constants, with the board's reading a software expectation.
 
 - **The Origin builds set the same bits.** `MgrasInitHQ` of the 6.5.30 IP27 `mgras.a` (`mgras_init.o`) writes `0x765b900f` to board `+0x11008` (bits 0 and 1 set), as the Octane and Indigo2 builds do. So every shipped writer on every host, IP22 to IP30 and IP27, sets both bits. The configuration-register test mask in the diagnostic is `0x7fff` for HQ3 and `0x3ffff` for HQ4 (the HQ4 word has more bits; none of the extra bits is the endian bits).
 - **No shipped transfer uses the formatter's endian or swap fields.** The X server's DMA write sets the formatter to `0x600`, its read to `0x200`, and both return to `0xe00` ([screen-copy-and-image-transfer.md](../../software/xsgi/screen-copy-and-image-transfer.md)). Bits 7:4 (endian 5:4, byte swap 6, swizzle 7) are zero in all three, as in the values libGLcore and the PROM send. The differing bits are 11:9, whose meaning is not placed.
 - **Two more slots in the diagnostic's register list.** The diagnostic's writable-register index names `GIO_BIGENDIAN` (26) and `GIO_LITENDIAN` (27) between `GIO_CONFIG` (25) and the user flag register (28). No code in the diagnostic, the PROM library or the kernel objects uses them, and no store in the kernel objects lands in the words after `+0x50114`. They may be separate endian-select registers next to the bus word on HQ3, or unused names. **Unknown**.
-- **Packets are built from registers.** Every numeric and control packet the X server, the kernel and the PROM send is a 64-bit store of a value made in two 32-bit halves (`dsll32`, `or`, then `sd`), never loaded from memory as a doubleword. A little-endian driver must do the same: build the 64-bit value in a register as `(header << 32) | payload` and store it with `sd`. Software expectation for the construction; the lane result on a little-endian host is the inferred one above.
+- **Packets are built from registers.** Every numeric and control packet the X server, the kernel and the PROM send is a 64-bit store of a value made in two 32-bit halves (`dsll32`, `or`, then `sd`), never loaded from memory as a doubleword. A little-endian driver must do the same: build the 64-bit value in a register as `(header << 32) | payload` and store it with `sd`. Established for the construction; the lane result on a little-endian host is the inferred one above.
 
 ## Implementer checklist (little-endian host)
 

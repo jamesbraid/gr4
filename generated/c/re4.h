@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 c649b8a1f0e5d3fc8d407b4202f5874fe4cdc54469809e5be91c3231e4df7af3 */
+/* input sha256 e3cd206ae89298226d6583468d27fcdb992e3573dd03ea867c608e27f74d6c2d */
 /* raster engine register contract for the Impact graphics */
 #ifndef RE_GEN_H
 #define RE_GEN_H
@@ -88,28 +88,19 @@
  * register for the 2D primitives.
  */
 /* instr: w32, space re4_regs, reset unknown; driver and traffic readings */
-/* software expectation */
-#define RE_INSTR_OFFSET                              0xe013u
-/* software expectation */
-#define RE_INSTR_SETUP_SHIFT                         4
+#define RE_INSTR_OFFSET                              0xe013u /* established */
+#define RE_INSTR_SETUP_SHIFT                         4 /* established */
 #define RE_INSTR_SETUP_MASK                          0x1u
 #define RE_INSTR_SETUP_INPLACE (RE_INSTR_SETUP_MASK << RE_INSTR_SETUP_SHIFT)
-/* software expectation */
-#define RE_INSTR_OPCODE_SHIFT                        0
+#define RE_INSTR_OPCODE_SHIFT                        0 /* established */
 #define RE_INSTR_OPCODE_MASK                         0xfu
 #define RE_INSTR_OPCODE_INPLACE (RE_INSTR_OPCODE_MASK << RE_INSTR_OPCODE_SHIFT)
-/* software expectation */
-#define RE_INSTR_OPCODE_AREA_LEFT_TO_RIGHT           0
-/* software expectation */
-#define RE_INSTR_OPCODE_AREA_RIGHT_TO_LEFT           1
-/* software expectation */
-#define RE_INSTR_OPCODE_AALINE                       2
-/* software expectation */
-#define RE_INSTR_OPCODE_POINT                        4
-/* software expectation */
-#define RE_INSTR_OPCODE_LINE                         5
-/* software expectation */
-#define RE_INSTR_OPCODE_BLOCK                        8
+#define RE_INSTR_OPCODE_AREA_LEFT_TO_RIGHT           0 /* established */
+#define RE_INSTR_OPCODE_AREA_RIGHT_TO_LEFT           1 /* established */
+#define RE_INSTR_OPCODE_AALINE                       2 /* established */
+#define RE_INSTR_OPCODE_POINT                        4 /* established */
+#define RE_INSTR_OPCODE_LINE                         5 /* established */
+#define RE_INSTR_OPCODE_BLOCK                        8 /* established */
 
 /* line_xy_start: w32, space re4_regs, reset unknown; driver and traffic
  * readings */
@@ -139,8 +130,7 @@
  */
 /* instr_alias: w32, space re4_regs, reset unknown; OpenBSD impact(4) driver
  * register header */
-/* software expectation */
-#define RE_INSTR_ALIAS_OFFSET                        0xe045u
+#define RE_INSTR_ALIAS_OFFSET                        0xe045u /* established */
 
 /*
  * Start corner of a 2D block as the public driver packs it: x in bits 31:16 and
@@ -247,8 +237,7 @@
 /*
  * Z at the first pixel, high part (11 bits). Register 0x268 (Z_HI_LOW) is the
  * double-load address of this register and the next: one 64-bit write loads
- * 0x068 from the first word and 0x069 from the second (software expectation,
- * IRIX
+ * 0x068 from the first word and 0x069 from the second (established, IRIX
  * source). Its reset value, and what a four-byte write to 0x268 loads, are
  * unknown; see software/opengl/gl-commands.md, register numbers from 0x200 up.
  */
@@ -307,8 +296,7 @@
 /*
  * Transfer control. Bit 0 starts a DMA transfer, bit 1 a programmed-I/O
  * transfer, bit 2 picks the device (0 pixel processor, 1 texture memory), bit 3
- * is the direction (1 read) and bit 4 is status (software expectation: IRIX
- * source
+ * is the direction (1 read) and bit 4 is status (established: IRIX source
  * declares these fields). Writing 8 arms a read and 9 starts it; which of the
  * host
  * kick and this start begins a read on a board is unknown, see
@@ -317,28 +305,21 @@
 /* xfer_control: rw32, space re4_regs, reset unknown; driver and traffic
  * readings */
 #define RE_XFER_CONTROL_OFFSET                       0xe102u /* inferred */
-/* software expectation */
-#define RE_XFER_CONTROL_BUSY_SHIFT                   4
+#define RE_XFER_CONTROL_BUSY_SHIFT                   4 /* established */
 #define RE_XFER_CONTROL_BUSY_MASK                    0x1u
 #define RE_XFER_CONTROL_BUSY_INPLACE (RE_XFER_CONTROL_BUSY_MASK << RE_XFER_CONTROL_BUSY_SHIFT)
-/* software expectation */
-#define RE_XFER_CONTROL_READ_SHIFT                   3
+#define RE_XFER_CONTROL_READ_SHIFT                   3 /* established */
 #define RE_XFER_CONTROL_READ_MASK                    0x1u
 #define RE_XFER_CONTROL_READ_INPLACE (RE_XFER_CONTROL_READ_MASK << RE_XFER_CONTROL_READ_SHIFT)
-/* software expectation */
-#define RE_XFER_CONTROL_DEVICE_SHIFT                 2
+#define RE_XFER_CONTROL_DEVICE_SHIFT                 2 /* established */
 #define RE_XFER_CONTROL_DEVICE_MASK                  0x1u
 #define RE_XFER_CONTROL_DEVICE_INPLACE (RE_XFER_CONTROL_DEVICE_MASK << RE_XFER_CONTROL_DEVICE_SHIFT)
-/* software expectation */
-#define RE_XFER_CONTROL_DEVICE_FRAMEBUFFER           0
-/* software expectation */
-#define RE_XFER_CONTROL_DEVICE_TEXTURE_MEMORY        1
-/* software expectation */
-#define RE_XFER_CONTROL_PIO_START_SHIFT              1
+#define RE_XFER_CONTROL_DEVICE_FRAMEBUFFER           0 /* established */
+#define RE_XFER_CONTROL_DEVICE_TEXTURE_MEMORY        1 /* established */
+#define RE_XFER_CONTROL_PIO_START_SHIFT              1 /* established */
 #define RE_XFER_CONTROL_PIO_START_MASK               0x1u
 #define RE_XFER_CONTROL_PIO_START_INPLACE (RE_XFER_CONTROL_PIO_START_MASK << RE_XFER_CONTROL_PIO_START_SHIFT)
-/* software expectation */
-#define RE_XFER_CONTROL_DMA_START_SHIFT              0
+#define RE_XFER_CONTROL_DMA_START_SHIFT              0 /* established */
 #define RE_XFER_CONTROL_DMA_START_MASK               0x1u
 #define RE_XFER_CONTROL_DMA_START_INPLACE (RE_XFER_CONTROL_DMA_START_MASK << RE_XFER_CONTROL_DMA_START_SHIFT)
 
@@ -521,8 +502,7 @@
  * column
  * and x2 the column past the last. The IRIX kernel writes this word for
  * each rectangle of a window's visible region, and the X server writes it for
- * each clip box. Software expectation as those words. That the raster engine
- * discards
+ * each clip box. Established as those words. That the raster engine discards
  * pixels outside the box is inferred.
  */
 /* screen_mask1_x: rw32, space re4_regs, reset unknown; driver and traffic
@@ -535,8 +515,7 @@
  * row
  * past the last, counted from the top. The high half counts rows from the
  * bottom.
- * Software expectation as the kernel's and the X server's words. That the
- * raster engine
+ * Established as the kernel's and the X server's words. That the raster engine
  * discards pixels outside the box is inferred.
  */
 /* screen_mask1_y: rw32, space re4_regs, reset unknown; driver and traffic
@@ -545,8 +524,7 @@
 
 /*
  * Screen mask 2, x range, same encoding as screen_mask1_x. The kernel writes
- * masks 1 to 4 with this encoding (software expectation as its words); the X
- * server's
+ * masks 1 to 4 with this encoding (established as its words); the X server's
  * listing shows mask 1 only.
  */
 /* screen_mask2_x: rw32, space re4_regs, reset unknown; driver and traffic
@@ -554,8 +532,8 @@
 #define RE_SCREEN_MASK2_X_OFFSET                     0xe149u /* inferred */
 
 /*
- * Screen mask 2, y range, same encoding as screen_mask1_y. Software expectation
- * for masks
+ * Screen mask 2, y range, same encoding as screen_mask1_y. Established for
+ * masks
  * 1 to 4 as the kernel's words, as for the x range.
  */
 /* screen_mask2_y: rw32, space re4_regs, reset unknown; driver and traffic
@@ -563,8 +541,7 @@
 #define RE_SCREEN_MASK2_Y_OFFSET                     0xe14au /* inferred */
 
 /*
- * Screen mask 3, x range, same encoding as screen_mask1_x. Software expectation
- * as the
+ * Screen mask 3, x range, same encoding as screen_mask1_x. Established as the
  * kernel's words for mask 3.
  */
 /* screen_mask3_x: rw32, space re4_regs, reset unknown; driver and traffic
@@ -572,8 +549,7 @@
 #define RE_SCREEN_MASK3_X_OFFSET                     0xe14bu /* inferred */
 
 /*
- * Screen mask 3, y range, same encoding as screen_mask1_y. Software expectation
- * as the
+ * Screen mask 3, y range, same encoding as screen_mask1_y. Established as the
  * kernel's words for mask 3.
  */
 /* screen_mask3_y: rw32, space re4_regs, reset unknown; driver and traffic
@@ -583,16 +559,14 @@
 /*
  * Screen mask 4, x range, same encoding as screen_mask1_x. The kernel's
  * register
- * shadow holds mask 4 at 0x14d and 0x14e. Software expectation as the kernel's
- * words.
+ * shadow holds mask 4 at 0x14d and 0x14e. Established as the kernel's words.
  */
 /* screen_mask4_x: rw32, space re4_regs, reset unknown; driver and traffic
  * readings */
 #define RE_SCREEN_MASK4_X_OFFSET                     0xe14du /* inferred */
 
 /*
- * Screen mask 4, y range, same encoding as screen_mask1_y. Software expectation
- * as the
+ * Screen mask 4, y range, same encoding as screen_mask1_y. Established as the
  * kernel's words for mask 4.
  */
 /* screen_mask4_y: rw32, space re4_regs, reset unknown; driver and traffic
@@ -604,16 +578,14 @@
  * clip
  * validation writes 0x11, 0x13, 0x17 or 0x1f for one to four visible
  * rectangles,
- * so bit 4 is set for every count and bits 7:4 hold 1 (software expectation,
- * kernel words).
+ * so bit 4 is set for every count and bits 7:4 hold 1 (established, kernel
+ * words).
  * When a window field is zero the kernel writes 0x23 instead: masks 1 and 2,
  * with
- * mode 2 in bits 7:4 (software expectation; what mode 2 does is unknown). The X
- * server
+ * mode 2 in bits 7:4 (established; what mode 2 does is unknown). The X server
  * draws each primitive once per clip box, with 0x11 written here for each box
  * and
- * 0 after the last one (software expectation, X server listing). That the
- * raster engine
+ * 0 after the last one (established, X server listing). That the raster engine
  * keeps only pixels inside the enabled boxes is inferred from that redraw.
  * The per-mask inside flags in the fields below are not settled. The kernel
  * sets
@@ -621,8 +593,8 @@
  * better. The shipped library source names the four enables and four
  * inside-or-outside
  * fields, sets all four inside-or-outside fields to its "out" value at start-up
- * and the kernel object stores 0 there, so out is 0 and inside is 1 (software
- * expectation:
+ * and the kernel object stores 0 there, so out is 0 and inside is 1
+ * (established:
  * source names and the object's literal for the register).
  */
 /* window_mode: rw32, space re4_regs, reset unknown; driver and traffic readings
@@ -669,7 +641,7 @@
 
 /*
  * Zoom words, 0x154 and 0x155 together: 8.8 fixed point, 0x100 is 1.0.
- * Software expectation from the client library's host-to-raster routine
+ * Established from the client library's host-to-raster routine
  * (`__glMgrInitHostToRSS`) and its pixel-zoom state setter
  * (`__glMgrim_PixelZoom`),
  * both read in full; builds and addresses are in questions/README.md entry 9.
@@ -724,8 +696,7 @@
  * 17 (UnpackLSBfirst), read mask enable 18 (EnableReadMask), zoom 19
  * (EnableZoom), decimate 20 (EnableDecimate), RGB order 22 (RGBorder) and
  * bit-map opaque 23 (BitMapOpaque); bit 21 has no member. The names and
- * their order are software expectation from the diagnostic; the bit numbers of
- * 3:0 to
+ * their order are established from the diagnostic; the bit numbers of 3:0 to
  * 16:14 and of 19, 20, 22 and 23 are fixed by the drivers' written words, and
  * 17
  * and 18 follow from the declaration order and from the one default state
@@ -740,8 +711,7 @@
  * per-context byte and clears bit 18 (so 0x10000 is a stride skip of 4 bytes).
  * Bit 19 is set by the client only for a whole-number x zoom above 1 and bit 20
  * for every other zoom except 1 (below 1, or non-whole above 1), neither at
- * zoom 1 (software expectation, client library; see xfer_zoom_step), so bit 20
- * marks the
+ * zoom 1 (established, client library; see xfer_zoom_step), so bit 20 marks the
  * step form of the zoom words, not only a zoom below 1. Where the client sets
  * 10:8 for the unaligned part of a split read was not found (unknown).
  */
@@ -791,8 +761,7 @@
  * Line stipple pattern (the IRIX hardware header calls it lspat). It is a full
  * 32-bit word, not 16 bits: IRIX source declares it as a plain 32-bit register,
  * the board initialiser writes 0xffffffff to it, and the line diagnostic writes
- * 0xa9876543, which is not a repeated halfword (software expectation). The
- * glLineStipple
+ * 0xa9876543, which is not a repeated halfword (established). The glLineStipple
  * token carries a 16-bit pattern (reversed), so the step from that to the
  * 32-bit register is done by the geometry engine; how it widens the pattern is
  * unknown, as is how many pattern bits the length field in 0x15b (bits 19:16,
@@ -854,7 +823,6 @@
  * register header */
 #define RE_PP1_FILL_MODE_OFFSET                      0xe161u /* inferred */
 
-/* software expectation */
-#define RE_XFER_ZOOM_UNITY                           0x100u
+#define RE_XFER_ZOOM_UNITY                           0x100u /* established */
 
 #endif /* RE_GEN_H */

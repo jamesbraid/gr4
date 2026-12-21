@@ -1,7 +1,7 @@
 <!-- generated from devices/vc3/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 77aab3f14f638dfc9b72e7bb140fb196e78c5bdb54ea2474a17d8e08ccc6975f -->
+<!-- input sha256 1e2553171dff431f953432445fee062bbff2ba336161b63d9b3f6ff2c867a799 -->
 
 # VC3 video controller registers of the Impact graphics subsystem
 
@@ -14,7 +14,7 @@ repository legend; a bit named in a header and never seen used is inferred.
 
 Unit `vc3`, macro prefix `VC3`.
 
-Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Address spaces
 
@@ -26,34 +26,34 @@ Every item has a grade: established, observed, software expectation, inferred, a
 
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
-| `index` | 0x8 | rw | 8 |  |  | unknown | software expectation |  |
-| `index_data` | 0x38 | rw | 32 |  |  | unknown | software expectation |  |
-| `data` | 0xb0 | rw | 16 |  |  | unknown | software expectation |  |
-| `ram64` | 0x180 | rw | 64 |  |  | unknown | software expectation |  |
-| `ram` | 0x190 | rw | 16 |  |  | unknown | software expectation |  |
-| `vid_ep` | 0x0 | rw | 16 |  | vc3_index | unknown | software expectation |  |
-| `curs_ep` | 0x1 | rw | 16 |  | vc3_index | unknown | software expectation |  |
-| `curs_x` | 0x2 | rw | 16 |  | vc3_index | unknown | software expectation |  |
-| `curs_y` | 0x3 | rw | 16 |  | vc3_index | unknown | software expectation |  |
-| `did_ep1` | 0x4 | rw | 16 |  | vc3_index | unknown | software expectation |  |
-| `did_ep2` | 0x5 | rw | 16 |  | vc3_index | unknown | software expectation |  |
-| `scan_length` | 0x6 | rw | 16 |  | vc3_index | unknown | software expectation |  |
-| `ram_addr` | 0x7 | rw | 16 |  | vc3_index | unknown | software expectation |  |
-| `vt_frame_tbl_ptr` | 0x8 | rw | 16 |  | vc3_index | unknown | software expectation |  |
-| `vt_line_seq_ptr` | 0x9 | rw | 16 |  | vc3_index | unknown | software expectation |  |
-| `vt_lines_run` | 0xa | rw | 16 |  | vc3_index | unknown | software expectation |  |
-| `vert_line_count` | 0xb | rw | 16 |  | vc3_index | unknown | software expectation |  |
-| `curs_tbl_ptr` | 0xc | rw | 16 |  | vc3_index | unknown | software expectation |  |
-| `working_curs_y` | 0xd | rw | 16 |  | vc3_index | unknown | software expectation |  |
-| `cur_cursor_x` | 0xe | rw | 16 |  | vc3_index | unknown | software expectation |  |
+| `index` | 0x8 | rw | 8 |  |  | unknown | established |  |
+| `index_data` | 0x38 | rw | 32 |  |  | unknown | established |  |
+| `data` | 0xb0 | rw | 16 |  |  | unknown | established |  |
+| `ram64` | 0x180 | rw | 64 |  |  | unknown | established |  |
+| `ram` | 0x190 | rw | 16 |  |  | unknown | established |  |
+| `vid_ep` | 0x0 | rw | 16 |  | vc3_index | unknown | established |  |
+| `curs_ep` | 0x1 | rw | 16 |  | vc3_index | unknown | established |  |
+| `curs_x` | 0x2 | rw | 16 |  | vc3_index | unknown | established |  |
+| `curs_y` | 0x3 | rw | 16 |  | vc3_index | unknown | established |  |
+| `did_ep1` | 0x4 | rw | 16 |  | vc3_index | unknown | established |  |
+| `did_ep2` | 0x5 | rw | 16 |  | vc3_index | unknown | established |  |
+| `scan_length` | 0x6 | rw | 16 |  | vc3_index | unknown | established |  |
+| `ram_addr` | 0x7 | rw | 16 |  | vc3_index | unknown | established |  |
+| `vt_frame_tbl_ptr` | 0x8 | rw | 16 |  | vc3_index | unknown | established |  |
+| `vt_line_seq_ptr` | 0x9 | rw | 16 |  | vc3_index | unknown | established |  |
+| `vt_lines_run` | 0xa | rw | 16 |  | vc3_index | unknown | established |  |
+| `vert_line_count` | 0xb | rw | 16 |  | vc3_index | unknown | established |  |
+| `curs_tbl_ptr` | 0xc | rw | 16 |  | vc3_index | unknown | established |  |
+| `working_curs_y` | 0xd | rw | 16 |  | vc3_index | unknown | established |  |
+| `cur_cursor_x` | 0xe | rw | 16 |  | vc3_index | unknown | established |  |
 | `unused` | 0xf | rw | 16 |  | vc3_index | unknown | inferred |  |
-| `did_frametab1` | 0x10 | rw | 16 |  | vc3_index | unknown | software expectation |  |
-| `did_linetab1` | 0x11 | rw | 16 |  | vc3_index | unknown | software expectation |  |
-| `did_frametab2` | 0x12 | rw | 16 |  | vc3_index | unknown | software expectation |  |
-| `did_linetab2` | 0x13 | rw | 16 |  | vc3_index | unknown | software expectation |  |
-| `curs_control` | 0x1d | rw | 16 |  | vc3_index | unknown | software expectation |  |
-| `display_control` | 0x1e | rw | 16 |  | vc3_index | unknown | software expectation |  |
-| `config` | 0x1f | rw | 16 |  | vc3_index | unknown | software expectation |  |
+| `did_frametab1` | 0x10 | rw | 16 |  | vc3_index | unknown | established |  |
+| `did_linetab1` | 0x11 | rw | 16 |  | vc3_index | unknown | established |  |
+| `did_frametab2` | 0x12 | rw | 16 |  | vc3_index | unknown | established |  |
+| `did_linetab2` | 0x13 | rw | 16 |  | vc3_index | unknown | established |  |
+| `curs_control` | 0x1d | rw | 16 |  | vc3_index | unknown | established |  |
+| `display_control` | 0x1e | rw | 16 |  | vc3_index | unknown | established |  |
+| `config` | 0x1f | rw | 16 |  | vc3_index | unknown | established |  |
 
 ### Register `index`
 
@@ -65,8 +65,8 @@ Port: a three-byte write sets a numbered register in one store, the register num
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 31:24 | `register` | software expectation |  |  |  |
-| 23:8 | `value` | software expectation |  |  |  |
+| 31:24 | `register` | established |  |  |  |
+| 23:8 | `value` | established |  |  |  |
 
 ### Register `data`
 
@@ -168,8 +168,8 @@ Cursor control. The standalone initialisation sets the function and display bits
 |---|---|---|---|---|---|
 | 3 | `glyph_64` | inferred |  |  | Selects the 64 by 64 glyph rather than a smaller one; named only. |
 | 2 | `crosshair` | inferred |  |  | Full-screen crosshair cursor; named only. |
-| 1 | `display_enable` | software expectation |  |  | Show the cursor. |
-| 0 | `function_enable` | software expectation |  |  | Cursor logic enable. |
+| 1 | `display_enable` | established |  |  | Show the cursor. |
+| 0 | `function_enable` | established |  |  | Cursor logic enable. |
 
 ### Register `display_control`
 
@@ -201,22 +201,22 @@ Master configuration. The PROM and kernel write 1, or 3 when the pixel clock is 
 | 3 | `did_error1` | inferred |  |  | First display-ID table FIFO underflow: the diagnostic reports it as information when set. The header calls it a buffer collision. |
 | 2 | `cursor_error` | inferred |  |  | Cursor error flag: the diagnostic reports it as an error when set. The header calls it a cursor FIFO underflow. |
 | 1 | `slow_clock` | inferred |  |  | Written 1 by the PROM and kernel when the monitor's pixel clock is below 85 MHz and 0 otherwise. The diagnostic's message for this bit says set means 85 MHz or more, the opposite of the writers; the writers are followed here as a software expectation, and which matches the chip is unknown. |
-| 0 | `unreset` | software expectation |  |  | Release from reset: 0 is a soft reset in the diagnostic's own message, and every writer sets it. |
+| 0 | `unreset` | established |  |  | Release from reset: 0 is a soft reset in the diagnostic's own message, and every writer sets it. |
 
 ## Constants
 
 | Constant | Value | Grade | Source | Description |
 |---|---|---|---|---|
-| `CURS_HOTSPOT_OFFSET` | 0x1f | software expectation |  | The kernel adds 31 to both axes when it writes the cursor position, minus the shape's hot spot. That the hardware puts the glyph corner at register value minus 31 is the reading of that arithmetic. |
-| `DCB_DEVICE` | 0x8 | software expectation |  | Display-bus device number of the chip; the window sits at device * 0x400 in the board's display-bus map. The kernel's and the diagnostic's accesses to the index, index_data and data ports land in this device's window on the Octane board map. |
-| `SRAM_CURS_GLYPH` | 0x400 | software expectation |  | Start of the cursor glyph in SRAM, on a 256-word boundary. Shipped code loads a 32 by 32 glyph (128 words); a 64 by 64 one would run into the display-ID frame table at 0x500. |
-| `SRAM_DID_FRAMETAB1` | 0x500 | software expectation |  | Start of the first display-ID frame table. The second follows it, then the two line tables fill the rest of SRAM up to SRAM_END. |
-| `SRAM_DID_FRAME_MAX_WORDS` | 0x43e | software expectation |  | Room reserved for each display-ID frame table: 1085 lines plus an end-of-frame entry (the size is sized for HDTV). |
+| `CURS_HOTSPOT_OFFSET` | 0x1f | established |  | The kernel adds 31 to both axes when it writes the cursor position, minus the shape's hot spot. That the hardware puts the glyph corner at register value minus 31 is the reading of that arithmetic. |
+| `DCB_DEVICE` | 0x8 | established |  | Display-bus device number of the chip; the window sits at device * 0x400 in the board's display-bus map. The kernel's and the diagnostic's accesses to the index, index_data and data ports land in this device's window on the Octane board map. |
+| `SRAM_CURS_GLYPH` | 0x400 | established |  | Start of the cursor glyph in SRAM, on a 256-word boundary. Shipped code loads a 32 by 32 glyph (128 words); a 64 by 64 one would run into the display-ID frame table at 0x500. |
+| `SRAM_DID_FRAMETAB1` | 0x500 | established |  | Start of the first display-ID frame table. The second follows it, then the two line tables fill the rest of SRAM up to SRAM_END. |
+| `SRAM_DID_FRAME_MAX_WORDS` | 0x43e | established |  | Room reserved for each display-ID frame table: 1085 lines plus an end-of-frame entry (the size is sized for HDTV). |
 | `SRAM_END` | 0x2000 | inferred |  | End of SRAM in 16-bit entries, exclusive. Two readings, not settled. The diagnostic's SRAM tests cover entries 0 to 8191 (its VC3_RAMSIZE constant). Its address mask, which the same constants call the last 16-bit entry, means 16384 entries if the address is a byte offset. The header's capacity line gives 32768 x 16 bits (four banks of 8192), which is also the sibling Newport VC2's RAM size (inferred). |
-| `SRAM_FRAMETAB` | 0x380 | software expectation |  | Start of the frame tables in SRAM (128 words). |
-| `SRAM_FRAMETAB_WORDS` | 0x80 | software expectation |  | Size of the frame-table area in words. |
-| `SRAM_LINETAB` | 0x0 | software expectation |  | Start of the horizontal line tables in the chip's 16-bit SRAM (768 words). |
-| `SRAM_LINETAB_WORDS` | 0x300 | software expectation |  | Size of the line-table area in words. |
+| `SRAM_FRAMETAB` | 0x380 | established |  | Start of the frame tables in SRAM (128 words). |
+| `SRAM_FRAMETAB_WORDS` | 0x80 | established |  | Size of the frame-table area in words. |
+| `SRAM_LINETAB` | 0x0 | established |  | Start of the horizontal line tables in the chip's 16-bit SRAM (768 words). |
+| `SRAM_LINETAB_WORDS` | 0x300 | established |  | Size of the line-table area in words. |
 
 ## Test vectors
 

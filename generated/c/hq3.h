@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 a78f91b4c444b7f1a491c4cfb69e6246c26e9212896e441db5fae3cd8a2e0cf2 */
+/* input sha256 3fcdfcface2760553b33f74f35436dec4d85bbd9eee23080d5f9080fd173a78a */
 /* host interface and command processor registers for the Impact graphics
  * subsystem */
 #ifndef HQ_GEN_H
@@ -46,8 +46,7 @@
 
 /* flag_set_priv: rw32, space hq3_regs, reset unknown; driver and diagnostic
  * readings */
-/* software expectation */
-#define HQ_FLAG_SET_PRIV_OFFSET                      0x4002u
+#define HQ_FLAG_SET_PRIV_OFFSET                      0x4002u /* established */
 
 /* flag_clr_priv: w32, space hq3_regs, reset unknown; driver and diagnostic
  * readings */
@@ -55,8 +54,7 @@
 
 /* flag_enab_set: rw32, space hq3_regs, reset unknown; driver and diagnostic
  * readings */
-/* software expectation */
-#define HQ_FLAG_ENAB_SET_OFFSET                      0x4004u
+#define HQ_FLAG_ENAB_SET_OFFSET                      0x4004u /* established */
 
 /* flag_enab_clr: w32, space hq3_regs, reset unknown; driver and diagnostic
  * readings */
@@ -64,22 +62,17 @@
 
 /* intr_enab_set: rw32, space hq3_regs, reset unknown; driver and diagnostic
  * readings */
-/* software expectation */
-#define HQ_INTR_ENAB_SET_OFFSET                      0x4006u
-/* software expectation */
-#define HQ_INTR_ENAB_SET_DFIFO_BELOW_LOW_SHIFT       31
+#define HQ_INTR_ENAB_SET_OFFSET                      0x4006u /* established */
+#define HQ_INTR_ENAB_SET_DFIFO_BELOW_LOW_SHIFT       31 /* established */
 #define HQ_INTR_ENAB_SET_DFIFO_BELOW_LOW_MASK        0x1u
 #define HQ_INTR_ENAB_SET_DFIFO_BELOW_LOW_INPLACE (HQ_INTR_ENAB_SET_DFIFO_BELOW_LOW_MASK << HQ_INTR_ENAB_SET_DFIFO_BELOW_LOW_SHIFT)
-/* software expectation */
-#define HQ_INTR_ENAB_SET_DFIFO_ABOVE_HIGH_SHIFT      30
+#define HQ_INTR_ENAB_SET_DFIFO_ABOVE_HIGH_SHIFT      30 /* established */
 #define HQ_INTR_ENAB_SET_DFIFO_ABOVE_HIGH_MASK       0x1u
 #define HQ_INTR_ENAB_SET_DFIFO_ABOVE_HIGH_INPLACE (HQ_INTR_ENAB_SET_DFIFO_ABOVE_HIGH_MASK << HQ_INTR_ENAB_SET_DFIFO_ABOVE_HIGH_SHIFT)
-/* software expectation */
-#define HQ_INTR_ENAB_SET_CFIFO_BELOW_LOW_SHIFT       27
+#define HQ_INTR_ENAB_SET_CFIFO_BELOW_LOW_SHIFT       27 /* established */
 #define HQ_INTR_ENAB_SET_CFIFO_BELOW_LOW_MASK        0x1u
 #define HQ_INTR_ENAB_SET_CFIFO_BELOW_LOW_INPLACE (HQ_INTR_ENAB_SET_CFIFO_BELOW_LOW_MASK << HQ_INTR_ENAB_SET_CFIFO_BELOW_LOW_SHIFT)
-/* software expectation */
-#define HQ_INTR_ENAB_SET_CFIFO_ABOVE_HIGH_SHIFT      26
+#define HQ_INTR_ENAB_SET_CFIFO_ABOVE_HIGH_SHIFT      26 /* established */
 #define HQ_INTR_ENAB_SET_CFIFO_ABOVE_HIGH_MASK       0x1u
 #define HQ_INTR_ENAB_SET_CFIFO_ABOVE_HIGH_INPLACE (HQ_INTR_ENAB_SET_CFIFO_ABOVE_HIGH_MASK << HQ_INTR_ENAB_SET_CFIFO_ABOVE_HIGH_SHIFT)
 
@@ -293,23 +286,19 @@
 #define HQ_FLAG_SET_DONE_SHIFT                       16 /* inferred */
 #define HQ_FLAG_SET_DONE_MASK                        0x1u
 #define HQ_FLAG_SET_DONE_INPLACE (HQ_FLAG_SET_DONE_MASK << HQ_FLAG_SET_DONE_SHIFT)
-/* software expectation */
-#define HQ_FLAG_SET_DMA_ACCESS_OR_STACK_OVERFLOW_SHIFT 15
+#define HQ_FLAG_SET_DMA_ACCESS_OR_STACK_OVERFLOW_SHIFT 15 /* established */
 #define HQ_FLAG_SET_DMA_ACCESS_OR_STACK_OVERFLOW_MASK 0x1u
 #define HQ_FLAG_SET_DMA_ACCESS_OR_STACK_OVERFLOW_INPLACE (HQ_FLAG_SET_DMA_ACCESS_OR_STACK_OVERFLOW_MASK << HQ_FLAG_SET_DMA_ACCESS_OR_STACK_OVERFLOW_SHIFT)
-/* software expectation */
-#define HQ_FLAG_SET_CFIFO_PRIVILEGE_VIOLATION_SHIFT  14
+#define HQ_FLAG_SET_CFIFO_PRIVILEGE_VIOLATION_SHIFT  14 /* established */
 #define HQ_FLAG_SET_CFIFO_PRIVILEGE_VIOLATION_MASK   0x1u
 #define HQ_FLAG_SET_CFIFO_PRIVILEGE_VIOLATION_INPLACE (HQ_FLAG_SET_CFIFO_PRIVILEGE_VIOLATION_MASK << HQ_FLAG_SET_CFIFO_PRIVILEGE_VIOLATION_SHIFT)
-/* software expectation */
-#define HQ_FLAG_SET_DMA_ADDRESS_ERROR_SHIFT          13
+#define HQ_FLAG_SET_DMA_ADDRESS_ERROR_SHIFT          13 /* established */
 #define HQ_FLAG_SET_DMA_ADDRESS_ERROR_MASK           0x1u
 #define HQ_FLAG_SET_DMA_ADDRESS_ERROR_INPLACE (HQ_FLAG_SET_DMA_ADDRESS_ERROR_MASK << HQ_FLAG_SET_DMA_ADDRESS_ERROR_SHIFT)
 #define HQ_FLAG_SET_BUFFER_SWAP_SHIFT                10 /* inferred */
 #define HQ_FLAG_SET_BUFFER_SWAP_MASK                 0x1u
 #define HQ_FLAG_SET_BUFFER_SWAP_INPLACE (HQ_FLAG_SET_BUFFER_SWAP_MASK << HQ_FLAG_SET_BUFFER_SWAP_SHIFT)
-/* software expectation */
-#define HQ_FLAG_SET_UCODE_ERROR_SHIFT                9
+#define HQ_FLAG_SET_UCODE_ERROR_SHIFT                9 /* established */
 #define HQ_FLAG_SET_UCODE_ERROR_MASK                 0x1u
 #define HQ_FLAG_SET_UCODE_ERROR_INPLACE (HQ_FLAG_SET_UCODE_ERROR_MASK << HQ_FLAG_SET_UCODE_ERROR_SHIFT)
 #define HQ_FLAG_SET_TLB_MISS_SHIFT                   7 /* inferred */
@@ -404,31 +393,25 @@
  */
 /* word CFIFO_CTL: 32 bits; driver and diagnostic readings */
 #define HQ_CFIFO_CTL_WIDTH                           32 /* inferred */
-/* software expectation */
-#define HQ_CFIFO_CTL_PIXEL_SHIFT                     31
+#define HQ_CFIFO_CTL_PIXEL_SHIFT                     31 /* established */
 #define HQ_CFIFO_CTL_PIXEL_MASK                      0x1u
 #define HQ_CFIFO_CTL_PIXEL_INPLACE (HQ_CFIFO_CTL_PIXEL_MASK << HQ_CFIFO_CTL_PIXEL_SHIFT)
 #define HQ_CFIFO_CTL_PAD_FLAG_SHIFT                  30 /* inferred */
 #define HQ_CFIFO_CTL_PAD_FLAG_MASK                   0x1u
 #define HQ_CFIFO_CTL_PAD_FLAG_INPLACE (HQ_CFIFO_CTL_PAD_FLAG_MASK << HQ_CFIFO_CTL_PAD_FLAG_SHIFT)
-/* software expectation */
-#define HQ_CFIFO_CTL_CONVERT_SHIFT                   23
+#define HQ_CFIFO_CTL_CONVERT_SHIFT                   23 /* established */
 #define HQ_CFIFO_CTL_CONVERT_MASK                    0x7fu
 #define HQ_CFIFO_CTL_CONVERT_INPLACE (HQ_CFIFO_CTL_CONVERT_MASK << HQ_CFIFO_CTL_CONVERT_SHIFT)
-/* software expectation */
-#define HQ_CFIFO_CTL_KERNEL_SHIFT                    22
+#define HQ_CFIFO_CTL_KERNEL_SHIFT                    22 /* established */
 #define HQ_CFIFO_CTL_KERNEL_MASK                     0x1u
 #define HQ_CFIFO_CTL_KERNEL_INPLACE (HQ_CFIFO_CTL_KERNEL_MASK << HQ_CFIFO_CTL_KERNEL_SHIFT)
-/* software expectation */
-#define HQ_CFIFO_CTL_SYNC_SHIFT                      21
+#define HQ_CFIFO_CTL_SYNC_SHIFT                      21 /* established */
 #define HQ_CFIFO_CTL_SYNC_MASK                       0x1u
 #define HQ_CFIFO_CTL_SYNC_INPLACE (HQ_CFIFO_CTL_SYNC_MASK << HQ_CFIFO_CTL_SYNC_SHIFT)
-/* software expectation */
-#define HQ_CFIFO_CTL_COMMAND_SHIFT                   8
+#define HQ_CFIFO_CTL_COMMAND_SHIFT                   8 /* established */
 #define HQ_CFIFO_CTL_COMMAND_MASK                    0x1fffu
 #define HQ_CFIFO_CTL_COMMAND_INPLACE (HQ_CFIFO_CTL_COMMAND_MASK << HQ_CFIFO_CTL_COMMAND_SHIFT)
-/* software expectation */
-#define HQ_CFIFO_CTL_BYTES_SHIFT                     0
+#define HQ_CFIFO_CTL_BYTES_SHIFT                     0 /* established */
 #define HQ_CFIFO_CTL_BYTES_MASK                      0xffu
 #define HQ_CFIFO_CTL_BYTES_INPLACE (HQ_CFIFO_CTL_BYTES_MASK << HQ_CFIFO_CTL_BYTES_SHIFT)
 
@@ -476,21 +459,16 @@
 #define HQ_CTX_FLAGS_WORD_FIELD_28_SHIFT             28 /* unknown */
 #define HQ_CTX_FLAGS_WORD_FIELD_28_MASK              0x1u
 #define HQ_CTX_FLAGS_WORD_FIELD_28_INPLACE (HQ_CTX_FLAGS_WORD_FIELD_28_MASK << HQ_CTX_FLAGS_WORD_FIELD_28_SHIFT)
-/* software expectation */
-#define HQ_CTX_FLAGS_WORD_XSERVER_SHADOW_SHIFT       27
+#define HQ_CTX_FLAGS_WORD_XSERVER_SHADOW_SHIFT       27 /* established */
 #define HQ_CTX_FLAGS_WORD_XSERVER_SHADOW_MASK        0x1u
 #define HQ_CTX_FLAGS_WORD_XSERVER_SHADOW_INPLACE (HQ_CTX_FLAGS_WORD_XSERVER_SHADOW_MASK << HQ_CTX_FLAGS_WORD_XSERVER_SHADOW_SHIFT)
-/* software expectation */
-#define HQ_CTX_FLAGS_WORD_BANKS_CHANGED_SHIFT        26
+#define HQ_CTX_FLAGS_WORD_BANKS_CHANGED_SHIFT        26 /* established */
 #define HQ_CTX_FLAGS_WORD_BANKS_CHANGED_MASK         0x1u
 #define HQ_CTX_FLAGS_WORD_BANKS_CHANGED_INPLACE (HQ_CTX_FLAGS_WORD_BANKS_CHANGED_MASK << HQ_CTX_FLAGS_WORD_BANKS_CHANGED_SHIFT)
 
-/* software expectation */
-#define HQ_BFIFO_DELAY_DEFAULT                       0x64u
-/* software expectation */
-#define HQ_BFIFO_HIWATER_DEFAULT                     0x8u
-/* software expectation */
-#define HQ_BFIFO_LOWATER_DEFAULT                     0x2u
+#define HQ_BFIFO_DELAY_DEFAULT                       0x64u /* established */
+#define HQ_BFIFO_HIWATER_DEFAULT                     0x8u /* established */
+#define HQ_BFIFO_LOWATER_DEFAULT                     0x2u /* established */
 #define HQ_BFIFO_MAX                                 0x10u /* inferred */
 #define HQ_CFIFO_CLASS_DMA_BANK_HOST                 0x8u /* inferred */
 #define HQ_CFIFO_CLASS_DMA_BANK_SECOND               0xau /* inferred */
@@ -566,100 +544,59 @@
 #define HQ_CFIFO_CMD_VALIDATE_BANKS                  0x98u /* inferred */
 #define HQ_CFIFO_CMD_VIEWPORT                        0x33u /* inferred */
 #define HQ_CFIFO_CMD_WINDOW_CLIP_PACKET              0xe4u /* inferred */
-/* software expectation */
-#define HQ_CFIFO_DELAY_DEFAULT                       0x64u
-/* software expectation */
-#define HQ_CFIFO_HIWATER_DEFAULT                     0x28u
-/* software expectation */
-#define HQ_CFIFO_LOWATER_DEFAULT                     0x14u
-/* software expectation */
-#define HQ_CTX_BANK_WORD_FIRST                       0x10u
-/* software expectation */
-#define HQ_CTX_BANK_WORD_SECOND                      0x11u
+#define HQ_CFIFO_DELAY_DEFAULT                       0x64u /* established */
+#define HQ_CFIFO_HIWATER_DEFAULT                     0x28u /* established */
+#define HQ_CFIFO_LOWATER_DEFAULT                     0x14u /* established */
+#define HQ_CTX_BANK_WORD_FIRST                       0x10u /* established */
+#define HQ_CTX_BANK_WORD_SECOND                      0x11u /* established */
 #define HQ_CTX_XSERVER_WORD_FIRST                    0x12u /* inferred */
 #define HQ_CTX_XSERVER_WORD_LAST                     0x27u /* inferred */
-/* software expectation */
-#define HQ_DFIFO_DELAY_DEFAULT                       0x64u
-/* software expectation */
-#define HQ_DFIFO_HIWATER_DEFAULT                     0x28u
-/* software expectation */
-#define HQ_DFIFO_LOWATER_DEFAULT                     0x14u
-/* software expectation */
-#define HQ_INIT_BFIFO_DELAY                          0x8cu
-/* software expectation */
-#define HQ_INIT_BFIFO_HIWATER                        0x6u
-/* software expectation */
-#define HQ_INIT_BFIFO_LOWATER                        0x2u
-/* software expectation */
-#define HQ_INIT_CFIFO_DELAY                          0x64u
-/* software expectation */
-#define HQ_INIT_CFIFO_HIWATER                        0x20u
-/* software expectation */
-#define HQ_INIT_CFIFO_LOWATER                        0x14u
-/* software expectation */
-#define HQ_INIT_CONFIG                               0x7e8cu
-/* software expectation */
-#define HQ_INIT_DFIFO_DELAY                          0xfffu
-/* software expectation */
-#define HQ_INIT_DFIFO_HIWATER                        0x28u
-/* software expectation */
-#define HQ_INIT_DFIFO_LOWATER                        0x14u
-/* software expectation */
-#define HQ_INIT_FLAG_ENABLE                          0x11000fu
-/* software expectation */
+#define HQ_DFIFO_DELAY_DEFAULT                       0x64u /* established */
+#define HQ_DFIFO_HIWATER_DEFAULT                     0x28u /* established */
+#define HQ_DFIFO_LOWATER_DEFAULT                     0x14u /* established */
+#define HQ_INIT_BFIFO_DELAY                          0x8cu /* established */
+#define HQ_INIT_BFIFO_HIWATER                        0x6u /* established */
+#define HQ_INIT_BFIFO_LOWATER                        0x2u /* established */
+#define HQ_INIT_CFIFO_DELAY                          0x64u /* established */
+#define HQ_INIT_CFIFO_HIWATER                        0x20u /* established */
+#define HQ_INIT_CFIFO_LOWATER                        0x14u /* established */
+#define HQ_INIT_CONFIG                               0x7e8cu /* established */
+#define HQ_INIT_DFIFO_DELAY                          0xfffu /* established */
+#define HQ_INIT_DFIFO_HIWATER                        0x28u /* established */
+#define HQ_INIT_DFIFO_LOWATER                        0x14u /* established */
+#define HQ_INIT_FLAG_ENABLE                          0x11000fu /* established */
+/* established */
 #define HQ_INIT_GIO_CONFIG                           0x765b900fu
-/* software expectation */
+/* established */
 #define HQ_INIT_INTR_ENABLE                          0x4400e200u
-/* software expectation */
-#define HQ_TLB_ENTRIES                               0x20u
-/* software expectation */
-#define HQ_TLB_PAGE_SHIFT                            0xcu
-/* software expectation */
-#define HQ_TOKEN_CLIENT_GE_DMA_SETUP                 0x9du
+#define HQ_TLB_ENTRIES                               0x20u /* established */
+#define HQ_TLB_PAGE_SHIFT                            0xcu /* established */
+#define HQ_TOKEN_CLIENT_GE_DMA_SETUP                 0x9du /* established */
 #define HQ_TOKEN_CLIENT_POLYGON_STIPPLE_LOAD         0x4eu /* inferred */
-/* software expectation */
-#define HQ_TOKEN_READBACK_BEGIN                      0x96u
-/* software expectation */
-#define HQ_TOKEN_READBACK_END                        0x97u
-/* software expectation */
-#define HQ_TOKEN_SECOND_TEXMODE                      0x5fu
-/* software expectation */
-#define HQ_TOKEN_START_GE_COUNT                      0xffu
-/* software expectation */
-#define HQ_TOKEN_TEX_BASE_WRITE                      0xebu
-/* software expectation */
-#define HQ_TOKEN_TEX_READ_SETUP                      0xe5u
-/* software expectation */
-#define HQ_TOKEN_TEX_RESTORE_PREP                    0xe3u
-/* software expectation */
-#define HQ_TOKEN_TEX_WRITE_SETUP                     0xd8u
-/* software expectation */
-#define HQ_TOKEN_TRANSFER_DONE                       0xdau
-/* software expectation */
-#define HQ_UCODE_CONFIG_DEFAULT_GIO                  0x7e8cu
-/* software expectation */
-#define HQ_UCODE_CONFIG_DEFAULT_XIO                  0x108cu
+#define HQ_TOKEN_READBACK_BEGIN                      0x96u /* established */
+#define HQ_TOKEN_READBACK_END                        0x97u /* established */
+#define HQ_TOKEN_SECOND_TEXMODE                      0x5fu /* established */
+#define HQ_TOKEN_START_GE_COUNT                      0xffu /* established */
+#define HQ_TOKEN_TEX_BASE_WRITE                      0xebu /* established */
+#define HQ_TOKEN_TEX_READ_SETUP                      0xe5u /* established */
+#define HQ_TOKEN_TEX_RESTORE_PREP                    0xe3u /* established */
+#define HQ_TOKEN_TEX_WRITE_SETUP                     0xd8u /* established */
+#define HQ_TOKEN_TRANSFER_DONE                       0xdau /* established */
+#define HQ_UCODE_CONFIG_DEFAULT_GIO                  0x7e8cu /* established */
+#define HQ_UCODE_CONFIG_DEFAULT_XIO                  0x108cu /* established */
 #define HQ_UCODE_DISPATCH_SLOT_WORDS                 0x2u /* inferred */
-/* software expectation */
+/* established */
 #define HQ_UCODE_FORCE_STATUS_SET_GIO                0x62000000u
-/* software expectation */
+/* established */
 #define HQ_UCODE_FORCE_STATUS_SET_XIO                0xea000000u
-/* software expectation */
-#define HQ_UCODE_IMAGE_WORDS                         0x1400u
-/* software expectation */
-#define HQ_UCODE_LISTING_CONTEXT_BASE_OFFSET         0x380u
-/* software expectation */
-#define HQ_UCODE_LISTING_CONTEXT_SIZE_OFFSET         0x384u
-/* software expectation */
-#define HQ_UCODE_LISTING_READ_BYTES                  0x82cu
-/* software expectation */
-#define HQ_UCODE_RAM_OFFSET_GIO                      0x40000u
-/* software expectation */
-#define HQ_UCODE_RAM_OFFSET_XIO                      0x50000u
+#define HQ_UCODE_IMAGE_WORDS                         0x1400u /* established */
+#define HQ_UCODE_LISTING_CONTEXT_BASE_OFFSET         0x380u /* established */
+#define HQ_UCODE_LISTING_CONTEXT_SIZE_OFFSET         0x384u /* established */
+#define HQ_UCODE_LISTING_READ_BYTES                  0x82cu /* established */
+#define HQ_UCODE_RAM_OFFSET_GIO                      0x40000u /* established */
+#define HQ_UCODE_RAM_OFFSET_XIO                      0x50000u /* established */
 #define HQ_UCODE_RAM_WORDS                           0x1800u /* inferred */
-/* software expectation */
-#define HQ_UCODE_VERIFY_FLAG_WAIT                    0x40000u
-/* software expectation */
-#define HQ_UCODE_WORD_MASK                           0xffffffu
+#define HQ_UCODE_VERIFY_FLAG_WAIT                    0x40000u /* established */
+#define HQ_UCODE_WORD_MASK                           0xffffffu /* established */
 
 #endif /* HQ_GEN_H */

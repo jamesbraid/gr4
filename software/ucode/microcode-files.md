@@ -9,11 +9,11 @@ What a driver that loads IRIX's microcode from the user's own media needs: the f
 - **Kernel.** `mgras_init.o` and `mgras.o` from the 6.5.0 Indigo2 `mgras.a` (SHA-256 of the archive `38b49485dc9faf441e362e22385ac6c4dbdf751dafc5d497d58dc1c456f4477f`; members `mgras_init.o` `8369b6d4a250d395123793a8dd339bfa0f158caa32cbf218fdb76a904725c9d7`, `mgras.o` `f298c8e2e1fb9913ecd3461f83243a0d17f92b1d7a180efc85aed5a32151b2af`) and from the 6.5.30 Octane `mgras.a` (`32a535dc595727594b6ddf50897d87fced83202f5f78d271d22d97ab330f4614`; members `mgras_init.o` `ceb56765bf16465405bb0d876ad62cfb98b22cf2f83357ad61293c179084a874`, `mgras.o` `af04a6bac1c408a0f82a4779d2b591b4d2f007c11912fabb2ed888a313de4758`). Addresses are text offsets inside the member.
 - **No IRIX source was opened for this page.** Every row is a reading of the shipped files or objects, disassembled with the MIPS binutils of the workspace toolchain image and, for the file layouts, parsed with a script that checks the offsets against the file sizes.
 
-Grades. The workspace legend ([AGENTS.md](../../AGENTS.md#7-published-documents)) uses the six ratings of the QEMU manual-page format: a fact read from a shipped binary is a **software expectation** (what the software does, not what the board does); a reasoned step is **inferred**; **unknown** stays unknown. Nothing here is **established** (no hardware reference), **observed** (no capture) or an **approximation**.
+Grades. The workspace legend ([AGENTS.md](../../AGENTS.md#7-published-documents)) maps onto the six ratings of the QEMU manual-page format like this: a fact read from a shipped binary is a **software expectation** (what the software does, not what the board does); a reasoned step is **inferred**; **unknown** stays unknown. Nothing here is **established** in the QEMU sense (no hardware reference), **observed** (no capture) or an **approximation**. Where the registers file still says `established` for such a fact, it means read from a binary.
 
 ## Files and releases
 
-`gfxinit` builds three paths per board from the product, the engine counts and the geometry-engine revision (table in the [narrative page](../kernel/microcode-download.md#which-file-software-expectation)) and loads two of them. The names are string constants in the loader's `.rodata`; virtual address = `0x10000000` + file offset.
+`gfxinit` builds three paths per board from the product, the engine counts and the geometry-engine revision (table in the [narrative page](../kernel/microcode-download.md#which-file-established)) and loads two of them. The names are string constants in the loader's `.rodata`; virtual address = `0x10000000` + file offset.
 
 | Board | GE11 image | HQ image | HQ listing | Name addresses in `gfxinit` 6.5.30 (GE, HQ, listing) |
 |---|---|---|---|---|
@@ -233,7 +233,7 @@ The kernel handler is the `0x6d670009` case of `MgrasPrivate` (6.5.0 `mgras.o`, 
 
 #### Table-load destinations
 
-The library copies the listing's 512 symbol values into a global block (offset 44 onward; [gl-commands.md](../opengl/gl-commands.md#batched-register-blocks-and-table-loads)) and takes the destination word of each geometry-engine table load from five of them. Entry `n` is at listing offset `44 + 4n`; values are 32-bit big-endian words read from the six listings under `usr/gfx/ucode/MGRAS/` of the IRIX 6.5.0 set. Software expectation for the offsets and values. The `IP28GR432` library selects only the first four listings; the two HQ4 listings are read by the same rule, but no held library selects them.
+The library copies the listing's 512 symbol values into a global block (offset 44 onward; [gl-commands.md](../opengl/gl-commands.md#batched-register-blocks-and-table-loads)) and takes the destination word of each geometry-engine table load from five of them. Entry `n` is at listing offset `44 + 4n`; values are 32-bit big-endian words read from the six listings under `usr/gfx/ucode/MGRAS/` of the IRIX 6.5.0 set. Established for the offsets and values. The `IP28GR432` library selects only the first four listings; the two HQ4 listings are read by the same rule, but no held library selects them.
 
 | Listing | 128-word table (entry 194, offset 820) | 256-word table (195, 824) | first 156-word block (245, 1024) | second (246, 1028) | third (247, 1032) | context base (213, 896) |
 |---|---|---|---|---|---|---|

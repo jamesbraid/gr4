@@ -207,7 +207,7 @@ name_source = "ours"
 offset = 0xf18c
 access = "rw"
 width = 32
-grade = "software expectation"
+grade = "established"
 space = "te1_regs"
 doc = """
 Clamp limits in texels: the base level's width and height without a border,
@@ -331,11 +331,11 @@ doc = "Formerly tl_mode."
 offset = 0xf1a1
 access = "w"
 width = 32
-grade = "software expectation"
+grade = "established"
 space = "te1_regs"
 
 [registers.texture_loader_mode.fields]
-fixed = { bits = [18, 16], grade = "software expectation" }
+fixed = { bits = [18, 16], grade = "established" }
 # UNSURE: the description does not name this bit
 field_14 = { bits = [14, 14], grade = "inferred", doc = "Formerly bit14." }
 enables = { bits = [12, 9], grade = "inferred" }
@@ -358,7 +358,7 @@ name_source = "ours"
 offset = 0xf1a2
 access = "w"
 width = 32
-grade = "software expectation"
+grade = "established"
 space = "te1_regs"
 doc = """
 Level being loaded: its number and its log2 width and height. The client sends
@@ -756,16 +756,16 @@ doc = "Step of T/W per scanline in y, lower half. Role inferred from the hand-wr
 
 [constants]
 # UNSURE: the source gives no meaning for REV
-TRAM_WORD_0 = { value = 0x1c011401, grade = "software expectation", doc = "diagnostic. Formerly TRAM_REV_WORD0.", from = "diagnostic transcript" }
+TRAM_WORD_0 = { value = 0x1c011401, grade = "established", doc = "diagnostic. Formerly TRAM_REV_WORD0.", from = "diagnostic transcript" }
 # UNSURE: the source gives no meaning for REV
-TRAM_WORD_0_HIGH_HALF = { value = 0x1c01, grade = "software expectation", doc = "diagnostic. Formerly TRAM_REV_WORD0_HIGH_HALF.", from = "diagnostic transcript" }
+TRAM_WORD_0_HIGH_HALF = { value = 0x1c01, grade = "established", doc = "diagnostic. Formerly TRAM_REV_WORD0_HIGH_HALF.", from = "diagnostic transcript" }
 # UNSURE: the source gives no meaning for REV
-TRAM_WORD_0_LOW_HALF = { value = 0x1401, grade = "software expectation", doc = "diagnostic. Formerly TRAM_REV_WORD0_LOW_HALF.", from = "diagnostic transcript" }
+TRAM_WORD_0_LOW_HALF = { value = 0x1401, grade = "established", doc = "diagnostic. Formerly TRAM_REV_WORD0_LOW_HALF.", from = "diagnostic transcript" }
 # UNSURE: the source gives no meaning for REV
-TRAM_WORD_1 = { value = 0xc000400, grade = "software expectation", doc = "diagnostic. Formerly TRAM_REV_WORD1.", from = "diagnostic transcript" }
-TRAM_TEXTURE_BYTES = { value = 0x400000, grade = "software expectation", doc = "texture memory of one TRAM ASIC, one per texture engine; OCTANE Technical Report section 4.2.5", from = "published report" }
-TRAM_BLOCKS_PER_PATH = { value = 256, grade = "software expectation", doc = "texture blocks each raster path's texture RAM is divided into; the kernel's block table has 256 entries", from = "driver readings" }
-TRAM_BLOCK_SIZE_SHIFT = { value = 12, grade = "software expectation", doc = "a block is the unit count shifted left by this many bits, so four units give 16 KiB blocks", from = "driver readings" }
+TRAM_WORD_1 = { value = 0xc000400, grade = "established", doc = "diagnostic. Formerly TRAM_REV_WORD1.", from = "diagnostic transcript" }
+TRAM_TEXTURE_BYTES = { value = 0x400000, grade = "established", doc = "texture memory of one TRAM ASIC, one per texture engine; OCTANE Technical Report section 4.2.5", from = "published report" }
+TRAM_BLOCKS_PER_PATH = { value = 256, grade = "established", doc = "texture blocks each raster path's texture RAM is divided into; the kernel's block table has 256 entries", from = "driver readings" }
+TRAM_BLOCK_SIZE_SHIFT = { value = 12, grade = "established", doc = "a block is the unit count shifted left by this many bits, so four units give 16 KiB blocks", from = "driver readings" }
 # UNSURE: REV letter is the diagnostic's label
 TE_REV_D_CHECKSUM = { value = 0x2aa70d210, grade = "inferred", doc = "render checksum the diagnostic expects from texture engine revision D", from = "diagnostic program data" }
 # ours: the diagnostic's own message names revision B for the one- and four-TRAM checksums

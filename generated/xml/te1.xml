@@ -2,7 +2,7 @@
 <!-- generated from devices/te1/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 c7687a899fdcf864045b72c446093998d913730612d0b2674bf533c76d4765f9 -->
+<!-- input sha256 6f81d4a6315abdf4128c8369a5d2cfb15e9eb6a6239866cd592ff76d9e5f4432 -->
 <genxml unit="te1" prefix="TE" title="texture engine and texture RAM registers of the Impact graphics subsystem" from="driver readings">
   <doc>Texture engine and texture RAM registers and loader registers of the Impact graphics subsystem.</doc>
   <space name="te1_regs" unit="reg"/>
@@ -174,7 +174,7 @@ complement in the loader's write-buffer register. The board's use is inferred
 from the register name. Formerly texrbuffer.</doc>
     <field name="buffer" start="0" size="1" type="uint" grade="inferred"/>
   </struct>
-  <struct name="TEXTURE_CLAMP_SIZE" size="4" grade="software expectation" from="driver readings" register="yes" offset="0xf18c" access="rw" space="te1_regs" reset="unknown">
+  <struct name="TEXTURE_CLAMP_SIZE" size="4" grade="established" from="driver readings" register="yes" offset="0xf18c" access="rw" space="te1_regs" reset="unknown">
     <doc>Clamp limits in texels: the base level's width and height without a border,
 shifted left by the first level. The client computes the word as the width
 shifted left 13 bits, OR'd with the height. The height field is 13 bits wide,
@@ -232,9 +232,9 @@ separate test. Formerly tevers.</doc>
 complement of the read-buffer bit. Formerly tl_wbuffer.</doc>
     <field name="buffer" start="0" size="1" type="uint" grade="inferred"/>
   </struct>
-  <struct name="TEXTURE_LOADER_MODE" size="4" grade="software expectation" from="driver readings" register="yes" offset="0xf1a1" access="w" space="te1_regs" reset="unknown">
+  <struct name="TEXTURE_LOADER_MODE" size="4" grade="established" from="driver readings" register="yes" offset="0xf1a1" access="w" space="te1_regs" reset="unknown">
     <doc>Formerly tl_mode.</doc>
-    <field name="fixed" start="16" size="3" type="uint" grade="software expectation"/>
+    <field name="fixed" start="16" size="3" type="uint" grade="established"/>
     <field name="field_14" start="14" size="1" type="uint" grade="inferred"/>
     <field name="enables" start="9" size="4" type="uint" grade="inferred"/>
     <field name="field_8" start="8" size="1" type="uint" grade="inferred"/>
@@ -260,7 +260,7 @@ complement of the read-buffer bit. Formerly tl_wbuffer.</doc>
       <expect field="fixed" value="3"/>
     </test>
   </struct>
-  <struct name="TEXTURE_LOADER_LEVEL_SPEC" size="4" grade="software expectation" from="driver readings" register="yes" offset="0xf1a2" access="w" space="te1_regs" reset="unknown">
+  <struct name="TEXTURE_LOADER_LEVEL_SPEC" size="4" grade="established" from="driver readings" register="yes" offset="0xf1a2" access="w" space="te1_regs" reset="unknown">
     <doc>Level being loaded: its number and its log2 width and height. The client sends
 the level's own size here, not the destination corners of the transfer. Formerly tl_spec.</doc>
     <field name="log2_height" start="8" size="4" type="uint" grade="inferred"/>
@@ -307,11 +307,11 @@ kernel's video path does. Formerly tl_vidcntrl.</doc>
   <constant name="TE_REV_B_1TRAM_CHECKSUM" value="0xbdfc48fc" grade="inferred"/>
   <constant name="TE_REV_B_4TRAM_CHECKSUM" value="0x236379000" grade="inferred"/>
   <constant name="TE_REV_D_CHECKSUM" value="0x2aa70d210" grade="inferred"/>
-  <constant name="TRAM_BLOCKS_PER_PATH" value="0x100" grade="software expectation" from="driver readings"/>
-  <constant name="TRAM_BLOCK_SIZE_SHIFT" value="0xc" grade="software expectation" from="driver readings"/>
-  <constant name="TRAM_TEXTURE_BYTES" value="0x400000" grade="software expectation"/>
-  <constant name="TRAM_WORD_0" value="0x1c011401" grade="software expectation" from="diagnostic transcript"/>
-  <constant name="TRAM_WORD_0_HIGH_HALF" value="0x1c01" grade="software expectation" from="diagnostic transcript"/>
-  <constant name="TRAM_WORD_0_LOW_HALF" value="0x1401" grade="software expectation" from="diagnostic transcript"/>
-  <constant name="TRAM_WORD_1" value="0xc000400" grade="software expectation" from="diagnostic transcript"/>
+  <constant name="TRAM_BLOCKS_PER_PATH" value="0x100" grade="established" from="driver readings"/>
+  <constant name="TRAM_BLOCK_SIZE_SHIFT" value="0xc" grade="established" from="driver readings"/>
+  <constant name="TRAM_TEXTURE_BYTES" value="0x400000" grade="established"/>
+  <constant name="TRAM_WORD_0" value="0x1c011401" grade="established" from="diagnostic transcript"/>
+  <constant name="TRAM_WORD_0_HIGH_HALF" value="0x1c01" grade="established" from="diagnostic transcript"/>
+  <constant name="TRAM_WORD_0_LOW_HALF" value="0x1401" grade="established" from="diagnostic transcript"/>
+  <constant name="TRAM_WORD_1" value="0xc000400" grade="established" from="diagnostic transcript"/>
 </genxml>

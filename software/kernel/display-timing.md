@@ -10,7 +10,9 @@ X server and Smoke ask for is in [default video format](../xsgi/default-video-fo
 What a driver can read back from the board, and the parameters and generation rules for the default
 1280 x 1024 at 60 Hz mode, are in [readback and derivation](timing-readback-and-derivation.md).
 
-Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
+Grades are the repository's: established (read from a shipped file, binary or
+published document), inferred (follows from established facts by stated
+reasoning) and unknown.
 
 ## Sources
 
@@ -31,7 +33,7 @@ Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software exp
   same container: the 15 files directly in `cmb/` name a `VC2 for Impact MCO` chip
   with `DisplayArchitecture` `Unspecified` and `VfoVersion` 0; the 9 files of `cmb/1RSS` and 13 of `cmb/2RSS` name
   `VC3 for Impact` with `OptionHW` 2 (counted over the 6.5.30 tree; the 6.5 base tree has
-  the same file counts). Field values are software expectation as file contents.
+  the same file counts). Field values are established as file contents.
 - **Data sheet.** The Analog Devices ADV7160/ADV7162 data sheet, Rev. 0 (Library
   `graphics/analog-devices/adv7160_7162.pdf`, SHA-256 `c8fa1a6d...`): the PLL on
   page 18 and the PLL command register on page 30.
@@ -57,7 +59,7 @@ Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software exp
 
 The same container is used by the O2, VPro, InfiniteReality and compositor files; the cross-board view and the container derivation are in kudzu `software/video/video-format-files.md` and kona `software/video/display-file-format.md`.
 
-**Software expectation**: a parser written from the layout below reproduces
+**Established**: a parser written from the layout below reproduces
 `AchievedFrequency`, the `DacPll_*` values and the tables of all 51 files, and
 the stock `1280x1024_60` values.
 An earlier datasheet counted 2,709 reachable lines in 139 shipped MGRAS `.sdb` files (and 109 files carrying the PLL fields); it named no directory list, so the 51 files this page holds and that wider count are not reconciled.
@@ -77,20 +79,20 @@ multiple of 4 bytes, then three words: type, count and byte offset of the value.
 `LineSeqTab` and `FrameTab` are the two type-7 tables: they are the images the
 kernel loads into VC3 SRAM at 0 and `0x380`.
 
-## From a file to the kernel's record, software expectation
+## From a file to the kernel's record, established
 
 The X server turns one of these files into board timing in two steps. `mgrasLoadTimingTable` (`impactpc.so`, 6.5.0) opens the file's symbol database and reads the scalars listed below, and the two arrays `FrameTab` and `LineSeqTab`, then sends one request to the kernel (`0x6d670011`, record built on its stack). The kernel keeps what it gets and, when the display is set up, runs the write sequence below from the record's fields. Names read: `FrameBufferHeight`, `DIBSkip`, `DIBTopScan`, `DIBControl0` to `DIBControl3`, `DRBpointers_main`, `DRBpointers_overlay`, `DRB_banks` (six values), `DRB_total_bank_count`, `DRB_visible_bank_count`, `DIBPointer`, `REFControl`, `MgrasFlag`, `RefPixClkSel` (its absence is not an error), the pixel clock from the caller's format record (rounded to MHz), and three more scalars the loader reads through global-table slots (inferred to be the three DAC PLL bytes, since the kernel writes three bytes to the PLL registers). The X server's word for the format is the width and rate from its own mode record. The kernel's side of the record is the fields listed under "Built-in timing records"; the stack record of the request is not laid out here (**unknown**). The VC3 and XMAP values the loader passes are written by the kernel as the Write sequence shows; that is the whole path from file to board for IMPACT. The same container for VPro is described in the odsy repository (`software/userland/readings/usr-gfx-setmon.md`); the formats are not interchangeable.
 
 ## Write sequence
 
-**Software expectation** for the IP30 `MgrasSetTiming` (`mgras_init.o` at `0x146c`), in
+**Established** for the IP30 `MgrasSetTiming` (`mgras_init.o` at `0x146c`), in
 this order:
 
 1. `0x40000000` goes to `0x072408` (`0x1540`).
 2. `MgrasSetDacTiming` writes the DAC PLL bytes to DAC registers `0x0c` (r),
    `0x0f` (v) and `0x09` (control).
 3. `mgras_pcd_write` (`0x1398`, called at `0x15c8`) shifts a seven-byte program
-   out to `0x070400`. **Software expectation** from the 6.5.7 IRIX library: the device is the ICS1562 pixel-clock doubler chip on the HQ4
+   out to `0x070400`. **Established** from the 6.5.7 IRIX library: the device is the ICS1562 pixel-clock doubler chip on the HQ4
    board (display-bus device 1). The seven bytes are its 56-bit serial configuration, sent least significant bit first with the data
    bit in bit 0 and, on the very last bit, bit 1 also set (a latch or strobe by position, **inferred**); the byte string is picked by
    the first range whose limit is at least the record's pixel clock (the table is on the bring-up page).
@@ -121,7 +123,7 @@ Nothing in this sequence stops timing before the tables load.
 `mgras_timing.o` carries the records the kernel uses when no timing file has
 been loaded: `mgras_timing_tables_1RSS` and `mgras_timing_tables_2RSS` each
 point at four records, and `mgras_default_timing` is a list of pairs (monitor
-type, record index). **Software expectation** from the object's data, walking each
+type, record index). **Established** from the object's data, walking each
 record's tables as described below:
 
 | Index | Width x height | Rate byte | Pixel clock byte | DAC bytes (r, v, control), 1RSS | DAC bytes, 2RSS | Frame (VC3 clocks) |
@@ -171,7 +173,7 @@ and `FOUT = FVCO / 2^PSEL`. R is the register at `0x0c`, V the register at
 requires 900 kHz < PLLREF < 40 MHz, 300 kHz < FPD < 10 MHz and
 120 MHz < FVCO < 260 MHz, where FPD is PLLREF over the reference divider.
 
-- **Software expectation**: the formula, the register numbers and the bit positions above
+- **Established**: the formula, the register numbers and the bit positions above
   (data sheet), and that the kernel writes the record's three bytes to those
   registers.
 - **Inferred, now with an independent cross-check**: PLLREF is 33 MHz. No binary names it. It is the value for which
@@ -215,7 +217,7 @@ requires 900 kHz < PLLREF < 40 MHz, 300 kHz < FPD < 10 MHz and
 
 ## Line and frame tables
 
-**Software expectation**, decoded from all 51 files and the eight built-in records:
+**Established**, decoded from all 51 files and the eight built-in records:
 
 - A line sequence is a list of one- or two-halfword entries. A halfword with
   bit 7 set is a one-halfword entry; otherwise the entry takes the next halfword
@@ -264,7 +266,7 @@ the PLL, halved by the output divider and halved again for the VC3, a factor of
 
 ## Fields and swaps in a frame
 
-**Software expectation** from the files: `FieldsPerFrame`, `SwapsPerFrame` and the
+**Established** from the files: `FieldsPerFrame`, `SwapsPerFrame` and the
 per-field arrays `FieldEye`, `FieldLineCount` and `FieldSwap` describe how many
 displayed fields make a frame and which of them allow a buffer swap.
 
@@ -288,7 +290,7 @@ The 1280 by 1024 two-field files are held: see Sources. The one Smoke 5.0 loads 
 `2RSS/1280x1024_60_2f.sdb`, is 2,133 lines of 840 VC3 clocks (1,791,720 clocks,
 33.41 ms at 107.25 MHz, 29.929 Hz): field 1 is the 1,065 lines of the stock
 frame, field 2 has a 6-line front porch instead of 3, and the two active runs are
-1,024 lines each (**software expectation**, decoded from SHA-256 `dfa031ba2c99...` of the
+1,024 lines each (**established**, decoded from SHA-256 `dfa031ba2c99...` of the
 1998 base set and `f0661bf866ba...` of the 6.5.30 set; both decode to the same
 timing; they differ only in `VerticalStateCount`). The patch 3366 copy is a
 different compile of the same format, not a metadata variant: a 607-halfword line
@@ -299,7 +301,7 @@ clock 824) are the same.
 
 ## Signals the line table drives
 
-**Software expectation**: the 6.5.30 compiler rules (`mgras.def`) name the 21 signals the
+**Established**: the 6.5.30 compiler rules (`mgras.def`) name the 21 signals the
 VC3 table drives and say how each is produced from the format. Decoding the
 tables of 81 shipped files (all non-combination files of the four trees, one-field,
 two-field, stereo and interlaced) reproduces the rules' waveforms for
@@ -355,7 +357,7 @@ documented.
 
 ## Retrace
 
-- **Software expectation** (IP30 `MgrasRetraceHandler`, all three builds; disc build
+- **Established** (IP30 `MgrasRetraceHandler`, all three builds; disc build
   object at `0x12c`): the handler returns at once when the word at +68 of the
   record at +200 of its argument is non-zero; otherwise it does the same work for
   every interrupt. It reads no field or parity bit. It increments two counters of
@@ -365,7 +367,7 @@ documented.
   reads are the FIFO-level polls before register writes and a wait of at most 10
   microseconds on bit 19 of one status word. Every 6 times the rate byte (clamped
   to [30, 120]) interrupts it also calls `mgras_update_pp1ccv`.
-- **Software expectation** (disassembly of `MgrasSchedSwapTask` in
+- **Established** (disassembly of `MgrasSchedSwapTask` in
   `mgras_retrace.o` of the disc build): a queued swap has a countdown in its slot
   (+44) set to the buffer's last-swap stamp plus the requested swap interval minus
   the retrace counter at +128, or 1 when that is under 2. Each interrupt
@@ -373,7 +375,7 @@ documented.
   stamping the buffer with the counter. The interval is therefore counted in
   interrupts. Nothing in the handler or the scheduler consults a field, a
   `FieldSwap` or `SwapsPerFrame` value.
-- **Software expectation** (all access instructions of the three IP30 `mgras.a` builds,
+- **Established** (all access instructions of the three IP30 `mgras.a` builds,
   checked with `objdump`, not the decompile): the kernel's accesses to the VC3
   window (`0x072000` to `0x0720ff`) are index-and-data writes through `0x072038`
   and two reads, each a byte write of an index to `0x072008` followed by a 16-bit
@@ -388,7 +390,7 @@ documented.
   interlaced files (`MgrasFlag` bit 2; the stereo and two-field files leave it
   clear, so they get `0x1e`). That the flag word is `MgrasFlag` rests on the X
   server's loader decompile only.
-- **Software expectation**: register `0x1e` is written from a shadow word (a global in the
+- **Established**: register `0x1e` is written from a shadow word (a global in the
   disc build, a field at +80 of a per-board record in the other two), with the word
   `0x1e000000 | (shadow << 8)`. The only code that changes the shadow is
   `MgrasSetVC3Timing` (reset to `0x9e` when bit 2 of the timing record's flag
@@ -402,7 +404,7 @@ documented.
   the symbol is in neither of the other two builds and neither has the guard. The
   other writers above are the same in all three builds. Nothing masks or enables
   the interrupt per field.
-- **Software expectation**: Smoke 5.0 `VideoSetHiresMonitor` (`0x10b60270`): for the
+- **Established**: Smoke 5.0 `VideoSetHiresMonitor` (`0x10b60270`): for the
   external-sync 30 Hz setting (`Hires 30Hzf` in the installation guide) it calls
   `GraphicsGetVersion()` (`0x10f05a90`) once, at `0x10b602b0`, and picks
   `%dx%d_60_2f` when it returns 0 (`0x10b60934`, `0x10b60ff8`). Otherwise it uses
@@ -433,8 +435,8 @@ documented.
 
 ## Stock timing selection
 
-- **Software expectation:** the X server's default timing file for this mode is
+- **Established:** the X server's default timing file for this mode is
   `vof/1280x1024_60.sdb`, with variants chosen by two board-record bytes. See
   [default video format](../xsgi/default-video-format.md).
-- **Software expectation:** board initialisation picks one built-in timing record by monitor type: monitor types 1, 9 and `0x0b` take the 72 Hz record, `0x82` the 1024 by 768 presenter record, `0x83` the 1280 by 1024 presenter record and every other type the 60 Hz record 0 (the 6.5.7 stand-alone library's `mgras_default_timing` table, which agrees with the routine of the same name in the 6.5.30 kernel; see built-in timing records above). An earlier statement that records 0 and 3 are loaded for every type except those four was a misreading of the same table.
+- **Established:** board initialisation picks one built-in timing record by monitor type: monitor types 1, 9 and `0x0b` take the 72 Hz record, `0x82` the 1024 by 768 presenter record, `0x83` the 1280 by 1024 presenter record and every other type the 60 Hz record 0 (the 6.5.7 stand-alone library's `mgras_default_timing` table, which agrees with the routine of the same name in the 6.5.30 kernel; see built-in timing records above). An earlier statement that records 0 and 3 are loaded for every type except those four was a misreading of the same table.
 - **Unknown:** which monitor type a real board reports.

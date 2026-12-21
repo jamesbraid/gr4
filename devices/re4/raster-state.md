@@ -16,7 +16,7 @@ The register layout is from the public gr4 workspace ("gr4" on this page means t
 on its own Indigo2 emulator, so each row is **inferred** unless marked. Precisions come from the OCTANE Technical
 Report (PDF page 75, page 88) and are **established**. The 6.5.30 values come from the shipped kernel `mgras.a`
 member, the client `libGLcore.so` and the X server `impactsr.so`, read by disassembly: what the code writes is
-**software expectation** as the software's expectation, what the board does with it is **inferred**.
+**established** as the software's expectation, what the board does with it is **inferred**.
 
 ## Triangle set-up: what RE4 receives
 
@@ -106,7 +106,7 @@ board read-back of a known 4,4,4,4 or RGB12 pattern would settle them.
 
 ## Dither
 
-**Software expectation** (negative, of the software): none of `mgras.a`, the client `libGLcore.so`, the X server
+**Established** (negative, of the software): none of `mgras.a`, the client `libGLcore.so`, the X server
 `impactsr.so` or the IP30 diagnostic holds a board dither matrix. A search of every loaded byte for a 4 by 4 or
 8 by 8 threshold table (permutations of 0 to 15 or 0 to 63 as bytes, halves or words) found only the client's own
 software-renderer table (used by its generic span code, not the MGRAS path) and an X server table of 0 to 15 in
@@ -121,8 +121,8 @@ expected values, would settle it.
 | Register | Reading | Grade |
 |---|---|---|
 | `0x140`, `0x141` | background colour for opaque stipples and glyphs; see [2d-transactions.md](2d-transactions.md) for the public driver's byte placement | inferred |
-| `0x147` to `0x14e`, `0x14f` | four screen masks (an x-range then a y-range register each) and the window mode that enables them; see [clipping](../../software/xsgi/clip-and-window-ids.md) | software expectation (first mask); inferred (masks 2 to 4) |
-| `0x00c` to `0x012`, `0x146` | antialiased-line start, end, deltas, subpixel adjustment and configuration | inferred (roles); unknown (formats) |
+| `0x147` to `0x14e`, `0x14f` | four screen masks (an x-range then a y-range register each) and the window mode that enables them; see [clipping](../../software/xsgi/clip-and-window-ids.md) | first mask established, masks 2 to 4 inferred |
+| `0x00c` to `0x012`, `0x146` | antialiased-line start, end, deltas, subpixel adjustment and configuration | roles inferred, formats unknown |
 | `0x040` to `0x044` | integer line start and end (y in 31:16, x in 15:0), two error increments, initial error with octant; RE4 computes these itself when set-up bit is set | inferred |
 | `0x048`, `0x049` | block move delta (dy, dx) and saved octant; block copy's grammar stays unknown | inferred |
 | `0x15a`, `0x15b` | line stipple pattern (16 bits) and repeat | inferred |
@@ -140,10 +140,10 @@ The PROM and the kernel both send `0x001a6804` with payload 0 to the main port. 
 
 | Fact | Grade | Basis |
 |---|---|---|
-| The header decodes by the public framing, `0x00180004 \| reg << 8` with execute adding `0x400` to the register field (`0x00040000` in the header word, as in the worked packets on [the 2D transactions page](2d-transactions.md#numeric-fifo-packets)), as a state write of one word to register `0x268`: `0x1a68` is `0x1800 \| 0x268`, execute clear, count 4 | software expectation as arithmetic | the two public drivers build the header this way for registers up to 9 bits |
-| Register `0x268` is named in the diagnostic's table as `Z_HI_LOW`, mask `0x7ff`; the other `0x2xx` entries are the `0x0xx` pair each plus `0x200` | software expectation as a name | the diagnostic's table |
-| The diagnostic writes `0x268` as a double store of two data words, and its register table names it as the double view of `0x068` (`Z_HI`, mask `0x7ff`) with `0x069` (`Z_LOW`, mask `0x3ffffff`) | software expectation for the double store and the name; that the two words land in `0x068` then `0x069` is inferred | the diagnostic's start-up code and table, gr4's extended register view |
-| The register field of a header is bits 9:0, bit 10 is execute, bit 11 is set by every public driver | software expectation as the software's use; the board's decode is unknown | the diagnostic's formula, PROM and kernel packets |
+| The header decodes by the public framing, `0x00180004 \| reg << 8` with execute adding `0x400` to the register field (`0x00040000` in the header word, as in the worked packets on [the 2D transactions page](2d-transactions.md#numeric-fifo-packets)), as a state write of one word to register `0x268`: `0x1a68` is `0x1800 \| 0x268`, execute clear, count 4 | established as arithmetic | the two public drivers build the header this way for registers up to 9 bits |
+| Register `0x268` is named in the diagnostic's table as `Z_HI_LOW`, mask `0x7ff`; the other `0x2xx` entries are the `0x0xx` pair each plus `0x200` | established as a name | the diagnostic's table |
+| The diagnostic writes `0x268` as a double store of two data words, and its register table names it as the double view of `0x068` (`Z_HI`, mask `0x7ff`) with `0x069` (`Z_LOW`, mask `0x3ffffff`) | established for the double store and the name; that the two words land in `0x068` then `0x069` is inferred | the diagnostic's start-up code and table, gr4's extended register view |
+| The register field of a header is bits 9:0, bit 10 is execute, bit 11 is set by every public driver | established as the software's use; the board's decode is unknown | the diagnostic's formula, PROM and kernel packets |
 | Whether bit 9 is a register-number bit or selects the paired view of `n & 0x1ff` | unknown, not observable | every defined register behaves identically under either reading |
 | Registers `0x2d0` to `0x3ff` exist | unknown | no source names one; the host window `0x02c000` to `0x02cfff` holds 1,024 slots, so it does not bound the count |
 | One boot sends the packet 10 times: 6 from the PROM (3 from payload offset `0x3f680`, 3 from `0x405f4`; the PROM ran more than once) and 4 from the kernel (two after a context switch has begun); always last in a run that resets raster state to defaults | emulator-run evidence: model behaviour, not hardware, so inferred | the sender attribution is from guest traffic on an emulated board |
@@ -157,7 +157,7 @@ write one unnamed register and read the host-interface error status). That test 
 
 ## Host reads through the data port
 
-**Software expectation** as the software's order, from the 6.5.30 X server's pixel-read routine (`mgrasReadPixels` in
+**Established** as the software's order, from the 6.5.30 X server's pixel-read routine (`mgrasReadPixels` in
 `impactsr.so`). The server reads a small box, such as the pixel under the pointer, through RE4's data port rather than
 by DMA. Register names are those of the public OpenBSD `impactreg.h`.
 
@@ -171,7 +171,7 @@ by DMA. Register names are those of the public OpenBSD `impactreg.h`.
 - The server's DMA reads instead write XFRCONTROL `8`, XFRMODE `0x1c000` and FILLMODE `0x1000000` and kick through the
   descriptors.
 
-The XFRCONTROL field names (bit 0 DMA start, bit 1 programmed-I/O start, bit 3 read) are software expectation in the [register table](registers.md). **Inferred:** `0xa` is a read through the data port, `0x8` a
+The XFRCONTROL field names (bit 0 DMA start, bit 1 programmed-I/O start, bit 3 read) are established in the [register table](registers.md). **Inferred:** `0xa` is a read through the data port, `0x8` a
 DMA read, `0x2` alone a transfer to the screen that starts no read; a unit carries two 4-byte pixels in the DMA read's
 form (red in bits 7:0); rows run top first. **Unknown:** which of the two reads advances the transfer (software always
 reads in order), and the one-byte form and any XFRMODE other than `0x8000`. A trace of the server reading a box of
@@ -180,7 +180,7 @@ one-byte pixels would settle them.
 ## What starts a raster DMA read
 
 For a board-to-host read the guest arms the raster side with XFRCONTROL (`0x102`), kicks the host DMA (`0x00080b04`
-and a kick byte), writes XFRCONTROL again and polls the DMA status at `0x020200`. **Software expectation** as orders:
+and a kick byte), writes XFRCONTROL again and polls the DMA status at `0x020200`. **Established** as orders:
 
 | Caller | Order |
 |---|---|
@@ -194,10 +194,10 @@ reads GE memory (ERAM) back to the host by arming a board-to-host DMA first (a s
 `count * 4` bytes through the kernel's page table), then sending a GE pass-through token (`0xFC`) with the ERAM address and
 the count rounded up to even, then a command token. The note names no XFRCONTROL write. That none is sent is not shown, only
 unmentioned, and the path is GE-side, with no raster-side start. The kernel's read and the GL client's read are the two
-callers that kick a read and never write a 9 (the client writes register 5 instead, **software expectation**; the kernel's case is
+callers that kick a read and never write a 9 (the client writes register 5 instead, **established**; the kernel's case is
 inferred from this reading alone). The client's register 5 word as the emulator names it, `0x4009`, was not found in the
 sources read, and the 6.5.30 listing writes the slot there; that register 5 is a start is **inferred** from its place after
-the kick in a read and before it in a write. No caller read writes a 9 before the kick (**software expectation** for the callers
+the kick in a read and before it in a write. No caller read writes a 9 before the kick (**established** for the callers
 read; the Octane X server's own DMA read routine in `impactsr.so` was not read).
 
 Register 6 is a DMA type word of class `0x0a` (the public driver names it and writes `0xc` for host to board, `0xa` for

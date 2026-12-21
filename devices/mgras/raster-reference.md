@@ -4,11 +4,13 @@ What the held material says about the arithmetic of the IMPACT raster path (RE4 
 operations, TE1 and TRAM texturing) and what it leaves open, one row per pipeline stage. It records facts
 only. It does not say how to build a model.
 
-Grades. **Established**: a published SGI document states it.
-**Software expectation**: a shipped binary shows it directly, or shipped software or a shipped diagnostic assumes the
-board does it (a value written, a mask tested, a comparison made); it is not a measurement. **Inferred**: follows from the above by stated
-reasoning and another reading survives. **Unknown**: nothing held settles it. The project legend is in
-[AGENTS.md](../../AGENTS.md#7-published-documents). "Header" below means a comment in the named `devices/` header, whose own grade applies.
+Grades. **Established**: a published SGI document states it, or a shipped binary shows it directly.
+**Software expectation**: what shipped software or a shipped diagnostic assumes the board does (a value written, a
+mask tested, a comparison made); it is not a measurement. **Inferred**: follows from the above by stated
+reasoning and another reading survives. **Unknown**: nothing held settles it. The project legend in
+[AGENTS.md](../../AGENTS.md#7-published-documents) has no separate software-expectation grade; the rows
+here would be "established" there when read from a binary, and this page keeps them apart because the claim is about the
+software, not the silicon. "Header" below means a comment in the named `devices/` header, whose own grade applies.
 
 Scope. Indigo2 IMPACT and Octane MGRAS boards (RE4 raster engine, PP1 pixel processor, TE1 texture engine with TRAM).
 Facts about other families (InfiniteReality, VPro) do not transfer and none is used. No physical board was read.

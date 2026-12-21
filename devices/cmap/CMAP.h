@@ -36,7 +36,7 @@ extern "C" {
  *
  * 1. DUAL CMAP ASICs (CMAP0 & CMAP1, Devices 4 & 5: 0x61000, 0x61400; Broadcast Device 3: 0x60C00):
  *    - Dual 8,192-entry (8K) x 24-bit palette ASICs (8-bit Red, 8-bit Green, 8-bit Blue).
- *      The 8192 entries are software expectation (the Octane diagnostic tests addresses 0 to
+ *      The 8192 entries are established (the Octane diagnostic tests addresses 0 to
  *      8191 on each map); the 24-bit entry width is inferred.
  *    - Translates Color Index pixels (8-bit CI, 12-bit CI, overlay planes, popup planes)
  *      into 24-bit RGB (8:8:8).
@@ -50,7 +50,7 @@ extern "C" {
  *    - Integrated programmable PLL generates pixel dot clocks for all video formats.
  *    - Contains the GLOBAL SCREEN-WIDE GAMMA LOOK-UP TABLE (LUT):
  *        * Triple 256-entry x 10-bit RAM (RedGamma[256], GrnGamma[256], BluGamma[256]).
- *          (256 entries of 10 bits software expectation for the option's ADV7162 channels: the
+ *          (256 entries of 10 bits established for the option's ADV7162 channels: the
  *          option's DAC loader writes 256 six-byte entries, 8 high bits then 2 low
  *          bits per colour. The main board's DAC is not separately traced: inferred.)
  *        * Programmed via dac.pal by the IRIX kernel (MgrasSetGammaRamp).
@@ -88,7 +88,7 @@ extern "C" {
 #define CMAP_REG_REV                (MGRAS_DCB_CRS(6) | MGRAS_DCB_DATAWIDTH_1)
 #define CMAP_REG_RESERVED           (MGRAS_DCB_CRS(7) | MGRAS_DCB_DATAWIDTH_1)
 
-#define MGRAS_CMAP_TOTAL_ENTRIES    8192        /* 8K palette entries per chip, software expectation */
+#define MGRAS_CMAP_TOTAL_ENTRIES    8192        /* 8K palette entries per chip, established */
 #define MGRAS_CMAP_RAM_MASK         0x1FFF
 
 /* CMAP Silicon Revisions */
@@ -226,7 +226,7 @@ extern "C" {
  * elsewhere and not read here (unknown). Last, bit 10 is set unless the
  * word at offset 4 of the visual's 20-byte record equals 7, in which case
  * it is cleared (xor at 0x5e4a4a34, conditional move at 0x5e4a4a4c;
- * software expectation by the disassembly). For DIDs 32 and up the block sits in
+ * established by the disassembly). For DIDs 32 and up the block sits in
  * bits 7:3, bits 8 and 2:0 come from the record word under the same flag
  * (mask 0x107, 0x5e4a4b04), and the bit toggled by the 7 rule is bit 8.
  * Bit 10 is therefore "the visual's table value is not 7"; what that value

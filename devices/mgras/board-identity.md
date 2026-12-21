@@ -12,10 +12,10 @@ Most facts here come from the IRIX 6.5 kernel's graphics objects, which
 show what the software expects a board to answer. That is a software
 expectation, so each register fact about what a board answers is graded
 inferred. A statement that only says what a routine does (which words it
-reads, in what order, what it stores) is software expectation as a reading of that
+reads, in what order, what it stores) is established as a reading of that
 code, and says so. Owner captures
 (`hinv` and `gfxinfo` output that owners posted) are observed third-party
-output, observed on the board each came from. The Octane technical report and the SGI installation
+output, also inferred. The Octane technical report and the SGI installation
 guides are published documents and carry their own grades as cited.
 
 Addresses are offsets from the start of the board's window on an Octane or
@@ -162,7 +162,7 @@ The kernel prints revisions as letters, with these codes (inferred):
   `0x071708` as CMAP revisions. A value below 2 in either is an error (its text
   says "revisions mismatch", but it compares each byte against the lowest
   accepted revision and never one against the other). Values of 5 and up warn.
-  This is **software expectation** as the diagnostic's own checks, a software
+  This is **established** as the diagnostic's own checks, a software
   expectation of a working board. The kernel does not read bits 2:0 of
   `0x071308`.
 
@@ -171,7 +171,7 @@ The kernel prints revisions as letters, with these codes (inferred):
 The board's serial-number record names the variant. Octane dumps show one
 record and one XIO location per board, whatever its width. The record
 names, with the parts they were captured on (read from the owners' dumps; the
-variant each implies is software expectation for the boards shown, see below):
+variant each implies is established for the boards shown, see below):
 
 | Board | Record | Part and revision | Widget |
 | --- | --- | --- | --- |
@@ -184,7 +184,7 @@ Source pages for these rows (owner `hinv` dumps): Nekonomicon forum threads 1697
 12262 (EMXI rev G, also in the cached Bukosek Octane page) and 16726610 (the two ESI boards); the single ESI rev J on widget 11 is
 in the cached Bukosek Octane page; an ESSI is described but its record not shown in irixnet forum thread 4549. These dumps put
 one `/hw/node/xtalk/N` location and one serial-number record on each IMPACT board whatever its width, so the double-slot MXI and
-EMXI present one widget and the slot they cover carries no second one (**observed** for those two, **inferred** for SSI and ESSI,
+EMXI present one widget and the slot they cover carries no second one (**established** for those two, **inferred** for SSI and ESSI,
 which share the GM20 and MOT20 boards).
 
 Plain SI, SI with texture and SSI, ESSI are inferred from the same
@@ -207,7 +207,7 @@ Figure 3-1, as cited by the source).
 ## Captured values
 
 Decoded from owner output. Each row is one board's identity words as IRIX
-printed them (observed on that board; the Indigo2 row is the guide's printed example, established as cited). Blank cells were not printed.
+printed them (inferred). Blank cells were not printed.
 
 | Board | Product | MGRAS | HQ | GE | RE4 | PP1 | VC3 | CMAP | TRAMs | Monitor | Source |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -244,7 +244,7 @@ IRIX GL names an IMPACT board from the same identity bytes, so the renderer
 string is a function of the product ID, GE count, RE count and TRAM fields
 above. Each fact below is a software expectation read from the shipped
 `libGLcore.so`: it shows the text the library builds, not what the board is.
-The builder sites and format strings are software expectation (read in the code); the
+The builder sites and format strings are established (read in the code); the
 per-product rows and the 6.5-base store sites are inferred. Sources: the IRIX 6.5 base and
 6.5.30 libraries under `usr/gfx/arch/` (`IP30GR5`, `IP27GR5`, `IP28GR4`,
 `IP22GR4`). The 6.5.22 overlay is not in the media set read; 6.5.30 is the
@@ -306,11 +306,11 @@ Evidence for this section is the disassembly of the shipped 6.5.30 IP27 graphics
 `mgras.o`), `hinv` and `gfxinit` (`gfxinfo` is a link to it on the media; the SI root disk has only `gfxinit`).
 Call chain: `mgras_earlyinit` calls `mgrasInitBoard` per board, which calls `MgrasGatherInfo` to fill the board
 record; `mgras_attach` later reads the serial-number chip through `nic_hq4_vertex_info` and calls
-`MgrasInitBoardGfx`, which registers the inventory entry. **Software expectation** (call graph from the objects' relocations).
+`MgrasInitBoardGfx`, which registers the inventory entry. **Established** (call graph from the objects' relocations).
 
 ### Board record
 
-`gfxinfo` reads the record back at the offsets `MgrasGatherInfo` writes. **Software expectation.**
+`gfxinfo` reads the record back at the offsets `MgrasGatherInfo` writes. **Established.**
 
 | Record offset | Content | Filled by step |
 | --- | --- | --- |
@@ -331,20 +331,20 @@ Steps 4 to 7 sit behind one branch (`mgras_init.o` `0x2868`) that skips all four
 their fields zero; no board here has an RE count of 0, only the `mgras_numre` option can produce it. Steps 1 to 8
 are `MgrasGatherInfo` (`mgras_init.o` `0x265c`-`0x2b50`); step 9 follows the raster back-end initialisation in
 `mgras.o` (`0x4f90`). A HQ revision of 1 logs a warning that a prototype rev-A HQ4 was found and carries on.
-**Software expectation.**
+**Established.**
 
 ### The monitor ID read and the default timing
 
 `MgrasGatherInfo` reads `0x071308` as one byte (`lbu` at `0x28c4`, base set to aperture plus `0x70000` at `0x2770`),
 shifts right 4, masks `0xf` and stores it at `+0x29`; bits 3:0 are not read by it. `MgrasGatherDynamicInfo`
 (`0x2b50`, run on each OpenGL context query) copies `+0x49` into `+0x29` when `+0x49` is neither 0 nor `0xff`, and
-otherwise waits for the FIFO level and re-reads `0x071308` with the same decode (`0x2c00`). **Software expectation.**
+otherwise waits for the FIFO level and re-reads `0x071308` with the same decode (`0x2c00`). **Established.**
 
 `mgrasInitBoard` picks the default timing by walking `mgras_default_timing` in `mgras_timing.o` (18 pairs of 32-bit
 words at `.data` offset 0, file offset `0x4d8`; the count is in `.sdata` at file offset `0x1f18`; loop at
 `mgras_init.o` `0x2508`) and comparing each type with `+0x29`. Types `0x01`, `0x09` and `0x0b` select record 1
 (1280x1024 at 72 Hz); `0x82` selects 2 and `0x83` selects 3; every other listed type, `0x0f` and 0 included, selects
-record 0, the stock 1280x1024 60 Hz timing. **Software expectation** from the bytes. A 4-bit field cannot reach `0x82` or
+record 0, the stock 1280x1024 60 Hz timing. **Established** from the bytes. A 4-bit field cannot reach `0x82` or
 `0x83`, so only `+0x49` could choose records 2 and 3. The X server's default timing file depends on `+0x29` only
 through `0x82` and `0x83` (see [display timing](../../software/kernel/display-timing.md)), so `0xf` and 0 lead it to
 the same 1280x1024 60 Hz file; **inferred** for the server, whose record is not traced back to the kernel's.
@@ -353,23 +353,23 @@ the same 1280x1024 60 Hz file; **inferred** for the server, whose record is not 
 
 Three option names sit in the read-only data of `mgras_init.o`: `mgras_numge` replaces the GE count,
 `mgras_numre` replaces the RE count (below 2 it also clears the second-RE flag) and `mgras_noge11bin` skips the GE
-download and reports it verified. **Software expectation.** A guest with one of them set prints a name the hardware does
+download and reports it verified. **Established.** A guest with one of them set prints a name the hardware does
 not justify.
 
 ### The GE revision read and what a failed download looks like
 
 `MgrasDownloadGE11Ucode` loads the GE program into up to two GEs, reads each back through `0x05822c` and `0x058230`
-and returns the number of GE passes that mismatched. **Software expectation.** `MgrasGatherInfo` then leaves `+0x38` at 0
+and returns the number of GE passes that mismatched. **Established.** `MgrasGatherInfo` then leaves `+0x38` at 0
 when the GE count is 0; when the download returns 0 it waits 13 microseconds, stores the 32-bit read of `0x028000`
 and, in the branch delay slot, replaces it with the low byte of the read of `0x028004`; when the download returns
-nonzero it stores `0xff`. The 6.5-base object does the same. **Software expectation.** A failed download therefore makes
+nonzero it stores `0xff`. The 6.5-base object does the same. **Established.** A failed download therefore makes
 `hinv` print an E-series name (`0xff` is at least 3) and `gfxinfo` print `GE12 rev =` (`0xff + 0x3e` truncated to
 a byte). **Inferred** from the two routines; not observed.
 
 ### The inventory word and the `hinv` name
 
 `MgrasInitBoardGfx` registers inventory class 7, type `0xf`, controller 0, the board's unit number and a state
-word, the same in the 6.5-base and 6.5.30 objects. **Software expectation.**
+word, the same in the 6.5-base and 6.5.30 objects. **Established.**
 
 ```
 state = TRAM(+0x2d) | RE(+0x2c) << 8 | GE(+0x2b) << 16
@@ -377,7 +377,7 @@ state = TRAM(+0x2d) | RE(+0x2c) << 8 | GE(+0x2b) << 16
 ```
 
 `hinv` dispatches graphics type `0xf` to its MGRAS case (`0x10005524` in the 6.5.30 binary), prints
-`Graphics board: ` and names the board from the marker `state & 0xff000000`. **Software expectation.**
+`Graphics board: ` and names the board from the marker `state & 0xff000000`. **Established.**
 
 | GE | RE | TRAM | Marker `0x01000000` | Marker `0x02000000` | Marker 0 |
 | --- | --- | --- | --- | --- | --- |
@@ -391,14 +391,14 @@ state = TRAM(+0x2d) | RE(+0x2c) << 8 | GE(+0x2b) << 16
 Any other marker prints no name after the prefix. With marker 0 and a TRAM count of 3 or more `/TRAM option card` is
 appended. The 6.5-base and 6.5.30 kernels always set bit 24 or 25, so the marker-0 names are unreachable from them;
 they belong to inventory words other kernels produced (**inferred**). The 6.5-base `hinv` has the same name set
-(**software expectation**). `hinv -v` adds nothing for this board: the case tests no verbose flag and ends by writing a
+(**established**). `hinv -v` adds nothing for this board: the case tests no verbose flag and ends by writing a
 newline (the two newline paths at `0x10005820` are the threaded and inline `putc` paths). The `MOT10 Board: ...
-part ...` line in `hinv -vm` comes from the serial-number chip, not from this record. **Software expectation.**
+part ...` line in `hinv -vm` comes from the serial-number chip, not from this record. **Established.**
 
 ### What `gfxinfo` prints
 
 `gfxinit`, run as `gfxinfo`, prints the board record (routine at `0x10009bec` in the 6.5.30 binary). The first line
-is `Graphics board N is "IMPACTSR" graphics.`, a literal the kernel copies into the record. **Software expectation.**
+is `Graphics board N is "IMPACTSR" graphics.`, a literal the kernel copies into the record. **Established.**
 
 | Printed | Record | Encoding |
 | --- | --- | --- |
@@ -415,7 +415,7 @@ is `Graphics board N is "IMPACTSR" graphics.`, a literal the kernel copies into 
 | `Video board present` | `+0x35` | when set |
 
 For products 2 and 3, `gfxinfo` prints `, Heart rev %c` from `+0x3f` in place of `MC rev`, unless a platform value
-it looks up first equals 3, in which case it prints only the line end. **Software expectation.** Heart is the Octane system
+it looks up first equals 3, in which case it prints only the line end. **Established.** Heart is the Octane system
 ASIC; the three Origin captures print no Heart line, so the Origin takes the second path (**inferred**). That
 `gfxinit` chooses its behaviour from the name it is run under is **inferred** from the media shipping the link.
 
@@ -424,7 +424,7 @@ ASIC; the three Origin captures print no Heart line, so the Origin takes the sec
 The stock 6.5.30 IP30 PROM fills its board record from the registers in the identity table above except the GE
 revision, which it takes from the board's serial-number record: `Name:MOT` gives 3, `Name:GM` gives 1, and no
 readable record gives `0xff`. Its name routine prints the E-series name for 3 or more, so a board with no readable
-record prints as E-series. **Software expectation** from the PROM's disassembly (gather routine `0x9fc3b3d0`-`0x9fc3b74c`,
+record prints as E-series. **Established** from the PROM's disassembly (gather routine `0x9fc3b3d0`-`0x9fc3b74c`,
 name routine `0x9fc3a81c`). The PROM's name strings are `SI`, `SSI`, `MXI`, `SI with texture option` and the long
 names `Solid Impact`, `High Impact` and the rest; the `E` prefix is built at run time. The IO6 PROM 6.156 image
 carries the strings `Solid Impact`, `High Impact`, `High-AA Impact`, `Maximum Impact`, `Unknown Impact` and
@@ -435,9 +435,9 @@ for any SI-family board is held.
 
 Real Origin boards carry a serial-number record: the three Origin captures show a GM10 line (Origin 2000 SI with texture)
 or a MOT10 line (Origin 200 and Origin 2000 ESI) in `hinv -vm`. Part number by
-variant: GM10 for SI and SI with texture (`030-0938`; **observed** for SI with texture by the Origin 2000
+variant: GM10 for SI and SI with texture (`030-0938`; **established** for SI with texture by the Origin 2000
 capture, **inferred** for plain SI), GM20 for SSI and MXI (`030-0957`), MOT10 for ESI and ESI with texture
-(`030-1241`) and MOT20 for ESSI and EMXI (`030-1240`). The last three families are **observed** by the Octane
+(`030-1241`) and MOT20 for ESSI and EMXI (`030-1240`). The last three families are **established** by the Octane
 dumps for the boards they show (MXI, ESI, EMXI); SSI and ESSI are **inferred** from them. GM10 revision U for a
 plain SI is an approximation.
 
@@ -447,7 +447,7 @@ Read back through the tables above, the two SI-with-texture captures give: `0x07
 4:2 = 1, bits 1:0 = 1; `0x071708` bits 2:0 = 3, bits 6:4 = 0, bit 7 = 1; `0x000000` bits 31:28 = 2;
 `0x028004` low byte = 2; `0x02c578` bits 7:4 = 2; XMAP index 4 bits 2:0 = 0; VC3 register `0x1f` bits 7:6 = 0.
 The ESI-with-texture board differs in `0x072488` bits 4:2 = 4, `0x028004` low byte = 3 and XMAP index 4 bits 2:0 = 4.
-**Observed** on those boards, as the owners' `gfxinfo` text prints them and the rules above decode them; not register
+**Established** as what those boards' owners' `gfxinfo` text implies through the decode above, not as register
 reads. The three two-GE captures all print product ID 3, so a two-GE board reports 3, not 2, for those boards;
 that every MXI, EMXI and ESSI does is **inferred**. The later E-series two-GE boards print PP1 rev H and CMAP rev F
 where the ESI-with-texture capture prints E and E: revisions vary between production runs, so a descriptor can

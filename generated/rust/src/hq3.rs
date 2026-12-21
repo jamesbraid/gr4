@@ -1,7 +1,7 @@
 // @generated from devices/hq3/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 a78f91b4c444b7f1a491c4cfb69e6246c26e9212896e441db5fae3cd8a2e0cf2
+// input sha256 3fcdfcface2760553b33f74f35436dec4d85bbd9eee23080d5f9080fd173a78a
 // host interface and command processor registers for the Impact graphics subsystem
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -96,7 +96,7 @@ pub mod flag_ctx {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x4001;
 }
-/// (software expectation)
+/// (established)
 pub mod flag_set_priv {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x4002;
@@ -106,7 +106,7 @@ pub mod flag_clr_priv {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x4003;
 }
-/// (software expectation)
+/// (established)
 pub mod flag_enab_set {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x4004;
@@ -116,11 +116,11 @@ pub mod flag_enab_clr {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x4005;
 }
-/// (software expectation)
+/// (established)
 pub mod intr_enab_set {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x4006;
-    pub mod dfifo_below_low { // bits 31:31, software expectation
+    pub mod dfifo_below_low { // bits 31:31, established
         pub const SHIFT: u32 = 31;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -130,7 +130,7 @@ pub mod intr_enab_set {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod dfifo_above_high { // bits 30:30, software expectation
+    pub mod dfifo_above_high { // bits 30:30, established
         pub const SHIFT: u32 = 30;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -140,7 +140,7 @@ pub mod intr_enab_set {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod cfifo_below_low { // bits 27:27, software expectation
+    pub mod cfifo_below_low { // bits 27:27, established
         pub const SHIFT: u32 = 27;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -150,7 +150,7 @@ pub mod intr_enab_set {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod cfifo_above_high { // bits 26:26, software expectation
+    pub mod cfifo_above_high { // bits 26:26, established
         pub const SHIFT: u32 = 26;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -580,7 +580,7 @@ pub mod flag_set {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod dma_access_or_stack_overflow { // bits 15:15, software expectation
+    pub mod dma_access_or_stack_overflow { // bits 15:15, established
         pub const SHIFT: u32 = 15;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -590,7 +590,7 @@ pub mod flag_set {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod cfifo_privilege_violation { // bits 14:14, software expectation
+    pub mod cfifo_privilege_violation { // bits 14:14, established
         pub const SHIFT: u32 = 14;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -600,7 +600,7 @@ pub mod flag_set {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod dma_address_error { // bits 13:13, software expectation
+    pub mod dma_address_error { // bits 13:13, established
         pub const SHIFT: u32 = 13;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -620,7 +620,7 @@ pub mod flag_set {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod ucode_error { // bits 9:9, software expectation
+    pub mod ucode_error { // bits 9:9, established
         pub const SHIFT: u32 = 9;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -839,7 +839,7 @@ pub mod cfifo_gl {
 /// Command-FIFO control word (bit 31 clear). The word every OpenGL library entry point stores first; the data words follow. (inferred)
 pub mod cfifo_ctl {
     pub const WIDTH: u32 = 32;
-    pub mod pixel { // bits 31:31, software expectation
+    pub mod pixel { // bits 31:31, established
         pub const SHIFT: u32 = 31;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -859,7 +859,7 @@ pub mod cfifo_ctl {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod convert { // bits 29:23, software expectation
+    pub mod convert { // bits 29:23, established
         pub const SHIFT: u32 = 23;
         pub const MASK: u32 = 0x7f;
         pub const fn get(v: u32) -> u32 {
@@ -869,7 +869,7 @@ pub mod cfifo_ctl {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod kernel { // bits 22:22, software expectation
+    pub mod kernel { // bits 22:22, established
         pub const SHIFT: u32 = 22;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -879,7 +879,7 @@ pub mod cfifo_ctl {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod sync { // bits 21:21, software expectation
+    pub mod sync { // bits 21:21, established
         pub const SHIFT: u32 = 21;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -889,7 +889,7 @@ pub mod cfifo_ctl {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod command { // bits 20:8, software expectation
+    pub mod command { // bits 20:8, established
         pub const SHIFT: u32 = 8;
         pub const MASK: u32 = 0x1fff;
         pub const fn get(v: u32) -> u32 {
@@ -899,7 +899,7 @@ pub mod cfifo_ctl {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod bytes { // bits 7:0, software expectation
+    pub mod bytes { // bits 7:0, established
         pub const SHIFT: u32 = 0;
         pub const MASK: u32 = 0xff;
         pub const fn get(v: u32) -> u32 {
@@ -987,7 +987,7 @@ pub mod ctx_flags_word {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod xserver_shadow { // bits 27:27, software expectation
+    pub mod xserver_shadow { // bits 27:27, established
         pub const SHIFT: u32 = 27;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -997,7 +997,7 @@ pub mod ctx_flags_word {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod banks_changed { // bits 26:26, software expectation
+    pub mod banks_changed { // bits 26:26, established
         pub const SHIFT: u32 = 26;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -1008,9 +1008,9 @@ pub mod ctx_flags_word {
         }
     }
 }
-pub const BFIFO_DELAY_DEFAULT: u32 = 0x64; // software expectation
-pub const BFIFO_HIWATER_DEFAULT: u32 = 0x8; // software expectation
-pub const BFIFO_LOWATER_DEFAULT: u32 = 0x2; // software expectation
+pub const BFIFO_DELAY_DEFAULT: u32 = 0x64; // established
+pub const BFIFO_HIWATER_DEFAULT: u32 = 0x8; // established
+pub const BFIFO_LOWATER_DEFAULT: u32 = 0x2; // established
 pub const BFIFO_MAX: u32 = 0x10; // inferred
 pub const CFIFO_CLASS_DMA_BANK_HOST: u32 = 0x8; // inferred
 pub const CFIFO_CLASS_DMA_BANK_SECOND: u32 = 0xa; // inferred
@@ -1086,56 +1086,56 @@ pub const CFIFO_CMD_UPDATE_RASTER_POS: u32 = 0xd6; // inferred
 pub const CFIFO_CMD_VALIDATE_BANKS: u32 = 0x98; // inferred
 pub const CFIFO_CMD_VIEWPORT: u32 = 0x33; // inferred
 pub const CFIFO_CMD_WINDOW_CLIP_PACKET: u32 = 0xe4; // inferred
-pub const CFIFO_DELAY_DEFAULT: u32 = 0x64; // software expectation
-pub const CFIFO_HIWATER_DEFAULT: u32 = 0x28; // software expectation
-pub const CFIFO_LOWATER_DEFAULT: u32 = 0x14; // software expectation
-pub const CTX_BANK_WORD_FIRST: u32 = 0x10; // software expectation
-pub const CTX_BANK_WORD_SECOND: u32 = 0x11; // software expectation
+pub const CFIFO_DELAY_DEFAULT: u32 = 0x64; // established
+pub const CFIFO_HIWATER_DEFAULT: u32 = 0x28; // established
+pub const CFIFO_LOWATER_DEFAULT: u32 = 0x14; // established
+pub const CTX_BANK_WORD_FIRST: u32 = 0x10; // established
+pub const CTX_BANK_WORD_SECOND: u32 = 0x11; // established
 pub const CTX_XSERVER_WORD_FIRST: u32 = 0x12; // inferred
 pub const CTX_XSERVER_WORD_LAST: u32 = 0x27; // inferred
-pub const DFIFO_DELAY_DEFAULT: u32 = 0x64; // software expectation
-pub const DFIFO_HIWATER_DEFAULT: u32 = 0x28; // software expectation
-pub const DFIFO_LOWATER_DEFAULT: u32 = 0x14; // software expectation
-pub const INIT_BFIFO_DELAY: u32 = 0x8c; // software expectation
-pub const INIT_BFIFO_HIWATER: u32 = 0x6; // software expectation
-pub const INIT_BFIFO_LOWATER: u32 = 0x2; // software expectation
-pub const INIT_CFIFO_DELAY: u32 = 0x64; // software expectation
-pub const INIT_CFIFO_HIWATER: u32 = 0x20; // software expectation
-pub const INIT_CFIFO_LOWATER: u32 = 0x14; // software expectation
-pub const INIT_CONFIG: u32 = 0x7e8c; // software expectation
-pub const INIT_DFIFO_DELAY: u32 = 0xfff; // software expectation
-pub const INIT_DFIFO_HIWATER: u32 = 0x28; // software expectation
-pub const INIT_DFIFO_LOWATER: u32 = 0x14; // software expectation
-pub const INIT_FLAG_ENABLE: u32 = 0x11000f; // software expectation
-pub const INIT_GIO_CONFIG: u32 = 0x765b900f; // software expectation
-pub const INIT_INTR_ENABLE: u32 = 0x4400e200; // software expectation
-pub const TLB_ENTRIES: u32 = 0x20; // software expectation
-pub const TLB_PAGE_SHIFT: u32 = 0xc; // software expectation
-pub const TOKEN_CLIENT_GE_DMA_SETUP: u32 = 0x9d; // software expectation
+pub const DFIFO_DELAY_DEFAULT: u32 = 0x64; // established
+pub const DFIFO_HIWATER_DEFAULT: u32 = 0x28; // established
+pub const DFIFO_LOWATER_DEFAULT: u32 = 0x14; // established
+pub const INIT_BFIFO_DELAY: u32 = 0x8c; // established
+pub const INIT_BFIFO_HIWATER: u32 = 0x6; // established
+pub const INIT_BFIFO_LOWATER: u32 = 0x2; // established
+pub const INIT_CFIFO_DELAY: u32 = 0x64; // established
+pub const INIT_CFIFO_HIWATER: u32 = 0x20; // established
+pub const INIT_CFIFO_LOWATER: u32 = 0x14; // established
+pub const INIT_CONFIG: u32 = 0x7e8c; // established
+pub const INIT_DFIFO_DELAY: u32 = 0xfff; // established
+pub const INIT_DFIFO_HIWATER: u32 = 0x28; // established
+pub const INIT_DFIFO_LOWATER: u32 = 0x14; // established
+pub const INIT_FLAG_ENABLE: u32 = 0x11000f; // established
+pub const INIT_GIO_CONFIG: u32 = 0x765b900f; // established
+pub const INIT_INTR_ENABLE: u32 = 0x4400e200; // established
+pub const TLB_ENTRIES: u32 = 0x20; // established
+pub const TLB_PAGE_SHIFT: u32 = 0xc; // established
+pub const TOKEN_CLIENT_GE_DMA_SETUP: u32 = 0x9d; // established
 pub const TOKEN_CLIENT_POLYGON_STIPPLE_LOAD: u32 = 0x4e; // inferred
-pub const TOKEN_READBACK_BEGIN: u32 = 0x96; // software expectation
-pub const TOKEN_READBACK_END: u32 = 0x97; // software expectation
-pub const TOKEN_SECOND_TEXMODE: u32 = 0x5f; // software expectation
-pub const TOKEN_START_GE_COUNT: u32 = 0xff; // software expectation
-pub const TOKEN_TEX_BASE_WRITE: u32 = 0xeb; // software expectation
-pub const TOKEN_TEX_READ_SETUP: u32 = 0xe5; // software expectation
-pub const TOKEN_TEX_RESTORE_PREP: u32 = 0xe3; // software expectation
-pub const TOKEN_TEX_WRITE_SETUP: u32 = 0xd8; // software expectation
-pub const TOKEN_TRANSFER_DONE: u32 = 0xda; // software expectation
-pub const UCODE_CONFIG_DEFAULT_GIO: u32 = 0x7e8c; // software expectation
-pub const UCODE_CONFIG_DEFAULT_XIO: u32 = 0x108c; // software expectation
+pub const TOKEN_READBACK_BEGIN: u32 = 0x96; // established
+pub const TOKEN_READBACK_END: u32 = 0x97; // established
+pub const TOKEN_SECOND_TEXMODE: u32 = 0x5f; // established
+pub const TOKEN_START_GE_COUNT: u32 = 0xff; // established
+pub const TOKEN_TEX_BASE_WRITE: u32 = 0xeb; // established
+pub const TOKEN_TEX_READ_SETUP: u32 = 0xe5; // established
+pub const TOKEN_TEX_RESTORE_PREP: u32 = 0xe3; // established
+pub const TOKEN_TEX_WRITE_SETUP: u32 = 0xd8; // established
+pub const TOKEN_TRANSFER_DONE: u32 = 0xda; // established
+pub const UCODE_CONFIG_DEFAULT_GIO: u32 = 0x7e8c; // established
+pub const UCODE_CONFIG_DEFAULT_XIO: u32 = 0x108c; // established
 pub const UCODE_DISPATCH_SLOT_WORDS: u32 = 0x2; // inferred
-pub const UCODE_FORCE_STATUS_SET_GIO: u32 = 0x62000000; // software expectation
-pub const UCODE_FORCE_STATUS_SET_XIO: u32 = 0xea000000; // software expectation
-pub const UCODE_IMAGE_WORDS: u32 = 0x1400; // software expectation
-pub const UCODE_LISTING_CONTEXT_BASE_OFFSET: u32 = 0x380; // software expectation
-pub const UCODE_LISTING_CONTEXT_SIZE_OFFSET: u32 = 0x384; // software expectation
-pub const UCODE_LISTING_READ_BYTES: u32 = 0x82c; // software expectation
-pub const UCODE_RAM_OFFSET_GIO: u32 = 0x40000; // software expectation
-pub const UCODE_RAM_OFFSET_XIO: u32 = 0x50000; // software expectation
+pub const UCODE_FORCE_STATUS_SET_GIO: u32 = 0x62000000; // established
+pub const UCODE_FORCE_STATUS_SET_XIO: u32 = 0xea000000; // established
+pub const UCODE_IMAGE_WORDS: u32 = 0x1400; // established
+pub const UCODE_LISTING_CONTEXT_BASE_OFFSET: u32 = 0x380; // established
+pub const UCODE_LISTING_CONTEXT_SIZE_OFFSET: u32 = 0x384; // established
+pub const UCODE_LISTING_READ_BYTES: u32 = 0x82c; // established
+pub const UCODE_RAM_OFFSET_GIO: u32 = 0x40000; // established
+pub const UCODE_RAM_OFFSET_XIO: u32 = 0x50000; // established
 pub const UCODE_RAM_WORDS: u32 = 0x1800; // inferred
-pub const UCODE_VERIFY_FLAG_WAIT: u32 = 0x40000; // software expectation
-pub const UCODE_WORD_MASK: u32 = 0xffffff; // software expectation
+pub const UCODE_VERIFY_FLAG_WAIT: u32 = 0x40000; // established
+pub const UCODE_WORD_MASK: u32 = 0xffffff; // established
 
 #[cfg(test)]
 mod tests {

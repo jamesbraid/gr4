@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 77aab3f14f638dfc9b72e7bb140fb196e78c5bdb54ea2474a17d8e08ccc6975f */
+/* input sha256 1e2553171dff431f953432445fee062bbff2ba336161b63d9b3f6ff2c867a799 */
 /* VC3 video controller registers of the Impact graphics subsystem */
 #ifndef VC3_GEN_H
 #define VC3_GEN_H
@@ -15,8 +15,7 @@
  * one-byte access at the start of the window).
  */
 /* index: rw8, reset unknown */
-/* software expectation */
-#define VC3_INDEX_OFFSET                             0x8u
+#define VC3_INDEX_OFFSET                             0x8u /* established */
 
 /*
  * Port: a three-byte write sets a numbered register in one store, the register
@@ -24,14 +23,11 @@
  * diagnostic use it for every register write.
  */
 /* index_data: rw32, reset unknown */
-/* software expectation */
-#define VC3_INDEX_DATA_OFFSET                        0x38u
-/* software expectation */
-#define VC3_INDEX_DATA_REGISTER_SHIFT                24
+#define VC3_INDEX_DATA_OFFSET                        0x38u /* established */
+#define VC3_INDEX_DATA_REGISTER_SHIFT                24 /* established */
 #define VC3_INDEX_DATA_REGISTER_MASK                 0xffu
 #define VC3_INDEX_DATA_REGISTER_INPLACE (VC3_INDEX_DATA_REGISTER_MASK << VC3_INDEX_DATA_REGISTER_SHIFT)
-/* software expectation */
-#define VC3_INDEX_DATA_VALUE_SHIFT                   8
+#define VC3_INDEX_DATA_VALUE_SHIFT                   8 /* established */
 #define VC3_INDEX_DATA_VALUE_MASK                    0xffffu
 #define VC3_INDEX_DATA_VALUE_INPLACE (VC3_INDEX_DATA_VALUE_MASK << VC3_INDEX_DATA_VALUE_SHIFT)
 
@@ -41,8 +37,7 @@
  * its number to the index port and reading this port.
  */
 /* data: rw16, reset unknown */
-/* software expectation */
-#define VC3_DATA_OFFSET                              0xb0u
+#define VC3_DATA_OFFSET                              0xb0u /* established */
 
 /*
  * Port: SRAM access four bytes wide per bus transfer, written as a 64-bit
@@ -50,8 +45,7 @@
  * address register.
  */
 /* ram64: rw64, reset unknown */
-/* software expectation */
-#define VC3_RAM64_OFFSET                             0x180u
+#define VC3_RAM64_OFFSET                             0x180u /* established */
 
 /*
  * Port: reads or writes the SRAM word addressed by ram_addr, 16 bits at a time
@@ -59,8 +53,7 @@
  * the display-ID tables through it).
  */
 /* ram: rw16, reset unknown */
-/* software expectation */
-#define VC3_RAM_OFFSET                               0x190u
+#define VC3_RAM_OFFSET                               0x190u /* established */
 
 /*
  * Video timing entry point, the main display frame table pointer. The
@@ -68,80 +61,69 @@
  * unchanged.
  */
 /* vid_ep: rw16, space vc3_index, reset unknown */
-/* software expectation */
-#define VC3_VID_EP_OFFSET                            0x0u
+#define VC3_VID_EP_OFFSET                            0x0u /* established */
 
 /*
  * Cursor entry point. Walking-pattern read-back is expected.
  */
 /* curs_ep: rw16, space vc3_index, reset unknown */
-/* software expectation */
-#define VC3_CURS_EP_OFFSET                           0x1u
+#define VC3_CURS_EP_OFFSET                           0x1u /* established */
 
 /*
  * Hardware cursor x position. Walking-pattern read-back is expected.
  */
 /* curs_x: rw16, space vc3_index, reset unknown */
-/* software expectation */
-#define VC3_CURS_X_OFFSET                            0x2u
+#define VC3_CURS_X_OFFSET                            0x2u /* established */
 
 /*
  * Hardware cursor y position. Walking-pattern read-back is expected.
  */
 /* curs_y: rw16, space vc3_index, reset unknown */
-/* software expectation */
-#define VC3_CURS_Y_OFFSET                            0x3u
+#define VC3_CURS_Y_OFFSET                            0x3u /* established */
 
 /*
  * First display-ID entry point, with its own frame and line tables.
  */
 /* did_ep1: rw16, space vc3_index, reset unknown */
-/* software expectation */
-#define VC3_DID_EP1_OFFSET                           0x4u
+#define VC3_DID_EP1_OFFSET                           0x4u /* established */
 
 /*
  * Second display-ID entry point.
  */
 /* did_ep2: rw16, space vc3_index, reset unknown */
-/* software expectation */
-#define VC3_DID_EP2_OFFSET                           0x5u
+#define VC3_DID_EP2_OFFSET                           0x5u /* established */
 
 /*
  * Scan line length. Walking-pattern read-back is expected; the unit (dot
  * clocks) is the name's reading and is inferred.
  */
 /* scan_length: rw16, space vc3_index, reset unknown */
-/* software expectation */
-#define VC3_SCAN_LENGTH_OFFSET                       0x6u
+#define VC3_SCAN_LENGTH_OFFSET                       0x6u /* established */
 
 /*
  * SRAM address register for the ram port. Reads back the address it was loaded
  * with.
  */
 /* ram_addr: rw16, space vc3_index, reset unknown */
-/* software expectation */
-#define VC3_RAM_ADDR_OFFSET                          0x7u
+#define VC3_RAM_ADDR_OFFSET                          0x7u /* established */
 
 /*
  * Video timing frame table pointer. Walking-pattern read-back is expected.
  */
 /* vt_frame_tbl_ptr: rw16, space vc3_index, reset unknown */
-/* software expectation */
-#define VC3_VT_FRAME_TBL_PTR_OFFSET                  0x8u
+#define VC3_VT_FRAME_TBL_PTR_OFFSET                  0x8u /* established */
 
 /*
  * Video timing line sequence pointer. Walking-pattern read-back is expected.
  */
 /* vt_line_seq_ptr: rw16, space vc3_index, reset unknown */
-/* software expectation */
-#define VC3_VT_LINE_SEQ_PTR_OFFSET                   0x9u
+#define VC3_VT_LINE_SEQ_PTR_OFFSET                   0x9u /* established */
 
 /*
  * Video timing run count of lines. Walking-pattern read-back is expected.
  */
 /* vt_lines_run: rw16, space vc3_index, reset unknown */
-/* software expectation */
-#define VC3_VT_LINES_RUN_OFFSET                      0xau
+#define VC3_VT_LINES_RUN_OFFSET                      0xau /* established */
 
 /*
  * Current vertical line. The kernel reads it (the only numbered register it
@@ -150,29 +132,25 @@
  * software's expectation.
  */
 /* vert_line_count: rw16, space vc3_index, reset unknown */
-/* software expectation */
-#define VC3_VERT_LINE_COUNT_OFFSET                   0xbu
+#define VC3_VERT_LINE_COUNT_OFFSET                   0xbu /* established */
 
 /*
  * Cursor table pointer. Walking-pattern read-back is expected.
  */
 /* curs_tbl_ptr: rw16, space vc3_index, reset unknown */
-/* software expectation */
-#define VC3_CURS_TBL_PTR_OFFSET                      0xcu
+#define VC3_CURS_TBL_PTR_OFFSET                      0xcu /* established */
 
 /*
  * Working cursor y line. Walking-pattern read-back is expected.
  */
 /* working_curs_y: rw16, space vc3_index, reset unknown */
-/* software expectation */
-#define VC3_WORKING_CURS_Y_OFFSET                    0xdu
+#define VC3_WORKING_CURS_Y_OFFSET                    0xdu /* established */
 
 /*
  * Current cursor x. Walking-pattern read-back is expected.
  */
 /* cur_cursor_x: rw16, space vc3_index, reset unknown */
-/* software expectation */
-#define VC3_CUR_CURSOR_X_OFFSET                      0xeu
+#define VC3_CUR_CURSOR_X_OFFSET                      0xeu /* established */
 
 /*
  * Register number the diagnostic's register test writes and reads back under
@@ -186,32 +164,28 @@
  * read-back is expected.
  */
 /* did_frametab1: rw16, space vc3_index, reset unknown */
-/* software expectation */
-#define VC3_DID_FRAMETAB1_OFFSET                     0x10u
+#define VC3_DID_FRAMETAB1_OFFSET                     0x10u /* established */
 
 /*
  * Line table pointer of the first display-ID entry point. Walking-pattern
  * read-back is expected.
  */
 /* did_linetab1: rw16, space vc3_index, reset unknown */
-/* software expectation */
-#define VC3_DID_LINETAB1_OFFSET                      0x11u
+#define VC3_DID_LINETAB1_OFFSET                      0x11u /* established */
 
 /*
  * Frame table pointer of the second display-ID entry point. Walking-pattern
  * read-back is expected.
  */
 /* did_frametab2: rw16, space vc3_index, reset unknown */
-/* software expectation */
-#define VC3_DID_FRAMETAB2_OFFSET                     0x12u
+#define VC3_DID_FRAMETAB2_OFFSET                     0x12u /* established */
 
 /*
  * Line table pointer of the second display-ID entry point. Walking-pattern
  * read-back is expected.
  */
 /* did_linetab2: rw16, space vc3_index, reset unknown */
-/* software expectation */
-#define VC3_DID_LINETAB2_OFFSET                      0x13u
+#define VC3_DID_LINETAB2_OFFSET                      0x13u /* established */
 
 /*
  * Cursor control. The standalone initialisation sets the function and display
@@ -221,20 +195,17 @@
  * skips it.
  */
 /* curs_control: rw16, space vc3_index, reset unknown */
-/* software expectation */
-#define VC3_CURS_CONTROL_OFFSET                      0x1du
+#define VC3_CURS_CONTROL_OFFSET                      0x1du /* established */
 #define VC3_CURS_CONTROL_GLYPH_64_SHIFT              3 /* inferred */
 #define VC3_CURS_CONTROL_GLYPH_64_MASK               0x1u
 #define VC3_CURS_CONTROL_GLYPH_64_INPLACE (VC3_CURS_CONTROL_GLYPH_64_MASK << VC3_CURS_CONTROL_GLYPH_64_SHIFT)
 #define VC3_CURS_CONTROL_CROSSHAIR_SHIFT             2 /* inferred */
 #define VC3_CURS_CONTROL_CROSSHAIR_MASK              0x1u
 #define VC3_CURS_CONTROL_CROSSHAIR_INPLACE (VC3_CURS_CONTROL_CROSSHAIR_MASK << VC3_CURS_CONTROL_CROSSHAIR_SHIFT)
-/* software expectation */
-#define VC3_CURS_CONTROL_DISPLAY_ENABLE_SHIFT        1
+#define VC3_CURS_CONTROL_DISPLAY_ENABLE_SHIFT        1 /* established */
 #define VC3_CURS_CONTROL_DISPLAY_ENABLE_MASK         0x1u
 #define VC3_CURS_CONTROL_DISPLAY_ENABLE_INPLACE (VC3_CURS_CONTROL_DISPLAY_ENABLE_MASK << VC3_CURS_CONTROL_DISPLAY_ENABLE_SHIFT)
-/* software expectation */
-#define VC3_CURS_CONTROL_FUNCTION_ENABLE_SHIFT       0
+#define VC3_CURS_CONTROL_FUNCTION_ENABLE_SHIFT       0 /* established */
 #define VC3_CURS_CONTROL_FUNCTION_ENABLE_MASK        0x1u
 #define VC3_CURS_CONTROL_FUNCTION_ENABLE_INPLACE (VC3_CURS_CONTROL_FUNCTION_ENABLE_MASK << VC3_CURS_CONTROL_FUNCTION_ENABLE_SHIFT)
 
@@ -246,8 +217,7 @@
  * what bits 1 to 4 and 7 do inside the chip is not settled.
  */
 /* display_control: rw16, space vc3_index, reset unknown */
-/* software expectation */
-#define VC3_DISPLAY_CONTROL_OFFSET                   0x1eu
+#define VC3_DISPLAY_CONTROL_OFFSET                   0x1eu /* established */
 #define VC3_DISPLAY_CONTROL_ODD_FIELD_TIMING_SHIFT   10 /* inferred */
 #define VC3_DISPLAY_CONTROL_ODD_FIELD_TIMING_MASK    0x1u
 #define VC3_DISPLAY_CONTROL_ODD_FIELD_TIMING_INPLACE (VC3_DISPLAY_CONTROL_ODD_FIELD_TIMING_MASK << VC3_DISPLAY_CONTROL_ODD_FIELD_TIMING_SHIFT)
@@ -290,8 +260,7 @@
  * devices/vc3/behaviour.md.
  */
 /* config: rw16, space vc3_index, reset unknown */
-/* software expectation */
-#define VC3_CONFIG_OFFSET                            0x1fu
+#define VC3_CONFIG_OFFSET                            0x1fu /* established */
 #define VC3_CONFIG_REVISION_SHIFT                    6 /* inferred */
 #define VC3_CONFIG_REVISION_MASK                     0x3u
 #define VC3_CONFIG_REVISION_INPLACE (VC3_CONFIG_REVISION_MASK << VC3_CONFIG_REVISION_SHIFT)
@@ -310,29 +279,19 @@
 #define VC3_CONFIG_SLOW_CLOCK_SHIFT                  1 /* inferred */
 #define VC3_CONFIG_SLOW_CLOCK_MASK                   0x1u
 #define VC3_CONFIG_SLOW_CLOCK_INPLACE (VC3_CONFIG_SLOW_CLOCK_MASK << VC3_CONFIG_SLOW_CLOCK_SHIFT)
-/* software expectation */
-#define VC3_CONFIG_UNRESET_SHIFT                     0
+#define VC3_CONFIG_UNRESET_SHIFT                     0 /* established */
 #define VC3_CONFIG_UNRESET_MASK                      0x1u
 #define VC3_CONFIG_UNRESET_INPLACE (VC3_CONFIG_UNRESET_MASK << VC3_CONFIG_UNRESET_SHIFT)
 
-/* software expectation */
-#define VC3_CURS_HOTSPOT_OFFSET                      0x1fu
-/* software expectation */
-#define VC3_DCB_DEVICE                               0x8u
-/* software expectation */
-#define VC3_SRAM_CURS_GLYPH                          0x400u
-/* software expectation */
-#define VC3_SRAM_DID_FRAMETAB1                       0x500u
-/* software expectation */
-#define VC3_SRAM_DID_FRAME_MAX_WORDS                 0x43eu
+#define VC3_CURS_HOTSPOT_OFFSET                      0x1fu /* established */
+#define VC3_DCB_DEVICE                               0x8u /* established */
+#define VC3_SRAM_CURS_GLYPH                          0x400u /* established */
+#define VC3_SRAM_DID_FRAMETAB1                       0x500u /* established */
+#define VC3_SRAM_DID_FRAME_MAX_WORDS                 0x43eu /* established */
 #define VC3_SRAM_END                                 0x2000u /* inferred */
-/* software expectation */
-#define VC3_SRAM_FRAMETAB                            0x380u
-/* software expectation */
-#define VC3_SRAM_FRAMETAB_WORDS                      0x80u
-/* software expectation */
-#define VC3_SRAM_LINETAB                             0x0u
-/* software expectation */
-#define VC3_SRAM_LINETAB_WORDS                       0x300u
+#define VC3_SRAM_FRAMETAB                            0x380u /* established */
+#define VC3_SRAM_FRAMETAB_WORDS                      0x80u /* established */
+#define VC3_SRAM_LINETAB                             0x0u /* established */
+#define VC3_SRAM_LINETAB_WORDS                       0x300u /* established */
 
 #endif /* VC3_GEN_H */

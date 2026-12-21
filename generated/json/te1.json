@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "c7687a899fdcf864045b72c446093998d913730612d0b2674bf533c76d4765f9",
+ "input_sha256": "6f81d4a6315abdf4128c8369a5d2cfb15e9eb6a6239866cd592ff76d9e5f4432",
  "schema": "defs-flat/1",
  "source": "devices/te1/registers.toml",
  "profile": "public",
@@ -850,7 +850,7 @@
    "stride": 1,
    "space": "te1_regs",
    "reset": "unknown",
-   "grade": "software expectation",
+   "grade": "established",
    "from": "driver readings"
   },
   {
@@ -1080,7 +1080,7 @@
    "stride": 1,
    "space": "te1_regs",
    "reset": "unknown",
-   "grade": "software expectation",
+   "grade": "established",
    "from": "driver readings"
   },
   {
@@ -1089,7 +1089,7 @@
    "name": "texture_loader_mode.fixed",
    "hi": 18,
    "lo": 16,
-   "grade": "software expectation",
+   "grade": "established",
    "from": "driver readings"
   },
   {
@@ -1157,7 +1157,7 @@
    "stride": 1,
    "space": "te1_regs",
    "reset": "unknown",
-   "grade": "software expectation",
+   "grade": "established",
    "from": "driver readings"
   },
   {
@@ -1402,7 +1402,7 @@
    "name": "TRAM_BLOCKS_PER_PATH",
    "value": 256,
    "count": 1,
-   "grade": "software expectation",
+   "grade": "established",
    "from": "driver readings"
   },
   {
@@ -1411,7 +1411,7 @@
    "name": "TRAM_BLOCK_SIZE_SHIFT",
    "value": 12,
    "count": 1,
-   "grade": "software expectation",
+   "grade": "established",
    "from": "driver readings"
   },
   {
@@ -1420,7 +1420,7 @@
    "name": "TRAM_TEXTURE_BYTES",
    "value": 4194304,
    "count": 1,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "te1",
@@ -1428,7 +1428,7 @@
    "name": "TRAM_WORD_0",
    "value": 469832705,
    "count": 1,
-   "grade": "software expectation",
+   "grade": "established",
    "from": "diagnostic transcript"
   },
   {
@@ -1437,7 +1437,7 @@
    "name": "TRAM_WORD_0_HIGH_HALF",
    "value": 7169,
    "count": 1,
-   "grade": "software expectation",
+   "grade": "established",
    "from": "diagnostic transcript"
   },
   {
@@ -1446,7 +1446,7 @@
    "name": "TRAM_WORD_0_LOW_HALF",
    "value": 5121,
    "count": 1,
-   "grade": "software expectation",
+   "grade": "established",
    "from": "diagnostic transcript"
   },
   {
@@ -1455,7 +1455,7 @@
    "name": "TRAM_WORD_1",
    "value": 201327616,
    "count": 1,
-   "grade": "software expectation",
+   "grade": "established",
    "from": "diagnostic transcript"
   }
  ]

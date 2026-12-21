@@ -1,7 +1,7 @@
 // @generated from devices/mgras/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 af950d516bf3d637b589146f036cfd4ea54ea8bb9955b1439d24808461081890
+// input sha256 2a37b064a876336b59a31ad09e002ed4942503ee5ca8b072f3a59266e300b287
 // board-level words of the Impact graphics subsystem
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -98,10 +98,10 @@ pub mod bdvers1 {
         }
     }
 }
-/// Second board-version word, read 0x62488 above the board register base: the start of device 9's window, register select 1, one-byte width. The kernel's (software expectation)
+/// Second board-version word, read 0x62488 above the board register base: the start of device 9's window, register select 1, one-byte width. The kernel's (established)
 pub mod bdvers2 {
     pub const WIDTH: u32 = 32;
-    pub mod product { // bits 30:29, software expectation
+    pub mod product { // bits 30:29, established
         pub const SHIFT: u32 = 29;
         pub const MASK: u32 = 0x3;
         pub const fn get(v: u32) -> u32 {
@@ -347,7 +347,7 @@ pub mod gio_id {
         }
     }
 }
-/// One command written to the normal command FIFO, as the public driver packs it: the constant framing 0x0018000400000000, the register selector shifted  (software expectation)
+/// One command written to the normal command FIFO, as the public driver packs it: the constant framing 0x0018000400000000, the register selector shifted  (established)
 pub mod hq4_numeric_packet {
     pub const WIDTH: u32 = 64;
     pub mod execute { // bits 50:50, inferred
@@ -360,7 +360,7 @@ pub mod hq4_numeric_packet {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod selector { // bits 48:40, software expectation
+    pub mod selector { // bits 48:40, established
         pub const SHIFT: u32 = 40;
         pub const MASK: u64 = 0x1ff;
         pub const fn get(v: u64) -> u64 {
@@ -370,7 +370,7 @@ pub mod hq4_numeric_packet {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod payload { // bits 31:0, software expectation
+    pub mod payload { // bits 31:0, established
         pub const SHIFT: u32 = 0;
         pub const MASK: u64 = 0xffffffff;
         pub const fn get(v: u64) -> u64 {
@@ -381,10 +381,10 @@ pub mod hq4_numeric_packet {
         }
     }
 }
-/// Host interface control word. Its geometry engine select field chooses which geometry engine the next program upload reaches. The kernel sets the field (software expectation)
+/// Host interface control word. Its geometry engine select field chooses which geometry engine the next program upload reaches. The kernel sets the field (established)
 pub mod hq_ge_select {
     pub const WIDTH: u32 = 32;
-    pub mod ge_select { // bits 5:4, software expectation
+    pub mod ge_select { // bits 5:4, established
         pub const SHIFT: u32 = 4;
         pub const MASK: u32 = 0x3;
         pub const fn get(v: u32) -> u32 {
@@ -393,8 +393,8 @@ pub mod hq_ge_select {
         pub const fn set(v: u32, x: u32) -> u32 {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
-        pub const GE0: u32 = 2; // software expectation
-        pub const GE1: u32 = 3; // software expectation
+        pub const GE0: u32 = 2; // established
+        pub const GE1: u32 = 3; // established
         #[derive(Debug, Clone, Copy, PartialEq, Eq)]
         pub enum Value {
             Ge0,
@@ -478,10 +478,10 @@ pub mod hq_serial_slot {
         }
     }
 }
-/// Identification byte of the multi-channel option board (the byte at the index port's register select 0). The kernel's probe has two shapes, split by th (software expectation)
+/// Identification byte of the multi-channel option board (the byte at the index port's register select 0). The kernel's probe has two shapes, split by th (established)
 pub mod mco_id {
     pub const WIDTH: u32 = 32;
-    pub mod board { // bits 7:4, software expectation
+    pub mod board { // bits 7:4, established
         pub const SHIFT: u32 = 4;
         pub const MASK: u32 = 0xf;
         pub const fn get(v: u32) -> u32 {
@@ -490,8 +490,8 @@ pub mod mco_id {
         pub const fn set(v: u32, x: u32) -> u32 {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
-        pub const PRESENT_SINGLE_READ: u32 = 4; // software expectation
-        pub const PRESENT: u32 = 10; // software expectation
+        pub const PRESENT_SINGLE_READ: u32 = 4; // established
+        pub const PRESENT: u32 = 10; // established
         #[derive(Debug, Clone, Copy, PartialEq, Eq)]
         pub enum Value {
             PresentSingleRead,
@@ -515,7 +515,7 @@ pub mod mco_id {
             }
         }
     }
-    pub mod revision { // bits 3:0, software expectation
+    pub mod revision { // bits 3:0, established
         pub const SHIFT: u32 = 0;
         pub const MASK: u32 = 0xf;
         pub const fn get(v: u32) -> u32 {
@@ -526,10 +526,10 @@ pub mod mco_id {
         }
     }
 }
-/// Index byte of the multi-channel option board, written to the board's index port before each access to its data port. The high nibble picks a device, t (software expectation)
+/// Index byte of the multi-channel option board, written to the board's index port before each access to its data port. The high nibble picks a device, t (established)
 pub mod mco_index {
     pub const WIDTH: u32 = 32;
-    pub mod bank { // bits 7:4, software expectation
+    pub mod bank { // bits 7:4, established
         pub const SHIFT: u32 = 4;
         pub const MASK: u32 = 0xf;
         pub const fn get(v: u32) -> u32 {
@@ -538,13 +538,13 @@ pub mod mco_index {
         pub const fn set(v: u32, x: u32) -> u32 {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
-        pub const OVERLAY_DAC_A: u32 = 0; // software expectation
-        pub const OVERLAY_DAC_B: u32 = 1; // software expectation
-        pub const TRUE_COLOUR_DAC_A: u32 = 2; // software expectation
-        pub const TRUE_COLOUR_DAC_B: u32 = 3; // software expectation
-        pub const CONTROL_1: u32 = 8; // software expectation
-        pub const CONTROL_2: u32 = 9; // software expectation
-        pub const CONTROL_3: u32 = 10; // software expectation
+        pub const OVERLAY_DAC_A: u32 = 0; // established
+        pub const OVERLAY_DAC_B: u32 = 1; // established
+        pub const TRUE_COLOUR_DAC_A: u32 = 2; // established
+        pub const TRUE_COLOUR_DAC_B: u32 = 3; // established
+        pub const CONTROL_1: u32 = 8; // established
+        pub const CONTROL_2: u32 = 9; // established
+        pub const CONTROL_3: u32 = 10; // established
         #[derive(Debug, Clone, Copy, PartialEq, Eq)]
         pub enum Value {
             OverlayDacA,
@@ -583,7 +583,7 @@ pub mod mco_index {
             }
         }
     }
-    pub mod port { // bits 3:0, software expectation
+    pub mod port { // bits 3:0, established
         pub const SHIFT: u32 = 0;
         pub const MASK: u32 = 0xf;
         pub const fn get(v: u32) -> u32 {
@@ -715,69 +715,69 @@ pub mod vc3_revision {
         }
     }
 }
-pub const ADV473_PORT_ADDR: u32 = 0x0; // software expectation
-pub const ADV473_PORT_COMMAND: u32 = 0x6; // software expectation
+pub const ADV473_PORT_ADDR: u32 = 0x0; // established
+pub const ADV473_PORT_COMMAND: u32 = 0x6; // established
 pub const ADV473_PORT_MASK: u32 = 0x2; // inferred
-pub const ADV473_PORT_PALETTE: u32 = 0x1; // software expectation
-pub const ADV7162_BLANK_VALUE: u32 = 0x0; // software expectation
-pub const ADV7162_ID_VALUE: u32 = 0x79; // software expectation
-pub const ADV7162_PORT_DATA: u32 = 0x2; // software expectation
-pub const ADV7162_PORT_PALETTE: u32 = 0x1; // software expectation
-pub const ADV7162_PORT_POINTER: u32 = 0x0; // software expectation
+pub const ADV473_PORT_PALETTE: u32 = 0x1; // established
+pub const ADV7162_BLANK_VALUE: u32 = 0x0; // established
+pub const ADV7162_ID_VALUE: u32 = 0x79; // established
+pub const ADV7162_PORT_DATA: u32 = 0x2; // established
+pub const ADV7162_PORT_PALETTE: u32 = 0x1; // established
+pub const ADV7162_PORT_POINTER: u32 = 0x0; // established
 pub const ADV7162_PORT_PROBE: u32 = 0x3; // inferred
 pub const ADV7162_REG_BLANK: u32 = 0x4; // established
-pub const ADV7162_REG_ID: u32 = 0x3; // software expectation
-pub const ADV7162_RESTORE_VALUE: u32 = 0xffff; // software expectation
-pub const BOARD_CONFIG_AFTER_RESET: u32 = 0x40000000; // software expectation
-pub const BOARD_CONFIG_OFFSET: u32 = 0x72408; // software expectation
-pub const BOARD_CONFIG_TIMING_RUN: u32 = 0xe8000000; // software expectation
-pub const BOARD_CONFIG_TIMING_START: u32 = 0xc8000000; // software expectation
-pub const CMAP_ENTRIES: u32 = 0x2000; // software expectation
-pub const DAC_ADDR_HIGH_PORT: u32 = 0x71810; // software expectation
-pub const DAC_ADDR_LOW_PORT: u32 = 0x71811; // software expectation
-pub const DAC_DATA_PORT: u32 = 0x71910; // software expectation
-pub const DAC_GAMMA_PORT: u32 = 0x71890; // software expectation
-pub const DCBCTRL_DEV15_VALUE: u32 = 0x14a58; // software expectation
-pub const DCBCTRL_DEV1_VALUE: u32 = 0x1088; // software expectation
-pub const DCBCTRL_DEV3_VALUE: u32 = 0x108c; // software expectation
-pub const DCBCTRL_DEV4_VALUE: u32 = 0x108c; // software expectation
-pub const DCBCTRL_DEV5_VALUE: u32 = 0x108c; // software expectation
-pub const DCBCTRL_DEV6_VALUE: u32 = 0x1084; // software expectation
-pub const DCBCTRL_DEV7_VALUE: u32 = 0x318c; // software expectation
-pub const DCBCTRL_DEV8_VALUE: u32 = 0x210a; // software expectation
-pub const DCBCTRL_DEV9_VALUE: u32 = 0x1090; // software expectation
-pub const DCBCTRL_EXTRA_A_OFFSET: u32 = 0x11088; // software expectation
-pub const DCBCTRL_EXTRA_A_VALUE: u32 = 0x68f; // software expectation
-pub const DCBCTRL_EXTRA_B_OFFSET: u32 = 0x60008; // software expectation
-pub const DCBCTRL_EXTRA_B_VALUE: u32 = 0x2; // software expectation
-pub const DCBCTRL_OCTANE_BASE: u32 = 0x61000; // software expectation
-pub const GE0_UPLOAD_PORT_A: u32 = 0x58040; // software expectation
-pub const GE0_UPLOAD_PORT_B: u32 = 0x58044; // software expectation
-pub const GE1_UPLOAD_PORT_A: u32 = 0x58048; // software expectation
-pub const GE1_UPLOAD_PORT_B: u32 = 0x5804c; // software expectation
-pub const GE_READBACK_PORT_A: u32 = 0x5822c; // software expectation
-pub const GE_READBACK_PORT_B: u32 = 0x58230; // software expectation
+pub const ADV7162_REG_ID: u32 = 0x3; // established
+pub const ADV7162_RESTORE_VALUE: u32 = 0xffff; // established
+pub const BOARD_CONFIG_AFTER_RESET: u32 = 0x40000000; // established
+pub const BOARD_CONFIG_OFFSET: u32 = 0x72408; // established
+pub const BOARD_CONFIG_TIMING_RUN: u32 = 0xe8000000; // established
+pub const BOARD_CONFIG_TIMING_START: u32 = 0xc8000000; // established
+pub const CMAP_ENTRIES: u32 = 0x2000; // established
+pub const DAC_ADDR_HIGH_PORT: u32 = 0x71810; // established
+pub const DAC_ADDR_LOW_PORT: u32 = 0x71811; // established
+pub const DAC_DATA_PORT: u32 = 0x71910; // established
+pub const DAC_GAMMA_PORT: u32 = 0x71890; // established
+pub const DCBCTRL_DEV15_VALUE: u32 = 0x14a58; // established
+pub const DCBCTRL_DEV1_VALUE: u32 = 0x1088; // established
+pub const DCBCTRL_DEV3_VALUE: u32 = 0x108c; // established
+pub const DCBCTRL_DEV4_VALUE: u32 = 0x108c; // established
+pub const DCBCTRL_DEV5_VALUE: u32 = 0x108c; // established
+pub const DCBCTRL_DEV6_VALUE: u32 = 0x1084; // established
+pub const DCBCTRL_DEV7_VALUE: u32 = 0x318c; // established
+pub const DCBCTRL_DEV8_VALUE: u32 = 0x210a; // established
+pub const DCBCTRL_DEV9_VALUE: u32 = 0x1090; // established
+pub const DCBCTRL_EXTRA_A_OFFSET: u32 = 0x11088; // established
+pub const DCBCTRL_EXTRA_A_VALUE: u32 = 0x68f; // established
+pub const DCBCTRL_EXTRA_B_OFFSET: u32 = 0x60008; // established
+pub const DCBCTRL_EXTRA_B_VALUE: u32 = 0x2; // established
+pub const DCBCTRL_OCTANE_BASE: u32 = 0x61000; // established
+pub const GE0_UPLOAD_PORT_A: u32 = 0x58040; // established
+pub const GE0_UPLOAD_PORT_B: u32 = 0x58044; // established
+pub const GE1_UPLOAD_PORT_A: u32 = 0x58048; // established
+pub const GE1_UPLOAD_PORT_B: u32 = 0x5804c; // established
+pub const GE_READBACK_PORT_A: u32 = 0x5822c; // established
+pub const GE_READBACK_PORT_B: u32 = 0x58230; // established
 pub const GL_CLIENT_FIFO_PROCESS_ADDR: u32 = 0x124400; // inferred
-pub const HQ4_NORMAL_FIFO_OFFSET: u32 = 0x20400; // software expectation
-pub const HQ_BUS_STATUS_OFFSET: u32 = 0x20100; // software expectation
-pub const HQ_CTXSW_RETURN_CMD: u32 = 0xf400; // software expectation
-pub const HQ_CTXSW_START_OFFSET: u32 = 0x130500; // software expectation
-pub const HQ_CTXSW_START_VALUE: u32 = 0x4fc; // software expectation
-pub const HQ_CTXSW_TAIL_OFFSET: u32 = 0x40088; // software expectation
-pub const HQ_CTXSW_WAIT_MASK: u32 = 0x1eff; // software expectation
-pub const HQ_CTXSW_WAIT_OFFSET: u32 = 0x8000; // software expectation
-pub const HQ_CTX_ENAB_CLEAR_OFFSET: u32 = 0x11038; // software expectation
-pub const HQ_CTX_ENAB_OFFSET: u32 = 0x11030; // software expectation
-pub const HQ_CTX_WORD_OFFSET: u32 = 0x11008; // software expectation
+pub const HQ4_NORMAL_FIFO_OFFSET: u32 = 0x20400; // established
+pub const HQ_BUS_STATUS_OFFSET: u32 = 0x20100; // established
+pub const HQ_CTXSW_RETURN_CMD: u32 = 0xf400; // established
+pub const HQ_CTXSW_START_OFFSET: u32 = 0x130500; // established
+pub const HQ_CTXSW_START_VALUE: u32 = 0x4fc; // established
+pub const HQ_CTXSW_TAIL_OFFSET: u32 = 0x40088; // established
+pub const HQ_CTXSW_WAIT_MASK: u32 = 0x1eff; // established
+pub const HQ_CTXSW_WAIT_OFFSET: u32 = 0x8000; // established
+pub const HQ_CTX_ENAB_CLEAR_OFFSET: u32 = 0x11038; // established
+pub const HQ_CTX_ENAB_OFFSET: u32 = 0x11030; // established
+pub const HQ_CTX_WORD_OFFSET: u32 = 0x11008; // established
 pub const HQ_FIFO_CTL0_OFFSET: u32 = 0x40000; // inferred
 pub const HQ_FIFO_CTL2_OFFSET: u32 = 0x40010; // inferred
 pub const HQ_FIFO_CTL3_OFFSET: u32 = 0x40020; // inferred
 pub const HQ_FIFO_CTL4_OFFSET: u32 = 0x40028; // inferred
 pub const HQ_FIFO_CTL5_OFFSET: u32 = 0x40030; // inferred
-pub const HQ_FIFO_LOWATER_OFFSET: u32 = 0x40008; // software expectation
+pub const HQ_FIFO_LOWATER_OFFSET: u32 = 0x40008; // established
 pub const HQ_FIFO_STATUS_OFFSET: u32 = 0x20008; // inferred
 pub const HQ_FLOW_TIMEOUT_OFFSET: u32 = 0x40078; // inferred
-pub const HQ_GE_SELECT_ADDR: u32 = 0x11000; // software expectation
+pub const HQ_GE_SELECT_ADDR: u32 = 0x11000; // established
 pub const HQ_GL_DMA_STATUS_OFFSET: u32 = 0x20200; // inferred
 pub const HQ_GL_DMA_STATUS_WAIT_MASK: u32 = 0x1eff; // inferred
 pub const HQ_GL_FLAGS_OFFSET: u32 = 0x20010; // inferred
@@ -794,98 +794,98 @@ pub const HQ_ID_PART_EXPECTED: u32 = 0xc003; // inferred
 pub const HQ_INTR_DEST_LOWER_OFFSET: u32 = 0x11068; // inferred
 pub const HQ_INTR_DEST_UPPER_OFFSET: u32 = 0x11060; // inferred
 pub const HQ_INTR_ENAB_CLEAR_OFFSET: u32 = 0x11048; // inferred
-pub const HQ_INTR_ENAB_DEFAULT: u32 = 0x3008a200; // software expectation
-pub const HQ_INTR_ENAB_SET_OFFSET: u32 = 0x11040; // software expectation
+pub const HQ_INTR_ENAB_DEFAULT: u32 = 0x3008a200; // established
+pub const HQ_INTR_ENAB_SET_OFFSET: u32 = 0x11040; // established
 pub const HQ_INTR_LEVEL2_CLEAR_OFFSET: u32 = 0x11058; // inferred
-pub const HQ_INTR_LEVEL2_ENAB_OFFSET: u32 = 0x11050; // software expectation
-pub const HQ_INTR_LEVEL2_LOWATER: u32 = 0x10; // software expectation
+pub const HQ_INTR_LEVEL2_ENAB_OFFSET: u32 = 0x11050; // established
+pub const HQ_INTR_LEVEL2_LOWATER: u32 = 0x10; // established
 pub const HQ_INTR_PENDING_CLEAR_OFFSET: u32 = 0x11028; // inferred
-pub const HQ_INTR_SRC_CTX_ACK1: u32 = 0x80000; // software expectation
-pub const HQ_INTR_SRC_CTX_ACK2: u32 = 0x10000000; // software expectation
-pub const HQ_INTR_SRC_DMA_OVERFLOW: u32 = 0x8000; // software expectation
-pub const HQ_INTR_SRC_DMA_RANGE: u32 = 0x2000; // software expectation
-pub const HQ_INTR_SRC_FIFO_OVERFLOW: u32 = 0x20000000; // software expectation
-pub const HQ_INTR_SRC_PRIV: u32 = 0x4000; // software expectation
-pub const HQ_INTR_SRC_PROGRAM_ERROR: u32 = 0x200; // software expectation
-pub const HQ_INTR_SRC_RELEASE: u32 = 0x10000; // software expectation
-pub const HQ_INTR_SRC_SWAP: u32 = 0x400; // software expectation
-pub const HQ_INTR_STATUS_OFFSET: u32 = 0x11020; // software expectation
-pub const HQ_INTR_VECTOR_OFFSET: u32 = 0x11070; // software expectation
+pub const HQ_INTR_SRC_CTX_ACK1: u32 = 0x80000; // established
+pub const HQ_INTR_SRC_CTX_ACK2: u32 = 0x10000000; // established
+pub const HQ_INTR_SRC_DMA_OVERFLOW: u32 = 0x8000; // established
+pub const HQ_INTR_SRC_DMA_RANGE: u32 = 0x2000; // established
+pub const HQ_INTR_SRC_FIFO_OVERFLOW: u32 = 0x20000000; // established
+pub const HQ_INTR_SRC_PRIV: u32 = 0x4000; // established
+pub const HQ_INTR_SRC_PROGRAM_ERROR: u32 = 0x200; // established
+pub const HQ_INTR_SRC_RELEASE: u32 = 0x10000; // established
+pub const HQ_INTR_SRC_SWAP: u32 = 0x400; // established
+pub const HQ_INTR_STATUS_OFFSET: u32 = 0x11020; // established
+pub const HQ_INTR_VECTOR_OFFSET: u32 = 0x11070; // established
 pub const HQ_SERIAL_MASTER_OFFSET: u32 = 0x11098; // inferred
-pub const HQ_SWAP_ACK_VALUE: u32 = 0x401; // software expectation
-pub const HQ_SWAP_CMD: u32 = 0x3700; // software expectation
-pub const HQ_VC3_RETRACE_OFFSET: u32 = 0x72038; // software expectation
+pub const HQ_SWAP_ACK_VALUE: u32 = 0x401; // established
+pub const HQ_SWAP_CMD: u32 = 0x3700; // established
+pub const HQ_VC3_RETRACE_OFFSET: u32 = 0x72038; // established
 pub const HQ_VIDEO_DMA_CONTROL_OFFSET: u32 = 0x81010; // inferred
 pub const HQ_VIDEO_DMA_DESCRIPTOR_OFFSET: u32 = 0x81000; // inferred
 pub const HQ_VIDEO_DMA_MODE_OFFSET: u32 = 0x81018; // inferred
 pub const HQ_VIDEO_DMA_SOURCE_OFFSET: u32 = 0x60018; // inferred
-pub const MCO_BANK_BASE_CH0: u32 = 0x0; // software expectation
-pub const MCO_BANK_BASE_CH1: u32 = 0x20; // software expectation
-pub const MCO_BANK_BASE_CH2: u32 = 0x30; // software expectation
-pub const MCO_BANK_BASE_CH3: u32 = 0x0; // software expectation
-pub const MCO_BANK_BASE_CH4: u32 = 0x10; // software expectation
-pub const MCO_DAC_LUT_ENTRIES: u32 = 0x100; // software expectation
-pub const MCO_DAC_LUT_ENTRY_BITS: u32 = 0xa; // software expectation
-pub const MCO_ID_ABSENT: u32 = 0xff; // software expectation
-pub const MCO_ID_PROBE_SINGLE_READ_OFFSET: u32 = 0x70008; // software expectation
-pub const MCO_ID_PROBE_SINGLE_TIMING_SELECT_FIRST: u32 = 0x14; // software expectation
-pub const MCO_ID_PROBE_SINGLE_TIMING_SELECT_SECOND: u32 = 0x0; // software expectation
-pub const MCO_ID_PROBE_SINGLE_WRITE_OFFSET: u32 = 0x72c08; // software expectation
-pub const MCO_ID_PROBE_WRITE_FIRST: u32 = 0xff; // software expectation
-pub const MCO_ID_PROBE_WRITE_SECOND: u32 = 0x0; // software expectation
-pub const MCO_ID_SPECIAL_PRESENT: u32 = 0x1; // software expectation
-pub const MCO_LOAD_CTRL_FIRST: u32 = 0xfe; // software expectation
-pub const MCO_LOAD_CTRL_SECOND: u32 = 0x1; // software expectation
-pub const MCO_LOAD_IMAGE_BYTES: u32 = 0xf688; // software expectation
-pub const MCO_LOAD_PAD_BYTES: u32 = 0x14; // software expectation
-pub const MCO_LOAD_STATUS_AFTER_SECOND: u32 = 0x6; // software expectation
-pub const MCO_LOAD_STATUS_FIRST: u32 = 0x0; // software expectation
-pub const MCO_SEL_FPGA_CTRL: u32 = 0x1; // software expectation
-pub const MCO_SEL_FPGA_DATA: u32 = 0x0; // software expectation
-pub const MCO_SEL_TIMING_DATA: u32 = 0x5; // software expectation
-pub const MCO_SEL_TIMING_RAM: u32 = 0x7; // software expectation
-pub const MCO_SEL_TIMING_REG: u32 = 0x4; // software expectation
-pub const MGRAS_SET_GENLOCK_REQUEST: u32 = 0x6d670014; // software expectation
-pub const MGRAS_VIDEO_TEXTURE_XFER_REQUEST: u32 = 0x6d670016; // software expectation
-pub const PCD_SERIAL_PORT: u32 = 0x70400; // software expectation
-pub const PP1_SELECT_ADDR: u32 = 0x71c08; // software expectation
+pub const MCO_BANK_BASE_CH0: u32 = 0x0; // established
+pub const MCO_BANK_BASE_CH1: u32 = 0x20; // established
+pub const MCO_BANK_BASE_CH2: u32 = 0x30; // established
+pub const MCO_BANK_BASE_CH3: u32 = 0x0; // established
+pub const MCO_BANK_BASE_CH4: u32 = 0x10; // established
+pub const MCO_DAC_LUT_ENTRIES: u32 = 0x100; // established
+pub const MCO_DAC_LUT_ENTRY_BITS: u32 = 0xa; // established
+pub const MCO_ID_ABSENT: u32 = 0xff; // established
+pub const MCO_ID_PROBE_SINGLE_READ_OFFSET: u32 = 0x70008; // established
+pub const MCO_ID_PROBE_SINGLE_TIMING_SELECT_FIRST: u32 = 0x14; // established
+pub const MCO_ID_PROBE_SINGLE_TIMING_SELECT_SECOND: u32 = 0x0; // established
+pub const MCO_ID_PROBE_SINGLE_WRITE_OFFSET: u32 = 0x72c08; // established
+pub const MCO_ID_PROBE_WRITE_FIRST: u32 = 0xff; // established
+pub const MCO_ID_PROBE_WRITE_SECOND: u32 = 0x0; // established
+pub const MCO_ID_SPECIAL_PRESENT: u32 = 0x1; // established
+pub const MCO_LOAD_CTRL_FIRST: u32 = 0xfe; // established
+pub const MCO_LOAD_CTRL_SECOND: u32 = 0x1; // established
+pub const MCO_LOAD_IMAGE_BYTES: u32 = 0xf688; // established
+pub const MCO_LOAD_PAD_BYTES: u32 = 0x14; // established
+pub const MCO_LOAD_STATUS_AFTER_SECOND: u32 = 0x6; // established
+pub const MCO_LOAD_STATUS_FIRST: u32 = 0x0; // established
+pub const MCO_SEL_FPGA_CTRL: u32 = 0x1; // established
+pub const MCO_SEL_FPGA_DATA: u32 = 0x0; // established
+pub const MCO_SEL_TIMING_DATA: u32 = 0x5; // established
+pub const MCO_SEL_TIMING_RAM: u32 = 0x7; // established
+pub const MCO_SEL_TIMING_REG: u32 = 0x4; // established
+pub const MGRAS_SET_GENLOCK_REQUEST: u32 = 0x6d670014; // established
+pub const MGRAS_VIDEO_TEXTURE_XFER_REQUEST: u32 = 0x6d670016; // established
+pub const PCD_SERIAL_PORT: u32 = 0x70400; // established
+pub const PP1_SELECT_ADDR: u32 = 0x71c08; // established
 pub const RDRAM_ADDR_PORT_ADDR: u32 = 0x2c570; // inferred
 pub const RDRAM_BUFFER_PORT_ADDR: u32 = 0x2c5b4; // inferred
-pub const RDRAM_DATA_PORT_ADDR: u32 = 0x2c574; // software expectation
+pub const RDRAM_DATA_PORT_ADDR: u32 = 0x2c574; // established
 pub const RSS_RE_SELECT_PIO_ADDR: u32 = 0x2c448; // inferred
-pub const RSS_RE_SELECT_REG: u32 = 0x112; // software expectation
+pub const RSS_RE_SELECT_REG: u32 = 0x112; // established
 pub const VC3_DISPLAY_GENLOCK: u32 = 0x40; // inferred
 pub const VC3_DISPLAY_GENSYNC: u32 = 0x20; // inferred
 pub const VC3_DISPLAY_RETRACE_ENABLE: u32 = 0x1; // inferred
 pub const VC3_DISPLAY_TIMING_BITS: u32 = 0x1e; // inferred
-pub const VC3_FRAME_TABLE_SRAM_ADDR: u32 = 0x380; // software expectation
-pub const VC3_REG_CONFIG: u32 = 0x1f; // software expectation
-pub const VC3_REG_CURS_CONTROL: u32 = 0x1d; // software expectation
-pub const VC3_REG_CURS_EP: u32 = 0x1; // software expectation
-pub const VC3_REG_CURS_TBL_PTR: u32 = 0xc; // software expectation
-pub const VC3_REG_CURS_X_LOC: u32 = 0x2; // software expectation
-pub const VC3_REG_CURS_Y_LOC: u32 = 0x3; // software expectation
-pub const VC3_REG_CUR_CURSOR_X: u32 = 0xe; // software expectation
-pub const VC3_REG_DID_EP1: u32 = 0x4; // software expectation
-pub const VC3_REG_DID_EP2: u32 = 0x5; // software expectation
-pub const VC3_REG_DID_FRAMETAB1: u32 = 0x10; // software expectation
-pub const VC3_REG_DID_FRAMETAB2: u32 = 0x12; // software expectation
-pub const VC3_REG_DID_LINETAB1: u32 = 0x11; // software expectation
-pub const VC3_REG_DID_LINETAB2: u32 = 0x13; // software expectation
-pub const VC3_REG_DISPLAY_CONTROL: u32 = 0x1e; // software expectation
-pub const VC3_REG_RAM_ADDR: u32 = 0x7; // software expectation
-pub const VC3_REG_SCAN_LENGTH: u32 = 0x6; // software expectation
-pub const VC3_REG_VERT_LINE_COUNT: u32 = 0xb; // software expectation
-pub const VC3_REG_VID_EP: u32 = 0x0; // software expectation
-pub const VC3_REG_VT_FRAME_TBL_PTR: u32 = 0x8; // software expectation
-pub const VC3_REG_VT_LINES_RUN: u32 = 0xa; // software expectation
-pub const VC3_REG_VT_LINE_SEQ_PTR: u32 = 0x9; // software expectation
-pub const VC3_REG_WORKING_CURS_Y: u32 = 0xd; // software expectation
-pub const WIDGET_CONTROL_OFFSET: u32 = 0x20; // software expectation
-pub const WINDOW_MODE_MAIN_ADDR: u32 = 0x71e00; // software expectation
-pub const WINDOW_MODE_OVERLAY_ADDR: u32 = 0x71e80; // software expectation
-pub const WINDOW_SELECT_ADDR: u32 = 0x71d80; // software expectation
-pub const XMAP_INDEX_ADDR: u32 = 0x71c88; // software expectation
+pub const VC3_FRAME_TABLE_SRAM_ADDR: u32 = 0x380; // established
+pub const VC3_REG_CONFIG: u32 = 0x1f; // established
+pub const VC3_REG_CURS_CONTROL: u32 = 0x1d; // established
+pub const VC3_REG_CURS_EP: u32 = 0x1; // established
+pub const VC3_REG_CURS_TBL_PTR: u32 = 0xc; // established
+pub const VC3_REG_CURS_X_LOC: u32 = 0x2; // established
+pub const VC3_REG_CURS_Y_LOC: u32 = 0x3; // established
+pub const VC3_REG_CUR_CURSOR_X: u32 = 0xe; // established
+pub const VC3_REG_DID_EP1: u32 = 0x4; // established
+pub const VC3_REG_DID_EP2: u32 = 0x5; // established
+pub const VC3_REG_DID_FRAMETAB1: u32 = 0x10; // established
+pub const VC3_REG_DID_FRAMETAB2: u32 = 0x12; // established
+pub const VC3_REG_DID_LINETAB1: u32 = 0x11; // established
+pub const VC3_REG_DID_LINETAB2: u32 = 0x13; // established
+pub const VC3_REG_DISPLAY_CONTROL: u32 = 0x1e; // established
+pub const VC3_REG_RAM_ADDR: u32 = 0x7; // established
+pub const VC3_REG_SCAN_LENGTH: u32 = 0x6; // established
+pub const VC3_REG_VERT_LINE_COUNT: u32 = 0xb; // established
+pub const VC3_REG_VID_EP: u32 = 0x0; // established
+pub const VC3_REG_VT_FRAME_TBL_PTR: u32 = 0x8; // established
+pub const VC3_REG_VT_LINES_RUN: u32 = 0xa; // established
+pub const VC3_REG_VT_LINE_SEQ_PTR: u32 = 0x9; // established
+pub const VC3_REG_WORKING_CURS_Y: u32 = 0xd; // established
+pub const WIDGET_CONTROL_OFFSET: u32 = 0x20; // established
+pub const WINDOW_MODE_MAIN_ADDR: u32 = 0x71e00; // established
+pub const WINDOW_MODE_OVERLAY_ADDR: u32 = 0x71e80; // established
+pub const WINDOW_SELECT_ADDR: u32 = 0x71d80; // established
+pub const XMAP_INDEX_ADDR: u32 = 0x71c88; // established
 
 #[cfg(test)]
 mod tests {

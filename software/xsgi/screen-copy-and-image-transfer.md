@@ -9,11 +9,11 @@ Whether any IMPACT software copies pixels from one part of the frame buffer to a
 - The diagnostic's register-test table, hardware header and its raster-engine-interface and DMA tests (6.5.7 source, read in our own words).
 - The text-port library (6.5.7 source and the kernel object `mgras_tport.o`), for the console path.
 
-Grades: **software expectation** is what a shipped routine stores or what a source says, and what software therefore assumes the board does; **inferred** and **unknown** as in [AGENTS.md](../../AGENTS.md#7-published-documents). **Established** and **observed** are as in [AGENTS.md](../../AGENTS.md), and so is **approximation**. No claim here is from a board.
+Grades: **established** is what a shipped routine stores or what a source says; **software expectation** is what software assumes the board does; **inferred** and **unknown** as in [AGENTS.md](../../AGENTS.md#7-published-documents). No claim here is from a board.
 
 ## Answer
 
-**No shipped IRIX software uses a board-side block move.** Software expectation by absence, as far as it was read:
+**No shipped IRIX software uses a board-side block move.** Established by absence, as far as it was read:
 
 | Place read | Result |
 |---|---|
@@ -27,12 +27,12 @@ BLOCK_XYMOVE is a register of the raster engine's register file in the diagnosti
 
 ## What the X server does for a screen copy
 
-`mgrasCopyRect8`, `mgrasCopyRect12` and `mgrasCopyRect24` (one per pixel size: 8-bit colour index, 12-bit, 24-bit) first remove the software cursor if it overlaps (`nfbUnrealizeCursor` with the box), then call `mgrasCopyBigRect` (0x5e3a1e48). All of that is **software expectation** for the code. `mgrasCopyBigRect`:
+`mgrasCopyRect8`, `mgrasCopyRect12` and `mgrasCopyRect24` (one per pixel size: 8-bit colour index, 12-bit, 24-bit) first remove the software cursor if it overlaps (`nfbUnrealizeCursor` with the box), then call `mgrasCopyBigRect` (0x5e3a1e48). All of that is **established** for the code. `mgrasCopyBigRect`:
 
 1. Computes the row size in bytes (width × bytes per pixel, the pixel size taken from the destination drawable's depth record) and the whole size (row × height).
-2. If the whole size exceeds `0x140000` bytes (1.25 MiB) it processes the copy in strips of `0x140000 / row size` rows; otherwise the whole box is one strip. It allocates one host buffer of `width × strip rows × 4 + 256` bytes (the allocator is a global-table call) and fails with a message if the allocation fails. **Software expectation.**
+2. If the whole size exceeds `0x140000` bytes (1.25 MiB) it processes the copy in strips of `0x140000 / row size` rows; otherwise the whole box is one strip. It allocates one host buffer of `width × strip rows × 4 + 256` bytes (the allocator is a global-table call) and fails with a message if the allocation fails. **Established.**
 3. For each strip it calls two entries of the screen's function table, first the source read (`lw 20` of the table record), with the strip's source rectangle and the buffer, then the destination write (`lw 8`), with the strip's destination and the same buffer. The table entries are not resolved by symbol; by their roles and the module's other routines they are the frame-buffer read (`mgrasReadFBBlock`) and write (`mgrasWriteFBSubBlock`) routines below. **Inferred.**
-4. The strips run in one direction or the other depending on whether the destination is above the source (the code compares the two top edges and starts from the bottom edge, with a step of minus one, when the destination is above in its row numbering). It is the usual overlap rule. **Software expectation** for the comparison and the two directions.
+4. The strips run in one direction or the other depending on whether the destination is above the source (the code compares the two top edges and starts from the bottom edge, with a step of minus one, when the destination is above in its row numbering). It is the usual overlap rule. **Established** for the comparison and the two directions.
 
 The 6.5.13f and 6.5.30m driver's `mgrasCopyPixels` (cited above) writes the host-address-generator registers and a kick word directly, once with 0xB9 and once with 0xB1. By the DMA control word of [hq4-image-write.md](../kernel/hq4-image-write.md) (run bit 0, pool in bits 2:1, direction bit 3, destination raster engine bit 4, scan-packed bit 5, conditional start bit 7) 0xB9 is a read into host memory on pool 0 and 0xB1 is a write from host memory on pool 0, so that routine is the same read-then-write copy with the transfers programmed inline. The two kicks of the 6.5.0 routines below are 0xBF (read, pool 3) and 0xB7 (write, pool 3). **Inferred** from the bit layout, which is the diagnostic's field comments only.
 
@@ -40,7 +40,7 @@ The 6.5.13f and 6.5.30m driver's `mgrasCopyPixels` (cited above) writes the host
 
 ## Host image transfer sequences
 
-The two transfer routines are the readable form of what the diagnostic's host-DMA test sets up. The scan width they program is six times a count taken from the stack (`(n << 2) - n` doubled), which is three 16-bit components a pixel: these two routines carry the 12-bit-per-component RGB form (**inferred** from the factor; the other pixel sizes were not traced through them). Every packet is the form of [text-and-8bit-modes.md](text-and-8bit-modes.md#packet-forms-the-x-server-writes). All values below are **software expectation** as stores in the routine; the board's reading of them is a **software expectation**. A 64-bit store to the port (`sd`) pushes two 32-bit stream words, high word first; the routines also push single words with `sw` at +0x84 (kick and fence), which fit the stream order header, payload.
+The two transfer routines are the readable form of what the diagnostic's host-DMA test sets up. The scan width they program is six times a count taken from the stack (`(n << 2) - n` doubled), which is three 16-bit components a pixel: these two routines carry the 12-bit-per-component RGB form (**inferred** from the factor; the other pixel sizes were not traced through them). Every packet is the form of [text-and-8bit-modes.md](text-and-8bit-modes.md#packet-forms-the-x-server-writes). All values below are **established** as stores in the routine; the board's reading of them is a **software expectation**. A 64-bit store to the port (`sd`) pushes two 32-bit stream words, high word first; the routines also push single words with `sw` at +0x84 (kick and fence), which fit the stream order header, payload.
 
 ### Write host memory to the frame buffer (`mgrasWriteFBSubBlock`)
 

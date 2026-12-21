@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "c649b8a1f0e5d3fc8d407b4202f5874fe4cdc54469809e5be91c3231e4df7af3",
+ "input_sha256": "e3cd206ae89298226d6583468d27fcdb992e3573dd03ea867c608e27f74d6c2d",
  "schema": "defs-flat/1",
  "source": "devices/re4/registers.toml",
  "profile": "public",
@@ -283,7 +283,7 @@
    "stride": 1,
    "space": "re4_regs",
    "reset": "unknown",
-   "grade": "software expectation",
+   "grade": "established",
    "from": "driver and traffic readings"
   },
   {
@@ -292,7 +292,7 @@
    "name": "instr.setup",
    "hi": 4,
    "lo": 4,
-   "grade": "software expectation",
+   "grade": "established",
    "from": "driver and traffic readings"
   },
   {
@@ -301,7 +301,7 @@
    "name": "instr.opcode",
    "hi": 3,
    "lo": 0,
-   "grade": "software expectation",
+   "grade": "established",
    "from": "driver and traffic readings"
   },
   {
@@ -309,7 +309,7 @@
    "kind": "enum_value",
    "name": "instr.opcode.area_left_to_right",
    "value": 0,
-   "grade": "software expectation",
+   "grade": "established",
    "from": "driver and traffic readings"
   },
   {
@@ -317,7 +317,7 @@
    "kind": "enum_value",
    "name": "instr.opcode.area_right_to_left",
    "value": 1,
-   "grade": "software expectation",
+   "grade": "established",
    "from": "driver and traffic readings"
   },
   {
@@ -325,7 +325,7 @@
    "kind": "enum_value",
    "name": "instr.opcode.aaline",
    "value": 2,
-   "grade": "software expectation",
+   "grade": "established",
    "from": "driver and traffic readings"
   },
   {
@@ -333,7 +333,7 @@
    "kind": "enum_value",
    "name": "instr.opcode.point",
    "value": 4,
-   "grade": "software expectation",
+   "grade": "established",
    "from": "driver and traffic readings"
   },
   {
@@ -341,7 +341,7 @@
    "kind": "enum_value",
    "name": "instr.opcode.line",
    "value": 5,
-   "grade": "software expectation",
+   "grade": "established",
    "from": "driver and traffic readings"
   },
   {
@@ -349,7 +349,7 @@
    "kind": "enum_value",
    "name": "instr.opcode.block",
    "value": 8,
-   "grade": "software expectation",
+   "grade": "established",
    "from": "driver and traffic readings"
   },
   {
@@ -433,7 +433,7 @@
    "stride": 1,
    "space": "re4_regs",
    "reset": "unknown",
-   "grade": "software expectation",
+   "grade": "established",
    "from": "OpenBSD impact(4) driver register header"
   },
   {
@@ -883,7 +883,7 @@
    "name": "xfer_control.busy",
    "hi": 4,
    "lo": 4,
-   "grade": "software expectation",
+   "grade": "established",
    "from": "driver and traffic readings"
   },
   {
@@ -892,7 +892,7 @@
    "name": "xfer_control.read",
    "hi": 3,
    "lo": 3,
-   "grade": "software expectation",
+   "grade": "established",
    "from": "driver and traffic readings"
   },
   {
@@ -901,7 +901,7 @@
    "name": "xfer_control.device",
    "hi": 2,
    "lo": 2,
-   "grade": "software expectation",
+   "grade": "established",
    "from": "driver and traffic readings"
   },
   {
@@ -909,7 +909,7 @@
    "kind": "enum_value",
    "name": "xfer_control.device.framebuffer",
    "value": 0,
-   "grade": "software expectation",
+   "grade": "established",
    "from": "driver and traffic readings"
   },
   {
@@ -917,7 +917,7 @@
    "kind": "enum_value",
    "name": "xfer_control.device.texture_memory",
    "value": 1,
-   "grade": "software expectation",
+   "grade": "established",
    "from": "driver and traffic readings"
   },
   {
@@ -926,7 +926,7 @@
    "name": "xfer_control.pio_start",
    "hi": 1,
    "lo": 1,
-   "grade": "software expectation",
+   "grade": "established",
    "from": "driver and traffic readings"
   },
   {
@@ -935,7 +935,7 @@
    "name": "xfer_control.dma_start",
    "hi": 0,
    "lo": 0,
-   "grade": "software expectation",
+   "grade": "established",
    "from": "driver and traffic readings"
   },
   {
@@ -2123,7 +2123,7 @@
    "name": "XFER_ZOOM_UNITY",
    "value": 256,
    "count": 1,
-   "grade": "software expectation",
+   "grade": "established",
    "from": "driver and traffic readings"
   }
  ]

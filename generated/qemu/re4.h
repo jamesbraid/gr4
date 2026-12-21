@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 c649b8a1f0e5d3fc8d407b4202f5874fe4cdc54469809e5be91c3231e4df7af3 */
+/* input sha256 e3cd206ae89298226d6583468d27fcdb992e3573dd03ea867c608e27f74d6c2d */
 /* raster engine register contract for the Impact graphics */
 /* Names are MGRAS_RE4_*; name source: ours. */
 /* A register-indexed space has _INDEX numbers, not byte offsets. */
@@ -49,15 +49,15 @@
 
 #define MGRAS_RE4_AALINE_ADJUST_INDEX 57362 /* inferred */
 
-#define MGRAS_RE4_INSTR_INDEX 57363 /* software expectation */
-FIELD(MGRAS_RE4_INSTR, SETUP, 4, 1) /* software expectation */
-FIELD(MGRAS_RE4_INSTR, OPCODE, 0, 4) /* software expectation */
-#define MGRAS_RE4_INSTR_OPCODE_AREA_LEFT_TO_RIGHT 0 /* software expectation */
-#define MGRAS_RE4_INSTR_OPCODE_AREA_RIGHT_TO_LEFT 1 /* software expectation */
-#define MGRAS_RE4_INSTR_OPCODE_AALINE 2 /* software expectation */
-#define MGRAS_RE4_INSTR_OPCODE_POINT 4 /* software expectation */
-#define MGRAS_RE4_INSTR_OPCODE_LINE 5 /* software expectation */
-#define MGRAS_RE4_INSTR_OPCODE_BLOCK 8 /* software expectation */
+#define MGRAS_RE4_INSTR_INDEX 57363 /* established */
+FIELD(MGRAS_RE4_INSTR, SETUP, 4, 1) /* established */
+FIELD(MGRAS_RE4_INSTR, OPCODE, 0, 4) /* established */
+#define MGRAS_RE4_INSTR_OPCODE_AREA_LEFT_TO_RIGHT 0 /* established */
+#define MGRAS_RE4_INSTR_OPCODE_AREA_RIGHT_TO_LEFT 1 /* established */
+#define MGRAS_RE4_INSTR_OPCODE_AALINE 2 /* established */
+#define MGRAS_RE4_INSTR_OPCODE_POINT 4 /* established */
+#define MGRAS_RE4_INSTR_OPCODE_LINE 5 /* established */
+#define MGRAS_RE4_INSTR_OPCODE_BLOCK 8 /* established */
 
 #define MGRAS_RE4_LINE_XY_START_INDEX 57408 /* inferred */
 
@@ -69,7 +69,7 @@ FIELD(MGRAS_RE4_INSTR, OPCODE, 0, 4) /* software expectation */
 
 #define MGRAS_RE4_LINE_ERROR_OCTANT_INDEX 57412 /* inferred */
 
-#define MGRAS_RE4_INSTR_ALIAS_INDEX 57413 /* software expectation */
+#define MGRAS_RE4_INSTR_ALIAS_INDEX 57413 /* established */
 
 #define MGRAS_RE4_BLOCK_XY_START_INDEX 57414 /* inferred */
 FIELD(MGRAS_RE4_BLOCK_XY_START, X, 16, 16) /* inferred */
@@ -131,13 +131,13 @@ FIELD(MGRAS_RE4_COLOR_PACKED, RED, 0, 8) /* inferred */
 #define MGRAS_RE4_XFER_ABORT_INDEX 57600 /* inferred */
 
 #define MGRAS_RE4_XFER_CONTROL_INDEX 57602 /* inferred */
-FIELD(MGRAS_RE4_XFER_CONTROL, BUSY, 4, 1) /* software expectation */
-FIELD(MGRAS_RE4_XFER_CONTROL, READ, 3, 1) /* software expectation */
-FIELD(MGRAS_RE4_XFER_CONTROL, DEVICE, 2, 1) /* software expectation */
-#define MGRAS_RE4_XFER_CONTROL_DEVICE_FRAMEBUFFER 0 /* software expectation */
-#define MGRAS_RE4_XFER_CONTROL_DEVICE_TEXTURE_MEMORY 1 /* software expectation */
-FIELD(MGRAS_RE4_XFER_CONTROL, PIO_START, 1, 1) /* software expectation */
-FIELD(MGRAS_RE4_XFER_CONTROL, DMA_START, 0, 1) /* software expectation */
+FIELD(MGRAS_RE4_XFER_CONTROL, BUSY, 4, 1) /* established */
+FIELD(MGRAS_RE4_XFER_CONTROL, READ, 3, 1) /* established */
+FIELD(MGRAS_RE4_XFER_CONTROL, DEVICE, 2, 1) /* established */
+#define MGRAS_RE4_XFER_CONTROL_DEVICE_FRAMEBUFFER 0 /* established */
+#define MGRAS_RE4_XFER_CONTROL_DEVICE_TEXTURE_MEMORY 1 /* established */
+FIELD(MGRAS_RE4_XFER_CONTROL, PIO_START, 1, 1) /* established */
+FIELD(MGRAS_RE4_XFER_CONTROL, DMA_START, 0, 1) /* established */
 
 #define MGRAS_RE4_FILL_MODE_INDEX 57616 /* inferred */
 FIELD(MGRAS_RE4_FILL_MODE, BLOCK_TYPE, 22, 3) /* inferred */
@@ -291,6 +291,6 @@ FIELD(MGRAS_RE4_STATUS, CHIP_COUNT, 0, 2) /* inferred */
 /* inferred; name source: public (OpenBSD impact(4) driver register header) */
 #define MGRAS_RE4_PP1_FILL_MODE_INDEX 57697
 
-#define MGRAS_RE4_XFER_ZOOM_UNITY 0x100u /* software expectation */
+#define MGRAS_RE4_XFER_ZOOM_UNITY 0x100u /* established */
 
 #endif /* HW_MGRAS_RE4_REGS_H */

@@ -230,7 +230,7 @@ extern "C" {
  *     the environment colour.
  *
  *   Detail textures (SGIS_detail_texture), from dettex traces on 6.5.22
- *   (inferred, second-hand: reported by the public gr4 repository, commit a0dd60c):
+ *   (secondary: reported by the public gr4 repository, commit a0dd60c):
  *     TEXMODE2 bit 9    detail on (sent with bits 5, 6 and 19: the base
  *                       must be mipmapped)
  *     TEXMODE2 bit 10   detail image 128 x 128 (clear: 256 x 256); the
@@ -358,7 +358,7 @@ extern "C" {
  *     fetches past the edge read TXBCOLOR_RG/BA (GL_TEXTURE_BORDER_COLOR,
  *     12 bits per component).
  *
- * TL_MODE as libGLcore composes it (software expectation: libGLcore.so, the
+ * TL_MODE as libGLcore composes it (established: libGLcore.so, the
  * routine that sends the loader mode, found by its write to register
  * 0x1A1 with four masks; every bit below is set or cleared by a distinct
  * statement, the inputs are fields of the texture object, so which input

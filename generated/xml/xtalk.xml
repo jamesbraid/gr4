@@ -2,34 +2,34 @@
 <!-- generated from devices/xtalk/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 91a5e57e9ff9813078368e1d2860dfcc709ce760941f84abb0f65cb2ba68a4c0 -->
+<!-- input sha256 9e3f811820cee9dcc8186d0d6699415d54a5d0bfc7ad20fca711fcbcfc0b0f76 -->
 <genxml unit="xtalk" prefix="XTALK" title="expected power-up values of the host interface's crosstalk" from="diagnostic program data">
   <doc>Expected power-up values of the crosstalk widget block on the Octane host interface.</doc>
-  <struct name="LLP_CONFIG" size="4" grade="software expectation">
+  <struct name="LLP_CONFIG" size="4" grade="established">
     <doc>Link-layer configuration, window offset 0x4c. The crosstalk widget header in the IRIX kernel sources puts the retry limit in bits 25:16, the
 null-packet timeout in bits 15:10 and the maximum burst in bits 9:0. The diagnostic's expected value sets a null
 timeout of 6, a retry limit of 0x3ff and a maximum burst of 16.</doc>
-    <field name="retry_limit" start="16" size="10" type="uint" grade="software expectation"/>
-    <field name="null_timeout" start="10" size="6" type="uint" grade="software expectation"/>
-    <field name="max_burst" start="0" size="10" type="uint" grade="software expectation"/>
+    <field name="retry_limit" start="16" size="10" type="uint" grade="established"/>
+    <field name="null_timeout" start="10" size="6" type="uint" grade="established"/>
+    <field name="max_burst" start="0" size="10" type="uint" grade="established"/>
     <test value="0x3ff1810" kind="vector">
       <expect field="null_timeout" value="6"/>
       <expect field="retry_limit" value="1023"/>
       <expect field="max_burst" value="16"/>
     </test>
   </struct>
-  <struct name="WIDGET_CONTROL" size="4" grade="software expectation">
+  <struct name="WIDGET_CONTROL" size="4" grade="established">
     <doc>Widget control word, window offset 0x24. Fields from the crosstalk widget header in the IRIX kernel sources: bad-packet force at bit 16, crossbar
 credit count in bits 15:12, clear-receive-counter at bit 11, clear-transmit-counter at bit 10, system-endianness at
 bit 9, maximum outstanding transactions in bits 8:4 and the widget number in bits 3:0. The diagnostic's expected
 power-up value is 0x32f. The standalone graphics library saves this word when it finds the board and writes it back at reset.</doc>
-    <field name="force_bad_packet" start="16" size="1" type="uint" grade="software expectation"/>
-    <field name="crossbar_credit" start="12" size="4" type="uint" grade="software expectation"/>
-    <field name="clear_receive_count" start="11" size="1" type="uint" grade="software expectation"/>
-    <field name="clear_transmit_count" start="10" size="1" type="uint" grade="software expectation"/>
+    <field name="force_bad_packet" start="16" size="1" type="uint" grade="established"/>
+    <field name="crossbar_credit" start="12" size="4" type="uint" grade="established"/>
+    <field name="clear_receive_count" start="11" size="1" type="uint" grade="established"/>
+    <field name="clear_transmit_count" start="10" size="1" type="uint" grade="established"/>
     <field name="system_endian" start="9" size="1" type="uint" grade="inferred"/>
-    <field name="max_transactions" start="4" size="5" type="uint" grade="software expectation"/>
-    <field name="widget_number" start="0" size="4" type="uint" grade="software expectation"/>
+    <field name="max_transactions" start="4" size="5" type="uint" grade="established"/>
+    <field name="widget_number" start="0" size="4" type="uint" grade="established"/>
     <test value="0x32f" kind="vector">
       <expect field="crossbar_credit" value="0"/>
       <expect field="system_endian" value="1"/>
@@ -37,64 +37,64 @@ power-up value is 0x32f. The standalone graphics library saves this word when it
       <expect field="widget_number" value="15"/>
     </test>
   </struct>
-  <struct name="WIDGET_ERR_CMD" size="4" grade="software expectation">
+  <struct name="WIDGET_ERR_CMD" size="4" grade="established">
     <doc>Error command word, window offset 0x44: the command word of the first packet that caused an error. Fields from the
 crosstalk widget header in the IRIX kernel sources: destination id bits 31:28, source id 27:24, packet type 23:20, transaction number 19:15,
 coherent 14, data size 13:12, graphics-bandwidth-reservation 11, valid-byte-per-message 10, error 9, barrier 8.
 The diagnostic expects 0 at power-up.</doc>
-    <field name="destination_id" start="28" size="4" type="uint" grade="software expectation"/>
-    <field name="source_id" start="24" size="4" type="uint" grade="software expectation"/>
-    <field name="packet_type" start="20" size="4" type="uint" grade="software expectation"/>
-    <field name="transaction_number" start="15" size="5" type="uint" grade="software expectation"/>
-    <field name="coherent" start="14" size="1" type="uint" grade="software expectation"/>
-    <field name="data_size" start="12" size="2" type="uint" grade="software expectation"/>
-    <field name="bandwidth_reservation" start="11" size="1" type="uint" grade="software expectation"/>
-    <field name="valid_byte_per_message" start="10" size="1" type="uint" grade="software expectation"/>
-    <field name="error" start="9" size="1" type="uint" grade="software expectation"/>
-    <field name="barrier" start="8" size="1" type="uint" grade="software expectation"/>
+    <field name="destination_id" start="28" size="4" type="uint" grade="established"/>
+    <field name="source_id" start="24" size="4" type="uint" grade="established"/>
+    <field name="packet_type" start="20" size="4" type="uint" grade="established"/>
+    <field name="transaction_number" start="15" size="5" type="uint" grade="established"/>
+    <field name="coherent" start="14" size="1" type="uint" grade="established"/>
+    <field name="data_size" start="12" size="2" type="uint" grade="established"/>
+    <field name="bandwidth_reservation" start="11" size="1" type="uint" grade="established"/>
+    <field name="valid_byte_per_message" start="10" size="1" type="uint" grade="established"/>
+    <field name="error" start="9" size="1" type="uint" grade="established"/>
+    <field name="barrier" start="8" size="1" type="uint" grade="established"/>
   </struct>
-  <struct name="WIDGET_ID" size="4" grade="software expectation">
+  <struct name="WIDGET_ID" size="4" grade="established">
     <doc>Widget identification word, the board's first word after the HQ revision word at window offset 0x04. The field split
 is the crosstalk widget layout in the IRIX kernel sources: revision in bits 31:28, part number in bits 27:12,
 manufacturer number in bits 11:1. The kernel and the standalone probe match this widget by part 0xc003 and
 manufacturer 0x2aa (the HQ4 constants of that source). The expected value in the diagnostic's defaults table is
 ID_EXPECT, which does not decompose to those two numbers under this layout; see the device page.</doc>
-    <field name="revision" start="28" size="4" type="uint" grade="software expectation"/>
-    <field name="part" start="12" size="16" type="uint" grade="software expectation"/>
-    <field name="manufacturer" start="1" size="11" type="uint" grade="software expectation"/>
+    <field name="revision" start="28" size="4" type="uint" grade="established"/>
+    <field name="part" start="12" size="16" type="uint" grade="established"/>
+    <field name="manufacturer" start="1" size="11" type="uint" grade="established"/>
     <test value="0xc003555" kind="vector">
       <expect field="revision" value="0"/>
       <expect field="part" value="49155"/>
       <expect field="manufacturer" value="682"/>
     </test>
   </struct>
-  <struct name="WIDGET_INTDEST_UPPER" size="4" grade="software expectation">
+  <struct name="WIDGET_INTDEST_UPPER" size="4" grade="established">
     <doc>Interrupt destination, upper word, window offset 0x34 in the widget header's layout (the kernel's stores for the HQ4
 copy of the pair land at 0x30 and 0x38; see the host-interface page). Vector in bits 31:24, target widget in bits
 19:16, address bits 47:32 in bits 15:0. That is the widget header's layout. The HQ4's own destination
 register in its own register space is a separate register and packs the target widget in bits 27:24
 (inferred, see the MGRAS page); no source shows that the words at 0x30 and 0x38 follow either layout.</doc>
-    <field name="vector" start="24" size="8" type="uint" grade="software expectation"/>
-    <field name="target_widget" start="16" size="4" type="uint" grade="software expectation"/>
-    <field name="address_high" start="0" size="16" type="uint" grade="software expectation"/>
+    <field name="vector" start="24" size="8" type="uint" grade="established"/>
+    <field name="target_widget" start="16" size="4" type="uint" grade="established"/>
+    <field name="address_high" start="0" size="16" type="uint" grade="established"/>
   </struct>
-  <struct name="WIDGET_STATUS" size="4" grade="software expectation">
+  <struct name="WIDGET_STATUS" size="4" grade="established">
     <doc>Widget status word, window offset 0x0c. The crosstalk widget header in the IRIX kernel sources puts the link-layer receive counter in bits
 31:24, the transmit counter in bits 23:16 and the pending-request count in bits 4:0. The diagnostic expects 0 at
 power-up.</doc>
-    <field name="llp_receive_count" start="24" size="8" type="uint" grade="software expectation"/>
-    <field name="llp_transmit_count" start="16" size="8" type="uint" grade="software expectation"/>
-    <field name="pending" start="0" size="5" type="uint" grade="software expectation"/>
+    <field name="llp_receive_count" start="24" size="8" type="uint" grade="established"/>
+    <field name="llp_transmit_count" start="16" size="8" type="uint" grade="established"/>
+    <field name="pending" start="0" size="5" type="uint" grade="established"/>
   </struct>
-  <constant name="CONTROL_EXPECT" value="0x32f" grade="software expectation"/>
-  <constant name="ERR_ADDR_HI_EXPECT" value="0x0" grade="software expectation"/>
-  <constant name="ERR_ADDR_LO_EXPECT" value="0x0" grade="software expectation"/>
-  <constant name="ERR_CMD_EXPECT" value="0x0" grade="software expectation"/>
-  <constant name="ID_EXPECT" value="0xe001d55" grade="software expectation"/>
-  <constant name="INTR_DEST_HI_EXPECT" value="0x0" grade="software expectation"/>
-  <constant name="INTR_DEST_LO_EXPECT" value="0x0" grade="software expectation"/>
-  <constant name="LLP_CONFIG_EXPECT" value="0x3ff1810" grade="software expectation"/>
-  <constant name="REQ_TIMEOUT_EXPECT" value="0xfffff" grade="software expectation"/>
-  <constant name="STATUS_EXPECT" value="0x0" grade="software expectation"/>
-  <constant name="TARGET_FLUSH_EXPECT" value="0x0" grade="software expectation"/>
+  <constant name="CONTROL_EXPECT" value="0x32f" grade="established"/>
+  <constant name="ERR_ADDR_HI_EXPECT" value="0x0" grade="established"/>
+  <constant name="ERR_ADDR_LO_EXPECT" value="0x0" grade="established"/>
+  <constant name="ERR_CMD_EXPECT" value="0x0" grade="established"/>
+  <constant name="ID_EXPECT" value="0xe001d55" grade="established"/>
+  <constant name="INTR_DEST_HI_EXPECT" value="0x0" grade="established"/>
+  <constant name="INTR_DEST_LO_EXPECT" value="0x0" grade="established"/>
+  <constant name="LLP_CONFIG_EXPECT" value="0x3ff1810" grade="established"/>
+  <constant name="REQ_TIMEOUT_EXPECT" value="0xfffff" grade="established"/>
+  <constant name="STATUS_EXPECT" value="0x0" grade="established"/>
+  <constant name="TARGET_FLUSH_EXPECT" value="0x0" grade="established"/>
 </genxml>

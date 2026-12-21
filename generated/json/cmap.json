@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "8ce92bb3235bab5c4d22d69932a064b04c57c17ede12a7c146fa680b999344bd",
+ "input_sha256": "d828c4cdc5f1f6a441233ead3f1dc06a85722eb48a5d7dea0d7f9d3a4c5b86e1",
  "schema": "defs-flat/1",
  "source": "devices/cmap/registers.toml",
  "profile": "public",
@@ -30,7 +30,7 @@
    "stride": 2,
    "space": null,
    "reset": "unknown",
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "cmap",
@@ -64,7 +64,7 @@
    "stride": 4,
    "space": null,
    "reset": "unknown",
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "cmap",
@@ -72,7 +72,7 @@
    "name": "pal.red",
    "hi": 31,
    "lo": 24,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "cmap",
@@ -80,7 +80,7 @@
    "name": "pal.green",
    "hi": 23,
    "lo": 16,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "cmap",
@@ -88,7 +88,7 @@
    "name": "pal.blue",
    "hi": 15,
    "lo": 8,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "cmap",
@@ -101,7 +101,7 @@
    "stride": 1,
    "space": null,
    "reset": "unknown",
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "cmap",
@@ -114,7 +114,7 @@
    "stride": 1,
    "space": null,
    "reset": "unknown",
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "cmap",
@@ -143,7 +143,7 @@
    "stride": 1,
    "space": null,
    "reset": "unknown",
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "cmap",
@@ -151,7 +151,7 @@
    "name": "rev.revision",
    "hi": 2,
    "lo": 0,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "cmap",
@@ -164,7 +164,7 @@
    "stride": 1,
    "space": null,
    "reset": "unknown",
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "cmap",
@@ -172,7 +172,7 @@
    "name": "CMD_ENABLE_TIMING_PIPES",
    "value": 3,
    "count": 1,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "cmap",
@@ -180,7 +180,7 @@
    "name": "DCB_DEVICE_ALL",
    "value": 3,
    "count": 1,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "cmap",
@@ -188,7 +188,7 @@
    "name": "DCB_DEVICE_CMAP0",
    "value": 4,
    "count": 1,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "cmap",
@@ -196,7 +196,7 @@
    "name": "DCB_DEVICE_CMAP1",
    "value": 5,
    "count": 1,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "cmap",
@@ -204,7 +204,7 @@
    "name": "ENTRIES",
    "value": 8192,
    "count": 1,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "cmap",
@@ -220,7 +220,7 @@
    "name": "REVISION_MAX_EXPECTED",
    "value": 4,
    "count": 1,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "cmap",
@@ -228,7 +228,7 @@
    "name": "REVISION_MIN",
    "value": 2,
    "count": 1,
-   "grade": "software expectation"
+   "grade": "established"
   }
  ]
 }
