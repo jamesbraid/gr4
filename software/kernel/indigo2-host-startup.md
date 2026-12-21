@@ -8,7 +8,7 @@ What the IRIX kernel, the Indigo2 PROM and the OpenGL client do to bring up and 
 - The Indigo2 client, `libGLcore.so` for `IP28GR432` of IRIX 6.5.0 (`eca0027567a5ae885ca2a996349ef838c07364c6c2e7535ba65076eb359a5c2e`), by virtual address.
 - The IP22 PROM 5.3 Rev E (`7b3eb33889bcc40c3dadc7093c06d3e221b6e2a5073acc556f62932b08b6cd8a`, loaded at `0xbfc00000`).
 
-Grades: **software expectation** is a store, load or constant read in the code at the address given, and what the software therefore assumes of the board, which is not a measurement; **inferred** is reasoned from those; **unknown** says what would settle it. Nothing here comes from a board. No IRIX source was opened.
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Nothing here comes from a board. No IRIX source was opened.
 
 ## Summary
 

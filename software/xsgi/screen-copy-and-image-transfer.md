@@ -9,7 +9,7 @@ Whether any IMPACT software copies pixels from one part of the frame buffer to a
 - The diagnostic's register-test table, hardware header and its raster-engine-interface and DMA tests (6.5.7 source, read in our own words).
 - The text-port library (6.5.7 source and the kernel object `mgras_tport.o`), for the console path.
 
-Grades: **software expectation** is what a shipped routine stores or what a source says, and what software therefore assumes the board does; **inferred** and **unknown** as in [AGENTS.md](../../AGENTS.md#7-published-documents). No claim here is from a board.
+Grades: **software expectation** is what a shipped routine stores or what a source says, and what software therefore assumes the board does; **inferred** and **unknown** as in [AGENTS.md](../../AGENTS.md#7-published-documents). **Established** and **observed** are as in [AGENTS.md](../../AGENTS.md), and so is **approximation**. No claim here is from a board.
 
 ## Answer
 

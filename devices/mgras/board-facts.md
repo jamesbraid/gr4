@@ -1,6 +1,6 @@
 # IMPACT board facts from published documents
 
-Facts taken from the documents in [sources/INDEX.md](../../references/documents/INDEX.md) that the hardware headers did not yet carry. Each is in our own words with its source and a grade: established (a published document), software expectation (what shipped software does) or inferred (a second-hand source is inferred and says so). The grade legend is in [AGENTS.md section 7](../../AGENTS.md#7-published-documents).
+Facts taken from the documents in [sources/INDEX.md](../../references/documents/INDEX.md) that the hardware headers did not yet carry. Each is in our own words with its source and a grade: established (a published document), software expectation (what shipped software does) or inferred (a second-hand source is inferred and says so). **Observed** and **approximation** are as in [AGENTS.md](../../AGENTS.md), and so is **unknown**. The grade legend is in [AGENTS.md section 7](../../AGENTS.md#7-published-documents).
 
 Page numbers are the printed page numbers of the document unless marked "PDF page". Marketing figures are SGI claims, not measurements.
 

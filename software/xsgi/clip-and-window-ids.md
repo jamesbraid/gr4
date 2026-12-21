@@ -7,7 +7,7 @@ What bounds a draw on an IMPACT board when a window is not a single rectangle: t
 - X server `usr/lib/X11/dyDDX/impactpc.so`, IRIX 6.5.0 (SHA-256 prefix `e501c75dc120a7fe`): `mgrasPolyFillRectSolid` 0x5e36dc58, `mgrasDrawSolidRects` 0x5e364ba0, `mgrasStippledFillRect` 0x5e3614b0, `mgrasLineSS` 0x5e36ece0, `mgrasPolyGlyphBltTE8` 0x5e37b0d0, `mgrasNeedCID` 0x5e4a4f3c, `mgrasDrawCID` 0x5e4a5d28, `mgrasValidateClip` 0x5e4a3890, `FindFreeCID` 0x5e38efc0, `mgrasInitDIDState` 0x5e3d5e28. Assembly under `software/xsgi/asm/`.
 - The 6.5.7 diagnostic's register-test table and the PROM library's raster-engine initialisation for widths and defaults; the kernel's `MgrasValidateClip` as already read ([gl-commands.md](../opengl/gl-commands.md#kernel-context-image-and-eviction)).
 
-Grades: **software expectation** is a store or constant read in code or source, and what the software therefore assumes the board does; **inferred** and **unknown** as in [AGENTS.md](../../AGENTS.md#7-published-documents). No claim is from a board.
+Grades: **software expectation** is a store or constant read in code or source, and what the software therefore assumes the board does; **inferred** and **unknown** as in [AGENTS.md](../../AGENTS.md#7-published-documents). **Established** and **observed** are as in [AGENTS.md](../../AGENTS.md), and so is **approximation**. No claim is from a board.
 
 ## The registers
 

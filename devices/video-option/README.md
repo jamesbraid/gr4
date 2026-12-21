@@ -6,7 +6,7 @@ Also called: the digital video option for the OCTANE, the IMPACT video board, `m
 
 Also searched as: Galileo15, GALILEO15 Board, SpeedRacer Pro Video, `srv_`, VGI1 GIO_ID, CC1, TMI, GAL, GIO slot 0, Bridge GIO mode, 0x11 board id, 0x4210, `/hw/srv`, video option reset and bring-up.
 
-Source: the shipped video driver (`srv.a` of the 6.5.30 `impactvideo` overlay and the original 6.5 image), the VL module `mgv.so`, `videod`, `libvl`, and Smoke 5.0, read by disassembly in chips; IRIX 6.5.7 source of the standalone video board diagnostic (register names, offsets, protocols), written here in our own words. No board was read. Grades: software expectation (read in shipped code or in IRIX source), inferred, unknown.
+Source: the shipped video driver (`srv.a` of the 6.5.30 `impactvideo` overlay and the original 6.5 image), the VL module `mgv.so`, `videod`, `libvl`, and Smoke 5.0, read by disassembly in chips; IRIX 6.5.7 source of the standalone video board diagnostic (register names, offsets, protocols), written here in our own words. No board was read. Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
 
 ## More in this directory
 

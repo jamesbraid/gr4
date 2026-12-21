@@ -7,7 +7,7 @@ Three leftovers of the host-interface interrupt block: what the IRIX kernel puts
 - `mgras_init.o` and `mgras.o` from the IRIX 6.5.30 IP27 `mgras.a` (SHA-256 `c3b1faac9a98280b117cd9f054c4c737d1f9844d697b8ed17bfd7e70b8e7134f`) and IP30 `mgras.a` (`32a535dc595727594b6ddf50897d87fced83202f5f78d271d22d97ab330f4614`), and from the IRIX 6.5.22 IP28 (Indigo2 R10000, GIO64) `mgras.a` (SHA-256 prefix `ce4cd9a23f54`), read as disassembly. Offsets below are text offsets inside the member named.
 - IRIX 6.5.7 source, the standalone graphics diagnostic's hardware constants and its host-interface register tests (read in our own words, no file names), for names and widths.
 
-Grades: **software expectation** is a store, load or constant read in an object or source, and what a writer therefore assumes of the board; **inferred** and **unknown** as in [AGENTS.md](../../AGENTS.md#7-published-documents). Nothing here is from a board.
+Grades: **software expectation** is a store, load or constant read in an object or source, and what a writer therefore assumes of the board; **inferred** and **unknown** as in [AGENTS.md](../../AGENTS.md#7-published-documents). **Established** and **observed** are as in [AGENTS.md](../../AGENTS.md), and so is **approximation**. Nothing here is from a board.
 
 ## Interrupt-destination words on an Origin or Onyx2 host
 

@@ -8,7 +8,7 @@ What the shipped client and kernel send, and what the host-interface program doe
 - Kernel: the 6.5.22 `IP22boot/mgras.a` (`188ae643e521661ee30735f44964ddb99d0dcb083280368422ef1c289b9c4b63`), `IP28boot/mgras.a` (`ce4cd9a23f54e9af91093875acb232ed5207b739078d128f5ef80692bb8384a9`), and the 6.5.30 `IP27boot` and `IP30boot` archives (`c3b1faac9a98280b117cd9f054c4c737d1f9844d697b8ed17bfd7e70b8e7134f`, `32a535dc595727594b6ddf50897d87fced83202f5f78d271d22d97ab330f4614`), by member and text offset.
 - Host-interface programs `hq3*.bin` and their listings, and the geometry-engine listings `mgras_ge*.u`, of the 6.5.0 base set ([microcode-files.md](../ucode/microcode-files.md)). Engine addresses are resolved to the listing's module name, which is the bare name the listing carries.
 
-Grades: **software expectation** is a store, load, constant or table entry read at the address given; **inferred** is reasoned from those; **unknown** says what would settle it. No result is a measurement of a board. No IRIX source was opened.
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. No result is a measurement of a board. No IRIX source was opened.
 
 ## Summary
 

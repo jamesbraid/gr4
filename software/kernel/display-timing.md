@@ -10,9 +10,7 @@ X server and Smoke ask for is in [default video format](../xsgi/default-video-fo
 What a driver can read back from the board, and the parameters and generation rules for the default
 1280 x 1024 at 60 Hz mode, are in [readback and derivation](timing-readback-and-derivation.md).
 
-Grades are the repository's six ratings: established (a published document or the
-data sheet), software expectation (read from a shipped file or binary), inferred
-(follows from other facts by stated reasoning) and unknown.
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
 
 ## Sources
 

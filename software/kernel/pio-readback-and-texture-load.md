@@ -8,7 +8,7 @@ What shipped software does to read pixels back by programmed I/O, to load textur
 - X server `impactpc.so` 6.5.0 and the kernel `mgras.a` objects, only to establish absence: no shipped routine uses the programmed-I/O read or write for pixels or texture.
 - [icd-sequences.md](../opengl/icd-sequences.md) for the one-resident-image analysis.
 
-Grades: **software expectation** is what a source or an object does, and what the writer therefore assumes of the board; **inferred** and **unknown** as in [AGENTS.md](../../AGENTS.md#7-published-documents). Nothing here is from a board; every transfer below runs in the diagnostic **after** the host-interface program is loaded (gr4 `ecd1edf`).
+Grades: **software expectation** is what a source or an object does, and what the writer therefore assumes of the board; **inferred** and **unknown** as in [AGENTS.md](../../AGENTS.md#7-published-documents). **Established** and **observed** are as in [AGENTS.md](../../AGENTS.md), and so is **approximation**. Nothing here is from a board; every transfer below runs in the diagnostic **after** the host-interface program is loaded (gr4 `ecd1edf`).
 
 ## Answer
 

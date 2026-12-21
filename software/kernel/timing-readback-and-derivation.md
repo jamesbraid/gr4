@@ -28,8 +28,7 @@ and clock arithmetic are in [display timing](display-timing.md).
 - IRIX source: the 6.5.7 PROM library for this board and the 6.5.7 diagnostic were read for the monitor-ID default, the
   pixel-clock doubler program, the display-bus control stores and the DAC reset; the rest of the page rests on the shipped objects.
 
-Grades: **software expectation** is an instruction or constant at a named object and address, and what the shipped code assumes the hardware does; **established** is a document page; **inferred**
-follows by stated reasoning; **unknown** is not derived. Nothing here was observed on a board.
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Nothing here was observed on a board.
 
 ## 1. What a driver can read back
 
