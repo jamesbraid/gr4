@@ -15,7 +15,7 @@ inferred. A statement that only says what a routine does (which words it
 reads, in what order, what it stores) is software expectation as a reading of that
 code, and says so. Owner captures
 (`hinv` and `gfxinfo` output that owners posted) are observed third-party
-output, also inferred. The Octane technical report and the SGI installation
+output, observed on the board each came from. The Octane technical report and the SGI installation
 guides are published documents and carry their own grades as cited.
 
 Addresses are offsets from the start of the board's window on an Octane or
@@ -184,7 +184,7 @@ Source pages for these rows (owner `hinv` dumps): Nekonomicon forum threads 1697
 12262 (EMXI rev G, also in the cached Bukosek Octane page) and 16726610 (the two ESI boards); the single ESI rev J on widget 11 is
 in the cached Bukosek Octane page; an ESSI is described but its record not shown in irixnet forum thread 4549. These dumps put
 one `/hw/node/xtalk/N` location and one serial-number record on each IMPACT board whatever its width, so the double-slot MXI and
-EMXI present one widget and the slot they cover carries no second one (**software expectation** for those two, **inferred** for SSI and ESSI,
+EMXI present one widget and the slot they cover carries no second one (**observed** for those two, **inferred** for SSI and ESSI,
 which share the GM20 and MOT20 boards).
 
 Plain SI, SI with texture and SSI, ESSI are inferred from the same
@@ -207,7 +207,7 @@ Figure 3-1, as cited by the source).
 ## Captured values
 
 Decoded from owner output. Each row is one board's identity words as IRIX
-printed them (inferred). Blank cells were not printed.
+printed them (observed on that board; the Indigo2 row is the guide's printed example, established as cited). Blank cells were not printed.
 
 | Board | Product | MGRAS | HQ | GE | RE4 | PP1 | VC3 | CMAP | TRAMs | Monitor | Source |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -435,9 +435,9 @@ for any SI-family board is held.
 
 Real Origin boards carry a serial-number record: the three Origin captures show a GM10 line (Origin 2000 SI with texture)
 or a MOT10 line (Origin 200 and Origin 2000 ESI) in `hinv -vm`. Part number by
-variant: GM10 for SI and SI with texture (`030-0938`; **software expectation** for SI with texture by the Origin 2000
+variant: GM10 for SI and SI with texture (`030-0938`; **observed** for SI with texture by the Origin 2000
 capture, **inferred** for plain SI), GM20 for SSI and MXI (`030-0957`), MOT10 for ESI and ESI with texture
-(`030-1241`) and MOT20 for ESSI and EMXI (`030-1240`). The last three families are **software expectation** by the Octane
+(`030-1241`) and MOT20 for ESSI and EMXI (`030-1240`). The last three families are **observed** by the Octane
 dumps for the boards they show (MXI, ESI, EMXI); SSI and ESSI are **inferred** from them. GM10 revision U for a
 plain SI is an approximation.
 
@@ -447,7 +447,7 @@ Read back through the tables above, the two SI-with-texture captures give: `0x07
 4:2 = 1, bits 1:0 = 1; `0x071708` bits 2:0 = 3, bits 6:4 = 0, bit 7 = 1; `0x000000` bits 31:28 = 2;
 `0x028004` low byte = 2; `0x02c578` bits 7:4 = 2; XMAP index 4 bits 2:0 = 0; VC3 register `0x1f` bits 7:6 = 0.
 The ESI-with-texture board differs in `0x072488` bits 4:2 = 4, `0x028004` low byte = 3 and XMAP index 4 bits 2:0 = 4.
-**Software expectation** as what those boards' owners' `gfxinfo` text implies through the decode above, not as register
+**Observed** on those boards, as the owners' `gfxinfo` text prints them and the rules above decode them; not register
 reads. The three two-GE captures all print product ID 3, so a two-GE board reports 3, not 2, for those boards;
 that every MXI, EMXI and ESSI does is **inferred**. The later E-series two-GE boards print PP1 rev H and CMAP rev F
 where the ESI-with-texture capture prints E and E: revisions vary between production runs, so a descriptor can

@@ -2013,7 +2013,7 @@
 {"doc":"devices/hq3/HQ3.h:1007","grade":"named-only","row":7514,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:1004","grade":"named-only","row":7515,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:1004","grade":"named-only","row":7517,"section":"","state":"To do"}
-{"doc":"devices/ge11/GE11.h:550","grade":"named-only","row":7559,"section":"","state":"To do"}
+{"doc":"devices/ge11/GE11.h:553","grade":"named-only","row":7559,"section":"","state":"To do"}
 {"doc":"devices/mgras/two-re.md#addresses-of-the-select-register-writers","grade":"named-only","row":7608,"section":"Addresses of the select-register writers","state":"To do"}
 {"doc":"software/opengl/client-pixel-read.md#glreadpixels","grade":"named-only","row":7610,"section":"glReadPixels","state":"To do"}
 {"doc":"devices/mgras/two-re.md#addresses-of-the-select-register-writers","grade":"named-only","row":7619,"section":"Addresses of the select-register writers","state":"To do"}
@@ -2117,7 +2117,7 @@
 {"doc":"software/opengl/gl-command-details.md#per-call-arithmetic-the-client-applies","grade":"understood","row":11107,"section":"Per-call arithmetic the client applies","state":"Done"}
 {"doc":"software/kernel/hq4-host-interface.md#status-bits-and-waits","grade":"named-only","row":11108,"section":"Status bits and waits","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#flag-bit-20-0x100000-in-the-flags-word","grade":"named-only","row":11109,"section":"Flag bit 20 (`0x100000`) in the flags word","state":"To do"}
-{"doc":"devices/ge11/GE11.h:693","grade":"named-only","row":11111,"section":"","state":"To do"}
+{"doc":"devices/ge11/GE11.h:697","grade":"named-only","row":11111,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#per-call-arithmetic-the-client-applies","grade":"named-only","row":11117,"section":"Per-call arithmetic the client applies","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#per-call-arithmetic-the-client-applies","grade":"named-only","row":11119,"section":"Per-call arithmetic the client applies","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#per-call-arithmetic-the-client-applies","grade":"named-only","row":11132,"section":"Per-call arithmetic the client applies","state":"To do"}

@@ -165,10 +165,10 @@ extern "C" {
  *     of them; the other, 782001d7c000000000, differs in two bits of a
  *     group no known field uses.
  * So every field and operation below applies to the GE11 as it does to
- * KONA. Labels: ESTABLISHED (read from the files),
- * INFERRED (with the reason), UNKNOWN.
+ * KONA. Labels: SOFTWARE EXPECTATION (read from the files),
+ * INFERRED (with the reason), UNKNOWN. AGENTS.md section 7 defines the six ratings.
  *
- * Files (ESTABLISHED, IRIX 6.5.0):
+ * Files (SOFTWARE EXPECTATION, IRIX 6.5.0):
  *   mgras_ge.hex       one word a line: 4-digit address, 18 hex digits (W).
  *   mgras_ge.u         the same program as 256-bit decoded records (magic
  *                      0x45900003), plus a line table naming 142 modules;
@@ -185,11 +185,12 @@ extern "C" {
  *                      address inside the program (see VERTEX PATH MODULES).
  *                      No 6.5.0 binary names the file; its reader is UNKNOWN.
  *
- * Loading and starting: software/kernel/microcode-download.md (ESTABLISHED
- *   sequence; register roles INFERRED from naming, trim values UNKNOWN).
+ * Loading and starting: software/kernel/microcode-download.md (SOFTWARE
+ *   EXPECTATION sequence; register roles INFERRED from naming, trim values
+ *   UNKNOWN).
  *
- * Word layout (ESTABLISHED by wiring: each record field equals a W bit in
- * every word of a form):
+ * Word layout (SOFTWARE EXPECTATION by wiring: each record field equals a W
+ * bit in every word of a form):
  *   W[70:67]   form, 15 layouts (4 never occurs). 6.5.0 non-padding words
  *              per form: 0:2891 1:63 2:481 3:787 5:1618 6:39 7:1107 8:507
  *              9:671 10:601 11:1480 12:4227 13:7996 14:13760 15:4088.
@@ -203,7 +204,7 @@ extern "C" {
  *              register and an offset, INFERRED); 0x1F is the command input,
  *              0x1E the word's own immediate.
  *
- * Execution (ESTABLISHED for both chips unless marked):
+ * Execution (SOFTWARE EXPECTATION for both chips unless marked):
  *   - two arithmetic units: unit 1 (adds, logic, compares, conversions) and
  *     unit 2 (multiplies, Newton-Raphson steps), plus a seed unit (reciprocal
  *     and reciprocal-square-root seeds, read by unit 2 two words later);
@@ -228,8 +229,8 @@ extern "C" {
  * Operation codes, unit 1 (M[6:0]; 0x7F idle) with their 6.5.0 production
  * counts. The codes and counts are read from the 6.5.0 programs. What each
  * code computes is INFERRED from the operands it is used with, and UNKNOWN
- * where marked; none is ESTABLISHED, and a trace of one word of each
- * with known operands would settle them:
+ * where marked; none is SOFTWARE EXPECTATION, and a trace of one word
+ * of each with known operands would settle them:
  *   0x20 dadd 100   0x22 dsub 28    0x40 iadd 376   0x42 isub 431
  *   0x4A mov 7674   0x4B movb 14    0x50 and 714 (INFERRED)
  *   0x54 or 458 (INFERRED)          0x56 xor 72 (INFERRED)    0x58 not 27
@@ -256,9 +257,9 @@ extern "C" {
  * ============================================================================
  *
  * The program is 142 modules laid end to end; the line table gives the
- * first word of each. The vertex path (ESTABLISHED by module label and
- * address; what each computes is INFERRED from the name unless a decompile
- * is cited):
+ * first word of each. The vertex path (SOFTWARE EXPECTATION by module
+ * label and address; what each computes is INFERRED from the name unless a
+ * decompile is cited):
  *   0x0B7A utexgen   0x0C6B ucull      0x0CBB udecompose
  *   0x0D30 udecompose2  0x0D61 ulight  0x0E09 umath
  *   0x0E58 umatrix   0x1004 umemove    0x107A uscreen
@@ -273,8 +274,8 @@ extern "C" {
  * evaluators and pixel modules; the m* modules are their counterparts in the
  * command half (entry, ge, attrib, ...).
  *
- * mgras_geif.u, nonzero words by index (ESTABLISHED; that the index is a
- * module number the pipeline is assembled from is INFERRED from the
+ * mgras_geif.u, nonzero words by index (SOFTWARE EXPECTATION; that the index
+ * is a module number the pipeline is assembled from is INFERRED from the
  * grouping):
  *   0x082 ucull      0x083 0x085 ulight     0x086-0x08B uxform (six
  *   entries: 0x114E 0x1182 0x11C9 0x1234 0x1292 0x125B)
@@ -405,7 +406,8 @@ extern "C" {
  *              buffer [0x17C7] -> S (7 chunks), 0xFA
  *   GE1 is read from one word below the slot, yet both halves go back to
  *   the same address. This is a host-buffer alignment rule, not a GE
- *   property (established, mgras.o MgrasEramRead, text offset 0x1058, the address test at 0x11ec:
+ *   property (software expectation, mgras.o MgrasEramRead, text offset
+ *   0x1058, the address test at 0x11ec:
  *   the loop runs once per GE, advancing the host buffer by count * 4
  *   bytes). When bit 2 of the host destination address is set, i.e. the
  *   buffer starts on an odd word, the kernel asks for one word more
@@ -425,7 +427,8 @@ extern "C" {
  *   alternating primitives) is drained by the switch. Unverified on
  *   hardware.
  *   A one-GE board does each transfer once: both loops run for as many
- *   passes as the board's GE count byte says (established, same routines).
+ *   passes as the board's GE count byte says (software expectation,
+ *   same routines).
  */
 
 /*
@@ -635,8 +638,9 @@ extern "C" {
  * GE MEMORY IN A FRESH CONTEXT (real High IMPACT, GE11 rev B, IP28 6.5.22)
  * ============================================================================
  *
- * Secondary: the public gr4 repository (commit a0dd60c) reports this dump of
- * a real High IMPACT; it is not reproduced here. gepeek ge:0-0xFFF from a
+ * Inferred, second-hand: the public gr4 repository (commit a0dd60c) reports
+ * this dump of a real High IMPACT; it is not reproduced here. gepeek
+ * ge:0-0xFFF from a
  * new GL context, twice. 749 words
  * nonzero and the same both times, 135 different (the previous context's
  * leftovers: the matrices 0x032..0x08D, 0x1CF..0x1D6, 0x200..0x204):
@@ -728,7 +732,7 @@ extern "C" {
  *   0x2A0        error word
  *   0x2BF        raster distance: the raster vertex's eye-space z, not
  *                divided by w (-0.5 for a point 0.5 in front of the eye;
- *                secondary, same source and board); 0x2C4 raster w;
+ *                inferred, second-hand, same source and board); 0x2C4 raster w;
  *   0x2C5-0x2C8  raster colour (as glRasterPos latched it);
  *   0x2C9-0x2CC  raster texture coordinates; 0x2CD-0x2CF raster x, y
  *                (+49151.5), z; 0x2D0 valid (bit 2)
