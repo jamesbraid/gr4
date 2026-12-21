@@ -338,7 +338,7 @@ One entry per routine, filed here from the reading batches by binary.
   Reviewed: 2026-11-12
 
 - `MgrasPcxSwitch` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)` at 0x5368
-  **Established.** The 8-byte body is a bare return of 0 with no calls or stores. It does nothing and returns 0.
+  **Software expectation.** The 8-byte body is a bare return of 0 with no calls or stores. It does nothing and returns 0.
   Reviewed: 2026-11-12
 
 - `mgras_ctxswtimeout` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)` at 0x5370
@@ -350,7 +350,7 @@ One entry per routine, filed here from the reading batches by binary.
   Reviewed: 2026-11-12
 
 - `MgrasSuspend` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)` at 0x53c8
-  **Established.** The 8-byte body is a bare return of 0 with no calls or stores. It does nothing and returns 0.
+  **Software expectation.** The 8-byte body is a bare return of 0 with no calls or stores. It does nothing and returns 0.
   Reviewed: 2026-11-12
 
 - `MgrasResume` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)` at 0x53d0
@@ -358,7 +358,7 @@ One entry per routine, filed here from the reading batches by binary.
   Reviewed: 2026-11-12
 
 - `MgrasReleaseGfxSema` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)` at 0x5404
-  **Established.** The 8-byte body is a bare return of 0 with no calls or stores. The name suggests a semaphore release, but the code does nothing.
+  **Software expectation.** The 8-byte body is a bare return of 0 with no calls or stores. The name suggests a semaphore release, but the code does nothing.
   Reviewed: 2026-11-12
 
 - `mgras_copyin_vc3_tables` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)` at 0x540c

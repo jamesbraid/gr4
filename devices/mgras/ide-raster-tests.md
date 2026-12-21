@@ -15,7 +15,7 @@ parts are marked as such and are in [the expected arrays section](#expected-arra
   `0xa80000002081c608`. Load segments: text `0x20800180`, read-only data `0x20917000`, data `0x20949000`.
 - Read with Capstone (a host-side decoder run on a copy of the file); nothing was executed.
 - The test dispatch table is in data from `0x20949ca8`: 32-byte entries of name pointer, routine pointer, the constant
-  `0x100000000`, usage-string pointer. Routine addresses (established, from the table):
+  `0x100000000`, usage-string pointer. Routine addresses (software expectation, from the table):
 
 | Test | Routine | Test | Routine |
 |---|---|---|---|
@@ -159,8 +159,8 @@ The diagnostic does its own triangle setup in floating point (`0x208671f4` and h
 
 ## Expected arrays of the small tests
 
-From the 6.5.7 IRIX source of the diagnostic (**established** as what the test stores and draws; **software expectation** as a
-statement about the board). Words are read back as `0xAABBGGRR` through the PIO path from (0, 0), compared in full except where
+From the 6.5.7 IRIX source of the diagnostic (**software expectation**: what the test stores and draws, and what it assumes of the
+board). Words are read back as `0xAABBGGRR` through the PIO path from (0, 0), compared in full except where
 noted. Every pixel write goes through one fill-mode write whose value has `0x0c000000` ORed in: bits 27:26 of the fill mode are the
 logic operation, and 3 is copy, so this is not a hidden mode.
 
@@ -317,7 +317,7 @@ Arguments, in the order the 64-bit calling convention passes them (eight in regi
 The stipple stores are made only when argument 3 is set, in the order `0x15b` then `0x15a`. So **the pattern lives in `0x15a`, the
 repeat and control word in `0x15b`**, which agrees with `line_stipple_pattern` and `line_stipple_repeat` in
 [registers.toml](../re4/registers.toml) and with a real IRIX 6.5.30 recording (a 32-bit pattern in `0x15a` and `0x000f0000` in
-`0x15b`, reported by the iris engine work). The pattern register is 32 bits wide (established: IRIX source declares it as a 32-bit word and the board initialiser writes `0xffffffff` to it). The purple line also receives the
+`0x15b`, reported by the iris engine work). The pattern register is 32 bits wide (software expectation: IRIX source declares it as a 32-bit word and the board initialiser writes `0xffffffff` to it). The purple line also receives the
 pattern, but its stipple enable is off, so nothing is stored. Bits 19:16 are set to `0xf`; what the field means
 (repeat count less one is the natural reading, inferred from the client's repeat-minus-one encoding in [HQ3.h](../hq3/HQ3.h)) and what the
 other bits do is unknown.

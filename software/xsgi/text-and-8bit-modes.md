@@ -8,25 +8,25 @@ How the shipped IRIX software draws text and fills on an IMPACT board in 8-bit c
 - The kernel text port: `MgrasTpInit`, `MgrasTpColor`, `MgrasTpSboxfi`, `MgrasTpPnt2i`, `MgrasTpDrawbitmap` in `mgras_tport.o`, taken from the 6.5.22 IP28 (SHA-256 prefix `ce4cd9a23f54`), 6.5.30 IP27 (`c3b1faac9a98`) and 6.5.30 IP30 (`32a535dc5957`) `mgras.a`. The literal pool of that object (section `.lit8`, offsets 0x00 to 0x87) is byte for byte the same set of packets in all three builds.
 - IRIX 6.5.7 source tree, the PROM graphics library's text-port module (the routines named above, plus its generic text layer's scroll and redraw logic) and the diagnostic's register-test table and hardware header, read for the order of calls and the widths of registers. Source file names are not repeated here. Read in our own words.
 
-Grades follow [AGENTS.md](../../AGENTS.md#7-published-documents) with one addition: **software expectation** is what a shipped writer assumes the board does, not a result from a board. Nothing here is from a board.
+Grades follow [AGENTS.md](../../AGENTS.md#7-published-documents): **software expectation** is what a shipped writer assumes the board does, not a result from a board. Nothing here is from a board.
 
 ## Packet forms the X server writes
 
-The X server stores 64-bit packets straight to a command port at +0x80 from a pointer that is +0x70000 above its board mapping (the `sd` is `128(base)` after `lui 7`). In the Indigo2 map that is the user command FIFO of [HQ3.h](../../devices/hq3/HQ3.h) (`HQ3_CFIFO_USER`, 0x70080). **Established** for the store in the 6.5.0 module held here; the Octane server module is not held, so its port offset is not read.
+The X server stores 64-bit packets straight to a command port at +0x80 from a pointer that is +0x70000 above its board mapping (the `sd` is `128(base)` after `lui 7`). In the Indigo2 map that is the user command FIFO of [HQ3.h](../../devices/hq3/HQ3.h) (`HQ3_CFIFO_USER`, 0x70080). **Software expectation** for the store in the 6.5.0 module held here; the Octane server module is not held, so its port offset is not read.
 
 | Form | High word | Meaning | Grade |
 |---|---|---|---|
-| Numeric register write | `0x00180004 + (register << 8)` | one raster-engine or pixel-processor register; the low word is the value | established |
-| Same, with execute | the same plus `0x40000` | the write also runs the primitive: CHAR_H 0x70 becomes 0x470, CHAR_L 0x471, BLOCK_XYENDI 0x447, IR_ALIAS 0x445 | established |
-| Control command | `(command number << 8) \| 4` | host-interface contexts: the host address generator at 0x800 and above (the DMA kick is 0x80b), the raster-engine interface (scan width 0xa02, DMA type 0xa06), the formatter mode at 0xc00 | established |
+| Numeric register write | `0x00180004 + (register << 8)` | one raster-engine or pixel-processor register; the low word is the value | software expectation |
+| Same, with execute | the same plus `0x40000` | the write also runs the primitive: CHAR_H 0x70 becomes 0x470, CHAR_L 0x471, BLOCK_XYENDI 0x447, IR_ALIAS 0x445 | software expectation |
+| Control command | `(command number << 8) \| 4` | host-interface contexts: the host address generator at 0x800 and above (the DMA kick is 0x80b), the raster-engine interface (scan width 0xa02, DMA type 0xa06), the formatter mode at 0xc00 | software expectation |
 
-Read as command numbers (the high word shifted right by 8), a numeric write is `0x1800 + register` and a numeric write with execute is `0x1c00 + register`. The diagnostic builds its CHAR_H stage the same way (`0x1c00 + CHAR_H`), which agrees. **Established** for the arithmetic; the execute mark (bit 50) is the same bit.
+Read as command numbers (the high word shifted right by 8), a numeric write is `0x1800 + register` and a numeric write with execute is `0x1c00 + register`. The diagnostic builds its CHAR_H stage the same way (`0x1c00 + CHAR_H`), which agrees. **Software expectation** for the arithmetic; the execute mark (bit 50) is the same bit.
 
 The register numbers are those of the 6.5.7 diagnostic's hardware header (CHAR_H 0x70, CHAR_L 0x71, FILLMODE 0x110, BKGRD_RG 0x140, BKGRD_BA 0x141, WINMODE 0x14f, PP1FILLMODE 0x161, PIXcolorR/G/B 0x176 to 0x178, IR_ALIAS 0x45, BLOCK_XYSTARTI 0x46, BLOCK_XYENDI 0x47). The X server keeps a shadow of every register it has written at fixed offsets of its screen record (FILLMODE at +1088, WINMODE +1340, PP1FILLMODE +1412, ColorMaskMSBs +1416, ColorMaskLSBsA +1420, PACKED_COLOR +364, BKGRD_RG +1280, BKGRD_BA +1284, DRB pointers +1460) and writes the register and its shadow together. A driver that keeps a shadow can skip a write the board already holds; that is a software choice, not a board requirement (**inferred**).
 
 ## Colour encodings
 
-All established from the stores named; the board's reading of them is a software expectation.
+All software expectation from the stores named; the board's reading of them is a software expectation.
 
 | Destination | Value the X server writes | Notes |
 |---|---|---|
@@ -38,13 +38,13 @@ All established from the stores named; the board's reading of them is a software
 | Background, RGB | BKGRD_RG = (red << 4) \| (green << 16); BKGRD_BA = blue << 4 | green sits in bits 23:12 with its 8 bits left-aligned in the 12-bit field (value << 4 within the field, so bits 23:16), red in bits 11:0 (bits 11:4) |
 | Fast-fill, clip-ID | PIXcolorR = the ID, PIXcolorG = PIXcolorB = 0, PP1FILLMODE 0x142600, ColorMaskMSBs 0xff, PP1WINMODE 0xc00 | `mgrasDrawCID` 0x5e4a5d28; see [clip-and-window-ids.md](clip-and-window-ids.md) |
 
-The diagnostic's register test gives the written widths: BKGRD_RG and BKGRD_BA test as 24-bit registers (two 12-bit components each, blue and alpha in the second), FILLMODE as 31 bits, WINMODE as 8 bits, SCRMSKnX/Y as 32 bits. **Established** as what the test masks; whether bits above them are stored is not shown.
+The diagnostic's register test gives the written widths: BKGRD_RG and BKGRD_BA test as 24-bit registers (two 12-bit components each, blue and alpha in the second), FILLMODE as 31 bits, WINMODE as 8 bits, SCRMSKnX/Y as 32 bits. **Software expectation** as what the test masks; whether bits above them are stored is not shown.
 
-The `4:8:4` wording in earlier pages describes OpenBSD's 12-bit packing. The X server writes the same layout: no nibble replication, the low four bits of every 12-bit field are zero. So the X server's white background is `0xff0` in each 12-bit component, not `0xfff`. **Established** for what is written. What the board does with a 12-bit component whose low nibble is zero is **unknown** for a 12/12/12 visual: if it replicates, `0xff0` and `0xfff` differ by one step in a 12-bit frame buffer. For 8-bit-per-component buffers the low nibble cannot reach the pixel (**inferred**). The read-back form in the diagnostic is different and is described in [pio-readback-and-texture-load.md](../kernel/pio-readback-and-texture-load.md).
+The `4:8:4` wording in earlier pages describes OpenBSD's 12-bit packing. The X server writes the same layout: no nibble replication, the low four bits of every 12-bit field are zero. So the X server's white background is `0xff0` in each 12-bit component, not `0xfff`. **Software expectation** for what is written. What the board does with a 12-bit component whose low nibble is zero is **unknown** for a 12/12/12 visual: if it replicates, `0xff0` and `0xfff` differ by one step in a 12-bit frame buffer. For 8-bit-per-component buffers the low nibble cannot reach the pixel (**inferred**). The read-back form in the diagnostic is different and is described in [pio-readback-and-texture-load.md](../kernel/pio-readback-and-texture-load.md).
 
 ## Opaque and transparent glyphs
 
-FILLMODE values the X server writes for text (established from the stores; bit 28 is set in every one and is not placed in any gr4 definition, **unknown**):
+FILLMODE values the X server writes for text (software expectation from the stores; bit 28 is set in every one and is not placed in any gr4 definition, **unknown**):
 
 | FILLMODE | Used by | Reading |
 |---|---|---|
@@ -56,7 +56,7 @@ FILLMODE values the X server writes for text (established from the stores; bit 2
 
 So there are two shipped ways to draw a glyph on an opaque background: one pass with bit 4 set and BKGRD loaded (the X server's fixed-width fast paths), or two passes: a fast-fill rectangle in the background colour, then a transparent stipple (the generic X server path). The **answer to "a glyph mode that leaves the background alone"** is bit 4 clear in FILLMODE with bit 3 set. Three independent writers (OpenBSD, the kernel text port, the X server) use it, so it is **software expectation** that the board leaves zero bits untouched; no source says so in words. **Settled by:** a transparent glyph read back over a known background on a board or model.
 
-Per-glyph sequence in the generic X server path, `mgrasImageGlyphBlt` (established order, values as above):
+Per-glyph sequence in the generic X server path, `mgrasImageGlyphBlt` (software expectation order, values as above):
 
 1. WINMODE 0 or `0x11` (see clip below), IR_ALIAS = 0x18 (block set-up), FILLMODE `0x10100000`.
 2. PP1FILLMODE = `(w0 << 14) \| w1 \| 0x0c000000` (two words taken from the window's visual; their field meanings are in [PP1.h](../../devices/pp1/PP1.h)), ColorMaskLSBsA/B from the plane mask, ColorMaskMSBs = 0, PIXcolorR/G/B = background, DRB pointers (the draw buffer).
@@ -67,22 +67,22 @@ Per-glyph sequence in the generic X server path, `mgrasImageGlyphBlt` (establish
 
 The per-visual branches (colour index against 12-bit RGB against 8888) change which of RED, PACKED_COLOR and PIXcolorR/G/B carry the colour, as in the table above; the order read here is that of the stores in each routine, not a trace.
 
-In the glyph and DMA paths (not in the solid-fill and stippled-fill paths) register 0x0c and `0x15f` are written 0 at the start of a sequence, and 0x0c is written 1 around the block set-up: after IR_ALIAS 0x18 in the glyph paths, before the IR execute in the two DMA paths (`mgrasWriteFBSubBlock`, `mgrasReadFBBlock`). `mgrasReadFBBlock` writes 0x0c = 0 and `0x15f` = 0 again when it finishes; `mgrasWriteFBSubBlock` does not. **Established** as the stores. The diagnostic's header names 0x0c `gline_xstartf` and 0x15f `RE_TOGGLECNTX`; what the writes do to the block unit is **unknown**. A driver should reproduce them in that order.
+In the glyph and DMA paths (not in the solid-fill and stippled-fill paths) register 0x0c and `0x15f` are written 0 at the start of a sequence, and 0x0c is written 1 around the block set-up: after IR_ALIAS 0x18 in the glyph paths, before the IR execute in the two DMA paths (`mgrasWriteFBSubBlock`, `mgrasReadFBBlock`). `mgrasReadFBBlock` writes 0x0c = 0 and `0x15f` = 0 again when it finishes; `mgrasWriteFBSubBlock` does not. **Software expectation** as the stores. The diagnostic's header names 0x0c `gline_xstartf` and 0x15f `RE_TOGGLECNTX`; what the writes do to the block unit is **unknown**. A driver should reproduce them in that order.
 
 ## Row data: how many columns per store
 
-All writes below are established as code shape; what the board does with them is a software expectation.
+All writes below are software expectation as code shape; what the board does with them is a software expectation.
 
 - **Up to 16 columns.** One CHAR_H execute per row with the row in the top 16 bits (kernel text port, X server). The PROM text port: width 1 to 16 means `shortsPerRow` is 1, the case `1` of its switch stores `short << 16` to CHAR_H with execute.
 - **17 to 32 columns.** One CHAR_H execute per row with two shorts, high short first (`(short0 << 16) | short1`), as in the kernel text port's case `2`. The X server's generic path does the same for rows of two shorts.
 - **33 to 64 columns.** CHAR_H stage (shorts 0 and 1), CHAR_L execute (shorts 2 and 3). A row of 3 shorts is CHAR_H (two shorts) then CHAR_L execute with the third in the high half.
-- **Wider than 64.** The text port loops: four shorts per CHAR_H/CHAR_L pair, repeated until fewer than four remain, then the remainder form. The library reports a large-bitmap capability (`HTP_GD_BIGMAPS` returns 1 in the non-standalone table), so a bitmap of any width arrives as repeated pairs for one row. **Established** that the code sends rows of any width this way; the block is armed once for the whole bitmap, never per row. The maximum width the hardware wraps or clips at is **unknown**.
-- **Bit order** is most significant bit first within a short, shorts left to right (**established** from the packing the text port builds; OpenBSD and the X server agree).
+- **Wider than 64.** The text port loops: four shorts per CHAR_H/CHAR_L pair, repeated until fewer than four remain, then the remainder form. The library reports a large-bitmap capability (`HTP_GD_BIGMAPS` returns 1 in the non-standalone table), so a bitmap of any width arrives as repeated pairs for one row. **Software expectation** that the code sends rows of any width this way; the block is armed once for the whole bitmap, never per row. The maximum width the hardware wraps or clips at is **unknown**.
+- **Bit order** is most significant bit first within a short, shorts left to right (**software expectation** from the packing the text port builds; OpenBSD and the X server agree).
 - **Padding.** The text port pads each row to whole shorts. The X server's fixed-width paths (6, 8, 9 columns) pack more than one row of a narrow font into one CHAR_H/CHAR_L pair: the TE9 path ORs rows masked with `0xff80` at 8-bit shifts into two 32-bit words. What it implies about how the glyph unit splits one 64-bit pair across rows is **unknown**: it could consume a continuous bit stream across rows of the block or one row per execute. The one-row-per-execute form of the text port and OpenBSD is the form with a known second writer, so use it.
 
 ## 8-bit colour-index mode
 
-The kernel text port runs in 8-bit CI mode, and so does the PROM's console (`MgrasTpInit`, established from the object and the source). Its set-up, with the packets from the pool (every packet is the numeric form above, high words `0x00194704` and so on):
+The kernel text port runs in 8-bit CI mode, and so does the PROM's console (`MgrasTpInit`, software expectation from the object and the source). Its set-up, with the packets from the pool (every packet is the numeric form above, high words `0x00194704` and so on):
 
 | Order | Register (number) | Value | Notes |
 |---|---|---|---|
@@ -94,9 +94,9 @@ The kernel text port runs in 8-bit CI mode, and so does the PROM's console (`Mgr
 | 6 | XMAP main mode of window ID 0 | 8-bit CI | `mgras_xmapSetMainMode`, written through the display-bus window |
 | 7 | XMAP DIB control 0 | default with the display-enable bit | |
 
-Then `MgrasTpColor` writes RED = index << 12, `MgrasTpSboxfi` writes BLOCK_XYSTARTI, BLOCK_XYENDI, FILLMODE `0x00018000` and an IR execute with 0x18, `MgrasTpPnt2i` writes GLINE_XSTART/YSTART = coordinate << 8, FILLMODE and an IR execute with 2, `MgrasTpDrawbitmap` writes FILLMODE `0x00418008`, the block corners, an IR execute with 0x18, and the CHAR rows. Each routine first waits for command-FIFO room (`mgras_CFIFOWAIT`) and, for colour map and display-control writes, for display-bus room (`mgras_BFIFOPOLL`). **Established.** The kernel and PROM use the IR register (0x13) for the execute; the X server writes the alias (0x45). Both carry the same payloads, 0x18 for a block and 2 for a point. That the alias and the IR register are the same operation is the diagnostic's naming plus the fact that both receive 0x18; it is **inferred**.
+Then `MgrasTpColor` writes RED = index << 12, `MgrasTpSboxfi` writes BLOCK_XYSTARTI, BLOCK_XYENDI, FILLMODE `0x00018000` and an IR execute with 0x18, `MgrasTpPnt2i` writes GLINE_XSTART/YSTART = coordinate << 8, FILLMODE and an IR execute with 2, `MgrasTpDrawbitmap` writes FILLMODE `0x00418008`, the block corners, an IR execute with 0x18, and the CHAR rows. Each routine first waits for command-FIFO room (`mgras_CFIFOWAIT`) and, for colour map and display-control writes, for display-bus room (`mgras_BFIFOPOLL`). **Software expectation.** The kernel and PROM use the IR register (0x13) for the execute; the X server writes the alias (0x45). Both carry the same payloads, 0x18 for a block and 2 for a point. That the alias and the IR register are the same operation is the diagnostic's naming plus the fact that both receive 0x18; it is **inferred**.
 
-The PROM scrolls by redrawing the text it keeps in memory, not by copying screen memory (the generic text layer redraws, `_TP_OLDSCROLL`). A console therefore needs only block fill, glyph, point and colour-map writes. **Established.**
+The PROM scrolls by redrawing the text it keeps in memory, not by copying screen memory (the generic text layer redraws, `_TP_OLDSCROLL`). A console therefore needs only block fill, glyph, point and colour-map writes. **Software expectation.**
 
 ### Byte-pixel transfer mode in a captured X server stream
 
@@ -121,9 +121,9 @@ transfer with a non-periodic image read back from a board, which would separate 
 
 ### 8-bit pixels in host image transfers
 
-- The X server's put-image paths for an 8-bit window (`mgrasDrawImage` 0x5e3661d8) do not use burst writes. They fill solid rectangles (`mgrasDrawSolidRects` 0x5e364ba0) one run at a time. **Established** for the code path read.
-- Larger transfers use the DMA path of `mgrasWriteFBSubBlock` 0x5e49f3e8 ([screen-copy-and-image-transfer.md](screen-copy-and-image-transfer.md)): FILLMODE `0x11400000` (block type 5), XFRMODE computed from the pixel size and the alignment of the host buffer, the formatter mode `0x600` for the transfer and `0xe00` afterwards, PixCmd 3. The XFRMODE format field value 0 is colour index ([registers.toml](../../devices/re4/registers.toml), **inferred**). The writes are **established**; the XFRMODE word is built from the host buffer's alignment and its component-type field for an 8-bit window was not decoded.
-- Burst pixel rows with a pixel command header and 64-bit stores (the diagnostic's inline form) are only established for 32-bit RGBA, 12-bit components and one luminance case ([hq4-image-write.md](../kernel/hq4-image-write.md#packing-of-narrow-pixels)). No shipped code sends 8-bit colour-index pixels that way. **Unknown:** whether four 8-bit pixels share a host word as in the luminance case, whether the last store of an odd-length row is padded, and whether the header's byte count must be a multiple of four. A driver should use rectangle runs for 8-bit work until a board or model run answers this.
+- The X server's put-image paths for an 8-bit window (`mgrasDrawImage` 0x5e3661d8) do not use burst writes. They fill solid rectangles (`mgrasDrawSolidRects` 0x5e364ba0) one run at a time. **Software expectation** for the code path read.
+- Larger transfers use the DMA path of `mgrasWriteFBSubBlock` 0x5e49f3e8 ([screen-copy-and-image-transfer.md](screen-copy-and-image-transfer.md)): FILLMODE `0x11400000` (block type 5), XFRMODE computed from the pixel size and the alignment of the host buffer, the formatter mode `0x600` for the transfer and `0xe00` afterwards, PixCmd 3. The XFRMODE format field value 0 is colour index ([registers.toml](../../devices/re4/registers.toml), **inferred**). The writes are **software expectation**; the XFRMODE word is built from the host buffer's alignment and its component-type field for an 8-bit window was not decoded.
+- Burst pixel rows with a pixel command header and 64-bit stores (the diagnostic's inline form) are only software expectation for 32-bit RGBA, 12-bit components and one luminance case ([hq4-image-write.md](../kernel/hq4-image-write.md#packing-of-narrow-pixels)). No shipped code sends 8-bit colour-index pixels that way. **Unknown:** whether four 8-bit pixels share a host word as in the luminance case, whether the last store of an odd-length row is padded, and whether the header's byte count must be a multiple of four. A driver should use rectangle runs for 8-bit work until a board or model run answers this.
 
 ## Implementer checklist
 

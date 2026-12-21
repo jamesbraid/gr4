@@ -11,8 +11,8 @@ questions.
 Also searched as: TEXMODE1, TEXMODE2, TXSIZE, TL_MODE, TL_SPEC, texel formats, texture environment, mipmap, `mgrTM_*`, texture RAM block, detail texture, 3D texture.
 
 Each fact carries one of the grades in [AGENTS.md](../../AGENTS.md). Established
-means a published document, a shipped binary's routine or a diagnostic transcript
-shows it directly. Inferred means the evidence supports it and another reading
+means a published document states it directly. Software expectation means a shipped
+binary's routine or a diagnostic transcript shows it. Inferred means the evidence supports it and another reading
 survives. Unknown means nothing held settles it, and the table at the end says
 what would.
 
@@ -34,7 +34,7 @@ what would.
   published guidance.
 - Shipped software. The IRIX GL client library and kernel objects were read for
   the words they send and the arithmetic they do. A routine's own code shows the
-  word, so those words are established. What a word means to the board is
+  word, so those words are software expectation. What a word means to the board is
   inferred. The client's routines appear here by role, not by name.
 - The diagnostic's texture register table: names, offsets, widths and test masks
   read from the shipped diagnostic. That table is a software expectation, not a
@@ -55,7 +55,7 @@ host layout below as carried, not as rechecked facts.
 
 - No routine reads or writes a texture register through memory-mapped access.
   The kernel's texture code uses the command FIFO and the HQ status and flag
-  words, and the client's texture code uses the command FIFO. Established.
+  words, and the client's texture code uses the command FIFO. Software expectation.
 - Texture registers are numbered in the raster register space and reached as
   command words, in the framing that [gl-commands.md](../../software/opengl/gl-commands.md)
   describes. Inferred that the diagnostic reaches them by the same command path.
@@ -65,14 +65,14 @@ host layout below as carried, not as rechecked facts.
 - Three kinds of word carry texture state on the FIFO: raster register writes
   (register, value and the geometry engine's shadow address for that register),
   indexed table writes (one index-register write, then four-word packets, one
-  per table entry), and class-0 tokens. Established. That the index advances
+  per table entry), and class-0 tokens. Software expectation. That the index advances
   after each packet is inferred.
 
 ## Texture RAM size and blocks
 
 - Each raster path's texture RAM is divided into 256 blocks. A block is the
   unit count shifted left 12 bits, so four units give 4 MiB in 16 KiB blocks.
-  Established: the kernel's block table has 256 entries, and the save buffer is
+  Software expectation: the kernel's block table has 256 entries, and the save buffer is
   allocated at the unit count shifted left 20 bits.
 - Physical device count per path is unresolved. The report says "One TRAM ASIC
   is standard with each texture engine. The TRAM ASIC contains 4MB" (section
@@ -86,14 +86,14 @@ host layout below as carried, not as rechecked facts.
   [two-re.md](../mgras/two-re.md).
 - Texture base: the client asks for a block count once per context. The kernel
   places a run of blocks for it, saves any overlapping contexts' blocks, and
-  writes the new base with the base token. Established as the software sequence.
+  writes the new base with the base token. Software expectation as the software sequence.
   The base register is inferred to be the per-context base (TXBASE). How the
   hardware adds the base to the block numbers in the level tables is unknown.
   Adding it is inferred, and it is the reading that makes per-context bases work.
 - A one- or two-dimensional level occupies `max(w' >> 5, 1) * max(h' >> 5, 1)`
   blocks, where `w'` is half its width (shifted further for packed formats) and
   `h'` its height. Volumes use the full width and multiply by half the depth.
-  Established as the client's arithmetic. That a block is a 32-by-32 tile of
+  Software expectation as the client's arithmetic. That a block is a 32-by-32 tile of
   two-texel units is inferred. Each level's first block goes to the level table
   (TXMIPMAP, or TL_MIPMAP for a load) and its border block to the border table.
   Small levels share one block.
@@ -101,7 +101,7 @@ host layout below as carried, not as rechecked facts.
 ## Texel formats
 
 The client maps each requested internal format to one kept format, with a layout,
-a depth code and a class for the draw. Established: the mapping was taken by
+a depth code and a class for the draw. Software expectation: the mapping was taken by
 running the client's conversion over every enum.
 
 | Requested | Kept | Layout | Depth | Class | Host bytes a texel |
@@ -130,32 +130,32 @@ running the client's conversion over every enum.
   are the TEXMODE1 bits 11:9 values: 1 alpha, 2 luminance, 3 intensity, 4 colour.
 - The class is set at draw time. Load-time storage holds one component layout and
   depth, so alpha, luminance and intensity differ only in the class bits of the
-  draw. Established as the client's words.
+  draw. Software expectation as the client's words.
 - The class numbering above is the table's and matches the diagnostic. A prose
   line in the source material numbered the classes 0 luminance, 1 alpha, 2
   intensity. That disagrees with its own table, so the table is followed here.
 - Mezzanine fallback. With TRAM size code 0 (one unit a path) the client keeps
   every RGB and RGBA request at four bits, and luminance-alpha at eight bits or
-  fewer. The one-component 12-bit formats stay. Established as the client's test.
+  fewer. The one-component 12-bit formats stay. Software expectation as the client's test.
   That code 0 means no mezzanine is inferred. The published report says the
   mezzanine option is needed for three- and four-component 8-bit texels and for
   two-, three- and four-component 12-bit texels.
 - Host layout. The client passes the kept format's base format and type to its
   pixel descriptor builder. Those are unsigned bytes for 4- and 8-bit kept formats
-  and unsigned shorts for 12-bit ones. Established by running the client's
+  and unsigned shorts for 12-bit ones. Software expectation by running the client's
   helpers over each kept format. Components are in R, G, B, A (or L, A) order,
-  packed with no padding. Established for RGBA bytes. The other formats are
+  packed with no padding. Software expectation for RGBA bytes. The other formats are
   inferred.
 - Narrowing: a 4-bit kept format arrives as bytes and is rounded to four bits. A
   12-bit format arrives as halfwords and its top 12 bits are kept. The board's own
   rounding is unknown.
 - Texel layout in texture RAM is unknown. The client's footprint arithmetic is
-  established, but how the board places each texel in a block is not.
+  software expectation, but how the board places each texel in a block is not.
 
 ### TRAM select for one- and two-component textures
 
 TEXMODE1 bits 8:7 and TL_MODE bits 4:3 carry a select for one- and two-component
-textures, not only for the texture-select formats. Established from the client:
+textures, not only for the texture-select formats. Software expectation from the client:
 
 - The select comes from a per-texture byte of the allocation. The client sets it
   only when the context's TRAM size code is nonzero and the layout is one or two
@@ -176,7 +176,7 @@ block with selects 0 to 3.
 
 ## Filtering and wrap encodings
 
-Established as the client's encodings, from its routines that build the mode word.
+Software expectation as the client's encodings, from its routines that build the mode word.
 The board's arithmetic is inferred from OpenGL 1.2.1 and graded as an approximation.
 
 TEXMODE2 bits, for the drawn texture:
@@ -210,7 +210,7 @@ GL_INVALID_ENUM. It has no encoding for them. The volume's minification mipmap
 filters are refused too.
 
 Wrap, per axis: GL_REPEAT leaves the bit clear. GL_CLAMP sets the bit and bit 14.
-GL_CLAMP_TO_BORDER sets the bit and clears bit 14. Established.
+GL_CLAMP_TO_BORDER sets the bit and clears bit 14. Software expectation.
 
 Semantics, approximated from OpenGL 1.2.1 section 3.8.4: repeat takes
 `floor(s * width) mod width`. A clamp with nearest filtering takes the edge
@@ -228,50 +228,50 @@ Level of detail, approximated from OpenGL 1.2.1 section 3.8.5:
   1 when the minification filter is a mipmap filter and more than one level is drawn. An incomplete mipmap chain sends `0x0c00` and leaves
   TEXMODE1 bit 0 clear. Software expectation, from the client's arithmetic and two traced values.
 - Level `k` of a texture is `max(1, width >> k)` by `max(1, height >> k)`.
-  Established as the client's arithmetic for the sizes it sends.
+  Software expectation as the client's arithmetic for the sizes it sends.
 - The board derives its own level of detail from the perspective iterators. The
   client sends no per-vertex or per-primitive value. How the board computes it,
   rounds it and blends between levels is unknown. The detail-level code in TXSIZE
-  is `clamp(L + 6, 0, 4)` for a detail level L, default 2. Established.
+  is `clamp(L + 6, 0, 4)` for a detail level L, default 2. Software expectation.
 
 ## Texture environment and colour
 
-- Environment mode in TEXMODE1 bits 2:1: 0 modulate, 1 decal, 2 blend. Established.
+- Environment mode in TEXMODE1 bits 2:1: 0 modulate, 1 decal, 2 blend. Software expectation.
 - GL_REPLACE reaches the board as modulate. The client stores replace as modulate
   before it sends anything, and no other reader of the stored mode exists in the
-  texture code. Established. Whether the board gives replace its own result by
+  texture code. Software expectation. Whether the board gives replace its own result by
   another route is unknown. The two results agree only when the fragment colour is
   white.
 - GL_ADD is refused by the client with GL_INVALID_ENUM. The board has no add mode.
 - A texture of the alpha class forces TEXMODE1 bits 2:1 to 3, whatever the
-  environment mode. Established. The OpenGL 1.2.1 alpha functions give that result
+  environment mode. Software expectation. The OpenGL 1.2.1 alpha functions give that result
   for modulate and blend. Reading code 3 as exactly that function is inferred.
 - Environment colour, in TXENV_RG (red in 11:0, green in 23:12) and TXENV_B (blue
   in 11:0): 12 bits a component. The client converts each component as
-  `trunc(clamp(c) * 16777215) >> 12`. Alpha is never sent. Established. The board
+  `trunc(clamp(c) * 16777215) >> 12`. Alpha is never sent. Software expectation. The board
   having no environment alpha is inferred from the width.
 - Border colour: TXBCOLOR_RG and TXBCOLOR_BA, laid out the same way, 12 bits a
-  component, alpha included. Established as the client's encoding.
+  component, alpha included. Software expectation as the client's encoding.
 - Colour table (SGI_texture_color_table): three 256-entry, 8-bit tables, red,
   green, then blue, written through the device-address and device-data ports. The
   client writes the device address `0x90000000` and then 768 bytes, 256 for each
-  channel. Established as the words. The device address layout (channel and index
+  channel. Software expectation as the words. The device address layout (channel and index
   in the low bits) is inferred. The base format of the table selects TEXMODE1 bits
   15:12: 0 for no table, 1 for alpha, 9 for intensity or luminance-alpha, 14 for
-  anything else. Established as the words. The table is applied after filtering
+  anything else. Software expectation as the words. The table is applied after filtering
   and shares the fog table, so the two cannot be used together (report, page 75).
 
 ## Detail texture
 
 - DETAILSCALE is a 32-entry table of 6-bit values, filled through the indexed-write
   token. The client's default is 31, 31, 31, 29, 28 down to 1. The detail
-  extension (glDetailTexFuncSGIS) replaces the table. Established as the client's
+  extension (glDetailTexFuncSGIS) replaces the table. Software expectation as the client's
   defaults and writes. The table's use by the board is inferred from the detail
   extension's specification.
 - TXDETAIL holds the first block of the detail texture. Inferred from its name and
   the level-table pattern.
 - Only GL_ADD is accepted for the detail texture mode, and nothing is sent for it.
-  Established.
+  Software expectation.
 
 ## Volume and multi-dimensional textures
 
@@ -281,26 +281,26 @@ Level of detail, approximated from OpenGL 1.2.1 section 3.8.5:
   one. Inferred: the layout is fitted to one volume load, and no other load was
   read.
 - A volume loads one slice per bracket (`0x9b00` to `0x9c00`). The client keeps a
-  parity bit and advances its block word after each odd slice. Established from
+  parity bit and advances its block word after each odd slice. Software expectation from
   the client's loop. What places each slice in the block is unknown.
 - On a volume the client refuses the mipmap minification filters. GL_LINEAR sets
-  bits 6 and 8. Established.
+  bits 6 and 8. Software expectation.
 
 ## Texture RAM save and restore
 
 - A texture save reads a 64-row by 64-word block through host DMA slot 2, with
   read kick byte `0xbd`. A restore writes it back with kick `0xa5`, after a
-  geometry-engine DMA set-up word. Established as the words. The client's read
-  format gives 4 bytes a location for RGBA and 3 for RGB. Established. The
+  geometry-engine DMA set-up word. Software expectation as the words. The client's read
+  format gives 4 bytes a location for RGBA and 3 for RGB. Software expectation. The
   page-list and fence details are in
   [gl-commands.md](../../software/opengl/gl-commands.md#texture-transfers) and
   [hq4-host-interface.md](../../software/kernel/hq4-host-interface.md).
 - A client restore goes through the geometry engine's texture-load routine, under
   the 64-by-8192 level shape. Its bytes come from a page list
-  kicked `0xa3` on slot 1. Established as the words. Whether a page-list entry
+  kicked `0xa3` on slot 1. Software expectation as the words. Whether a page-list entry
   indexes the slot's page list is inferred.
 - The kernel's save and restore run with no client context loaded and base 0, so
-  they leave a client's texture state alone. Established.
+  they leave a client's texture state alone. Software expectation.
 - Texture RAM is treated as lost across kernel reinitialisation. That is software
   policy, not a claim about retention.
 
@@ -308,10 +308,10 @@ Level of detail, approximated from OpenGL 1.2.1 section 3.8.5:
 
 - Texture generation comes as `0x5a0c` (mode), `0x5b08` (plane selector: `0x2501`
   object, `0x2502` eye), `0x5c10` followed by four floats (plane coefficients), and
-  `0x7504`/`0x7604` (enable and disable, for S to Q). Established. The eye plane is
+  `0x7504`/`0x7604` (enable and disable, for S to Q). Software expectation. The eye plane is
   sent untransformed, so the geometry engine transforms it. Inferred from the
   OpenGL 1.2.1 eye-plane definition.
-- The texture matrix is loaded with the ordinary matrix words. Established.
+- The texture matrix is loaded with the ordinary matrix words. Software expectation.
 - Texture coordinates travel as vertex attributes. The geometry engine owns
   coordinate generation and the texture matrix. The texture engine receives only
   the per-triangle iterators. Inferred from the register map.
@@ -323,18 +323,18 @@ Their texture meanings, from the client's and kernel's listings:
 
 | Token | Use | Grade |
 | --- | --- | --- |
-| `0x0b00`, `0x0c00` | texturing on and off, with TEXMODE1 bit 0 | established as form |
-| `0x5f04` | one float: the texture offset, 0, or plus or minus 0.25 over the height for a framebuffer copy | established as values |
-| `0x9b00`, `0x9c00` | bracket of each level's pixel transfer, opened and closed | established as form and place; load start and end inferred |
-| `0xe910`, `0xea00` | save and restore of the texture mode words | established as form |
-| `0xec10` | four-word indexed table write | established |
-| `0xeb04` | texture base write | established as form; register inferred |
-| `0x9300` | video-to-texture transfer start | established as form |
+| `0x0b00`, `0x0c00` | texturing on and off, with TEXMODE1 bit 0 | software expectation as form |
+| `0x5f04` | one float: the texture offset, 0, or plus or minus 0.25 over the height for a framebuffer copy | software expectation as values |
+| `0x9b00`, `0x9c00` | bracket of each level's pixel transfer, opened and closed | software expectation as form and place; load start and end inferred |
+| `0xe910`, `0xea00` | save and restore of the texture mode words | software expectation as form |
+| `0xec10` | four-word indexed table write | software expectation |
+| `0xeb04` | texture base write | software expectation as form; register inferred |
+| `0x9300` | video-to-texture transfer start | software expectation as form |
 
 ## Reset
 
 - Attaching the board builds the kernel's texture manager. The widget reset
-  touches no texture register. Established.
+  touches no texture register. Software expectation.
 - What a board reset does to the texture engine's state and to texture RAM
   contents is unknown. What would settle it: a known texture written on a physical
   textured board, a reset, and a read-back through the kernel's save path.

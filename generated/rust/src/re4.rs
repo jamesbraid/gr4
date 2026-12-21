@@ -1,7 +1,7 @@
 // @generated from devices/re4/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 e3cd206ae89298226d6583468d27fcdb992e3573dd03ea867c608e27f74d6c2d
+// input sha256 c649b8a1f0e5d3fc8d407b4202f5874fe4cdc54469809e5be91c3231e4df7af3
 // raster engine register contract for the Impact graphics
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -102,11 +102,11 @@ pub mod aaline_adjust {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xe012;
 }
-/// Instruction register. A write that asks for execution runs the primitive it selects after the value lands. A second number reaches the same register f (established)
+/// Instruction register. A write that asks for execution runs the primitive it selects after the value lands. A second number reaches the same register f (software expectation)
 pub mod instr {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xe013;
-    pub mod setup { // bits 4:4, established
+    pub mod setup { // bits 4:4, software expectation
         pub const SHIFT: u32 = 4;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -116,7 +116,7 @@ pub mod instr {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod opcode { // bits 3:0, established
+    pub mod opcode { // bits 3:0, software expectation
         pub const SHIFT: u32 = 0;
         pub const MASK: u32 = 0xf;
         pub const fn get(v: u32) -> u32 {
@@ -125,12 +125,12 @@ pub mod instr {
         pub const fn set(v: u32, x: u32) -> u32 {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
-        pub const AREA_LEFT_TO_RIGHT: u32 = 0; // established
-        pub const AREA_RIGHT_TO_LEFT: u32 = 1; // established
-        pub const AALINE: u32 = 2; // established
-        pub const POINT: u32 = 4; // established
-        pub const LINE: u32 = 5; // established
-        pub const BLOCK: u32 = 8; // established
+        pub const AREA_LEFT_TO_RIGHT: u32 = 0; // software expectation
+        pub const AREA_RIGHT_TO_LEFT: u32 = 1; // software expectation
+        pub const AALINE: u32 = 2; // software expectation
+        pub const POINT: u32 = 4; // software expectation
+        pub const LINE: u32 = 5; // software expectation
+        pub const BLOCK: u32 = 8; // software expectation
         #[derive(Debug, Clone, Copy, PartialEq, Eq)]
         pub enum Value {
             AreaLeftToRight,
@@ -192,7 +192,7 @@ pub mod line_error_octant {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xe044;
 }
-/// The public driver writes 0x18 here with the execute mark to start a rectangle fill or to arm a glyph rectangle, which is the block primitive above. So (established)
+/// The public driver writes 0x18 here with the execute mark to start a rectangle fill or to arm a glyph rectangle, which is the block primitive above. So (software expectation)
 pub mod instr_alias {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xe045;
@@ -401,7 +401,7 @@ pub mod xfer_abort {
 pub mod xfer_control {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xe102;
-    pub mod busy { // bits 4:4, established
+    pub mod busy { // bits 4:4, software expectation
         pub const SHIFT: u32 = 4;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -411,7 +411,7 @@ pub mod xfer_control {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod read { // bits 3:3, established
+    pub mod read { // bits 3:3, software expectation
         pub const SHIFT: u32 = 3;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -421,7 +421,7 @@ pub mod xfer_control {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod device { // bits 2:2, established
+    pub mod device { // bits 2:2, software expectation
         pub const SHIFT: u32 = 2;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -430,8 +430,8 @@ pub mod xfer_control {
         pub const fn set(v: u32, x: u32) -> u32 {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
-        pub const FRAMEBUFFER: u32 = 0; // established
-        pub const TEXTURE_MEMORY: u32 = 1; // established
+        pub const FRAMEBUFFER: u32 = 0; // software expectation
+        pub const TEXTURE_MEMORY: u32 = 1; // software expectation
         #[derive(Debug, Clone, Copy, PartialEq, Eq)]
         pub enum Value {
             Framebuffer,
@@ -455,7 +455,7 @@ pub mod xfer_control {
             }
         }
     }
-    pub mod pio_start { // bits 1:1, established
+    pub mod pio_start { // bits 1:1, software expectation
         pub const SHIFT: u32 = 1;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -465,7 +465,7 @@ pub mod xfer_control {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod dma_start { // bits 0:0, established
+    pub mod dma_start { // bits 0:0, software expectation
         pub const SHIFT: u32 = 0;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -959,32 +959,32 @@ pub mod screen_mask1_y {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xe148;
 }
-/// Screen mask 2, x range, same encoding as screen_mask1_x. The kernel writes masks 1 to 4 with this encoding (established as its words); the X server's  (inferred)
+/// Screen mask 2, x range, same encoding as screen_mask1_x. The kernel writes masks 1 to 4 with this encoding (software expectation as its words); the X  (inferred)
 pub mod screen_mask2_x {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xe149;
 }
-/// Screen mask 2, y range, same encoding as screen_mask1_y. Established for masks 1 to 4 as the kernel's words, as for the x range. (inferred)
+/// Screen mask 2, y range, same encoding as screen_mask1_y. Software expectation for masks 1 to 4 as the kernel's words, as for the x range. (inferred)
 pub mod screen_mask2_y {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xe14a;
 }
-/// Screen mask 3, x range, same encoding as screen_mask1_x. Established as the kernel's words for mask 3. (inferred)
+/// Screen mask 3, x range, same encoding as screen_mask1_x. Software expectation as the kernel's words for mask 3. (inferred)
 pub mod screen_mask3_x {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xe14b;
 }
-/// Screen mask 3, y range, same encoding as screen_mask1_y. Established as the kernel's words for mask 3. (inferred)
+/// Screen mask 3, y range, same encoding as screen_mask1_y. Software expectation as the kernel's words for mask 3. (inferred)
 pub mod screen_mask3_y {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xe14c;
 }
-/// Screen mask 4, x range, same encoding as screen_mask1_x. The kernel's register shadow holds mask 4 at 0x14d and 0x14e. Established as the kernel's wor (inferred)
+/// Screen mask 4, x range, same encoding as screen_mask1_x. The kernel's register shadow holds mask 4 at 0x14d and 0x14e. Software expectation as the ker (inferred)
 pub mod screen_mask4_x {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xe14d;
 }
-/// Screen mask 4, y range, same encoding as screen_mask1_y. Established as the kernel's words for mask 4. (inferred)
+/// Screen mask 4, y range, same encoding as screen_mask1_y. Software expectation as the kernel's words for mask 4. (inferred)
 pub mod screen_mask4_y {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xe14e;
@@ -1104,7 +1104,7 @@ pub mod xfer_zoom_init {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xe154;
 }
-/// Zoom words, 0x154 and 0x155 together: 8.8 fixed point, 0x100 is 1.0. Established from the client library's host-to-raster routine (`__glMgrInitHostToR (inferred)
+/// Zoom words, 0x154 and 0x155 together: 8.8 fixed point, 0x100 is 1.0. Software expectation from the client library's host-to-raster routine (`__glMgrIn (inferred)
 pub mod xfer_zoom_step {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xe155;
@@ -1370,7 +1370,7 @@ pub mod pp1_fill_mode {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xe161;
 }
-pub const XFER_ZOOM_UNITY: u32 = 0x100; // established
+pub const XFER_ZOOM_UNITY: u32 = 0x100; // software expectation
 
 #[cfg(test)]
 mod tests {

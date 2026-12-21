@@ -5,7 +5,7 @@ Also searched as: pixel texture, `SGIX_pixel_texture`, `SGIX_impact_pixel_textur
 `GL_TEXTURE_COLOR_TABLE_SGI`, register `0x18a`, `MDDMA_CNTRL`, Q filter, alpha shift.
 
 The register values and packets the stock IRIX 6.5.30 OpenGL client sent for 3D and pixel textures on an SI board
-with texture, as traced in an emulator. They are client observations: **established** as what was sent and **not**
+with texture, as traced in an emulator. They are client observations: **software expectation** as what was sent and **not**
 decoded register fields or evidence of what a board does. The client's control word is also described on [MGRAS pixel
 texture state](../../software/opengl/pixel-texture.md); the texture registers are on [texture-path.md](texture-path.md)
 and the load words on [texture-traces.md](texture-traces.md). No physical board was tested.
@@ -48,7 +48,7 @@ not a texture-RAM capacity.
 
 ## Texture colour table
 
-**Established** as the words the client sends. The table upload writes `0x15c` = `0x90000000`, then exactly 768 writes
+**Software expectation** as the words the client sends. The table upload writes `0x15c` = `0x90000000`, then exactly 768 writes
 to `0x15d`: red, green and blue, 256 bytes each (an entry of width `w` expands into `floor(256 / w)` repeated byte
 writes). No fourth channel is sent. With the table enabled TEXMODE1 changes from `0x40859` to `0x4e859` (bits 15:12 set
 to `0xe`); the client's state sender clears bits 12 to 15 and sets `0xe000` on its RGB-compatible path. The table is
@@ -60,7 +60,7 @@ with distinct alpha values would settle it.
 
 ## Alpha shift and Q filter
 
-**Established** from the client's code and the public enum registry.
+**Software expectation** from the client's code and the public enum registry.
 
 - `GL_PIXEL_TEX_GEN_ALPHA_LS_SGIX` (`0x8189`) and `GL_PIXEL_TEX_GEN_ALPHA_MS_SGIX` (`0x818a`) store one or zero at context
   offset `0x9250`; a nonzero state makes DrawPixels set bit 22 of the emitted object word. The zero branch leaves the

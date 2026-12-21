@@ -2,7 +2,7 @@
 <!-- generated from devices/pp1/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 52edee96a5b15b3a29774ee6a6e174e22108fec187649dcfd5faa88b1f39d821 -->
+<!-- input sha256 9edde1fa50ed6bd7f353e724bc43e65dfbf534dae15e1c29ab12314f0c42cb97 -->
 <genxml unit="pp1" prefix="PP" title="PP1 raster state registers of the Impact graphics" from="driver readings">
   <doc>Raster state registers of the pixel processor (PP1) of the Impact graphics subsystem: pixel command, blend, stencil, depth, alpha test, display read buffer pointers and size, tag, direct pixel and window registers, written through the command FIFO.</doc>
   <space name="pp1_regs" unit="reg"/>
@@ -34,8 +34,8 @@
     <doc>Constant blend colour, blue and alpha. Role inferred from the hand-written header, not measured.</doc>
   </struct>
   <struct name="DRB_POINTERS" size="4" grade="inferred" from="driver readings" register="yes" offset="0xf16d" access="w" space="pp1_regs" reset="unknown">
-    <field name="page_b" start="10" size="10" type="uint" grade="established"/>
-    <field name="page_a" start="0" size="10" type="uint" grade="established"/>
+    <field name="page_b" start="10" size="10" type="uint" grade="software expectation"/>
+    <field name="page_a" start="0" size="10" type="uint" grade="software expectation"/>
     <test value="0x101c0" kind="vector">
       <expect field="page_a" value="448"/>
       <expect field="page_b" value="64"/>
@@ -56,9 +56,9 @@
   <struct name="DRB_SIZE" size="4" grade="inferred" from="driver readings" register="yes" offset="0xf16e" access="w" space="pp1_regs" reset="unknown">
     <field name="auto_flush_off" start="10" size="1" type="uint" grade="inferred"/>
     <field name="dma_line_count_mask" start="8" size="2" type="uint" grade="inferred"/>
-    <field name="raster_engines_minus_1" start="6" size="2" type="uint" grade="established"/>
-    <field name="tile_columns_36bit" start="2" size="4" type="uint" grade="established"/>
-    <field name="tile_columns_9bit" start="0" size="2" type="uint" grade="established"/>
+    <field name="raster_engines_minus_1" start="6" size="2" type="uint" grade="software expectation"/>
+    <field name="tile_columns_36bit" start="2" size="4" type="uint" grade="software expectation"/>
+    <field name="tile_columns_9bit" start="0" size="2" type="uint" grade="software expectation"/>
     <test value="0x25a" kind="vector">
       <expect field="tile_columns_9bit" value="2"/>
       <expect field="tile_columns_36bit" value="6"/>
@@ -119,6 +119,6 @@
   <struct name="OVERLAY_BUFFER_SELECT" size="4" grade="inferred" from="driver readings" register="yes" offset="0xf17f" access="w" space="pp1_regs" reset="unknown">
     <doc>Buffer selection of the overlay display buffer. Role inferred from the hand-written header, not measured.</doc>
   </struct>
-  <constant name="DRB_POINTERS_COMMAND_WORD" value="0x196d04" grade="established"/>
-  <constant name="DRB_SIZE_COMMAND_WORD" value="0x196e04" grade="established"/>
+  <constant name="DRB_POINTERS_COMMAND_WORD" value="0x196d04" grade="software expectation"/>
+  <constant name="DRB_SIZE_COMMAND_WORD" value="0x196e04" grade="software expectation"/>
 </genxml>

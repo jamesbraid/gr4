@@ -7,19 +7,19 @@ What bounds a draw on an IMPACT board when a window is not a single rectangle: t
 - X server `usr/lib/X11/dyDDX/impactpc.so`, IRIX 6.5.0 (SHA-256 prefix `e501c75dc120a7fe`): `mgrasPolyFillRectSolid` 0x5e36dc58, `mgrasDrawSolidRects` 0x5e364ba0, `mgrasStippledFillRect` 0x5e3614b0, `mgrasLineSS` 0x5e36ece0, `mgrasPolyGlyphBltTE8` 0x5e37b0d0, `mgrasNeedCID` 0x5e4a4f3c, `mgrasDrawCID` 0x5e4a5d28, `mgrasValidateClip` 0x5e4a3890, `FindFreeCID` 0x5e38efc0, `mgrasInitDIDState` 0x5e3d5e28. Assembly under `software/xsgi/asm/`.
 - The 6.5.7 diagnostic's register-test table and the PROM library's raster-engine initialisation for widths and defaults; the kernel's `MgrasValidateClip` as already read ([gl-commands.md](../opengl/gl-commands.md#kernel-context-image-and-eviction)).
 
-Grades: **established** is a store or constant read in code or source; **software expectation** is what the software assumes the board does; **inferred** and **unknown** as in [AGENTS.md](../../AGENTS.md#7-published-documents). No claim is from a board.
+Grades: **software expectation** is a store or constant read in code or source, and what the software therefore assumes the board does; **inferred** and **unknown** as in [AGENTS.md](../../AGENTS.md#7-published-documents). No claim is from a board.
 
 ## The registers
 
 | Register | Number | Written value | Grade |
 |---|---|---|---|
-| SCRMSK1X | 0x147 | `((x2 - 1) & 0xffff) \| (x1 << 16)`: columns x1 to x2 - 1 of the box | established (X server); same encoding as the kernel's clip words |
-| SCRMSK1Y | 0x148 | `((H - 1 - y1) & 0xffff) \| ((H - y2) << 16)` with H the screen height: rows are counted from the bottom, so the box's high row is in the high half | established |
-| SCRMSK2 to 4 X/Y | 0x149 to 0x14e | same encoding; the X server never writes them; the kernel writes them for GL windows | established (kernel) |
-| WINMODE | 0x14f | 8 bits wide in the register test; the X server writes `0x11` (bit 0 = mask 1 enabled, bit 4 = keep pixels inside mask 1) or `0` (no mask) | established |
-| PP1WINMODE | 0x17b | the clip-ID and window-origin word of [PP1.h](../../devices/pp1/PP1.h): 0 for the X server's drawing, `0xc00` while it paints clip IDs | established |
+| SCRMSK1X | 0x147 | `((x2 - 1) & 0xffff) \| (x1 << 16)`: columns x1 to x2 - 1 of the box | software expectation (X server); same encoding as the kernel's clip words |
+| SCRMSK1Y | 0x148 | `((H - 1 - y1) & 0xffff) \| ((H - y2) << 16)` with H the screen height: rows are counted from the bottom, so the box's high row is in the high half | software expectation |
+| SCRMSK2 to 4 X/Y | 0x149 to 0x14e | same encoding; the X server never writes them; the kernel writes them for GL windows | software expectation (kernel) |
+| WINMODE | 0x14f | 8 bits wide in the register test; the X server writes `0x11` (bit 0 = mask 1 enabled, bit 4 = keep pixels inside mask 1) or `0` (no mask) | software expectation |
+| PP1WINMODE | 0x17b | the clip-ID and window-origin word of [PP1.h](../../devices/pp1/PP1.h): 0 for the X server's drawing, `0xc00` while it paints clip IDs | software expectation |
 
-The diagnostic's register test gives the widths: WINMODE 8 bits, each SCRMSK 32 bits. That fits four enable bits and four inside-or-outside bits. **Established** for the widths.
+The diagnostic's register test gives the widths: WINMODE 8 bits, each SCRMSK 32 bits. That fits four enable bits and four inside-or-outside bits. **Software expectation** for the widths.
 
 ## The X server clips 2D drawing one rectangle at a time
 
@@ -29,7 +29,7 @@ The diagnostic's register test gives the widths: WINMODE 8 bits, each SCRMSK 32 
 2. Load SCRMSK1X and SCRMSK1Y from a clip box (a record of four 16-bit values: x1, y1, x2, y2), write WINMODE `0x11`, then BLOCK_XYSTARTI and BLOCK_XYENDI (execute) for the primitive's rectangle, offset by the drawable's origin.
 3. WINMODE 0 afterwards.
 
-That a clip box is loaded and WINMODE set and cleared around the blocks is **established** as the stores. That the code repeats this for each clip box of the window's list is **inferred** from its branch structure (the loop was not traced in full).
+That a clip box is loaded and WINMODE set and cleared around the blocks is **software expectation** as the stores. That the code repeats this for each clip box of the window's list is **inferred** from its branch structure (the loop was not traced in full).
 
 `mgrasDrawSolidRects` (0x5e364ba0) writes no mask at all: it sends BLOCK_XYSTARTI and BLOCK_XYENDI per box, so its boxes are already clipped by the caller (**inferred**). If the repetition per clip box holds, the number of clip rectangles is unlimited and the four-mask limit never applies to the X server's 2D path (**inferred**); the cost is one SCRMSK pair and a WINMODE write per clip box per primitive.
 
@@ -37,14 +37,14 @@ That a clip box is loaded and WINMODE set and cleared around the blocks is **est
 
 ## GL windows: the kernel's four masks and the clip-ID fallback
 
-Kernel (`MgrasValidateClip`, from [gl-commands.md](../opengl/gl-commands.md#kernel-context-image-and-eviction), established there): one to four visible rectangles get mode 1 and one enable bit each; five or more get mode 1 and no enables (`0x10`); the null clip is mode 2 with enables 3, both of rectangles 0 and 1 the whole screen, `0x23`, and word 2 `0x04000000`; with a clip ID in the window record the pixel-processor word is `(x & 3) | (y & 3) << 2 | 1 << (4 + id)`.
+Kernel (`MgrasValidateClip`, from [gl-commands.md](../opengl/gl-commands.md#kernel-context-image-and-eviction), software expectation there): one to four visible rectangles get mode 1 and one enable bit each; five or more get mode 1 and no enables (`0x10`); the null clip is mode 2 with enables 3, both of rectangles 0 and 1 the whole screen, `0x23`, and word 2 `0x04000000`; with a clip ID in the window record the pixel-processor word is `(x & 3) | (y & 3) << 2 | 1 << (4 + id)`.
 
-**What bounds a window with five or more visible rectangles: the clip-ID plane (inferred; the match is established as a word the kernel sends).** The X server decides whether a window needs a clip ID in `mgrasNeedCID` (0x5e4a4f3c). Decoded here:
+**What bounds a window with five or more visible rectangles: the clip-ID plane (inferred; the match is software expectation as a word the kernel sends).** The X server decides whether a window needs a clip ID in `mgrasNeedCID` (0x5e4a4f3c). Decoded here:
 
-1. Let n be the number of boxes of the window's clip list (1 when it has none). n below 2 needs no ID. n above 16 always needs one. **Established.**
-2. For n from 2 to 16 the routine builds a second region through two entries of the screen's region-function table (offsets +0x154 and +0x16c of the table, not resolved to names) from the window's clip list. It takes the box count m of the result. If m is 3 it scans the boxes for one whose first halfword is zero; two such boxes send it to the check below, otherwise it falls to the m test. If m is 0 or 4 and above it calls one more table entry (+0x160) and a helper whose result decides: a positive result means no ID, a non-positive one means an ID (the disassembler labels the helper `mgrasPolyGlyphBltTE9`, which cannot be right for a region test; the target is unresolved). For m of 1 and 2 (and 3 without two zero-first boxes) no ID is needed. **Established** as control flow; the table entries are unnamed, so what the reduced region is (the part of the window outside what the four masks hold, or the region minus the masks) is **unknown**. The existing reading that the routine asks whether the visible area fits four masks is **inferred**.
-3. `FindFreeCID` (0x5e38efc0) hands out the first free ID of 1 to 3 (established; the allocation arrays were not traced further here).
-4. `mgrasDrawCID` (0x5e4a5d28) paints the window's boxes into the clip-ID plane: IR_ALIAS 0x18, FILLMODE `0x100000` (fast fill), ColorMaskLSBsA and B 0, ColorMaskMSBs `0xff`, PP1WINMODE `0xc00`, PIXcolorG and B 0, PIXcolorR the ID, PP1FILLMODE `0x142600`, then BLOCK_XYSTARTI and BLOCK_XYENDI (execute) per box. **Established.** `mgrasValidateClip` (0x5e4a3890) in the X server sends block fills with ColorMaskMSBs `0xf0`, then `0xff`, PP1WINMODE `0xc00` and PIXcolor 0 (**established** as stores; its purpose, clearing and reloading the ID plane for a window, is **inferred**).
+1. Let n be the number of boxes of the window's clip list (1 when it has none). n below 2 needs no ID. n above 16 always needs one. **Software expectation.**
+2. For n from 2 to 16 the routine builds a second region through two entries of the screen's region-function table (offsets +0x154 and +0x16c of the table, not resolved to names) from the window's clip list. It takes the box count m of the result. If m is 3 it scans the boxes for one whose first halfword is zero; two such boxes send it to the check below, otherwise it falls to the m test. If m is 0 or 4 and above it calls one more table entry (+0x160) and a helper whose result decides: a positive result means no ID, a non-positive one means an ID (the disassembler labels the helper `mgrasPolyGlyphBltTE9`, which cannot be right for a region test; the target is unresolved). For m of 1 and 2 (and 3 without two zero-first boxes) no ID is needed. **Software expectation** as control flow; the table entries are unnamed, so what the reduced region is (the part of the window outside what the four masks hold, or the region minus the masks) is **unknown**. The existing reading that the routine asks whether the visible area fits four masks is **inferred**.
+3. `FindFreeCID` (0x5e38efc0) hands out the first free ID of 1 to 3 (software expectation; the allocation arrays were not traced further here).
+4. `mgrasDrawCID` (0x5e4a5d28) paints the window's boxes into the clip-ID plane: IR_ALIAS 0x18, FILLMODE `0x100000` (fast fill), ColorMaskLSBsA and B 0, ColorMaskMSBs `0xff`, PP1WINMODE `0xc00`, PIXcolorG and B 0, PIXcolorR the ID, PP1FILLMODE `0x142600`, then BLOCK_XYSTARTI and BLOCK_XYENDI (execute) per box. **Software expectation.** `mgrasValidateClip` (0x5e4a3890) in the X server sends block fills with ColorMaskMSBs `0xf0`, then `0xff`, PP1WINMODE `0xc00` and PIXcolor 0 (**software expectation** as stores; its purpose, clearing and reloading the ID plane for a window, is **inferred**).
 5. The kernel's PP1WINMODE for a GL window with ID i has bit 4 + i set. A pixel is drawn only when the stored ID matches. The match rule and where the two ID bits live are **inferred** ([PP1.h](../../devices/pp1/PP1.h): "Clip IDs").
 
 So for a GL window the answer to "what bounds it" is the clip-ID match, and to "what does a second window's drawing do over an ID plane the X server painted" is "is rejected where IDs differ". A driver without GL windows never sets PP1WINMODE bits above 0xc00 and never needs this.

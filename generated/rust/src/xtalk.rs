@@ -1,16 +1,16 @@
 // @generated from devices/xtalk/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 9e3f811820cee9dcc8186d0d6699415d54a5d0bfc7ad20fca711fcbcfc0b0f76
+// input sha256 91a5e57e9ff9813078368e1d2860dfcc709ce760941f84abb0f65cb2ba68a4c0
 // expected power-up values of the host interface's crosstalk
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
 #![cfg_attr(rustfmt, rustfmt_skip)]
 
-/// Link-layer configuration, window offset 0x4c. The crosstalk widget header in the IRIX kernel sources puts the retry limit in bits 25:16, the null-pack (established)
+/// Link-layer configuration, window offset 0x4c. The crosstalk widget header in the IRIX kernel sources puts the retry limit in bits 25:16, the null-pack (software expectation)
 pub mod llp_config {
     pub const WIDTH: u32 = 32;
-    pub mod retry_limit { // bits 25:16, established
+    pub mod retry_limit { // bits 25:16, software expectation
         pub const SHIFT: u32 = 16;
         pub const MASK: u32 = 0x3ff;
         pub const fn get(v: u32) -> u32 {
@@ -20,7 +20,7 @@ pub mod llp_config {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod null_timeout { // bits 15:10, established
+    pub mod null_timeout { // bits 15:10, software expectation
         pub const SHIFT: u32 = 10;
         pub const MASK: u32 = 0x3f;
         pub const fn get(v: u32) -> u32 {
@@ -30,7 +30,7 @@ pub mod llp_config {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod max_burst { // bits 9:0, established
+    pub mod max_burst { // bits 9:0, software expectation
         pub const SHIFT: u32 = 0;
         pub const MASK: u32 = 0x3ff;
         pub const fn get(v: u32) -> u32 {
@@ -41,10 +41,10 @@ pub mod llp_config {
         }
     }
 }
-/// Widget control word, window offset 0x24. Fields from the crosstalk widget header in the IRIX kernel sources: bad-packet force at bit 16, crossbar cred (established)
+/// Widget control word, window offset 0x24. Fields from the crosstalk widget header in the IRIX kernel sources: bad-packet force at bit 16, crossbar cred (software expectation)
 pub mod widget_control {
     pub const WIDTH: u32 = 32;
-    pub mod force_bad_packet { // bits 16:16, established
+    pub mod force_bad_packet { // bits 16:16, software expectation
         pub const SHIFT: u32 = 16;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -54,7 +54,7 @@ pub mod widget_control {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod crossbar_credit { // bits 15:12, established
+    pub mod crossbar_credit { // bits 15:12, software expectation
         pub const SHIFT: u32 = 12;
         pub const MASK: u32 = 0xf;
         pub const fn get(v: u32) -> u32 {
@@ -64,7 +64,7 @@ pub mod widget_control {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod clear_receive_count { // bits 11:11, established
+    pub mod clear_receive_count { // bits 11:11, software expectation
         pub const SHIFT: u32 = 11;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -74,7 +74,7 @@ pub mod widget_control {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod clear_transmit_count { // bits 10:10, established
+    pub mod clear_transmit_count { // bits 10:10, software expectation
         pub const SHIFT: u32 = 10;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -94,7 +94,7 @@ pub mod widget_control {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod max_transactions { // bits 8:4, established
+    pub mod max_transactions { // bits 8:4, software expectation
         pub const SHIFT: u32 = 4;
         pub const MASK: u32 = 0x1f;
         pub const fn get(v: u32) -> u32 {
@@ -104,7 +104,7 @@ pub mod widget_control {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod widget_number { // bits 3:0, established
+    pub mod widget_number { // bits 3:0, software expectation
         pub const SHIFT: u32 = 0;
         pub const MASK: u32 = 0xf;
         pub const fn get(v: u32) -> u32 {
@@ -115,10 +115,10 @@ pub mod widget_control {
         }
     }
 }
-/// Error command word, window offset 0x44: the command word of the first packet that caused an error. Fields from the crosstalk widget header in the IRIX (established)
+/// Error command word, window offset 0x44: the command word of the first packet that caused an error. Fields from the crosstalk widget header in the IRIX (software expectation)
 pub mod widget_err_cmd {
     pub const WIDTH: u32 = 32;
-    pub mod destination_id { // bits 31:28, established
+    pub mod destination_id { // bits 31:28, software expectation
         pub const SHIFT: u32 = 28;
         pub const MASK: u32 = 0xf;
         pub const fn get(v: u32) -> u32 {
@@ -128,7 +128,7 @@ pub mod widget_err_cmd {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod source_id { // bits 27:24, established
+    pub mod source_id { // bits 27:24, software expectation
         pub const SHIFT: u32 = 24;
         pub const MASK: u32 = 0xf;
         pub const fn get(v: u32) -> u32 {
@@ -138,7 +138,7 @@ pub mod widget_err_cmd {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod packet_type { // bits 23:20, established
+    pub mod packet_type { // bits 23:20, software expectation
         pub const SHIFT: u32 = 20;
         pub const MASK: u32 = 0xf;
         pub const fn get(v: u32) -> u32 {
@@ -148,7 +148,7 @@ pub mod widget_err_cmd {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod transaction_number { // bits 19:15, established
+    pub mod transaction_number { // bits 19:15, software expectation
         pub const SHIFT: u32 = 15;
         pub const MASK: u32 = 0x1f;
         pub const fn get(v: u32) -> u32 {
@@ -158,7 +158,7 @@ pub mod widget_err_cmd {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod coherent { // bits 14:14, established
+    pub mod coherent { // bits 14:14, software expectation
         pub const SHIFT: u32 = 14;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -168,7 +168,7 @@ pub mod widget_err_cmd {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod data_size { // bits 13:12, established
+    pub mod data_size { // bits 13:12, software expectation
         pub const SHIFT: u32 = 12;
         pub const MASK: u32 = 0x3;
         pub const fn get(v: u32) -> u32 {
@@ -178,7 +178,7 @@ pub mod widget_err_cmd {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod bandwidth_reservation { // bits 11:11, established
+    pub mod bandwidth_reservation { // bits 11:11, software expectation
         pub const SHIFT: u32 = 11;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -188,7 +188,7 @@ pub mod widget_err_cmd {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod valid_byte_per_message { // bits 10:10, established
+    pub mod valid_byte_per_message { // bits 10:10, software expectation
         pub const SHIFT: u32 = 10;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -198,7 +198,7 @@ pub mod widget_err_cmd {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod error { // bits 9:9, established
+    pub mod error { // bits 9:9, software expectation
         pub const SHIFT: u32 = 9;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -208,7 +208,7 @@ pub mod widget_err_cmd {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod barrier { // bits 8:8, established
+    pub mod barrier { // bits 8:8, software expectation
         pub const SHIFT: u32 = 8;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -219,10 +219,10 @@ pub mod widget_err_cmd {
         }
     }
 }
-/// Widget identification word, the board's first word after the HQ revision word at window offset 0x04. The field split is the crosstalk widget layout in (established)
+/// Widget identification word, the board's first word after the HQ revision word at window offset 0x04. The field split is the crosstalk widget layout in (software expectation)
 pub mod widget_id {
     pub const WIDTH: u32 = 32;
-    pub mod revision { // bits 31:28, established
+    pub mod revision { // bits 31:28, software expectation
         pub const SHIFT: u32 = 28;
         pub const MASK: u32 = 0xf;
         pub const fn get(v: u32) -> u32 {
@@ -232,7 +232,7 @@ pub mod widget_id {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod part { // bits 27:12, established
+    pub mod part { // bits 27:12, software expectation
         pub const SHIFT: u32 = 12;
         pub const MASK: u32 = 0xffff;
         pub const fn get(v: u32) -> u32 {
@@ -242,7 +242,7 @@ pub mod widget_id {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod manufacturer { // bits 11:1, established
+    pub mod manufacturer { // bits 11:1, software expectation
         pub const SHIFT: u32 = 1;
         pub const MASK: u32 = 0x7ff;
         pub const fn get(v: u32) -> u32 {
@@ -253,10 +253,10 @@ pub mod widget_id {
         }
     }
 }
-/// Interrupt destination, upper word, window offset 0x34 in the widget header's layout (the kernel's stores for the HQ4 copy of the pair land at 0x30 and (established)
+/// Interrupt destination, upper word, window offset 0x34 in the widget header's layout (the kernel's stores for the HQ4 copy of the pair land at 0x30 and (software expectation)
 pub mod widget_intdest_upper {
     pub const WIDTH: u32 = 32;
-    pub mod vector { // bits 31:24, established
+    pub mod vector { // bits 31:24, software expectation
         pub const SHIFT: u32 = 24;
         pub const MASK: u32 = 0xff;
         pub const fn get(v: u32) -> u32 {
@@ -266,7 +266,7 @@ pub mod widget_intdest_upper {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod target_widget { // bits 19:16, established
+    pub mod target_widget { // bits 19:16, software expectation
         pub const SHIFT: u32 = 16;
         pub const MASK: u32 = 0xf;
         pub const fn get(v: u32) -> u32 {
@@ -276,7 +276,7 @@ pub mod widget_intdest_upper {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod address_high { // bits 15:0, established
+    pub mod address_high { // bits 15:0, software expectation
         pub const SHIFT: u32 = 0;
         pub const MASK: u32 = 0xffff;
         pub const fn get(v: u32) -> u32 {
@@ -287,10 +287,10 @@ pub mod widget_intdest_upper {
         }
     }
 }
-/// Widget status word, window offset 0x0c. The crosstalk widget header in the IRIX kernel sources puts the link-layer receive counter in bits 31:24, the  (established)
+/// Widget status word, window offset 0x0c. The crosstalk widget header in the IRIX kernel sources puts the link-layer receive counter in bits 31:24, the  (software expectation)
 pub mod widget_status {
     pub const WIDTH: u32 = 32;
-    pub mod llp_receive_count { // bits 31:24, established
+    pub mod llp_receive_count { // bits 31:24, software expectation
         pub const SHIFT: u32 = 24;
         pub const MASK: u32 = 0xff;
         pub const fn get(v: u32) -> u32 {
@@ -300,7 +300,7 @@ pub mod widget_status {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod llp_transmit_count { // bits 23:16, established
+    pub mod llp_transmit_count { // bits 23:16, software expectation
         pub const SHIFT: u32 = 16;
         pub const MASK: u32 = 0xff;
         pub const fn get(v: u32) -> u32 {
@@ -310,7 +310,7 @@ pub mod widget_status {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod pending { // bits 4:0, established
+    pub mod pending { // bits 4:0, software expectation
         pub const SHIFT: u32 = 0;
         pub const MASK: u32 = 0x1f;
         pub const fn get(v: u32) -> u32 {
@@ -321,17 +321,17 @@ pub mod widget_status {
         }
     }
 }
-pub const CONTROL_EXPECT: u32 = 0x32f; // established
-pub const ERR_ADDR_HI_EXPECT: u32 = 0x0; // established
-pub const ERR_ADDR_LO_EXPECT: u32 = 0x0; // established
-pub const ERR_CMD_EXPECT: u32 = 0x0; // established
-pub const ID_EXPECT: u32 = 0xe001d55; // established
-pub const INTR_DEST_HI_EXPECT: u32 = 0x0; // established
-pub const INTR_DEST_LO_EXPECT: u32 = 0x0; // established
-pub const LLP_CONFIG_EXPECT: u32 = 0x3ff1810; // established
-pub const REQ_TIMEOUT_EXPECT: u32 = 0xfffff; // established
-pub const STATUS_EXPECT: u32 = 0x0; // established
-pub const TARGET_FLUSH_EXPECT: u32 = 0x0; // established
+pub const CONTROL_EXPECT: u32 = 0x32f; // software expectation
+pub const ERR_ADDR_HI_EXPECT: u32 = 0x0; // software expectation
+pub const ERR_ADDR_LO_EXPECT: u32 = 0x0; // software expectation
+pub const ERR_CMD_EXPECT: u32 = 0x0; // software expectation
+pub const ID_EXPECT: u32 = 0xe001d55; // software expectation
+pub const INTR_DEST_HI_EXPECT: u32 = 0x0; // software expectation
+pub const INTR_DEST_LO_EXPECT: u32 = 0x0; // software expectation
+pub const LLP_CONFIG_EXPECT: u32 = 0x3ff1810; // software expectation
+pub const REQ_TIMEOUT_EXPECT: u32 = 0xfffff; // software expectation
+pub const STATUS_EXPECT: u32 = 0x0; // software expectation
+pub const TARGET_FLUSH_EXPECT: u32 = 0x0; // software expectation
 
 #[cfg(test)]
 mod tests {

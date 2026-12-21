@@ -1,7 +1,7 @@
 // @generated from devices/pp1/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 52edee96a5b15b3a29774ee6a6e174e22108fec187649dcfd5faa88b1f39d821
+// input sha256 9edde1fa50ed6bd7f353e724bc43e65dfbf534dae15e1c29ab12314f0c42cb97
 // PP1 raster state registers of the Impact graphics
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -56,7 +56,7 @@ pub mod blend_color_ba {
 pub mod drb_pointers {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xf16d;
-    pub mod page_b { // bits 19:10, established
+    pub mod page_b { // bits 19:10, software expectation
         pub const SHIFT: u32 = 10;
         pub const MASK: u32 = 0x3ff;
         pub const fn get(v: u32) -> u32 {
@@ -66,7 +66,7 @@ pub mod drb_pointers {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod page_a { // bits 9:0, established
+    pub mod page_a { // bits 9:0, software expectation
         pub const SHIFT: u32 = 0;
         pub const MASK: u32 = 0x3ff;
         pub const fn get(v: u32) -> u32 {
@@ -101,7 +101,7 @@ pub mod drb_size {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod raster_engines_minus_1 { // bits 7:6, established
+    pub mod raster_engines_minus_1 { // bits 7:6, software expectation
         pub const SHIFT: u32 = 6;
         pub const MASK: u32 = 0x3;
         pub const fn get(v: u32) -> u32 {
@@ -111,7 +111,7 @@ pub mod drb_size {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod tile_columns_36bit { // bits 5:2, established
+    pub mod tile_columns_36bit { // bits 5:2, software expectation
         pub const SHIFT: u32 = 2;
         pub const MASK: u32 = 0xf;
         pub const fn get(v: u32) -> u32 {
@@ -121,7 +121,7 @@ pub mod drb_size {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod tile_columns_9bit { // bits 1:0, established
+    pub mod tile_columns_9bit { // bits 1:0, software expectation
         pub const SHIFT: u32 = 0;
         pub const MASK: u32 = 0x3;
         pub const fn get(v: u32) -> u32 {
@@ -207,8 +207,8 @@ pub mod overlay_buffer_select {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xf17f;
 }
-pub const DRB_POINTERS_COMMAND_WORD: u32 = 0x196d04; // established
-pub const DRB_SIZE_COMMAND_WORD: u32 = 0x196e04; // established
+pub const DRB_POINTERS_COMMAND_WORD: u32 = 0x196d04; // software expectation
+pub const DRB_SIZE_COMMAND_WORD: u32 = 0x196e04; // software expectation
 
 #[cfg(test)]
 mod tests {

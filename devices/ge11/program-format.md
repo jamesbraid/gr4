@@ -18,38 +18,38 @@ format are described in [GE11.h](GE11.h), and this page does not repeat them.
 The shipped routine symbol table was used for its addresses only. No symbol
 name is reproduced here.
 
-Grades follow the legend in [AGENTS.md](../../AGENTS.md). **Established** means
+Grades follow the legend in [AGENTS.md](../../AGENTS.md). **Software expectation** means
 read directly from a shipped file and reproducible from it. **Inferred** means
 a reading the files support but do not force. **Unknown** means the files do
 not decide.
 
 ## Shared word across the two families
 
-- **Established.** The InfiniteReality and MGRAS programs use one instruction
+- **Software expectation.** The InfiniteReality and MGRAS programs use one instruction
   word. Across the 72
   word bits, the per-bit set frequency agrees between the families at r = 0.988,
   with a largest single-bit difference of 0.080. The adjacent-bit coupling
   agrees at r = 0.83, and 7 of the 10 strongest couplings are shared.
-- **Established.** The opcode-like values in use match closely: 167 values on
+- **Software expectation.** The opcode-like values in use match closely: 167 values on
   InfiniteReality, 169 on MGRAS, 158 of them common to both.
 
 ## Field map
 
 | Bits | Grade | What the image shows |
 |---|---|---|
-| 64..71 | Established for the measurement; inferred as an opcode | Knowing these eight bits removes 20.42 of the 53.81 bits of entropy in bits 0..63. Of 256 possible values, 167 occur. Five values cover 55.5% of the nonzero words and 38 cover 90.3%. No single bit in 0..63 is a pure extension of this field. The opcode reading conflicts with `GE11.h`; the per-layout reading below supersedes it as a decoder boundary ([conflicts](#conflicts-with-ge11h)). |
+| 64..71 | Software expectation for the measurement; inferred as an opcode | Knowing these eight bits removes 20.42 of the 53.81 bits of entropy in bits 0..63. Of 256 possible values, 167 occur. Five values cover 55.5% of the nonzero words and 38 cover 90.3%. No single bit in 0..63 is a pure extension of this field. The opcode reading conflicts with `GE11.h`; the per-layout reading below supersedes it as a decoder boundary ([conflicts](#conflicts-with-ge11h)). |
 | 56..63 | Inferred | Within one opcode class, exactly one of these eight bits is set in 97.8% of the class's words. Read as a transfer-mode or unit selector. |
 | 44..55 | Inferred | One coupled block, with neighbouring bits tied together at every join inside it. In two of the three address-carrying classes, one bit in this block separates words that carry a usable address from words whose low field is zero, with no exceptions. In a third class the whole block takes only 8 of its 4096 values across 1061 words, which reads as an instruction identity rather than an operand. |
 | 16..43 | Unknown | No boundary inside this range is pinned by adjacent-bit coupling, by conditional entropy, or by any operand-shape test tried. |
-| 0..15 | Established for the correspondence; inferred as a program-counter target | In the mode-selected words of the three address-carrying classes, the field names a labeled routine entry in the program's own word index space. |
+| 0..15 | Software expectation for the correspondence; inferred as a program-counter target | In the mode-selected words of the three address-carrying classes, the field names a labeled routine entry in the program's own word index space. |
 
 ### The 16-bit address correspondence
 
-- **Established.** Widening the low field one bit at a time and counting the
+- **Software expectation.** Widening the low field one bit at a time and counting the
   distinct labeled entries it reaches, the count stops growing at 16 bits. The
   program's index space is 62973 words, and a 16th bit is needed to reach its
   top. A 17th bit adds no entries.
-- **Established.** The correspondence survives a displacement control. Shifting
+- **Software expectation.** The correspondence survives a displacement control. Shifting
   every symbol-table address by one constant, over 520 displacements from -256
   to +256 plus eight larger ones, never beats the true offset in the three
   classes. The z-scores are 36.9, 43.6 and 33.9. The same control run against
@@ -69,7 +69,7 @@ The per-layout reading near the end of this page (calls are group 0, returns are
   and the largest mode group, whose low field reads as a uniform number); return
   for rank 12. Rank 3 fits no single predicate and stays unknown. None of these
   is confirmed.
-- **Established negative.** A sequencing-only interpreter built on those roles
+- **Software expectation, negative.** A sequencing-only interpreter built on those roles
   reached 872 of the 45641 nonzero words (1.9%) when run from the first word of
   each section, with zero words falling through. It reached 55 of the 1025
   labeled entries. The roles as stated do not reproduce the routine structure.
@@ -88,28 +88,28 @@ The per-layout reading near the end of this page (calls are group 0, returns are
 
 ## Unknown and out of scope
 
-- **Unknown.** Arithmetic semantics. No operation's effect is established by
+- **Unknown.** Arithmetic semantics. No operation's effect is software expectation by
   these files. Searched the kernel's and library's download routines, the IRIX 6.5.7 diagnostic's geometry-engine tests and
   design notes, and the OCTANE Technical Report: none states what an opcode does, and the diagnostic's only microcode is a
   precompiled hex image with a symbol table but no assembler or listing. Would be settled by running a module of a shipped image on a board
   (or an instruction-set model checked against one) with operands of known answer, or by an instruction-set description.
 - **Unknown.** The operand field, bits 16..43.
-- **Established negative.** No contiguous three-bit field selects one of three
+- **Software expectation, negative.** No contiguous three-bit field selects one of three
   cores in the way a three-core layout would suggest. Within the largest class,
   46 of the 62 three-bit windows use all eight of their values. How per-core
   selection is encoded is unknown.
-- **Established negative.** No contiguous field in the word is bounded at 2559,
+- **Software expectation, negative.** No contiguous field in the word is bounded at 2559,
   so no field addresses a 2560-word working memory the way a window would. The
   size of the working memory is not settled by these files; see the conflict
   below.
-- **Established negative, with the windows.** Taking the 6.5.30 InfiniteReality program's classes by frequency (re-measured
+- **Software expectation, negative, with the windows.** Taking the 6.5.30 InfiniteReality program's classes by frequency (re-measured
   for this page over the 45,641 non-zero words): in the largest class (9,518 words) no twelve-bit window has a maximum
   below 2,560. The closest by fit, bits 43..54, has all but one word of the class under 2,560 and still reaches 3,836
   (168 distinct values). In the second-largest class (7,136 words) bits 43..54 and bits 32..43 are bounded, at maxima of
   2,066 and 2,344, but take only 91 and 89 distinct values, which is not a pointer exercising a memory. In the third class
   (3,106 words) bits 51..62 and 50..61 are bounded too, at 2,192 and 2,464 with 34 and 35 distinct values. A bounded window
   with that few values is part of the instruction's identity, not an address into a 2,560-word memory.
-- **Established negative.** In the largest class 46 of the 62 three-bit windows use all eight values, and 40 of 62 in the
+- **Software expectation, negative.** In the largest class 46 of the 62 three-bit windows use all eight values, and 40 of 62 in the
   second class; the one-hot field is eight bits wide (bits 56..63 in the third class, above), not three.
 - **Control-flow interpreter on the MGRAS image.** The analysis ran the sequencing interpreter on the MGRAS program
   with its entry-like indices standing in for labels and reports that it fails the same way as on InfiniteReality; for rank 3,
@@ -119,7 +119,7 @@ The per-layout reading near the end of this page (calls are group 0, returns are
 ## Measurements behind the field map and control-flow readings
 
 All figures are measurements of the shipped 6.5.30 InfiniteReality program (45,641 non-zero words, 62,973-word index space,
-1,025 distinct labelled entries) unless a row says MGRAS; each is a statistic about the file, so it is **established** as a
+1,025 distinct labelled entries) unless a row says MGRAS; each is a statistic about the file, so it is **software expectation** as a
 measurement, while the role it suggests keeps the grade stated in the tables above. Classes are named by frequency rank, not
 value, because a field value read from a program is payload.
 
@@ -154,7 +154,7 @@ or follows a rank-12 word; 7,391 indices, 11.7% of the space) gives z = 13.8, 11
 | 8, call | 1,061 | a two-bit predicate chosen from the image's own marker selects 182 of its 386 address-carrying words; 74.7% of their destinations are labelled entries against 39.9% for the class; each of the 182 is followed by code reachable by no other edge; none of its targets is local |
 | 1, jump (mode-selected words) | 9,518 | a two-bit predicate selects 156 of 4,319 address-carrying words; 100.0% of destinations are labelled entries against 13.5% for the class; followed by padding 53.2% of the time against 14.4% for the program (not independent evidence of a terminator, see below) |
 | 1, conditional branch (near modes) | about 1,000 | grouped by bits 56..63, four values have targets within 64 indices 41.5%, 32.6%, 21.3% and 12.9% of the time; the largest group's local targets run 74 forward and 104 backward, median distance 25 |
-| 1, not a transfer | 3,197 | low bits have a median target distance of 39,994 in a 62,973-word space and land on a labelled entry 2.0% of the time (**established negative**: a uniform 16-bit number) |
+| 1, not a transfer | 3,197 | low bits have a median target distance of 39,994 in a 62,973-word space and land on a labelled entry 2.0% of the time (**software expectation, negative**: a uniform 16-bit number) |
 | 12, return | 714 | the opcode most enriched as the last real word before a labelled entry (9.1% of predecessors against 1.56% of the program); 13.0% of its words have a labelled entry as next non-zero word against 2.4% for a random word; 697 of 714 hold a low field past the end of the program; it accounts for 93 of 1,023 predecessors |
 | 3 | 3,106 | targets enriched at z = 43.6; 97.9% followed by ordinary code; no one- or two-bit predicate separates its address-carrying words (best 0.263 against 0.206): **unknown** |
 
@@ -167,7 +167,7 @@ almost never all zero (5 of 1,025, against 27.0% of the program); the word befor
 against 28.9% for a random sample. Of the 1,025 entries, one is at word 0 and one (12,288, the second section's start) follows the declared hole, so 1,023 have a listed predecessor; both the 505 and the counts below use those 1,023 (recomputed from the 6.5.30 `ge.hex` and `ge_symbols`). Zero-run lengths before an entry (518 none, 138 one, 31 two, 196 three, 59 four, 6 five, 4 six, 25
 seven, 46 eight) are as listed above.
 
-**All-zero words are not terminators** (**established negative**). Counting words inside labelled extents (from a label up to the
+**All-zero words are not terminators** (**software expectation, negative**). Counting words inside labelled extents (from a label up to the
 zero run, if any, directly before the next label) rather than whole-index extents: 15,258 of 60,899 are all zero and 749 of the
 1,025 extents hold at least one in their interior (the whole-index count above is 17,332 of 62,973 and 836 of 1,025; the two
 differ only in where an extent is taken to end). Across the 85 opcode classes of 30 words or more the rate at which a zero word
@@ -218,7 +218,7 @@ layout 15 a 32-bit immediate in bits 0-31) and decode operations, conditions, tr
 diagnostic's expected results and the IMPACT GE11 diagnostic built from the same test source. In that reading no fixed byte is the
 opcode; calls are group 0, returns are indirect transfers in groups 4 and 5, and the end of a command is an indirect transfer in
 group 31. The two diagnostic programs hold 931 identical words, so the MGRAS and InfiniteReality programs sharing one word is
-**established**. Where role readings differ from the measurements above, the per-layout reading supersedes them; the entropy
+**software expectation**. Where role readings differ from the measurements above, the per-layout reading supersedes them; the entropy
 measurements stand.
 
 **Checks a consumer of this format should make** (software expectations for a loader): refuse a container whose region chain does not
@@ -233,7 +233,7 @@ These are not resolved here. `GE11.h` remains the reading this repository
 ships, and this page does not change it.
 
 - **Form and thread fields.** `GE11.h` gives W[70:67] as a form selector with 15
-  layouts and W[71] as a thread bit, both established by wiring (each decoded-record
+  layouts and W[71] as a thread bit, both software expectation by wiring (each decoded-record
   field equals a W bit in every word of a form). The field map above reads bits 64..71
   as one opcode byte. Both fit the entropy figures but cannot both be the decoder's
   field boundaries. The byte's statistics stand as measurements; as a decoder
@@ -246,6 +246,6 @@ ships, and this page does not change it.
   source. A published architecture description used in the source analysis gives
   2,560 words; it is not held here, and the OCTANE Technical Report (section 4.2.2)
   gives no memory sizes. The image files cannot settle the size. Treat 2,048 as the
-  repository's unsourced value and 2,560 as secondary; the largest working-memory
+  repository's unsourced value and 2,560 as second-hand (inferred); the largest working-memory
   address a shipped program uses, or the IDE diagnostic's working-memory test range,
   would settle it.

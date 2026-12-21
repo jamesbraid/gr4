@@ -4,13 +4,13 @@ Each entry gives one ioctl request number from the graphics device driver, as th
 senders are read from the rendered call sites of the named binary, in impactpc.so (the X driver) or
 libGLcore.so (the GL library), with the addresses written as virtual addresses in that binary. The
 meaning of a request is taken from the kernel-side command map where the repository has one (see the
-established entries), and otherwise is inferred from the sender's argument pattern and the calls around
+software expectation entries), and otherwise is inferred from the sender's argument pattern and the calls around
 the send. Where the sender does not settle a sub-fact, the entry marks it unknown.
 
 ## The generic graphics-device queries that find an IMPACT board
 
 Separate from the `0x6d67xxxx` requests below: the kernel's generic graphics device (`/dev/graphics`) answers a small
-numbered set of requests that any graphics board registers into. Established from the installed `sys/gfx.h` header (request
+numbered set of requests that any graphics board registers into. Software expectation from the installed `sys/gfx.h` header (request
 numbers as plain integers, not encoded words): `GFX_GETNUM_BOARDS` is 101 and `GFX_GETBOARDINFO` is 102 (the others are attach 103,
 detach 104, is-managed 105, initialize 106, start 107, download 108, blank screen 109, map all 110, label 111, re-attach 112 and
 set-diagnostic-flag 113; board-private commands start at 10000). `GFX_GETBOARDINFO` takes `{board, buf, len}`: a board number
@@ -61,7 +61,7 @@ reply**.
   `simTest` flag is set. On a negative return it prints a message, calls `ge11_diag_end` and exits, and on
   success it stores to `hw_pipe`. The send is conditional on `simTest`, as the acquire request is.
 
-- `0x6d670009`: **Established.** The geometry-engine configuration request, named `MGRAS_GE11_CONFIG` in the loader's own error text. The loader gfxinit (its routine mgras_init at 0x10009b00 in the 6.5.0 build) sends it once per board after the host-interface and geometry-engine downloads, with twelve 32-bit words built from the host-interface listing and printed as config_args: context base, size and maximum, the get-data token (162), and eight register-shadow offsets. The words and their values are in [microcode-download.md](microcode-download.md#what-the-loader-tells-the-kernel-afterwards-established). What the kernel does with them is not read.
+- `0x6d670009`: **Software expectation.** The geometry-engine configuration request, named `MGRAS_GE11_CONFIG` in the loader's own error text. The loader gfxinit (its routine mgras_init at 0x10009b00 in the 6.5.0 build) sends it once per board after the host-interface and geometry-engine downloads, with twelve 32-bit words built from the host-interface listing and printed as config_args: context base, size and maximum, the get-data token (162), and eight register-shadow offsets. The words and their values are in [microcode-download.md](microcode-download.md#what-the-loader-tells-the-kernel-afterwards-software-expectation). What the kernel does with them is not read.
 
 - `0x6d67000a`: **Inferred.** A request with no argument buffer. `mgrasKernInit` in impactpc.so sends it
   at 0x5e3d5bac with a null third argument, after the single-slot request 0x6d67000b at 0x5e3d5b2c and
@@ -69,7 +69,7 @@ reply**.
   0xda70bd4 with the same null argument, on a path whose guard is unknown. Being sent once at screen init
   and again on the context-bind path is the fact the inferred reading rests on.
 
-- `0x6d67000b`: **Established.** The single-slot table request. Its first argument word is a flag set
+- `0x6d67000b`: **Software expectation.** The single-slot table request. Its first argument word is a flag set
   (bit 2 says a list is given, bit 3 a flush, bits 0 and 1 a release) and its second is the slot number.
   Per the dispatcher reading recorded in questions/README.md section 20, for the 6.5.13f and 6.5.30m
   builds named there, the kernel-side senders are `mgrasKernInit`, which installs slot 0 with flags 0xC
@@ -84,7 +84,7 @@ reply**.
   A failed call reports through ErrorF (0x5e3d5d8c). The block and the record layout are unknown, so the
   entry says only that the request is sent with the pinned block in place.
 
-- `0x6d67000d`: **Established.** The multi-slot table request, the counterpart of `0x6d67000b` named in the
+- `0x6d67000d`: **Software expectation.** The multi-slot table request, the counterpart of `0x6d67000b` named in the
   same dispatcher reading (questions/README.md section 20). The GL library senders are
   `__glMgr_LockMultiDMAPool`, which sends it at 0xdade3dc after an indirect call at 0xdade308, and
   `__glMgr_UnlockMultiDMAPool`, which sends the same request at 0xdade478 and then clears words at the
@@ -92,12 +92,12 @@ reply**.
   device for pool space. `mgrTM_FreeDMAPool` sends it again with a3 = 1 and a4 = 3, which is inferred as
   the release call from the argument pattern.
 
-- `0x6d67000e`: **Established.** The replace table request, named in the dispatcher reading of
+- `0x6d67000e`: **Software expectation.** The replace table request, named in the dispatcher reading of
   questions/README.md section 20 as the request that replaces a table's contents. Its texture-side
   sender is `mgrTM_LockSaveData` in libGLcore.so, which sends the four-word save descriptor at
   0xdabe368 on one of two paths. Which of the two paths is taken is unknown.
 
-- `0x6d67000f`: **Established.** The append table request, named in the dispatcher reading of
+- `0x6d67000f`: **Software expectation.** The append table request, named in the dispatcher reading of
   questions/README.md section 20. Its texture-side sender is `mgrTM_AppendPages` in libGLcore.so at
   0xdabe1a4, which sends the page records it has built, and on another path sends `0x6d670029` instead.
 
@@ -124,7 +124,7 @@ reply**.
   two routines, in the same alternating pattern (`__glMgrAllocERAM` at 0xdae45d8 through 0xdae4b44), so
   the pairing is the fact this entry rests on. Its order within the pair is unknown.
 
-- `0x6d670014`: **Established.** The set-genlock request. The X server's error text names it `MGRAS_SET_GENLOCK`
+- `0x6d670014`: **Software expectation.** The set-genlock request. The X server's error text names it `MGRAS_SET_GENLOCK`
   (`mgrasSetScrnGlock`); the kernel copies in eight bytes and calls `MgrasSetGenlock`, which sets or clears bits 5 and 6
   of VC3 register `0x1e` from the two words and then writes the board configuration word at `0x072408`. The first word is
   the sync-output side, the second the genlock-slave side, which the X server takes from a per-screen value that must be 0 or 1.
@@ -136,7 +136,7 @@ reply**.
   __glMgrWaitForDMARead. `mgrTM_SR_TexRead` sends the same request. The flags passed in a7 (0x4 and 0x8000)
   are unknown.
 
-- `0x6d670016`: **Established** as the kernel's video-texture transfer request, **inferred** as to the library's use.
+- `0x6d670016`: **Software expectation** as the kernel's video-texture transfer request, **inferred** as to the library's use.
   The kernel's switch copies in 0x28 bytes, calls `MgrasVidTextureXfer` and copies the record back. A zero word at +4 of the
   record calls the Digital Video driver's `srvVidTextureXfer` directly; a nonzero word first checks the window's fault state
   (`RRM_CheckValidFault`), takes a per-board semaphore and sleeps in one-tick timeouts while a board flag is zero, then calls it. `mgrTM_VidTexWait` in libGLcore.so sends it only
@@ -152,7 +152,7 @@ reply**.
   libGLcore.so sends it at 0xda71198, after a printf call at 0xda71180, and reports a failed call through
   perror and abort at 0xda711ac and 0xda711b8. The constant is the only argument fact shown.
 
-- `0x6d67001b`: **Established** for the send site and the kernel path, **software expectation** for the
+- `0x6d67001b`: **Software expectation** for the send site and the kernel path, **software expectation** for the
   request's role. `MGRAS_LOAD_VIDEO_FORMAT_COMBINATION`, which hands one video-format combination for the
   multi-channel option to the driver. The role rests on the sender's message, not on a statement from the
   kernel. The name is the failure message in impactpc.so: the routine whose frame opens at 0x5e3dc490 sends
@@ -172,11 +172,11 @@ reply**.
   and the unnamed routine at 0x5e3d9530 send it too; the 8-bit and 16-bit gamma loaders call that unnamed
   routine at 0x5e3d9a3c and 0x5e3d9d70.
 
-- `0x6d67001e`: **Established.** The texture share request, named as such in the dispatcher reading of
+- `0x6d67001e`: **Software expectation.** The texture share request, named as such in the dispatcher reading of
   questions/README.md section 20. Its sender is `MakeCurrentRead` in libGLcore.so at 0xda70fc8, with a
   stack buffer at sp-168 as the third argument. The same routine sends `0x6d670027` at 0xda70f54.
 
-- `0x6d67001f`: **Established.** The release request for table entries, named as the release request in the
+- `0x6d67001f`: **Software expectation.** The release request for table entries, named as the release request in the
   dispatcher reading of questions/README.md section 20. Its texture-side senders are
   `mgrTM_UnlockSaveData`, which sends at 0xdabe494 a temporary array sized by the halfword at a1+36 and
   frees it afterward, and `mgrTM_UnlockPages`, which sends at 0xdabe608 a page list from a stack buffer at
@@ -187,7 +187,7 @@ reply**.
   and sends `0x6d67000d` to ask the device for pool space. The request is inferred to open the pool setup
   because it is the first device request in that routine.
 
-- `0x6d670027`: **Established.** Registers one user-memory region with the driver, once per board.
+- `0x6d670027`: **Software expectation.** Registers one user-memory region with the driver, once per board.
   In the 6.5.0 base-set kernel `MgrasPrivate` (mgras.o, 0x56a8) copies in a 16-byte record at 0x5d00 and
   calls `MgrasSetTgvRgn` (mgras.o, 0x2e88) at 0x6680. That routine returns 14 when the board's private
   data already holds a region (the word at +0x450 is nonzero, tested at 0x2e94). Otherwise it checks the

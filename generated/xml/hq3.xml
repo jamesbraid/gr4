@@ -2,7 +2,7 @@
 <!-- generated from devices/hq3/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 3fcdfcface2760553b33f74f35436dec4d85bbd9eee23080d5f9080fd173a78a -->
+<!-- input sha256 a78f91b4c444b7f1a491c4cfb69e6246c26e9212896e441db5fae3cd8a2e0cf2 -->
 <genxml unit="hq3" prefix="HQ" title="host interface and command processor registers for the Impact graphics subsystem" from="driver and diagnostic readings">
   <doc>Host interface and command processor registers of the Impact graphics subsystem.</doc>
   <space name="hq3_regs" unit="reg"/>
@@ -36,19 +36,19 @@
   </struct>
   <struct name="FLAG_CTX" size="4" grade="inferred" from="driver and diagnostic readings" register="yes" offset="0x4001" access="rw" space="hq3_regs" reset="unknown">
   </struct>
-  <struct name="FLAG_SET_PRIV" size="4" grade="established" from="driver and diagnostic readings" register="yes" offset="0x4002" access="rw" space="hq3_regs" reset="unknown">
+  <struct name="FLAG_SET_PRIV" size="4" grade="software expectation" from="driver and diagnostic readings" register="yes" offset="0x4002" access="rw" space="hq3_regs" reset="unknown">
   </struct>
   <struct name="FLAG_CLR_PRIV" size="4" grade="inferred" from="driver and diagnostic readings" register="yes" offset="0x4003" access="w" space="hq3_regs" reset="unknown">
   </struct>
-  <struct name="FLAG_ENAB_SET" size="4" grade="established" from="driver and diagnostic readings" register="yes" offset="0x4004" access="rw" space="hq3_regs" reset="unknown">
+  <struct name="FLAG_ENAB_SET" size="4" grade="software expectation" from="driver and diagnostic readings" register="yes" offset="0x4004" access="rw" space="hq3_regs" reset="unknown">
   </struct>
   <struct name="FLAG_ENAB_CLR" size="4" grade="inferred" from="driver and diagnostic readings" register="yes" offset="0x4005" access="w" space="hq3_regs" reset="unknown">
   </struct>
-  <struct name="INTR_ENAB_SET" size="4" grade="established" from="driver and diagnostic readings" register="yes" offset="0x4006" access="rw" space="hq3_regs" reset="unknown">
-    <field name="dfifo_below_low" start="31" size="1" type="uint" grade="established"/>
-    <field name="dfifo_above_high" start="30" size="1" type="uint" grade="established"/>
-    <field name="cfifo_below_low" start="27" size="1" type="uint" grade="established"/>
-    <field name="cfifo_above_high" start="26" size="1" type="uint" grade="established"/>
+  <struct name="INTR_ENAB_SET" size="4" grade="software expectation" from="driver and diagnostic readings" register="yes" offset="0x4006" access="rw" space="hq3_regs" reset="unknown">
+    <field name="dfifo_below_low" start="31" size="1" type="uint" grade="software expectation"/>
+    <field name="dfifo_above_high" start="30" size="1" type="uint" grade="software expectation"/>
+    <field name="cfifo_below_low" start="27" size="1" type="uint" grade="software expectation"/>
+    <field name="cfifo_above_high" start="26" size="1" type="uint" grade="software expectation"/>
     <test value="0x4400e200" kind="vector">
       <expect field="cfifo_above_high" value="1"/>
       <expect field="cfifo_below_low" value="0"/>
@@ -157,11 +157,11 @@
     <field name="ge_diag" start="18" size="1" type="uint" grade="inferred"/>
     <field name="ge_data" start="17" size="1" type="uint" grade="inferred"/>
     <field name="done" start="16" size="1" type="uint" grade="inferred"/>
-    <field name="dma_access_or_stack_overflow" start="15" size="1" type="uint" grade="established"/>
-    <field name="cfifo_privilege_violation" start="14" size="1" type="uint" grade="established"/>
-    <field name="dma_address_error" start="13" size="1" type="uint" grade="established"/>
+    <field name="dma_access_or_stack_overflow" start="15" size="1" type="uint" grade="software expectation"/>
+    <field name="cfifo_privilege_violation" start="14" size="1" type="uint" grade="software expectation"/>
+    <field name="dma_address_error" start="13" size="1" type="uint" grade="software expectation"/>
     <field name="buffer_swap" start="10" size="1" type="uint" grade="inferred"/>
-    <field name="ucode_error" start="9" size="1" type="uint" grade="established"/>
+    <field name="ucode_error" start="9" size="1" type="uint" grade="software expectation"/>
     <field name="tlb_miss" start="7" size="1" type="uint" grade="inferred"/>
     <field name="context_loaded" start="6" size="1" type="uint" grade="inferred"/>
     <field name="dma_done" start="4" size="1" type="uint" grade="inferred"/>
@@ -205,13 +205,13 @@
   <struct name="CFIFO_CTL" size="4" grade="inferred" from="driver and diagnostic readings">
     <doc>Command-FIFO control word (bit 31 clear). The word every OpenGL library
 entry point stores first; the data words follow.</doc>
-    <field name="pixel" start="31" size="1" type="uint" grade="established"/>
+    <field name="pixel" start="31" size="1" type="uint" grade="software expectation"/>
     <field name="pad_flag" start="30" size="1" type="uint" grade="inferred"/>
-    <field name="convert" start="23" size="7" type="uint" grade="established"/>
-    <field name="kernel" start="22" size="1" type="uint" grade="established"/>
-    <field name="sync" start="21" size="1" type="uint" grade="established"/>
-    <field name="command" start="8" size="13" type="uint" grade="established"/>
-    <field name="bytes" start="0" size="8" type="uint" grade="established"/>
+    <field name="convert" start="23" size="7" type="uint" grade="software expectation"/>
+    <field name="kernel" start="22" size="1" type="uint" grade="software expectation"/>
+    <field name="sync" start="21" size="1" type="uint" grade="software expectation"/>
+    <field name="command" start="8" size="13" type="uint" grade="software expectation"/>
+    <field name="bytes" start="0" size="8" type="uint" grade="software expectation"/>
     <test value="0x39000006" kind="vector">
       <expect field="bytes" value="6"/>
       <expect field="command" value="0"/>
@@ -258,8 +258,8 @@ own context at creation). Formerly CTX_W1.</doc>
     <field name="nothing_saved" start="30" size="1" type="uint" grade="inferred"/>
     <field name="window_changed" start="29" size="1" type="uint" grade="inferred"/>
     <field name="field_28" start="28" size="1" type="uint" grade="unknown"/>
-    <field name="xserver_shadow" start="27" size="1" type="uint" grade="established"/>
-    <field name="banks_changed" start="26" size="1" type="uint" grade="established"/>
+    <field name="xserver_shadow" start="27" size="1" type="uint" grade="software expectation"/>
+    <field name="banks_changed" start="26" size="1" type="uint" grade="software expectation"/>
     <test value="0xc000000" kind="vector">
       <expect field="banks_changed" value="1"/>
       <expect field="xserver_shadow" value="1"/>
@@ -267,9 +267,9 @@ own context at creation). Formerly CTX_W1.</doc>
       <expect field="first_load" value="0"/>
     </test>
   </struct>
-  <constant name="BFIFO_DELAY_DEFAULT" value="0x64" grade="established"/>
-  <constant name="BFIFO_HIWATER_DEFAULT" value="0x8" grade="established"/>
-  <constant name="BFIFO_LOWATER_DEFAULT" value="0x2" grade="established"/>
+  <constant name="BFIFO_DELAY_DEFAULT" value="0x64" grade="software expectation"/>
+  <constant name="BFIFO_HIWATER_DEFAULT" value="0x8" grade="software expectation"/>
+  <constant name="BFIFO_LOWATER_DEFAULT" value="0x2" grade="software expectation"/>
   <constant name="BFIFO_MAX" value="0x10" grade="inferred"/>
   <constant name="CFIFO_CLASS_DMA_BANK_HOST" value="0x8" grade="inferred"/>
   <constant name="CFIFO_CLASS_DMA_BANK_SECOND" value="0xa" grade="inferred"/>
@@ -345,54 +345,54 @@ own context at creation). Formerly CTX_W1.</doc>
   <constant name="CFIFO_CMD_VALIDATE_BANKS" value="0x98" grade="inferred"/>
   <constant name="CFIFO_CMD_VIEWPORT" value="0x33" grade="inferred"/>
   <constant name="CFIFO_CMD_WINDOW_CLIP_PACKET" value="0xe4" grade="inferred"/>
-  <constant name="CFIFO_DELAY_DEFAULT" value="0x64" grade="established"/>
-  <constant name="CFIFO_HIWATER_DEFAULT" value="0x28" grade="established"/>
-  <constant name="CFIFO_LOWATER_DEFAULT" value="0x14" grade="established"/>
-  <constant name="CTX_BANK_WORD_FIRST" value="0x10" grade="established"/>
-  <constant name="CTX_BANK_WORD_SECOND" value="0x11" grade="established"/>
+  <constant name="CFIFO_DELAY_DEFAULT" value="0x64" grade="software expectation"/>
+  <constant name="CFIFO_HIWATER_DEFAULT" value="0x28" grade="software expectation"/>
+  <constant name="CFIFO_LOWATER_DEFAULT" value="0x14" grade="software expectation"/>
+  <constant name="CTX_BANK_WORD_FIRST" value="0x10" grade="software expectation"/>
+  <constant name="CTX_BANK_WORD_SECOND" value="0x11" grade="software expectation"/>
   <constant name="CTX_XSERVER_WORD_FIRST" value="0x12" grade="inferred"/>
   <constant name="CTX_XSERVER_WORD_LAST" value="0x27" grade="inferred"/>
-  <constant name="DFIFO_DELAY_DEFAULT" value="0x64" grade="established"/>
-  <constant name="DFIFO_HIWATER_DEFAULT" value="0x28" grade="established"/>
-  <constant name="DFIFO_LOWATER_DEFAULT" value="0x14" grade="established"/>
-  <constant name="INIT_BFIFO_DELAY" value="0x8c" grade="established"/>
-  <constant name="INIT_BFIFO_HIWATER" value="0x6" grade="established"/>
-  <constant name="INIT_BFIFO_LOWATER" value="0x2" grade="established"/>
-  <constant name="INIT_CFIFO_DELAY" value="0x64" grade="established"/>
-  <constant name="INIT_CFIFO_HIWATER" value="0x20" grade="established"/>
-  <constant name="INIT_CFIFO_LOWATER" value="0x14" grade="established"/>
-  <constant name="INIT_CONFIG" value="0x7e8c" grade="established"/>
-  <constant name="INIT_DFIFO_DELAY" value="0xfff" grade="established"/>
-  <constant name="INIT_DFIFO_HIWATER" value="0x28" grade="established"/>
-  <constant name="INIT_DFIFO_LOWATER" value="0x14" grade="established"/>
-  <constant name="INIT_FLAG_ENABLE" value="0x11000f" grade="established"/>
-  <constant name="INIT_GIO_CONFIG" value="0x765b900f" grade="established"/>
-  <constant name="INIT_INTR_ENABLE" value="0x4400e200" grade="established"/>
-  <constant name="TLB_ENTRIES" value="0x20" grade="established"/>
-  <constant name="TLB_PAGE_SHIFT" value="0xc" grade="established"/>
-  <constant name="TOKEN_CLIENT_GE_DMA_SETUP" value="0x9d" grade="established"/>
+  <constant name="DFIFO_DELAY_DEFAULT" value="0x64" grade="software expectation"/>
+  <constant name="DFIFO_HIWATER_DEFAULT" value="0x28" grade="software expectation"/>
+  <constant name="DFIFO_LOWATER_DEFAULT" value="0x14" grade="software expectation"/>
+  <constant name="INIT_BFIFO_DELAY" value="0x8c" grade="software expectation"/>
+  <constant name="INIT_BFIFO_HIWATER" value="0x6" grade="software expectation"/>
+  <constant name="INIT_BFIFO_LOWATER" value="0x2" grade="software expectation"/>
+  <constant name="INIT_CFIFO_DELAY" value="0x64" grade="software expectation"/>
+  <constant name="INIT_CFIFO_HIWATER" value="0x20" grade="software expectation"/>
+  <constant name="INIT_CFIFO_LOWATER" value="0x14" grade="software expectation"/>
+  <constant name="INIT_CONFIG" value="0x7e8c" grade="software expectation"/>
+  <constant name="INIT_DFIFO_DELAY" value="0xfff" grade="software expectation"/>
+  <constant name="INIT_DFIFO_HIWATER" value="0x28" grade="software expectation"/>
+  <constant name="INIT_DFIFO_LOWATER" value="0x14" grade="software expectation"/>
+  <constant name="INIT_FLAG_ENABLE" value="0x11000f" grade="software expectation"/>
+  <constant name="INIT_GIO_CONFIG" value="0x765b900f" grade="software expectation"/>
+  <constant name="INIT_INTR_ENABLE" value="0x4400e200" grade="software expectation"/>
+  <constant name="TLB_ENTRIES" value="0x20" grade="software expectation"/>
+  <constant name="TLB_PAGE_SHIFT" value="0xc" grade="software expectation"/>
+  <constant name="TOKEN_CLIENT_GE_DMA_SETUP" value="0x9d" grade="software expectation"/>
   <constant name="TOKEN_CLIENT_POLYGON_STIPPLE_LOAD" value="0x4e" grade="inferred"/>
-  <constant name="TOKEN_READBACK_BEGIN" value="0x96" grade="established"/>
-  <constant name="TOKEN_READBACK_END" value="0x97" grade="established"/>
-  <constant name="TOKEN_SECOND_TEXMODE" value="0x5f" grade="established"/>
-  <constant name="TOKEN_START_GE_COUNT" value="0xff" grade="established"/>
-  <constant name="TOKEN_TEX_BASE_WRITE" value="0xeb" grade="established"/>
-  <constant name="TOKEN_TEX_READ_SETUP" value="0xe5" grade="established"/>
-  <constant name="TOKEN_TEX_RESTORE_PREP" value="0xe3" grade="established"/>
-  <constant name="TOKEN_TEX_WRITE_SETUP" value="0xd8" grade="established"/>
-  <constant name="TOKEN_TRANSFER_DONE" value="0xda" grade="established"/>
-  <constant name="UCODE_CONFIG_DEFAULT_GIO" value="0x7e8c" grade="established"/>
-  <constant name="UCODE_CONFIG_DEFAULT_XIO" value="0x108c" grade="established"/>
+  <constant name="TOKEN_READBACK_BEGIN" value="0x96" grade="software expectation"/>
+  <constant name="TOKEN_READBACK_END" value="0x97" grade="software expectation"/>
+  <constant name="TOKEN_SECOND_TEXMODE" value="0x5f" grade="software expectation"/>
+  <constant name="TOKEN_START_GE_COUNT" value="0xff" grade="software expectation"/>
+  <constant name="TOKEN_TEX_BASE_WRITE" value="0xeb" grade="software expectation"/>
+  <constant name="TOKEN_TEX_READ_SETUP" value="0xe5" grade="software expectation"/>
+  <constant name="TOKEN_TEX_RESTORE_PREP" value="0xe3" grade="software expectation"/>
+  <constant name="TOKEN_TEX_WRITE_SETUP" value="0xd8" grade="software expectation"/>
+  <constant name="TOKEN_TRANSFER_DONE" value="0xda" grade="software expectation"/>
+  <constant name="UCODE_CONFIG_DEFAULT_GIO" value="0x7e8c" grade="software expectation"/>
+  <constant name="UCODE_CONFIG_DEFAULT_XIO" value="0x108c" grade="software expectation"/>
   <constant name="UCODE_DISPATCH_SLOT_WORDS" value="0x2" grade="inferred"/>
-  <constant name="UCODE_FORCE_STATUS_SET_GIO" value="0x62000000" grade="established"/>
-  <constant name="UCODE_FORCE_STATUS_SET_XIO" value="0xea000000" grade="established"/>
-  <constant name="UCODE_IMAGE_WORDS" value="0x1400" grade="established"/>
-  <constant name="UCODE_LISTING_CONTEXT_BASE_OFFSET" value="0x380" grade="established"/>
-  <constant name="UCODE_LISTING_CONTEXT_SIZE_OFFSET" value="0x384" grade="established"/>
-  <constant name="UCODE_LISTING_READ_BYTES" value="0x82c" grade="established"/>
-  <constant name="UCODE_RAM_OFFSET_GIO" value="0x40000" grade="established"/>
-  <constant name="UCODE_RAM_OFFSET_XIO" value="0x50000" grade="established"/>
+  <constant name="UCODE_FORCE_STATUS_SET_GIO" value="0x62000000" grade="software expectation"/>
+  <constant name="UCODE_FORCE_STATUS_SET_XIO" value="0xea000000" grade="software expectation"/>
+  <constant name="UCODE_IMAGE_WORDS" value="0x1400" grade="software expectation"/>
+  <constant name="UCODE_LISTING_CONTEXT_BASE_OFFSET" value="0x380" grade="software expectation"/>
+  <constant name="UCODE_LISTING_CONTEXT_SIZE_OFFSET" value="0x384" grade="software expectation"/>
+  <constant name="UCODE_LISTING_READ_BYTES" value="0x82c" grade="software expectation"/>
+  <constant name="UCODE_RAM_OFFSET_GIO" value="0x40000" grade="software expectation"/>
+  <constant name="UCODE_RAM_OFFSET_XIO" value="0x50000" grade="software expectation"/>
   <constant name="UCODE_RAM_WORDS" value="0x1800" grade="inferred"/>
-  <constant name="UCODE_VERIFY_FLAG_WAIT" value="0x40000" grade="established"/>
-  <constant name="UCODE_WORD_MASK" value="0xffffff" grade="established"/>
+  <constant name="UCODE_VERIFY_FLAG_WAIT" value="0x40000" grade="software expectation"/>
+  <constant name="UCODE_WORD_MASK" value="0xffffff" grade="software expectation"/>
 </genxml>

@@ -18,7 +18,7 @@ The timing arithmetic, file layout and retrace behaviour are in [display-timing.
   same stores and tables ([readback and derivation](timing-readback-and-derivation.md#what-the-proms-do)):
   they carry the same library and record 0 data, so the PROM's sequence is a software expectation that
   the code runs as here, with the differences that page lists.
-- **Established** means a store, load or constant at the named object and address. Names of
+- **Software expectation** means a store, load or constant at the named object and address. Names of
   registers and fields are the ones used elsewhere in this repository; where a role is not settled
   the entry says so. Nothing here was observed on a board.
 - Offsets are from the board's widget window (offset 0 is the widget identification word). All
@@ -47,17 +47,17 @@ The timing arithmetic, file layout and retrace behaviour are in [display-timing.
 
    | Offset | Value | Device (by slot) | Grade |
    |---|---|---|---|
-   | `0x061048` | `0x1090` | 9, board version | established store; the 6.5.7 library names this word (board-version, VC3, CMAP, DAC) and the slot follows from the distinct value |
-   | `0x061008` | `0x1088` | 1 | established store; control word of the clock-program port at `0x070400` (inferred) |
-   | `0x061040` | `0x210a` | 8, VC3 | established store; the 6.5.7 library names this word (board-version, VC3, CMAP, DAC) and the slot follows from the distinct value |
-   | `0x061028` | `0x108c` | 5, CMAP1 | established store; the 6.5.7 library names this word (board-version, VC3, CMAP, DAC) and the slot follows from the distinct value |
-   | `0x061020` | `0x108c` | 4, CMAP0 | established store; the 6.5.7 library names this word (board-version, VC3, CMAP, DAC) and the slot follows from the distinct value |
-   | `0x061018` | `0x108c` | 3, CMAP broadcast | established store; the 6.5.7 library names this word (board-version, VC3, CMAP, DAC) and the slot follows from the distinct value |
-   | `0x061030` | `0x1084` | 6, DAC | established store; the 6.5.7 library names this word (board-version, VC3, CMAP, DAC) and the slot follows from the distinct value |
-   | `0x061038` | `0x318c` | 7, PP1 (the XMAP sits inside it) | established store; the library calls this the PP1 control word |
-   | `0x011088` | `0x068f` | not a display-bus slot | established store; the register is `ksync_ctl` in the 6.5.7 library (decimal 1679), function unknown |
-   | `0x060008` | `0x0002` | not a display-bus slot | established store; the board-bus FIFO low-water level (`bfifo_lw`) in the 6.5.7 library |
-   | `0x061078` | `0x14a58` | 15 | established store; control word of the I2C master at `0x073c00` (inferred) |
+   | `0x061048` | `0x1090` | 9, board version | software expectation store; the 6.5.7 library names this word (board-version, VC3, CMAP, DAC) and the slot follows from the distinct value |
+   | `0x061008` | `0x1088` | 1 | software expectation store; control word of the clock-program port at `0x070400` (inferred) |
+   | `0x061040` | `0x210a` | 8, VC3 | software expectation store; the 6.5.7 library names this word (board-version, VC3, CMAP, DAC) and the slot follows from the distinct value |
+   | `0x061028` | `0x108c` | 5, CMAP1 | software expectation store; the 6.5.7 library names this word (board-version, VC3, CMAP, DAC) and the slot follows from the distinct value |
+   | `0x061020` | `0x108c` | 4, CMAP0 | software expectation store; the 6.5.7 library names this word (board-version, VC3, CMAP, DAC) and the slot follows from the distinct value |
+   | `0x061018` | `0x108c` | 3, CMAP broadcast | software expectation store; the 6.5.7 library names this word (board-version, VC3, CMAP, DAC) and the slot follows from the distinct value |
+   | `0x061030` | `0x1084` | 6, DAC | software expectation store; the 6.5.7 library names this word (board-version, VC3, CMAP, DAC) and the slot follows from the distinct value |
+   | `0x061038` | `0x318c` | 7, PP1 (the XMAP sits inside it) | software expectation store; the library calls this the PP1 control word |
+   | `0x011088` | `0x068f` | not a display-bus slot | software expectation store; the register is `ksync_ctl` in the 6.5.7 library (decimal 1679), function unknown |
+   | `0x060008` | `0x0002` | not a display-bus slot | software expectation store; the board-bus FIFO low-water level (`bfifo_lw`) in the 6.5.7 library |
+   | `0x061078` | `0x14a58` | 15 | software expectation store; control word of the I2C master at `0x073c00` (inferred) |
 
    The slot is `(offset - 0x061000) / 8`. On the Origin and Octane the display-bus control words
    are therefore 8 bytes apart from `0x061000` and the device windows start at `0x070000`
@@ -74,11 +74,11 @@ The timing arithmetic, file layout and retrace behaviour are in [display-timing.
 
 ## 2. Which timing record: the monitor ID
 
-- **Monitor ID read, established** (`MgrasGatherInfo`, IP27 0xf54 to 0xf84): byte at `0x071308`,
+- **Monitor ID read, software expectation** (`MgrasGatherInfo`, IP27 0xf54 to 0xf84): byte at `0x071308`,
   bits 7:4, stored in the board info record at +41. Every captured Origin and Octane board
   printed 0xf ([board-identity.md](../../devices/mgras/board-identity.md)). `MgrasGatherInfo` runs
   on the first call for a board only; a later take-back reuses the stored byte.
-- **Lookup, established** (`mgrasInitBoard`, IP27 0xb6c to 0xc84, IP30 same shape): the object
+- **Lookup, software expectation** (`mgrasInitBoard`, IP27 0xb6c to 0xc84, IP30 same shape): the object
   `mgras_timing.o` holds `mgras_default_timing`, 18 pairs of (monitor type, record index), and
   `mgras_num_monitor_defaults` = 18. The loop compares the monitor byte with every pair's type
   and keeps the index of the last match (no early exit); with no match the index is 0. The monitor byte
@@ -145,7 +145,7 @@ two optional arguments 0 (so the unconditional forms below are the ones taken):
    `0x0f` then data = V byte; address `0x09`, then data = control byte (stored in the delay slot of
    the first delay call); `us_delay(1000)`; `us_delay(100000)` (a 100 ms settle). For the default
    record: R = 2, V = 4, control = `0x91`.
-6. Pixel-clock program lookup (established, IP27 0x18d4 to 0x1920): a table of 9 entries (12 bytes each:
+6. Pixel-clock program lookup (software expectation, IP27 0x18d4 to 0x1920): a table of 9 entries (12 bytes each:
    a threshold in MHz and an 8-byte program) starting 0x408 bytes into the object's `.data`; it
    picks the first entry whose threshold is at least the record's pixel clock byte (the last
    entry if none, after two `cmn_err` messages).
@@ -157,7 +157,7 @@ two optional arguments 0 (so the unconditional forms below are the ones taken):
    107 MHz picks the 133 entry; 65 MHz the 100 entry.
 7. `mgras_pcd_write` (0x16e4): for each of the 7 program bytes, wait until fill is 0, then store 8
    bytes to `0x070400`, one per bit, least significant bit first: value = the bit, and the very last bit
-   of the seventh byte also has bit 1 set. The device behind `0x070400` is the ICS1562 pixel-clock doubler chip (display-bus device 1, the one the `0x061008` store configures) per the 6.5.7 IRIX library, **established**
+   of the seventh byte also has bit 1 set. The device behind `0x070400` is the ICS1562 pixel-clock doubler chip (display-bus device 1, the one the `0x061008` store configures) per the 6.5.7 IRIX library, **software expectation**
    (the routine's name suggests a programmable clock; an inference from a name only).
 8. wait fill < 7; `0x072408` = **`0xe8000000`**, or `(word | 0xe8) << 24` when the caller passes a
    per-board word (bit 0 of it is set from record flag bit 5, so `0xe9000000`). The same code

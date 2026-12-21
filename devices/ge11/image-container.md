@@ -12,14 +12,14 @@ the load sequence is on [microcode download](../../software/kernel/microcode-dow
 
 The container facts come from disassembly of the shipped IRIX loader and from parsing every held copy of the
 InfiniteReality geometry image (a sibling chip family that shares the format). The MGRAS measurements come from
-the flat `ge11_revB_HQ4.bin` and its listing, in the 6.5.30 and 6.5-base releases. **Established** means the
+the flat `ge11_revB_HQ4.bin` and its listing, in the 6.5.30 and 6.5-base releases. **Software expectation** means the
 loader or every held file shows it; **inferred** and **unknown** are as in the other pages. Bit 0 is the least
 significant bit of the 72-bit word. No payload, listing line or symbol name is reproduced here; every number is
 a measurement about a file.
 
 ## The container (InfiniteReality image)
 
-**Established.** A 44-byte header at offset 0 holds eleven big-endian 32-bit words.
+**Software expectation.** A 44-byte header at offset 0 holds eleven big-endian 32-bit words.
 
 | Word | Meaning |
 |---|---|
@@ -60,7 +60,7 @@ and kernel objects here take flat files, and the container loader is in the Infi
 
 ## The record and the 72-bit word
 
-**Established.** An operational section is a stream of 12-byte records, one instruction word each. Both section
+**Software expectation.** An operational section is a stream of 12-byte records, one instruction word each. Both section
 lengths divide by 12 (142032 / 12 = 11836 and 608220 / 12 = 50685; 62521 records). The record holds the word V as
 three big-endian 32-bit words, least significant first:
 
@@ -79,7 +79,7 @@ back-to-back staging does not reproduce.
 
 ## The listing and symbol table
 
-**Established.** The listing is ASCII, one word per 24-character line: a blank, four hex index digits, a blank,
+**Software expectation.** The listing is ASCII, one word per 24-character line: a blank, four hex index digits, a blank,
 eighteen hex digits. Rebuilding each record from its line under the packing above gives 0 mismatches over 62521
 records on 6.5.30 and 0 over 62532 on 6.5-base, with no index mismatch. Extracting a held image to the listing
 format reproduces the shipped listing byte for byte in both releases.
@@ -91,7 +91,7 @@ addresses are used; no name is reproduced.
 
 ## The MGRAS image is flat
 
-**Established.** `ge11_revB_HQ4.bin` has no container: 712704 bytes, 59392 records of 12 bytes. Of these, 54472
+**Software expectation.** `ge11_revB_HQ4.bin` has no container: 712704 bytes, 59392 records of 12 bytes. Of these, 54472
 (6.5.30) and 54335 (6.5-base) have no pad bits set and are program words, exactly the count the MGRAS listing
 covers; reconstruction from the listing gives 0 mismatches on both. The constant-bit map is identical to the
 InfiniteReality one (same 24 constant-zero positions, no constant-one position). The three address-carrying
@@ -99,7 +99,7 @@ opcode values stand out against each image's own entry markers by 2.5 to 3.7 tim
 1.7 times, and the jump predicate fitted on InfiniteReality alone selects 114 of 4040 address-carrying words at
 an entry-marker rate of 0.842 (class rate 0.162), which is the check that the two families share the word.
 
-**Established** for the held 6.5-base file: the 5057 records that set pad bits are all the same value, the
+**Software expectation** for the held 6.5-base file: the 5057 records that set pad bits are all the same value, the
 unused-line fill word `0xbaadcafe` in all three 32-bit words (the fill word the register page lists as
 `UCODE_FILL_WORD`), in two runs, records 17554 to 17663 and 54445 to 59391. They are the assembler's padding
 after the program, not program words, which also explains the scattered constant-bit map. The 4920 of the
@@ -139,7 +139,7 @@ observation of the revision byte and does not choose the direct-XIO board as a t
 
 ## Diagnostic upload (software transaction)
 
-**Established** as what the IRIX 6.5.7 diagnostic loader does; it is not a board observation and not the OpenGL
+**Software expectation** as what the IRIX 6.5.7 diagnostic loader does; it is not a board observation and not the OpenGL
 path. The diagnostic fetches a GE image from local disk or a boot server, waits for the host-interface status
 condition, enters GE diagnostic mode, selects the GE program-memory base and streams fixed-width three-word
 records through the indirect data path. The file reader ends on an all-ones record. Read-back makes two passes
@@ -155,5 +155,5 @@ transaction.
 |---|---|---|---|
 | Program word width | 72-bit words in 12-byte records (byte-exact, above) | program memory of 64K to 256K words of 64 bits | The measurement stands; the header figure has no stated source |
 | Sharing work between two engines | published description: load balancing by the fill of each engine's command FIFO | alternating primitives, round robin | Not exclusive: balancing by fill alternates when fills are equal. HQ3 versus HQ4 may differ. No trace of either |
-| Control block address | GE11.h puts a control block at `0x40000` to `0x40038` in HQ3 space | on HQ4, `0x040000` to `0x040030` holds the command and data FIFO thresholds (`0x040008` is the low-water mark) | **Established** by the 6.5.30 IP30 download routine's stores: the block is not on the host bus at all. Its addresses (`0x40000`, `0x40010`, `0x40018`, `0x40038`) are values stored to the engine's own diagnostic address port, with the data to its data port: `0x058044` and `0x058040` for engine 0, `0x05804c` and `0x058048` for engine 1 on HQ4 (the Indigo2 pair is `0x050044` and `0x050040`). So do not model the GE11.h offsets at host addresses; they overlap the HQ4 threshold block only in number |
+| Control block address | GE11.h puts a control block at `0x40000` to `0x40038` in HQ3 space | on HQ4, `0x040000` to `0x040030` holds the command and data FIFO thresholds (`0x040008` is the low-water mark) | **Software expectation** by the 6.5.30 IP30 download routine's stores: the block is not on the host bus at all. Its addresses (`0x40000`, `0x40010`, `0x40018`, `0x40038`) are values stored to the engine's own diagnostic address port, with the data to its data port: `0x058044` and `0x058040` for engine 0, `0x05804c` and `0x058048` for engine 1 on HQ4 (the Indigo2 pair is `0x050044` and `0x050040`). So do not model the GE11.h offsets at host addresses; they overlap the HQ4 threshold block only in number |
 | Context slot size | `0x17c7` words on 6.5.22 | `0x1854` words in one 6.5.30 eviction trace | The slot size depends on the IRIX release |

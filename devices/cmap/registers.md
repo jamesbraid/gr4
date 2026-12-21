@@ -1,7 +1,7 @@
 <!-- generated from devices/cmap/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 d828c4cdc5f1f6a441233ead3f1dc06a85722eb48a5d7dea0d7f9d3a4c5b86e1 -->
+<!-- input sha256 8ce92bb3235bab5c4d22d69932a064b04c57c17ede12a7c146fa680b999344bd -->
 
 # CMAP colour map chips of the Impact graphics subsystem
 
@@ -21,13 +21,13 @@ Every item has a grade: established, observed, software expectation, inferred, a
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
 | `addr_lo` | 0x8 | rw | 8 |  |  | unknown | inferred |  |
-| `addr` | 0x30 | rw | 16 |  |  | unknown | established |  |
+| `addr` | 0x30 | rw | 16 |  |  | unknown | software expectation |  |
 | `addr_hi` | 0x88 | rw | 8 |  |  | unknown | inferred |  |
-| `pal` | 0x118 | rw | 32 |  |  | unknown | established |  |
-| `cmd` | 0x188 | rw | 8 |  |  | unknown | established |  |
-| `status` | 0x208 | r | 8 |  |  | unknown | established |  |
-| `rev` | 0x308 | r | 8 |  |  | unknown | established |  |
-| `reserved` | 0x388 | rw | 8 |  |  | unknown | established |  |
+| `pal` | 0x118 | rw | 32 |  |  | unknown | software expectation |  |
+| `cmd` | 0x188 | rw | 8 |  |  | unknown | software expectation |  |
+| `status` | 0x208 | r | 8 |  |  | unknown | software expectation |  |
+| `rev` | 0x308 | r | 8 |  |  | unknown | software expectation |  |
+| `reserved` | 0x388 | rw | 8 |  |  | unknown | software expectation |  |
 
 ### Register `addr_lo`
 
@@ -51,9 +51,9 @@ Port: palette entry data, a three-byte access. A write stores one entry at the c
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 31:24 | `red` | established |  |  |  |
-| 23:16 | `green` | established |  |  |  |
-| 15:8 | `blue` | established |  |  |  |
+| 31:24 | `red` | software expectation |  |  |  |
+| 23:16 | `green` | software expectation |  |  |  |
+| 15:8 | `blue` | software expectation |  |  |  |
 
 ### Register `cmd`
 
@@ -74,7 +74,7 @@ Port: chip revision, read per chip. The diagnostic masks the low three bits, req
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 2:0 | `revision` | established |  |  |  |
+| 2:0 | `revision` | software expectation |  |  |  |
 
 ### Register `reserved`
 
@@ -84,14 +84,14 @@ Port: the last select. The diagnostic's read-back writes 0 to it before reading 
 
 | Constant | Value | Grade | Source | Description |
 |---|---|---|---|---|
-| `CMD_ENABLE_TIMING_PIPES` | 0x3 | established |  | Value the diagnostic's timing initialisation writes to the command port; its debug message calls it enabling the timing pipes. |
-| `DCB_DEVICE_ALL` | 0x3 | established |  | Display-bus device number of the broadcast window that writes both chips: the cmapall window in the diagnostic header. The diagnostic writes the palette and command through it and reads each chip separately. |
-| `DCB_DEVICE_CMAP0` | 0x4 | established |  | Display-bus device number of the first chip. The board's start-up stores give device 4 its own control word, and the chip's revision byte is read from its window. |
-| `DCB_DEVICE_CMAP1` | 0x5 | established |  | Display-bus device number of the second chip, read the same way. |
-| `ENTRIES` | 0x2000 | established |  | Palette entries per chip. The diagnostic's address tests span all 8192. A diagnostic comment says the entry counter wraps to zero after the last (software expectation, no measurement). |
+| `CMD_ENABLE_TIMING_PIPES` | 0x3 | software expectation |  | Value the diagnostic's timing initialisation writes to the command port; its debug message calls it enabling the timing pipes. |
+| `DCB_DEVICE_ALL` | 0x3 | software expectation |  | Display-bus device number of the broadcast window that writes both chips: the cmapall window in the diagnostic header. The diagnostic writes the palette and command through it and reads each chip separately. |
+| `DCB_DEVICE_CMAP0` | 0x4 | software expectation |  | Display-bus device number of the first chip. The board's start-up stores give device 4 its own control word, and the chip's revision byte is read from its window. |
+| `DCB_DEVICE_CMAP1` | 0x5 | software expectation |  | Display-bus device number of the second chip, read the same way. |
+| `ENTRIES` | 0x2000 | software expectation |  | Palette entries per chip. The diagnostic's address tests span all 8192. A diagnostic comment says the entry counter wraps to zero after the last (software expectation, no measurement). |
 | `ENTRY_BITS` | 0x18 | inferred |  | Width of a palette entry: the diagnostic compares 24 bits of each entry read back (8 bits each of red, green and blue). |
-| `REVISION_MAX_EXPECTED` | 0x4 | established |  | Highest revision value the diagnostic knows; above it the diagnostic warns that the software may not be compatible. |
-| `REVISION_MIN` | 0x2 | established |  | Lowest revision value the diagnostic accepts; below it the diagnostic fails the check. |
+| `REVISION_MAX_EXPECTED` | 0x4 | software expectation |  | Highest revision value the diagnostic knows; above it the diagnostic warns that the software may not be compatible. |
+| `REVISION_MIN` | 0x2 | software expectation |  | Lowest revision value the diagnostic accepts; below it the diagnostic fails the check. |
 
 ## Test vectors
 

@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 52edee96a5b15b3a29774ee6a6e174e22108fec187649dcfd5faa88b1f39d821 */
+/* input sha256 9edde1fa50ed6bd7f353e724bc43e65dfbf534dae15e1c29ab12314f0c42cb97 */
 /* PP1 raster state registers of the Impact graphics */
 #ifndef PP_GEN_H
 #define PP_GEN_H
@@ -76,10 +76,12 @@
 
 /* drb_pointers: w32, space pp1_regs, reset unknown; driver readings */
 #define PP_DRB_POINTERS_OFFSET                       0xf16du /* inferred */
-#define PP_DRB_POINTERS_PAGE_B_SHIFT                 10 /* established */
+/* software expectation */
+#define PP_DRB_POINTERS_PAGE_B_SHIFT                 10
 #define PP_DRB_POINTERS_PAGE_B_MASK                  0x3ffu
 #define PP_DRB_POINTERS_PAGE_B_INPLACE (PP_DRB_POINTERS_PAGE_B_MASK << PP_DRB_POINTERS_PAGE_B_SHIFT)
-#define PP_DRB_POINTERS_PAGE_A_SHIFT                 0 /* established */
+/* software expectation */
+#define PP_DRB_POINTERS_PAGE_A_SHIFT                 0
 #define PP_DRB_POINTERS_PAGE_A_MASK                  0x3ffu
 #define PP_DRB_POINTERS_PAGE_A_INPLACE (PP_DRB_POINTERS_PAGE_A_MASK << PP_DRB_POINTERS_PAGE_A_SHIFT)
 
@@ -91,13 +93,16 @@
 #define PP_DRB_SIZE_DMA_LINE_COUNT_MASK_SHIFT        8 /* inferred */
 #define PP_DRB_SIZE_DMA_LINE_COUNT_MASK_MASK         0x3u
 #define PP_DRB_SIZE_DMA_LINE_COUNT_MASK_INPLACE (PP_DRB_SIZE_DMA_LINE_COUNT_MASK_MASK << PP_DRB_SIZE_DMA_LINE_COUNT_MASK_SHIFT)
-#define PP_DRB_SIZE_RASTER_ENGINES_MINUS_1_SHIFT     6 /* established */
+/* software expectation */
+#define PP_DRB_SIZE_RASTER_ENGINES_MINUS_1_SHIFT     6
 #define PP_DRB_SIZE_RASTER_ENGINES_MINUS_1_MASK      0x3u
 #define PP_DRB_SIZE_RASTER_ENGINES_MINUS_1_INPLACE (PP_DRB_SIZE_RASTER_ENGINES_MINUS_1_MASK << PP_DRB_SIZE_RASTER_ENGINES_MINUS_1_SHIFT)
-#define PP_DRB_SIZE_TILE_COLUMNS_36BIT_SHIFT         2 /* established */
+/* software expectation */
+#define PP_DRB_SIZE_TILE_COLUMNS_36BIT_SHIFT         2
 #define PP_DRB_SIZE_TILE_COLUMNS_36BIT_MASK          0xfu
 #define PP_DRB_SIZE_TILE_COLUMNS_36BIT_INPLACE (PP_DRB_SIZE_TILE_COLUMNS_36BIT_MASK << PP_DRB_SIZE_TILE_COLUMNS_36BIT_SHIFT)
-#define PP_DRB_SIZE_TILE_COLUMNS_9BIT_SHIFT          0 /* established */
+/* software expectation */
+#define PP_DRB_SIZE_TILE_COLUMNS_9BIT_SHIFT          0
 #define PP_DRB_SIZE_TILE_COLUMNS_9BIT_MASK           0x3u
 #define PP_DRB_SIZE_TILE_COLUMNS_9BIT_INPLACE (PP_DRB_SIZE_TILE_COLUMNS_9BIT_MASK << PP_DRB_SIZE_TILE_COLUMNS_9BIT_SHIFT)
 
@@ -218,7 +223,9 @@
 /* overlay_buffer_select: w32, space pp1_regs, reset unknown; driver readings */
 #define PP_OVERLAY_BUFFER_SELECT_OFFSET              0xf17fu /* inferred */
 
-#define PP_DRB_POINTERS_COMMAND_WORD                 0x196d04u /* established */
-#define PP_DRB_SIZE_COMMAND_WORD                     0x196e04u /* established */
+/* software expectation */
+#define PP_DRB_POINTERS_COMMAND_WORD                 0x196d04u
+/* software expectation */
+#define PP_DRB_SIZE_COMMAND_WORD                     0x196e04u
 
 #endif /* PP_GEN_H */

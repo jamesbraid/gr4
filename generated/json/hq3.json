@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "3fcdfcface2760553b33f74f35436dec4d85bbd9eee23080d5f9080fd173a78a",
+ "input_sha256": "a78f91b4c444b7f1a491c4cfb69e6246c26e9212896e441db5fae3cd8a2e0cf2",
  "schema": "defs-flat/1",
  "source": "devices/hq3/registers.toml",
  "profile": "public",
@@ -139,7 +139,7 @@
    "stride": 1,
    "space": "hq3_regs",
    "reset": "unknown",
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -167,7 +167,7 @@
    "stride": 1,
    "space": "hq3_regs",
    "reset": "unknown",
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -195,7 +195,7 @@
    "stride": 1,
    "space": "hq3_regs",
    "reset": "unknown",
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -204,7 +204,7 @@
    "name": "intr_enab_set.dfifo_below_low",
    "hi": 31,
    "lo": 31,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -213,7 +213,7 @@
    "name": "intr_enab_set.dfifo_above_high",
    "hi": 30,
    "lo": 30,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -222,7 +222,7 @@
    "name": "intr_enab_set.cfifo_below_low",
    "hi": 27,
    "lo": 27,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -231,7 +231,7 @@
    "name": "intr_enab_set.cfifo_above_high",
    "hi": 26,
    "lo": 26,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -875,7 +875,7 @@
    "name": "flag_set.dma_access_or_stack_overflow",
    "hi": 15,
    "lo": 15,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -884,7 +884,7 @@
    "name": "flag_set.cfifo_privilege_violation",
    "hi": 14,
    "lo": 14,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -893,7 +893,7 @@
    "name": "flag_set.dma_address_error",
    "hi": 13,
    "lo": 13,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -911,7 +911,7 @@
    "name": "flag_set.ucode_error",
    "hi": 9,
    "lo": 9,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -1179,7 +1179,7 @@
    "name": "CFIFO_CTL.pixel",
    "hi": 31,
    "lo": 31,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -1197,7 +1197,7 @@
    "name": "CFIFO_CTL.convert",
    "hi": 29,
    "lo": 23,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -1206,7 +1206,7 @@
    "name": "CFIFO_CTL.kernel",
    "hi": 22,
    "lo": 22,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -1215,7 +1215,7 @@
    "name": "CFIFO_CTL.sync",
    "hi": 21,
    "lo": 21,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -1224,7 +1224,7 @@
    "name": "CFIFO_CTL.command",
    "hi": 20,
    "lo": 8,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -1233,7 +1233,7 @@
    "name": "CFIFO_CTL.bytes",
    "hi": 7,
    "lo": 0,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -1321,7 +1321,7 @@
    "name": "CTX_FLAGS_WORD.xserver_shadow",
    "hi": 27,
    "lo": 27,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -1330,7 +1330,7 @@
    "name": "CTX_FLAGS_WORD.banks_changed",
    "hi": 26,
    "lo": 26,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -1339,7 +1339,7 @@
    "name": "BFIFO_DELAY_DEFAULT",
    "value": 100,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -1348,7 +1348,7 @@
    "name": "BFIFO_HIWATER_DEFAULT",
    "value": 8,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -1357,7 +1357,7 @@
    "name": "BFIFO_LOWATER_DEFAULT",
    "value": 2,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -2041,7 +2041,7 @@
    "name": "CFIFO_DELAY_DEFAULT",
    "value": 100,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -2050,7 +2050,7 @@
    "name": "CFIFO_HIWATER_DEFAULT",
    "value": 40,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -2059,7 +2059,7 @@
    "name": "CFIFO_LOWATER_DEFAULT",
    "value": 20,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -2068,7 +2068,7 @@
    "name": "CTX_BANK_WORD_FIRST",
    "value": 16,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -2077,7 +2077,7 @@
    "name": "CTX_BANK_WORD_SECOND",
    "value": 17,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -2104,7 +2104,7 @@
    "name": "DFIFO_DELAY_DEFAULT",
    "value": 100,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -2113,7 +2113,7 @@
    "name": "DFIFO_HIWATER_DEFAULT",
    "value": 40,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -2122,7 +2122,7 @@
    "name": "DFIFO_LOWATER_DEFAULT",
    "value": 20,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -2131,7 +2131,7 @@
    "name": "INIT_BFIFO_DELAY",
    "value": 140,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -2140,7 +2140,7 @@
    "name": "INIT_BFIFO_HIWATER",
    "value": 6,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -2149,7 +2149,7 @@
    "name": "INIT_BFIFO_LOWATER",
    "value": 2,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -2158,7 +2158,7 @@
    "name": "INIT_CFIFO_DELAY",
    "value": 100,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -2167,7 +2167,7 @@
    "name": "INIT_CFIFO_HIWATER",
    "value": 32,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -2176,7 +2176,7 @@
    "name": "INIT_CFIFO_LOWATER",
    "value": 20,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -2185,7 +2185,7 @@
    "name": "INIT_CONFIG",
    "value": 32396,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -2194,7 +2194,7 @@
    "name": "INIT_DFIFO_DELAY",
    "value": 4095,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -2203,7 +2203,7 @@
    "name": "INIT_DFIFO_HIWATER",
    "value": 40,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -2212,7 +2212,7 @@
    "name": "INIT_DFIFO_LOWATER",
    "value": 20,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -2221,7 +2221,7 @@
    "name": "INIT_FLAG_ENABLE",
    "value": 1114127,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -2230,7 +2230,7 @@
    "name": "INIT_GIO_CONFIG",
    "value": 1985712143,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -2239,7 +2239,7 @@
    "name": "INIT_INTR_ENABLE",
    "value": 1140908544,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -2248,7 +2248,7 @@
    "name": "TLB_ENTRIES",
    "value": 32,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -2257,7 +2257,7 @@
    "name": "TLB_PAGE_SHIFT",
    "value": 12,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -2266,7 +2266,7 @@
    "name": "TOKEN_CLIENT_GE_DMA_SETUP",
    "value": 157,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -2284,7 +2284,7 @@
    "name": "TOKEN_READBACK_BEGIN",
    "value": 150,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -2293,7 +2293,7 @@
    "name": "TOKEN_READBACK_END",
    "value": 151,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -2302,7 +2302,7 @@
    "name": "TOKEN_SECOND_TEXMODE",
    "value": 95,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -2311,7 +2311,7 @@
    "name": "TOKEN_START_GE_COUNT",
    "value": 255,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -2320,7 +2320,7 @@
    "name": "TOKEN_TEX_BASE_WRITE",
    "value": 235,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -2329,7 +2329,7 @@
    "name": "TOKEN_TEX_READ_SETUP",
    "value": 229,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -2338,7 +2338,7 @@
    "name": "TOKEN_TEX_RESTORE_PREP",
    "value": 227,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -2347,7 +2347,7 @@
    "name": "TOKEN_TEX_WRITE_SETUP",
    "value": 216,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -2356,7 +2356,7 @@
    "name": "TOKEN_TRANSFER_DONE",
    "value": 218,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -2365,7 +2365,7 @@
    "name": "UCODE_CONFIG_DEFAULT_GIO",
    "value": 32396,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -2374,7 +2374,7 @@
    "name": "UCODE_CONFIG_DEFAULT_XIO",
    "value": 4236,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -2392,7 +2392,7 @@
    "name": "UCODE_FORCE_STATUS_SET_GIO",
    "value": 1644167168,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -2401,7 +2401,7 @@
    "name": "UCODE_FORCE_STATUS_SET_XIO",
    "value": 3925868544,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -2410,7 +2410,7 @@
    "name": "UCODE_IMAGE_WORDS",
    "value": 5120,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -2419,7 +2419,7 @@
    "name": "UCODE_LISTING_CONTEXT_BASE_OFFSET",
    "value": 896,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -2428,7 +2428,7 @@
    "name": "UCODE_LISTING_CONTEXT_SIZE_OFFSET",
    "value": 900,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -2437,7 +2437,7 @@
    "name": "UCODE_LISTING_READ_BYTES",
    "value": 2092,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -2446,7 +2446,7 @@
    "name": "UCODE_RAM_OFFSET_GIO",
    "value": 262144,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -2455,7 +2455,7 @@
    "name": "UCODE_RAM_OFFSET_XIO",
    "value": 327680,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -2473,7 +2473,7 @@
    "name": "UCODE_VERIFY_FLAG_WAIT",
    "value": 262144,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -2482,7 +2482,7 @@
    "name": "UCODE_WORD_MASK",
    "value": 16777215,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   }
  ]

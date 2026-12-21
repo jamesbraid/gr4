@@ -9,8 +9,8 @@ Also searched as: XFRMODE, `xfer_mode`, `0x159`, `0x00195904`, transfer mode wor
 
 ## Field layout
 
-Grades: the member names and their order are **established** from the PROM graphics library's default-state routine and
-the diagnostics' set-up code (IRIX 6.5.7 source). The bit numbers of 3:0 to 16:14, 19, 20, 22 and 23 are **established**
+Grades: the member names and their order are **software expectation** from the PROM graphics library's default-state routine and
+the diagnostics' set-up code (IRIX 6.5.7 source). The bit numbers of 3:0 to 16:14, 19, 20, 22 and 23 are **software expectation**
 from the words the client library, the X server and the diagnostics write. Bits 17 and 18 are **inferred**.
 
 | Bits | Name (source) | What it is |
@@ -44,7 +44,7 @@ Read in `__glMgrDoReadPixels` (6.5.13f at 0x0da58880, 6.5.30m at 0x0d9688d0; sam
 routine rewrites the library's shadow of the transfer-mode word (context offset 0x9A2C): bits 3:0 from a per-context
 type byte (offset 0x7BF8), bits 7:4 from the low nibble of the GL format enumerant (GL_RED 0x1903 gives 3, GL_RGBA
 0x1908 gives 8), bits 10:8 cleared, bits 16:14 from a byte at context offset 0x7C1D masked with 7, and bit 18 cleared.
-Bits 23 and 22 are left as the library default (opaque, ABGR). **Established.**
+Bits 23 and 22 are left as the library default (opaque, ABGR). **Software expectation.**
 
 So `0xc10080` is RGBA, one-byte components, no begin skip, a stride skip of 4 bytes, and `0xc10480` is the same with a
 begin skip of 4. A GL client DMA read that splits a row into an 8-byte-aligned part and a remainder sends the first

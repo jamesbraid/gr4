@@ -1,7 +1,7 @@
 <!-- generated from devices/pp1/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 52edee96a5b15b3a29774ee6a6e174e22108fec187649dcfd5faa88b1f39d821 -->
+<!-- input sha256 9edde1fa50ed6bd7f353e724bc43e65dfbf534dae15e1c29ab12314f0c42cb97 -->
 
 # PP1 raster state registers of the Impact graphics
 
@@ -89,8 +89,8 @@ Constant blend colour, blue and alpha. Role inferred from the hand-written heade
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 19:10 | `page_b` | established |  | driver readings |  |
-| 9:0 | `page_a` | established |  | driver readings |  |
+| 19:10 | `page_b` | software expectation |  | driver readings |  |
+| 9:0 | `page_a` | software expectation |  | driver readings |  |
 
 ### Register `drb_size`
 
@@ -98,9 +98,9 @@ Constant blend colour, blue and alpha. Role inferred from the hand-written heade
 |---|---|---|---|---|---|
 | 10 | `auto_flush_off` | inferred |  | driver readings |  |
 | 9:8 | `dma_line_count_mask` | inferred |  | driver readings |  |
-| 7:6 | `raster_engines_minus_1` | established |  | driver readings |  |
-| 5:2 | `tile_columns_36bit` | established |  | driver readings | Formerly xtiles36. |
-| 1:0 | `tile_columns_9bit` | established |  | driver readings | Formerly xtiles9. |
+| 7:6 | `raster_engines_minus_1` | software expectation |  | driver readings |  |
+| 5:2 | `tile_columns_36bit` | software expectation |  | driver readings | Formerly xtiles36. |
+| 1:0 | `tile_columns_9bit` | software expectation |  | driver readings | Formerly xtiles9. |
 
 ### Register `tag_mode`
 
@@ -166,8 +166,8 @@ Buffer selection of the overlay display buffer. Role inferred from the hand-writ
 
 | Constant | Value | Grade | Source | Description |
 |---|---|---|---|---|
-| `DRB_POINTERS_COMMAND_WORD` | 0x196d04 | established | driver readings | kernel constant table |
-| `DRB_SIZE_COMMAND_WORD` | 0x196e04 | established | driver readings | kernel constant table |
+| `DRB_POINTERS_COMMAND_WORD` | 0x196d04 | software expectation | driver readings | kernel constant table |
+| `DRB_SIZE_COMMAND_WORD` | 0x196e04 | software expectation | driver readings | kernel constant table |
 
 ## Test vectors
 

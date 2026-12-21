@@ -1,11 +1,7 @@
 # Old findings of lint-ratings. PATH<TAB>RULE<TAB>COUNT<TAB>REASON; fix the page and lower the count.
-AGENTS.md	partial-list	1	existing when the check was added
-devices/hq3/byte-order.md	partial-list	1	existing when the check was added
 devices/mgras/packed-colour.md	table-cell	1	existing when the check was added
 devices/mgras/raster-reference.md	table-cell	1	existing when the check was added
 devices/mgras/two-re.md	table-cell	1	existing when the check was added
-devices/mgras/video-sync.md	partial-list	1	existing when the check was added
 devices/re4/raster-state.md	table-cell	1	existing when the check was added
 software/opengl/gl-command-details.md	table-cell	1	existing when the check was added
 software/opengl/visual-texture-and-context-words.md	table-cell	1	existing when the check was added
-software/xsgi/default-video-format.md	partial-list	1	existing when the check was added

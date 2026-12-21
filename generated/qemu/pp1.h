@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 52edee96a5b15b3a29774ee6a6e174e22108fec187649dcfd5faa88b1f39d821 */
+/* input sha256 9edde1fa50ed6bd7f353e724bc43e65dfbf534dae15e1c29ab12314f0c42cb97 */
 /* PP1 raster state registers of the Impact graphics */
 /* Names are MGRAS_PP1_*; name source: ours. */
 /* A register-indexed space has _INDEX numbers, not byte offsets. */
@@ -30,15 +30,16 @@
 #define MGRAS_PP1_BLEND_COLOR_BA_INDEX 61804 /* inferred */
 
 #define MGRAS_PP1_DRB_POINTERS_INDEX 61805 /* inferred */
-FIELD(MGRAS_PP1_DRB_POINTERS, PAGE_B, 10, 10) /* established */
-FIELD(MGRAS_PP1_DRB_POINTERS, PAGE_A, 0, 10) /* established */
+FIELD(MGRAS_PP1_DRB_POINTERS, PAGE_B, 10, 10) /* software expectation */
+FIELD(MGRAS_PP1_DRB_POINTERS, PAGE_A, 0, 10) /* software expectation */
 
 #define MGRAS_PP1_DRB_SIZE_INDEX 61806 /* inferred */
 FIELD(MGRAS_PP1_DRB_SIZE, AUTO_FLUSH_OFF, 10, 1) /* inferred */
 FIELD(MGRAS_PP1_DRB_SIZE, DMA_LINE_COUNT_MASK, 8, 2) /* inferred */
-FIELD(MGRAS_PP1_DRB_SIZE, RASTER_ENGINES_MINUS_1, 6, 2) /* established */
-FIELD(MGRAS_PP1_DRB_SIZE, TILE_COLUMNS_36BIT, 2, 4) /* established */
-FIELD(MGRAS_PP1_DRB_SIZE, TILE_COLUMNS_9BIT, 0, 2) /* established */
+/* software expectation */
+FIELD(MGRAS_PP1_DRB_SIZE, RASTER_ENGINES_MINUS_1, 6, 2)
+FIELD(MGRAS_PP1_DRB_SIZE, TILE_COLUMNS_36BIT, 2, 4) /* software expectation */
+FIELD(MGRAS_PP1_DRB_SIZE, TILE_COLUMNS_9BIT, 0, 2) /* software expectation */
 
 #define MGRAS_PP1_TAG_MODE_INDEX 61807 /* inferred */
 
@@ -70,7 +71,7 @@ FIELD(MGRAS_PP1_DRB_SIZE, TILE_COLUMNS_9BIT, 0, 2) /* established */
 
 #define MGRAS_PP1_OVERLAY_BUFFER_SELECT_INDEX 61823 /* inferred */
 
-#define MGRAS_PP1_DRB_POINTERS_COMMAND_WORD 0x196d04u /* established */
-#define MGRAS_PP1_DRB_SIZE_COMMAND_WORD 0x196e04u /* established */
+#define MGRAS_PP1_DRB_POINTERS_COMMAND_WORD 0x196d04u /* software expectation */
+#define MGRAS_PP1_DRB_SIZE_COMMAND_WORD 0x196e04u /* software expectation */
 
 #endif /* HW_MGRAS_PP1_REGS_H */

@@ -17,7 +17,7 @@ read, 41+7 split, descriptor pitch.
 Words and routines are read from the listing of that library (names are its dynamic symbols; all offsets are
 addresses in that object); decoded stream values come from model runs of stock IRIX 6.5.30 guests under an
 emulator with the model's port writes traced. A model run shows what the client sends, never what a board returns;
-nothing here measures a physical board's answer. **Established** means the listing or a decoded stream shows the
+nothing here measures a physical board's answer. **Software expectation** means the listing or a decoded stream shows the
 word; **inferred** means a reading another reading survives; **unknown** says what settles it.
 
 ## glReadPixels
@@ -29,24 +29,24 @@ instructions) in that store's delay slot and afterwards writes `0x00009700` (`0x
 
 | Step | Words, in order | Where | Label |
 | --- | --- | --- | --- |
-| bracket | `0x00009600` before, `0x00009700` after the whole read | `0xd969924`, `0xd969958` | established as words; that they open and close a read is inferred from position (no payload) |
-| settle the pipe | `__glMgrim_Finish` (HQ status `0x020000` bit 1 poll) once at entry when the RE-count byte of the context's shadow block (`-0x6114`) is 2 or more, and again at the top of `__glMgrRE4DMARd` and `__glMgrRE4PIORd` on every read | `0xd968938`, `0xd968dd0`, `0xd9c8528`, `0xd9c87a8` | established |
-| save | `0x0000d214` and five words: `0x11e23929`, `0x01000000`, context `+0x7c94`, `+0x7c98`, `2` | `__glMgrSaveRSS` `0xd9c8da0` called at `0xd968bbc` | established as words (draw and texture loads use the same bracket); meanings unknown |
-| parameter load | one `ERAM` push of `0x18d` into both lists, then a flush at the address held at `+0x3cc` of the shadow block | `0xd9bf260` at `0xd968bc8`, `0xd968bdc` | established as words |
-| window origin | one query, index from word `+0x414` of the shadow block, arguments `1, 1`; the answer's low and high 16 bits are signed offsets, bit 15 of the low half is tested and the read rectangle is clipped against `0..0x7ff` and the answer | `0xd968be8`-`0xd968cac` | established as code; that the answer is the window's origin and clip is inferred; **which query index it is is unknown** (a load from a shadow block, not a constant) |
-| path choice | `__glMgr_UseDMAForRead` (`0xd9c24c0`): true when descriptor byte `+0xc0` is nonzero; otherwise true when descriptor word `+0x1ac` has bit 24 set and the row byte count and stride are non-negative, or has bit 24 clear, bit 23 clear, a non-negative stride and the format is not `GL_BITMAP`. True selects `__glMgrRE4DMARd`, false `__glMgrRE4PIORd` | `0xd968a84`-`0xd968a94` | established as code; what sets the descriptor bits (`__glMgrMakePixelDesc`) was not read |
-| transfer mode word | context word `-0x65d4`, the `XFRMODE` (`0x159`) shadow: bits 7:4 are `format & 0xf` for the stencil, depth and colour formats; `GL_ABGR_EXT` (`0x8000`) sets `0x80` and clears `0xf0`; bits 16:14 come from a context byte at `+0x7c1d`; bit 18 and `0x701` are cleared | `0xd9689b0`-`0xd968a38`, `0xd968a64`-`0xd968a80` | established as bit operations; that bits 7:4 name the format is inferred (the draw path's `0x159` words hold `0x80` for RGBA and `0x01` for colour indices) |
-| flags | shadow-block word `0x98d0`: bit 0 set, bits 1 and 2 cleared, bit 3 set; word `0x9514`: bit 4 set, low nibble 8 | `0xd968b6c`-`0xd968bac` | established as bit operations; meaning unknown |
+| bracket | `0x00009600` before, `0x00009700` after the whole read | `0xd969924`, `0xd969958` | software expectation as words; that they open and close a read is inferred from position (no payload) |
+| settle the pipe | `__glMgrim_Finish` (HQ status `0x020000` bit 1 poll) once at entry when the RE-count byte of the context's shadow block (`-0x6114`) is 2 or more, and again at the top of `__glMgrRE4DMARd` and `__glMgrRE4PIORd` on every read | `0xd968938`, `0xd968dd0`, `0xd9c8528`, `0xd9c87a8` | software expectation |
+| save | `0x0000d214` and five words: `0x11e23929`, `0x01000000`, context `+0x7c94`, `+0x7c98`, `2` | `__glMgrSaveRSS` `0xd9c8da0` called at `0xd968bbc` | software expectation as words (draw and texture loads use the same bracket); meanings unknown |
+| parameter load | one `ERAM` push of `0x18d` into both lists, then a flush at the address held at `+0x3cc` of the shadow block | `0xd9bf260` at `0xd968bc8`, `0xd968bdc` | software expectation as words |
+| window origin | one query, index from word `+0x414` of the shadow block, arguments `1, 1`; the answer's low and high 16 bits are signed offsets, bit 15 of the low half is tested and the read rectangle is clipped against `0..0x7ff` and the answer | `0xd968be8`-`0xd968cac` | software expectation as code; that the answer is the window's origin and clip is inferred; **which query index it is is unknown** (a load from a shadow block, not a constant) |
+| path choice | `__glMgr_UseDMAForRead` (`0xd9c24c0`): true when descriptor byte `+0xc0` is nonzero; otherwise true when descriptor word `+0x1ac` has bit 24 set and the row byte count and stride are non-negative, or has bit 24 clear, bit 23 clear, a non-negative stride and the format is not `GL_BITMAP`. True selects `__glMgrRE4DMARd`, false `__glMgrRE4PIORd` | `0xd968a84`-`0xd968a94` | software expectation as code; what sets the descriptor bits (`__glMgrMakePixelDesc`) was not read |
+| transfer mode word | context word `-0x65d4`, the `XFRMODE` (`0x159`) shadow: bits 7:4 are `format & 0xf` for the stencil, depth and colour formats; `GL_ABGR_EXT` (`0x8000`) sets `0x80` and clears `0xf0`; bits 16:14 come from a context byte at `+0x7c1d`; bit 18 and `0x701` are cleared | `0xd9689b0`-`0xd968a38`, `0xd968a64`-`0xd968a80` | software expectation as bit operations; that bits 7:4 name the format is inferred (the draw path's `0x159` words hold `0x80` for RGBA and `0x01` for colour indices) |
+| flags | shadow-block word `0x98d0`: bit 0 set, bits 1 and 2 cleared, bit 3 set; word `0x9514`: bit 4 set, low nibble 8 | `0xd968b6c`-`0xd968bac` | software expectation as bit operations; meaning unknown |
 
 Both read routines dispatch on the descriptor's format (word `+0x28`) and type (`+0x34`) (`0xd9c8540`-`0xd9c8780`).
-**Established.**
+**Software expectation.**
 
 | Format and type | DMA reader | Label |
 | --- | --- | --- |
-| `GL_LUMINANCE`, `GL_LUMINANCE_ALPHA` | `func_d9c4c30`; pixels reduced on the host by `PackLuminanceData` (`0xd9c3350`) | dispatch established; that the board returns colour and the host reduces it is inferred from the call after the read |
-| other formats, `GL_BYTE` to `GL_UNSIGNED_INT` (`0x1400`-`0x1405`) | `func_d9c46d0` | established |
-| other formats, `GL_FLOAT` | `func_d9c49a0`, then `PackFloatData` (`0xd9c43e0`) on the host | dispatch established; the host conversion is inferred from the name |
-| packed types (`0x8032`-`0x8036`), `GL_BITMAP` | `func_d9c4c10`, `func_d9c4c20`, each a bare return | established: the DMA reader does nothing; what the client then hands the application is unknown |
+| `GL_LUMINANCE`, `GL_LUMINANCE_ALPHA` | `func_d9c4c30`; pixels reduced on the host by `PackLuminanceData` (`0xd9c3350`) | dispatch software expectation; that the board returns colour and the host reduces it is inferred from the call after the read |
+| other formats, `GL_BYTE` to `GL_UNSIGNED_INT` (`0x1400`-`0x1405`) | `func_d9c46d0` | software expectation |
+| other formats, `GL_FLOAT` | `func_d9c49a0`, then `PackFloatData` (`0xd9c43e0`) on the host | dispatch software expectation; the host conversion is inferred from the name |
+| packed types (`0x8032`-`0x8036`), `GL_BITMAP` | `func_d9c4c10`, `func_d9c4c20`, each a bare return | software expectation: the DMA reader does nothing; what the client then hands the application is unknown |
 
 ### The DMA read, in the order the client writes it
 
@@ -56,21 +56,21 @@ the `0x7c08` and `0x7f08` blocks; they are not direct register writes.
 
 | # | Words | Where | Label |
 | --- | --- | --- | --- |
-| 1 | records `0x153` (`XFRSIZE`) = `height << 16 | width`; `0x158` (`XFRCOUNTERS`) = the same; `0x159` (`XFRMODE`) = the mode word above with bits 10:8 from the destination's low three bits and bits 16:14 the alignment bits | `0xd9c4744`-`0xd9c4800` | established as registers and layout (matches the X server's); the alignment arithmetic is inferred |
-| 2 | records `0x46` (`BLOCKXYSTARTI`) = `x << 16 | y`; `0x47` (`BLOCKXYENDI`) = `(x + width - 1) << 16 | (y + height - 1)` | `0xd9c4810`-`0xd9c484c` | established as words; that the high half is x is inferred from argument order (note `XFRSIZE` puts height high, so do not assume one convention for both) |
-| 3 | `0x0000db04` and the `0x98d0` word | `0xd9c4868` | established as words; meaning unknown |
-| 4 | `0x000c0004` and the HQ pixel-format word: `0x200`, or when context byte `+0x478` is set `0x240 | (width - 1 & 3) << 2 | elementSize`, element size from `__glBytesPerElement(type)`, 1 to 3 | `0xd9c4864`-`0xd9c48c4`, `0xd9c3154` | established as words; same token and form as the draw path's |
-| 5 | when the destination's low three bits are nonzero: `0x0000f200`, then poll `0x020000` bit 0 (six unrolled reads) | `0xd9c30bc`-`0xd9c3140` | established as words; why `0xf200` flushes is unknown |
-| 6 | `0x00080004` and `0x80000000`; `0x00080404` and the descriptor pitch (`+0x98`); `0x00080504` and 0; `0x00080604` and the destination offset; `0x00080704` and the row count; `0x00080804` and the bytes per row | `0xd9c3158`-`0xd9c31a8` | established as words; the class `0x0008` bank the draw path fills; that register `0x06` takes the buffer offset and `0x07` the row count is inferred from that bank's meaning |
-| 7 | `0x000a0204` and bytes per row; `0x000a0304` and `height << 16 | width`; `0x000a0404` and the `XFRMODE` word as shadowed; `0x000a0604` and `0xa` | `0xd9c31b4`-`0xd9c31f8` | established as words; class `0x000a` is the `0x28000` bank. **Unknown: what registers 2, 3, 4 and 6 of that bank do on a read.** `0xa` is not the X server's `XFRCONTROL` value for a DMA read (8) and the two may not be the same register |
-| 8 | `0x00080b04` and kick `(slot << 1) | 0xb9`; flag clear `0x020018 <- 0x10000` (`0xd9c3208`); `0x000a0504` and `slot`; header `0x000e0400` | `0xd9c3210`-`0xd9c3224` | established as words and order. The slot is 3, or 0 when descriptor byte `+0xc0` is set: kick `0xbf` or `0xb9`. Bit 4 is set, so these are raster-engine kicks even while a pixel draw waits. What `0x0a0504` selects is unknown. The last two words reach the FIFO as one 64-bit store (`__glMgrim_pipe` `0xdac6210`) |
-| 9 | `0x000e0100`, then poll `0x020200 & 0x1eff == 0` | `0xd9c2fe0` | established as words and poll; the mask's bits are unknown |
-| 10 | after the kick: poll HQ status `0x020000` bit 1, then `0x0000da00` | `0xd9c4904`-`0xd9c4990` | established as words |
-| 11 | `0x000a0704` and 0; `0x000c0004` and `0xe00` | `0xd9c3268`-`0xd9c328c` | established as words; the second restores the pixel format as the draw path does; whether this tail runs on the path of step 9 or only an earlier-exit path is unknown (it follows a tail call) |
-| 12 | `0x0000d300` | `__glMgrRestoreRSS` `0xd9c8dd0` | established |
+| 1 | records `0x153` (`XFRSIZE`) = `height << 16 | width`; `0x158` (`XFRCOUNTERS`) = the same; `0x159` (`XFRMODE`) = the mode word above with bits 10:8 from the destination's low three bits and bits 16:14 the alignment bits | `0xd9c4744`-`0xd9c4800` | software expectation as registers and layout (matches the X server's); the alignment arithmetic is inferred |
+| 2 | records `0x46` (`BLOCKXYSTARTI`) = `x << 16 | y`; `0x47` (`BLOCKXYENDI`) = `(x + width - 1) << 16 | (y + height - 1)` | `0xd9c4810`-`0xd9c484c` | software expectation as words; that the high half is x is inferred from argument order (note `XFRSIZE` puts height high, so do not assume one convention for both) |
+| 3 | `0x0000db04` and the `0x98d0` word | `0xd9c4868` | software expectation as words; meaning unknown |
+| 4 | `0x000c0004` and the HQ pixel-format word: `0x200`, or when context byte `+0x478` is set `0x240 | (width - 1 & 3) << 2 | elementSize`, element size from `__glBytesPerElement(type)`, 1 to 3 | `0xd9c4864`-`0xd9c48c4`, `0xd9c3154` | software expectation as words; same token and form as the draw path's |
+| 5 | when the destination's low three bits are nonzero: `0x0000f200`, then poll `0x020000` bit 0 (six unrolled reads) | `0xd9c30bc`-`0xd9c3140` | software expectation as words; why `0xf200` flushes is unknown |
+| 6 | `0x00080004` and `0x80000000`; `0x00080404` and the descriptor pitch (`+0x98`); `0x00080504` and 0; `0x00080604` and the destination offset; `0x00080704` and the row count; `0x00080804` and the bytes per row | `0xd9c3158`-`0xd9c31a8` | software expectation as words; the class `0x0008` bank the draw path fills; that register `0x06` takes the buffer offset and `0x07` the row count is inferred from that bank's meaning |
+| 7 | `0x000a0204` and bytes per row; `0x000a0304` and `height << 16 | width`; `0x000a0404` and the `XFRMODE` word as shadowed; `0x000a0604` and `0xa` | `0xd9c31b4`-`0xd9c31f8` | software expectation as words; class `0x000a` is the `0x28000` bank. **Unknown: what registers 2, 3, 4 and 6 of that bank do on a read.** `0xa` is not the X server's `XFRCONTROL` value for a DMA read (8) and the two may not be the same register |
+| 8 | `0x00080b04` and kick `(slot << 1) | 0xb9`; flag clear `0x020018 <- 0x10000` (`0xd9c3208`); `0x000a0504` and `slot`; header `0x000e0400` | `0xd9c3210`-`0xd9c3224` | software expectation as words and order. The slot is 3, or 0 when descriptor byte `+0xc0` is set: kick `0xbf` or `0xb9`. Bit 4 is set, so these are raster-engine kicks even while a pixel draw waits. What `0x0a0504` selects is unknown. The last two words reach the FIFO as one 64-bit store (`__glMgrim_pipe` `0xdac6210`) |
+| 9 | `0x000e0100`, then poll `0x020200 & 0x1eff == 0` | `0xd9c2fe0` | software expectation as words and poll; the mask's bits are unknown |
+| 10 | after the kick: poll HQ status `0x020000` bit 1, then `0x0000da00` | `0xd9c4904`-`0xd9c4990` | software expectation as words |
+| 11 | `0x000a0704` and 0; `0x000c0004` and `0xe00` | `0xd9c3268`-`0xd9c328c` | software expectation as words; the second restores the pixel format as the draw path does; whether this tail runs on the path of step 9 or only an earlier-exit path is unknown (it follows a tail call) |
+| 12 | `0x0000d300` | `__glMgrRestoreRSS` `0xd9c8dd0` | software expectation |
 
 When a descriptor size check fails the client calls its ioctl wrapper with request `0x6d67002b` and skips the wait
-(`0xd9c3228`-`0xd9c32ac`): established only as a branch.
+(`0xd9c3228`-`0xd9c32ac`): software expectation only as a branch.
 
 Data returns by DMA into the application's own buffer: the descriptor carries the buffer's offset within the pages
 the client locked and the kernel mapped into DMA slot 3 (or 0). **Inferred**: pixels arrive in the raster read's
@@ -86,7 +86,7 @@ then `0x00008f08` and two zeros (`0xd9c52ec`-`0xd9c530c`), polls HQ status `0x02
 (`0x02c578`) bit 8 and reads the data as units, each `0x02d1c0` then `0x02c1c4` (`0xd9c4fe8`, `0xd9c5000`). That is
 the port the X server's `mgrasReadPixels` uses (see [PIO readback](../kernel/pio-readback-and-texture-load.md)).
 It also writes registers `0xc` and `0x15f` first (`0xd9c4f58`, `0xd9c4f74`), meaning unknown. Whether `0x8f08` is
-the X server's `IR_ALIAS` execute is unknown. **Established**: the register list, the poll order and the unit reads;
+the X server's `IR_ALIAS` execute is unknown. **Software expectation**: the register list, the poll order and the unit reads;
 **inferred**: the box geometry and the unit layout, taken from the server's.
 
 ### glCopyPixels
@@ -104,9 +104,9 @@ pixel descriptor and calls `__glMgrCopyPixels` (`0xd968790`), which picks from c
   program).
 - **Slow** (`__glMgrSlowCopyPixels` `0xd968150`): locks a single DMA pool, reads the source with
   `__glMgrDoReadPixels` bracketed by `0x9600` and `0x9700` (`0xd968368`-`0xd968398`), then draws the buffer back
-  through `__glMgrSendPixels`, the `glDrawPixels` routine, at the raster position. Established from the call graph.
+  through `__glMgrSendPixels`, the `glDrawPixels` routine, at the raster position. Software expectation from the call graph.
 
-Which path a call takes depends on descriptor bits not decoded; the condition is established as code at
+Which path a call takes depends on descriptor bits not decoded; the condition is software expectation as code at
 `0xd968790`-`0xd968860` and mapped to OpenGL state only as "zoom and substitution use the slow path" (inferred
 from names). No capture holds a client `glCopyPixels` packet. What would settle the board's side: a trace of a
 program that reads or copies pixels while the read kicks and `0x028004` are traced.

@@ -1,7 +1,7 @@
 <!-- generated from devices/mgras/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 2a37b064a876336b59a31ad09e002ed4942503ee5ca8b072f3a59266e300b287 -->
+<!-- input sha256 af950d516bf3d637b589146f036cfd4ea54ea8bb9955b1439d24808461081890 -->
 
 # board-level words of the Impact graphics subsystem
 
@@ -35,17 +35,17 @@ Array of 12 registers, stride 4.
 | Word | Width | Grade | Source |
 |---|---|---|---|
 | `BDVERS1` | 32 | inferred | driver and firmware readings |
-| `BDVERS2` | 32 | established | driver and firmware readings |
+| `BDVERS2` | 32 | software expectation | driver and firmware readings |
 | `CMAP_RA_STATUS` | 8 | inferred | driver and firmware readings |
 | `DCB_ADDR` | 32 | inferred | driver and firmware readings |
 | `GE_REVISION` | 32 | inferred | driver and firmware readings |
 | `GIO_ID` | 32 | inferred | driver and firmware readings |
-| `HQ4_NUMERIC_PACKET` | 64 | established | OpenBSD impact(4) driver register header |
-| `HQ_GE_SELECT` | 32 | established | driver and firmware readings |
+| `HQ4_NUMERIC_PACKET` | 64 | software expectation | OpenBSD impact(4) driver register header |
+| `HQ_GE_SELECT` | 32 | software expectation | driver and firmware readings |
 | `HQ_REVISION` | 32 | inferred | driver and firmware readings |
 | `HQ_SERIAL_SLOT` | 32 | inferred | driver and firmware readings |
-| `MCO_ID` | 32 | established | driver and firmware readings |
-| `MCO_INDEX` | 32 | established | driver and firmware readings |
+| `MCO_ID` | 32 | software expectation | driver and firmware readings |
+| `MCO_INDEX` | 32 | software expectation | driver and firmware readings |
 | `MONITOR_ID` | 8 | inferred | driver and firmware readings |
 | `PP1_CONFIG` | 32 | inferred | driver and firmware readings |
 | `PP1_REVISION` | 32 | inferred | driver and firmware readings |
@@ -78,7 +78,7 @@ base: the start of device 9's window, register select 1, one-byte width. The
 kernel's board-information routine loads it as a word and works only on its
 top byte (the first byte at that address). Bits 30:29 of the word, bits 6:5
 of that byte, are the product field. The value 1 takes the path with one
-engine and no second board. Established from the routine's machine words, in
+engine and no second board. Software expectation from the routine's machine words, in
 the kernel object of the base distribution's graphics module; not a bus
 measurement. That a Solid Impact board reports 1 is inferred: no plain Solid
 board's byte has been captured, and the Octane SI boards with texture that
@@ -89,7 +89,7 @@ also numbered 0 and 1 elsewhere; this is byte 1.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 30:29 | `product` | established | indigo2_gio=0, solid_impact=1, single_ge_textured=2, two_ge=3 | driver and firmware readings |  |
+| 30:29 | `product` | software expectation | indigo2_gio=0, solid_impact=1, single_ge_textured=2, two_ge=3 | driver and firmware readings |  |
 | 28:26 | `mgras_revision` | inferred |  | driver and firmware readings |  |
 | 25:24 | `ge_count` | inferred |  | driver and firmware readings |  |
 
@@ -156,8 +156,8 @@ software expectation; what the board does with each field is not established.
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 50 | `execute` | inferred |  | OpenBSD impact(4) driver register header |  |
-| 48:40 | `selector` | established |  | OpenBSD impact(4) driver register header |  |
-| 31:0 | `payload` | established |  | OpenBSD impact(4) driver register header |  |
+| 48:40 | `selector` | software expectation |  | OpenBSD impact(4) driver register header |  |
+| 31:0 | `payload` | software expectation |  | OpenBSD impact(4) driver register header |  |
 
 ### Word `HQ_GE_SELECT`
 
@@ -168,7 +168,7 @@ meaning of each value is inferred.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 5:4 | `ge_select` | established | ge0=2, ge1=3 | driver and firmware readings |  |
+| 5:4 | `ge_select` | software expectation | ge0=2, ge1=3 | driver and firmware readings |  |
 
 ### Word `HQ_REVISION`
 
@@ -215,15 +215,15 @@ not interchangeable.
    nibble is 4. No second write, no match test, and the byte read is at
    a different offset from the byte written; whether those name one
    register is unknown.
-Established from the probe routine's machine words in each held build,
+Software expectation from the probe routine's machine words in each held build,
 not a bus measurement. Not held: an Indigo2-class kernel from the later
 of the two releases, so its shape there is unknown. The build-by-build
 table is in questions/README.md.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 7:4 | `board` | established | present_single_read=4, present=10 | driver and firmware readings |  |
-| 3:0 | `revision` | established |  | driver and firmware readings |  |
+| 7:4 | `board` | software expectation | present_single_read=4, present=10 | driver and firmware readings |  |
+| 3:0 | `revision` | software expectation |  | driver and firmware readings |  |
 
 ### Word `MCO_INDEX`
 
@@ -236,8 +236,8 @@ offsets from its bank base; the full map is in questions/README.md.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 7:4 | `bank` | established | overlay_dac_a=0, overlay_dac_b=1, true_colour_dac_a=2, true_colour_dac_b=3, control_1=8, control_2=9, control_3=10 | driver and firmware readings |  |
-| 3:0 | `port` | established |  | driver and firmware readings |  |
+| 7:4 | `bank` | software expectation | overlay_dac_a=0, overlay_dac_b=1, true_colour_dac_a=2, true_colour_dac_b=3, control_1=8, control_2=9, control_3=10 | driver and firmware readings |  |
+| 3:0 | `port` | software expectation |  | driver and firmware readings |  |
 
 ### Word `MONITOR_ID`
 
@@ -261,7 +261,7 @@ Pixel processor word reached through the XMAP data port with XMAP index 0
 selected. Bits 21:20 hold the raster engine count less one. The kernel writes
 this field to every pixel processor when it initialises the board, so each
 pixel processor learns how many raster engines share the screen. The field
-being written is established; the pixel processor's use of it is inferred.
+being written is software expectation; the pixel processor's use of it is inferred.
 
 The kernel writes it with XMAP index 0 selected as `((raster engine count - 1)
 & 3) << 20 | 0x0008073f`: 0x0008073f for one engine, 0x0018073f for two. During
@@ -269,7 +269,7 @@ initialisation the first write is 0x0048073f with the same shifted count, and
 the word ends in the 0x0008073f form. Read with the XMAP configuration layout
 (cursor plane mask 9:0, constant alpha 18:11, auto-increment 19), the word has
 mask 0x33f, alpha 0 and auto-increment on, and bit 10 set, which that layout
-does not name; that reading is inferred. Bits 10 and 22 are unknown. The values and where each is written are established; the sites are
+does not name; that reading is inferred. Bits 10 and 22 are unknown. The values and where each is written are software expectation; the sites are
 on the two-engine page.
 
 | Bits | Field | Grade | Values | Source | Description |
@@ -325,69 +325,69 @@ revision. Inferred from the kernel object.
 
 | Constant | Value | Grade | Source | Description |
 |---|---|---|---|---|
-| `ADV473_PORT_ADDR` | 0x0 | established | driver and firmware readings |  |
-| `ADV473_PORT_COMMAND` | 0x6 | established | driver and firmware readings | as a write, role inferred |
+| `ADV473_PORT_ADDR` | 0x0 | software expectation | driver and firmware readings |  |
+| `ADV473_PORT_COMMAND` | 0x6 | software expectation | driver and firmware readings | as a write, role inferred |
 | `ADV473_PORT_MASK` | 0x2 | inferred | driver and firmware readings |  |
-| `ADV473_PORT_PALETTE` | 0x1 | established | driver and firmware readings |  |
-| `ADV7162_BLANK_VALUE` | 0x0 | established | driver and firmware readings |  |
-| `ADV7162_ID_VALUE` | 0x79 | established | driver and firmware readings |  |
-| `ADV7162_PORT_DATA` | 0x2 | established | driver and firmware readings |  |
-| `ADV7162_PORT_PALETTE` | 0x1 | established | driver and firmware readings |  |
-| `ADV7162_PORT_POINTER` | 0x0 | established | driver and firmware readings |  |
-| `ADV7162_PORT_PROBE` | 0x3 | inferred | driver and firmware readings | the part's mode register: the data sheet's fourth MPU port and its 3, 2, word reset sequence match the loader's writes (established); that the board wires its index low bits to the select lines is inferred; the name is kept for consumers |
+| `ADV473_PORT_PALETTE` | 0x1 | software expectation | driver and firmware readings |  |
+| `ADV7162_BLANK_VALUE` | 0x0 | software expectation | driver and firmware readings |  |
+| `ADV7162_ID_VALUE` | 0x79 | software expectation | driver and firmware readings |  |
+| `ADV7162_PORT_DATA` | 0x2 | software expectation | driver and firmware readings |  |
+| `ADV7162_PORT_PALETTE` | 0x1 | software expectation | driver and firmware readings |  |
+| `ADV7162_PORT_POINTER` | 0x0 | software expectation | driver and firmware readings |  |
+| `ADV7162_PORT_PROBE` | 0x3 | inferred | driver and firmware readings | the part's mode register: the data sheet's fourth MPU port and its 3, 2, word reset sequence match the loader's writes (software expectation); that the board wires its index low bits to the select lines is inferred; the name is kept for consumers |
 | `ADV7162_REG_BLANK` | 0x4 | established | driver and firmware readings | the pixel mask register, 004H in the data sheet: 8 bits, ANDed with every pixel's red, green and blue bits |
-| `ADV7162_REG_ID` | 0x3 | established | driver and firmware readings |  |
-| `ADV7162_RESTORE_VALUE` | 0xffff | established | driver and firmware readings |  |
-| `BOARD_CONFIG_AFTER_RESET` | 0x40000000 | established |  | written to BOARD_CONFIG_OFFSET at the end of the reset; see software/kernel/default-video-bringup.md |
-| `BOARD_CONFIG_OFFSET` | 0x72408 | established |  | board configuration word: read for product identity, written with the top byte for clock, genlock and pixel-clock-doubler control; bit meanings unknown except that the diagnostic names bit 27 as the digital sync output pull-up (inferred) |
-| `BOARD_CONFIG_TIMING_RUN` | 0xe8000000 | established |  | written to BOARD_CONFIG_OFFSET after the clock program; 0xe9000000 when the timing record's clock-select flag is set; see software/kernel/default-video-bringup.md |
-| `BOARD_CONFIG_TIMING_START` | 0xc8000000 | established |  | written to BOARD_CONFIG_OFFSET before the DAC clock is programmed; see software/kernel/default-video-bringup.md |
-| `CMAP_ENTRIES` | 0x2000 | established | driver and firmware readings | per map; 24-bit width inferred |
-| `DAC_ADDR_HIGH_PORT` | 0x71810 | established |  | byte of the DAC address pair; a halfword store reaches both. Register meaning inferred; see software/kernel/default-video-bringup.md |
-| `DAC_ADDR_LOW_PORT` | 0x71811 | established |  | low byte of the DAC address; the PLL registers 0x0c, 0x0f and 0x09 are written here; see software/kernel/default-video-bringup.md |
-| `DAC_DATA_PORT` | 0x71910 | established |  | DAC data byte port; see software/kernel/default-video-bringup.md |
-| `DAC_GAMMA_PORT` | 0x71890 | established |  | halfword port the 256-entry ramp is written to, three stores per entry; see software/kernel/default-video-bringup.md |
-| `DCBCTRL_DEV15_VALUE` | 0x14a58 | established |  | device 15's word; role unknown; see software/kernel/default-video-bringup.md |
-| `DCBCTRL_DEV1_VALUE` | 0x1088 | established |  | device 1 (pixel-clock doubler port) display-bus control word; see software/kernel/default-video-bringup.md |
-| `DCBCTRL_DEV3_VALUE` | 0x108c | established |  | device 3 (colormap broadcast) display-bus control word; see software/kernel/default-video-bringup.md |
-| `DCBCTRL_DEV4_VALUE` | 0x108c | established |  | device 4 (first colormap); see software/kernel/default-video-bringup.md |
-| `DCBCTRL_DEV5_VALUE` | 0x108c | established |  | device 5 (second colormap); see software/kernel/default-video-bringup.md |
-| `DCBCTRL_DEV6_VALUE` | 0x1084 | established |  | device 6 (DAC); see software/kernel/default-video-bringup.md |
-| `DCBCTRL_DEV7_VALUE` | 0x318c | established |  | device 7 (XMAP); see software/kernel/default-video-bringup.md |
-| `DCBCTRL_DEV8_VALUE` | 0x210a | established |  | device 8 (VC3); see software/kernel/default-video-bringup.md |
-| `DCBCTRL_DEV9_VALUE` | 0x1090 | established |  | device 9 (board version); see software/kernel/default-video-bringup.md |
-| `DCBCTRL_EXTRA_A_OFFSET` | 0x11088 | established |  | stored 0x68f (decimal 1679) by the same routine; the register is the kernel sync control (ksync_ctl) in IRIX source, function unknown; see software/kernel/default-video-bringup.md |
-| `DCBCTRL_EXTRA_A_VALUE` | 0x68f | established |  | value stored at DCBCTRL_EXTRA_A_OFFSET; see software/kernel/default-video-bringup.md |
-| `DCBCTRL_EXTRA_B_OFFSET` | 0x60008 | established |  | stored 2 by the same routine; the board-bus FIFO low-water level (bfifo_lw) in IRIX source; see software/kernel/default-video-bringup.md |
-| `DCBCTRL_EXTRA_B_VALUE` | 0x2 | established |  | value stored at DCBCTRL_EXTRA_B_OFFSET; see software/kernel/default-video-bringup.md |
-| `DCBCTRL_OCTANE_BASE` | 0x61000 | established |  | display-bus control words of the Octane and Origin board: device n is the 32-bit word at this base + 8 * n. The Indigo2 map differs (0x068000 + 4 * n); see software/kernel/default-video-bringup.md |
-| `GE0_UPLOAD_PORT_A` | 0x58040 | established | driver and firmware readings | first of the two program upload ports for geometry engine 0 |
-| `GE0_UPLOAD_PORT_B` | 0x58044 | established | driver and firmware readings | second of the two program upload ports for geometry engine 0 |
-| `GE1_UPLOAD_PORT_A` | 0x58048 | established | driver and firmware readings | first of the two program upload ports for geometry engine 1 |
-| `GE1_UPLOAD_PORT_B` | 0x5804c | established | driver and firmware readings | second of the two program upload ports for geometry engine 1 |
-| `GE_READBACK_PORT_A` | 0x5822c | established | driver and firmware readings | read-back port shared by both geometry engines; the kernel reads it to verify a download |
-| `GE_READBACK_PORT_B` | 0x58230 | established | driver and firmware readings | second read-back port shared by both geometry engines |
+| `ADV7162_REG_ID` | 0x3 | software expectation | driver and firmware readings |  |
+| `ADV7162_RESTORE_VALUE` | 0xffff | software expectation | driver and firmware readings |  |
+| `BOARD_CONFIG_AFTER_RESET` | 0x40000000 | software expectation |  | written to BOARD_CONFIG_OFFSET at the end of the reset; see software/kernel/default-video-bringup.md |
+| `BOARD_CONFIG_OFFSET` | 0x72408 | software expectation |  | board configuration word: read for product identity, written with the top byte for clock, genlock and pixel-clock-doubler control; bit meanings unknown except that the diagnostic names bit 27 as the digital sync output pull-up (inferred) |
+| `BOARD_CONFIG_TIMING_RUN` | 0xe8000000 | software expectation |  | written to BOARD_CONFIG_OFFSET after the clock program; 0xe9000000 when the timing record's clock-select flag is set; see software/kernel/default-video-bringup.md |
+| `BOARD_CONFIG_TIMING_START` | 0xc8000000 | software expectation |  | written to BOARD_CONFIG_OFFSET before the DAC clock is programmed; see software/kernel/default-video-bringup.md |
+| `CMAP_ENTRIES` | 0x2000 | software expectation | driver and firmware readings | per map; 24-bit width inferred |
+| `DAC_ADDR_HIGH_PORT` | 0x71810 | software expectation |  | byte of the DAC address pair; a halfword store reaches both. Register meaning inferred; see software/kernel/default-video-bringup.md |
+| `DAC_ADDR_LOW_PORT` | 0x71811 | software expectation |  | low byte of the DAC address; the PLL registers 0x0c, 0x0f and 0x09 are written here; see software/kernel/default-video-bringup.md |
+| `DAC_DATA_PORT` | 0x71910 | software expectation |  | DAC data byte port; see software/kernel/default-video-bringup.md |
+| `DAC_GAMMA_PORT` | 0x71890 | software expectation |  | halfword port the 256-entry ramp is written to, three stores per entry; see software/kernel/default-video-bringup.md |
+| `DCBCTRL_DEV15_VALUE` | 0x14a58 | software expectation |  | device 15's word; role unknown; see software/kernel/default-video-bringup.md |
+| `DCBCTRL_DEV1_VALUE` | 0x1088 | software expectation |  | device 1 (pixel-clock doubler port) display-bus control word; see software/kernel/default-video-bringup.md |
+| `DCBCTRL_DEV3_VALUE` | 0x108c | software expectation |  | device 3 (colormap broadcast) display-bus control word; see software/kernel/default-video-bringup.md |
+| `DCBCTRL_DEV4_VALUE` | 0x108c | software expectation |  | device 4 (first colormap); see software/kernel/default-video-bringup.md |
+| `DCBCTRL_DEV5_VALUE` | 0x108c | software expectation |  | device 5 (second colormap); see software/kernel/default-video-bringup.md |
+| `DCBCTRL_DEV6_VALUE` | 0x1084 | software expectation |  | device 6 (DAC); see software/kernel/default-video-bringup.md |
+| `DCBCTRL_DEV7_VALUE` | 0x318c | software expectation |  | device 7 (XMAP); see software/kernel/default-video-bringup.md |
+| `DCBCTRL_DEV8_VALUE` | 0x210a | software expectation |  | device 8 (VC3); see software/kernel/default-video-bringup.md |
+| `DCBCTRL_DEV9_VALUE` | 0x1090 | software expectation |  | device 9 (board version); see software/kernel/default-video-bringup.md |
+| `DCBCTRL_EXTRA_A_OFFSET` | 0x11088 | software expectation |  | stored 0x68f (decimal 1679) by the same routine; the register is the kernel sync control (ksync_ctl) in IRIX source, function unknown; see software/kernel/default-video-bringup.md |
+| `DCBCTRL_EXTRA_A_VALUE` | 0x68f | software expectation |  | value stored at DCBCTRL_EXTRA_A_OFFSET; see software/kernel/default-video-bringup.md |
+| `DCBCTRL_EXTRA_B_OFFSET` | 0x60008 | software expectation |  | stored 2 by the same routine; the board-bus FIFO low-water level (bfifo_lw) in IRIX source; see software/kernel/default-video-bringup.md |
+| `DCBCTRL_EXTRA_B_VALUE` | 0x2 | software expectation |  | value stored at DCBCTRL_EXTRA_B_OFFSET; see software/kernel/default-video-bringup.md |
+| `DCBCTRL_OCTANE_BASE` | 0x61000 | software expectation |  | display-bus control words of the Octane and Origin board: device n is the 32-bit word at this base + 8 * n. The Indigo2 map differs (0x068000 + 4 * n); see software/kernel/default-video-bringup.md |
+| `GE0_UPLOAD_PORT_A` | 0x58040 | software expectation | driver and firmware readings | first of the two program upload ports for geometry engine 0 |
+| `GE0_UPLOAD_PORT_B` | 0x58044 | software expectation | driver and firmware readings | second of the two program upload ports for geometry engine 0 |
+| `GE1_UPLOAD_PORT_A` | 0x58048 | software expectation | driver and firmware readings | first of the two program upload ports for geometry engine 1 |
+| `GE1_UPLOAD_PORT_B` | 0x5804c | software expectation | driver and firmware readings | second of the two program upload ports for geometry engine 1 |
+| `GE_READBACK_PORT_A` | 0x5822c | software expectation | driver and firmware readings | read-back port shared by both geometry engines; the kernel reads it to verify a download |
+| `GE_READBACK_PORT_B` | 0x58230 | software expectation | driver and firmware readings | second read-back port shared by both geometry engines |
 | `GL_CLIENT_FIFO_PROCESS_ADDR` | 0x124400 | inferred | driver and firmware readings | address the IRIX GL client stores its command words to, in its own process mapping; the board window offset it maps to is not established (see software/opengl/gl-commands.md) |
-| `HQ4_NORMAL_FIFO_OFFSET` | 0x20400 | established | OpenBSD impact(4) driver register header | normal command FIFO in the board's register window; the driver writes aligned 64-bit packets here |
-| `HQ_BUS_STATUS_OFFSET` | 0x20100 | established |  | bus status. The kernel waits for bits 4:0 to show room before it writes display registers. What the other bits mean is unknown |
-| `HQ_CTXSW_RETURN_CMD` | 0xf400 | established |  | word the switch tail writes to the command port only when the incoming context is the default context |
-| `HQ_CTXSW_START_OFFSET` | 0x130500 | established |  | microcode start register. The switch writes HQ_CTXSW_START_VALUE, the only value the kernel writes here |
-| `HQ_CTXSW_START_VALUE` | 0x4fc | established |  | value written to HQ_CTXSW_START_OFFSET |
-| `HQ_CTXSW_TAIL_OFFSET` | 0x40088 | established |  | written 1 by the switch tail; meaning unknown |
-| `HQ_CTXSW_WAIT_MASK` | 0x1eff | established |  | mask for HQ_CTXSW_WAIT_OFFSET |
-| `HQ_CTXSW_WAIT_OFFSET` | 0x8000 | established |  | polled until the bits in HQ_CTXSW_WAIT_MASK are zero, before the start register is written; meaning unknown |
-| `HQ_CTX_ENAB_CLEAR_OFFSET` | 0x11038 | established |  | written all ones by the context switch tail; meaning unknown |
-| `HQ_CTX_ENAB_OFFSET` | 0x11030 | established |  | per-context word saved and restored by the context switch; meaning unknown |
-| `HQ_CTX_WORD_OFFSET` | 0x11008 | established |  | per-context word saved by the context switch and written from the incoming context after the first handshake interrupt; meaning unknown |
+| `HQ4_NORMAL_FIFO_OFFSET` | 0x20400 | software expectation | OpenBSD impact(4) driver register header | normal command FIFO in the board's register window; the driver writes aligned 64-bit packets here |
+| `HQ_BUS_STATUS_OFFSET` | 0x20100 | software expectation |  | bus status. The kernel waits for bits 4:0 to show room before it writes display registers. What the other bits mean is unknown |
+| `HQ_CTXSW_RETURN_CMD` | 0xf400 | software expectation |  | word the switch tail writes to the command port only when the incoming context is the default context |
+| `HQ_CTXSW_START_OFFSET` | 0x130500 | software expectation |  | microcode start register. The switch writes HQ_CTXSW_START_VALUE, the only value the kernel writes here |
+| `HQ_CTXSW_START_VALUE` | 0x4fc | software expectation |  | value written to HQ_CTXSW_START_OFFSET |
+| `HQ_CTXSW_TAIL_OFFSET` | 0x40088 | software expectation |  | written 1 by the switch tail; meaning unknown |
+| `HQ_CTXSW_WAIT_MASK` | 0x1eff | software expectation |  | mask for HQ_CTXSW_WAIT_OFFSET |
+| `HQ_CTXSW_WAIT_OFFSET` | 0x8000 | software expectation |  | polled until the bits in HQ_CTXSW_WAIT_MASK are zero, before the start register is written; meaning unknown |
+| `HQ_CTX_ENAB_CLEAR_OFFSET` | 0x11038 | software expectation |  | written all ones by the context switch tail; meaning unknown |
+| `HQ_CTX_ENAB_OFFSET` | 0x11030 | software expectation |  | per-context word saved and restored by the context switch; meaning unknown |
+| `HQ_CTX_WORD_OFFSET` | 0x11008 | software expectation |  | per-context word saved by the context switch and written from the incoming context after the first handshake interrupt; meaning unknown |
 | `HQ_FIFO_CTL0_OFFSET` | 0x40000 | inferred |  | FIFO control word; the diagnostic's start-up writes 0x28. Its role is inferred from the layout of the other FIFO controls |
 | `HQ_FIFO_CTL2_OFFSET` | 0x40010 | inferred |  | FIFO control word; the diagnostic's start-up writes 0x0a. Role inferred |
 | `HQ_FIFO_CTL3_OFFSET` | 0x40020 | inferred |  | FIFO control word; the diagnostic's start-up writes 0x28. Role inferred |
 | `HQ_FIFO_CTL4_OFFSET` | 0x40028 | inferred |  | FIFO control word; the diagnostic's start-up writes 0x14. Role inferred |
 | `HQ_FIFO_CTL5_OFFSET` | 0x40030 | inferred |  | FIFO control word; the diagnostic's start-up writes 0x0a. Role inferred |
-| `HQ_FIFO_LOWATER_OFFSET` | 0x40008 | established |  | FIFO low-water level. The flush routine writes the wanted level plus one before it sleeps and 0x14 when it wakes. The diagnostic's start-up writes 0x14 too |
+| `HQ_FIFO_LOWATER_OFFSET` | 0x40008 | software expectation |  | FIFO low-water level. The flush routine writes the wanted level plus one before it sleeps and 0x14 when it wakes. The diagnostic's start-up writes 0x14 too |
 | `HQ_FIFO_STATUS_OFFSET` | 0x20008 | inferred |  | FIFO status. Its low byte is the level the flush routine waits to fall to. The wait for an empty FIFO requires that byte to be exactly zero |
 | `HQ_FLOW_TIMEOUT_OFFSET` | 0x40078 | inferred |  | flow-control timeout; the diagnostic's register test uses mask 0x3ff |
-| `HQ_GE_SELECT_ADDR` | 0x11000 | established | driver and firmware readings | host interface control word; the geometry engine select field is HQ_GE_SELECT |
+| `HQ_GE_SELECT_ADDR` | 0x11000 | software expectation | driver and firmware readings | host interface control word; the geometry engine select field is HQ_GE_SELECT |
 | `HQ_GL_DMA_STATUS_OFFSET` | 0x20200 | inferred | driver and firmware readings | DMA status word; after a DMA read the client waits for the bits named by HQ_GL_DMA_STATUS_WAIT_MASK to clear |
 | `HQ_GL_DMA_STATUS_WAIT_MASK` | 0x1eff | inferred | driver and firmware readings | mask of DMA status bits the client waits to see clear after a DMA read; what each bit means is unknown |
 | `HQ_GL_FLAGS_OFFSET` | 0x20010 | inferred | driver and firmware readings | HQ flags word: sync complete (bit 16), query ready (bit 17) and flush (bit 20) |
@@ -404,98 +404,98 @@ revision. Inferred from the kernel object.
 | `HQ_INTR_DEST_LOWER_OFFSET` | 0x11068 | inferred |  | written once at attach with address bits 31:0 of the first interrupt handle's target address. Role inferred from the packing and from its pairing with the upper word |
 | `HQ_INTR_DEST_UPPER_OFFSET` | 0x11060 | inferred |  | written once at attach with the interrupt target widget in bits 27:24, bit 29 set and address bits 47:32 in 15:0. The role is inferred from the packing: the kernel builds the value from the target widget and address of the first interrupt handle, and the register is not named in the binary |
 | `HQ_INTR_ENAB_CLEAR_OFFSET` | 0x11048 | inferred |  | write-one-to-clear for the enable word above. Every kernel site fits this pairing; the register is not named in the binary |
-| `HQ_INTR_ENAB_DEFAULT` | 0x3008a200 | established |  | enable word start-up writes after setting the enable clear word to all ones. Enables sources 9, 13, 15, 19, 28 and 29 |
-| `HQ_INTR_ENAB_SET_OFFSET` | 0x11040 | established |  | interrupt enable word, readable. Start-up writes 0x3008a200 to it. The kernel's writes and their order are established; a write setting only the bits it names is inferred |
+| `HQ_INTR_ENAB_DEFAULT` | 0x3008a200 | software expectation |  | enable word start-up writes after setting the enable clear word to all ones. Enables sources 9, 13, 15, 19, 28 and 29 |
+| `HQ_INTR_ENAB_SET_OFFSET` | 0x11040 | software expectation |  | interrupt enable word, readable. Start-up writes 0x3008a200 to it. The kernel's writes and their order are software expectation; a write setting only the bits it names is inferred |
 | `HQ_INTR_LEVEL2_CLEAR_OFFSET` | 0x11058 | inferred |  | write-one-to-clear for the second-level word. The switch writes 0xffffffef; the flush routine writes the bits it changed |
-| `HQ_INTR_LEVEL2_ENAB_OFFSET` | 0x11050 | established |  | second-level interrupt enable. Bit 4 is the FIFO low-water enable. The switch saves and restores the word so bit 4 is clear after a switch. Bit 3 and bits 0x1e8 are unknown |
-| `HQ_INTR_LEVEL2_LOWATER` | 0x10 | established |  | bit 4 of HQ_INTR_LEVEL2_ENAB_OFFSET, the FIFO low-water source |
+| `HQ_INTR_LEVEL2_ENAB_OFFSET` | 0x11050 | software expectation |  | second-level interrupt enable. Bit 4 is the FIFO low-water enable. The switch saves and restores the word so bit 4 is clear after a switch. Bit 3 and bits 0x1e8 are unknown |
+| `HQ_INTR_LEVEL2_LOWATER` | 0x10 | software expectation |  | bit 4 of HQ_INTR_LEVEL2_ENAB_OFFSET, the FIFO low-water source |
 | `HQ_INTR_PENDING_CLEAR_OFFSET` | 0x11028 | inferred |  | write-one-to-clear for the status word. The handler clears the bit it served; the switch writes 0x80 before its work and 0x70 after it |
-| `HQ_INTR_SRC_CTX_ACK1` | 0x80000 | established |  | status bit 19; the first context-switch handshake. The handler releases the first switch semaphore |
-| `HQ_INTR_SRC_CTX_ACK2` | 0x10000000 | established |  | status bit 28; the second context-switch handshake, after the 63 image words. The handler releases the second switch semaphore |
-| `HQ_INTR_SRC_DMA_OVERFLOW` | 0x8000 | established |  | status bit 15; the general handler reports a DMA access or stack overflow and marks the board failed |
-| `HQ_INTR_SRC_DMA_RANGE` | 0x2000 | established |  | status bit 13; the general handler reports a DMA address-range error |
-| `HQ_INTR_SRC_FIFO_OVERFLOW` | 0x20000000 | established |  | status bit 29; the general handler reports a flow-control or command-FIFO overflow |
-| `HQ_INTR_SRC_PRIV` | 0x4000 | established |  | status bit 14; the general handler reports a command-FIFO privilege violation |
-| `HQ_INTR_SRC_PROGRAM_ERROR` | 0x200 | established |  | status bit 9; the general handler reports an HQ program error |
-| `HQ_INTR_SRC_RELEASE` | 0x10000 | established |  | status bit 16; the general handler releases a board semaphore and acknowledges the bit. No routine enables or waits on it |
-| `HQ_INTR_SRC_SWAP` | 0x400 | established |  | status bit 10; enabled only around a buffer swap |
-| `HQ_INTR_STATUS_OFFSET` | 0x11020 | established |  | interrupt status word; the general handler reads it masked by the enable word. The switch tail writes 0x80 to it and reads bit 5 back; what the write does is unknown |
-| `HQ_INTR_VECTOR_OFFSET` | 0x11070 | established |  | packs three interrupt vectors the attach routine connects: low-water in bits 7:0, general in bits 15:8, retrace in bits 23:16 |
+| `HQ_INTR_SRC_CTX_ACK1` | 0x80000 | software expectation |  | status bit 19; the first context-switch handshake. The handler releases the first switch semaphore |
+| `HQ_INTR_SRC_CTX_ACK2` | 0x10000000 | software expectation |  | status bit 28; the second context-switch handshake, after the 63 image words. The handler releases the second switch semaphore |
+| `HQ_INTR_SRC_DMA_OVERFLOW` | 0x8000 | software expectation |  | status bit 15; the general handler reports a DMA access or stack overflow and marks the board failed |
+| `HQ_INTR_SRC_DMA_RANGE` | 0x2000 | software expectation |  | status bit 13; the general handler reports a DMA address-range error |
+| `HQ_INTR_SRC_FIFO_OVERFLOW` | 0x20000000 | software expectation |  | status bit 29; the general handler reports a flow-control or command-FIFO overflow |
+| `HQ_INTR_SRC_PRIV` | 0x4000 | software expectation |  | status bit 14; the general handler reports a command-FIFO privilege violation |
+| `HQ_INTR_SRC_PROGRAM_ERROR` | 0x200 | software expectation |  | status bit 9; the general handler reports an HQ program error |
+| `HQ_INTR_SRC_RELEASE` | 0x10000 | software expectation |  | status bit 16; the general handler releases a board semaphore and acknowledges the bit. No routine enables or waits on it |
+| `HQ_INTR_SRC_SWAP` | 0x400 | software expectation |  | status bit 10; enabled only around a buffer swap |
+| `HQ_INTR_STATUS_OFFSET` | 0x11020 | software expectation |  | interrupt status word; the general handler reads it masked by the enable word. The switch tail writes 0x80 to it and reads bit 5 back; what the write does is unknown |
+| `HQ_INTR_VECTOR_OFFSET` | 0x11070 | software expectation |  | packs three interrupt vectors the attach routine connects: low-water in bits 7:0, general in bits 15:8, retrace in bits 23:16 |
 | `HQ_SERIAL_MASTER_OFFSET` | 0x11098 | inferred |  | one-wire master for the board's serial-number record; each bit slot is one 32-bit store, see HQ_SERIAL_SLOT |
-| `HQ_SWAP_ACK_VALUE` | 0x401 | established |  | acknowledge the swap path writes to the pending-clear word, covering status bit 10 and the flag at bit 0. The bit-0 mirror is inferred |
-| `HQ_SWAP_CMD` | 0x3700 | established |  | class 0, opcode 0x37, no payload. Written to the command port after source 10 is enabled. That the board raises source 10 once the queue ahead of it drains is inferred |
-| `HQ_VC3_RETRACE_OFFSET` | 0x72038 | established |  | VC3 register 0x1e, written by the kernel's retrace enable. The kernel sets bit 0; that bit gates the board's retrace message is inferred |
+| `HQ_SWAP_ACK_VALUE` | 0x401 | software expectation |  | acknowledge the swap path writes to the pending-clear word, covering status bit 10 and the flag at bit 0. The bit-0 mirror is inferred |
+| `HQ_SWAP_CMD` | 0x3700 | software expectation |  | class 0, opcode 0x37, no payload. Written to the command port after source 10 is enabled. That the board raises source 10 once the queue ahead of it drains is inferred |
+| `HQ_VC3_RETRACE_OFFSET` | 0x72038 | software expectation |  | VC3 register 0x1e, written by the kernel's retrace enable. The kernel sets bit 0; that bit gates the board's retrace message is inferred |
 | `HQ_VIDEO_DMA_CONTROL_OFFSET` | 0x81010 | inferred |  | video DMA control word: the driver's last store before it polls is the value with bits 0 and 4 set, which starts the transfer; on timeout it stores 2 here to abort. Roles inferred from the order of stores and the timeout path |
 | `HQ_VIDEO_DMA_DESCRIPTOR_OFFSET` | 0x81000 | inferred |  | 64-bit video DMA descriptor the digital video driver stores: a flag set (bits 25, 24, 23 and 19) and the low 48 bits of the buffer's physical page address |
 | `HQ_VIDEO_DMA_MODE_OFFSET` | 0x81018 | inferred |  | video DMA mode word, stored before the control word: low nibble forced to 0xc by the driver |
 | `HQ_VIDEO_DMA_SOURCE_OFFSET` | 0x60018 | inferred |  | word stored before the descriptor, built from the caller's fields (bit 2 set, bits 5:3, 1:0 and 9:6 from three caller values); meaning unknown |
-| `MCO_BANK_BASE_CH0` | 0x0 | established | driver and firmware readings |  |
-| `MCO_BANK_BASE_CH1` | 0x20 | established | driver and firmware readings |  |
-| `MCO_BANK_BASE_CH2` | 0x30 | established | driver and firmware readings |  |
-| `MCO_BANK_BASE_CH3` | 0x0 | established | driver and firmware readings |  |
-| `MCO_BANK_BASE_CH4` | 0x10 | established | driver and firmware readings |  |
-| `MCO_DAC_LUT_ENTRIES` | 0x100 | established | driver and firmware readings | option channels, per colour |
-| `MCO_DAC_LUT_ENTRY_BITS` | 0xa | established | driver and firmware readings | ADV7162 channels only |
-| `MCO_ID_ABSENT` | 0xff | established | driver and firmware readings | probe result for no board, both shapes |
-| `MCO_ID_PROBE_SINGLE_READ_OFFSET` | 0x70008 | established | driver and firmware readings | single-read shape only |
-| `MCO_ID_PROBE_SINGLE_TIMING_SELECT_FIRST` | 0x14 | established | driver and firmware readings | single-read shape only |
-| `MCO_ID_PROBE_SINGLE_TIMING_SELECT_SECOND` | 0x0 | established | driver and firmware readings | single-read shape only |
-| `MCO_ID_PROBE_SINGLE_WRITE_OFFSET` | 0x72c08 | established | driver and firmware readings | single-read shape only |
-| `MCO_ID_PROBE_WRITE_FIRST` | 0xff | established | driver and firmware readings | both shapes |
-| `MCO_ID_PROBE_WRITE_SECOND` | 0x0 | established | driver and firmware readings | double-read shape only |
-| `MCO_ID_SPECIAL_PRESENT` | 0x1 | established | driver and firmware readings | a whole-byte value also accepted, double-read shape only |
-| `MCO_LOAD_CTRL_FIRST` | 0xfe | established | driver and firmware readings |  |
-| `MCO_LOAD_CTRL_SECOND` | 0x1 | established | driver and firmware readings |  |
-| `MCO_LOAD_IMAGE_BYTES` | 0xf688 | established | driver and firmware readings |  |
-| `MCO_LOAD_PAD_BYTES` | 0x14 | established | driver and firmware readings |  |
-| `MCO_LOAD_STATUS_AFTER_SECOND` | 0x6 | established | driver and firmware readings |  |
-| `MCO_LOAD_STATUS_FIRST` | 0x0 | established | driver and firmware readings |  |
-| `MCO_SEL_FPGA_CTRL` | 0x1 | established | driver and firmware readings |  |
-| `MCO_SEL_FPGA_DATA` | 0x0 | established | driver and firmware readings |  |
-| `MCO_SEL_TIMING_DATA` | 0x5 | established | driver and firmware readings |  |
-| `MCO_SEL_TIMING_RAM` | 0x7 | established | driver and firmware readings |  |
-| `MCO_SEL_TIMING_REG` | 0x4 | established | driver and firmware readings |  |
-| `MGRAS_SET_GENLOCK_REQUEST` | 0x6d670014 | established |  | kernel request number of the set-genlock call; the X server's error text names it MGRAS_SET_GENLOCK |
-| `MGRAS_VIDEO_TEXTURE_XFER_REQUEST` | 0x6d670016 | established |  | kernel request number of the video-texture transfer, a 0x28-byte record |
-| `PCD_SERIAL_PORT` | 0x70400 | established |  | one-bit-per-byte serial port the seven-byte clock program is shifted to; the device behind it is the ICS1562 pixel-clock doubler per IRIX source; see software/kernel/default-video-bringup.md |
-| `PP1_SELECT_ADDR` | 0x71c08 | established | driver and firmware readings | pixel processor select: which pixel processors the XMAP registers reach |
+| `MCO_BANK_BASE_CH0` | 0x0 | software expectation | driver and firmware readings |  |
+| `MCO_BANK_BASE_CH1` | 0x20 | software expectation | driver and firmware readings |  |
+| `MCO_BANK_BASE_CH2` | 0x30 | software expectation | driver and firmware readings |  |
+| `MCO_BANK_BASE_CH3` | 0x0 | software expectation | driver and firmware readings |  |
+| `MCO_BANK_BASE_CH4` | 0x10 | software expectation | driver and firmware readings |  |
+| `MCO_DAC_LUT_ENTRIES` | 0x100 | software expectation | driver and firmware readings | option channels, per colour |
+| `MCO_DAC_LUT_ENTRY_BITS` | 0xa | software expectation | driver and firmware readings | ADV7162 channels only |
+| `MCO_ID_ABSENT` | 0xff | software expectation | driver and firmware readings | probe result for no board, both shapes |
+| `MCO_ID_PROBE_SINGLE_READ_OFFSET` | 0x70008 | software expectation | driver and firmware readings | single-read shape only |
+| `MCO_ID_PROBE_SINGLE_TIMING_SELECT_FIRST` | 0x14 | software expectation | driver and firmware readings | single-read shape only |
+| `MCO_ID_PROBE_SINGLE_TIMING_SELECT_SECOND` | 0x0 | software expectation | driver and firmware readings | single-read shape only |
+| `MCO_ID_PROBE_SINGLE_WRITE_OFFSET` | 0x72c08 | software expectation | driver and firmware readings | single-read shape only |
+| `MCO_ID_PROBE_WRITE_FIRST` | 0xff | software expectation | driver and firmware readings | both shapes |
+| `MCO_ID_PROBE_WRITE_SECOND` | 0x0 | software expectation | driver and firmware readings | double-read shape only |
+| `MCO_ID_SPECIAL_PRESENT` | 0x1 | software expectation | driver and firmware readings | a whole-byte value also accepted, double-read shape only |
+| `MCO_LOAD_CTRL_FIRST` | 0xfe | software expectation | driver and firmware readings |  |
+| `MCO_LOAD_CTRL_SECOND` | 0x1 | software expectation | driver and firmware readings |  |
+| `MCO_LOAD_IMAGE_BYTES` | 0xf688 | software expectation | driver and firmware readings |  |
+| `MCO_LOAD_PAD_BYTES` | 0x14 | software expectation | driver and firmware readings |  |
+| `MCO_LOAD_STATUS_AFTER_SECOND` | 0x6 | software expectation | driver and firmware readings |  |
+| `MCO_LOAD_STATUS_FIRST` | 0x0 | software expectation | driver and firmware readings |  |
+| `MCO_SEL_FPGA_CTRL` | 0x1 | software expectation | driver and firmware readings |  |
+| `MCO_SEL_FPGA_DATA` | 0x0 | software expectation | driver and firmware readings |  |
+| `MCO_SEL_TIMING_DATA` | 0x5 | software expectation | driver and firmware readings |  |
+| `MCO_SEL_TIMING_RAM` | 0x7 | software expectation | driver and firmware readings |  |
+| `MCO_SEL_TIMING_REG` | 0x4 | software expectation | driver and firmware readings |  |
+| `MGRAS_SET_GENLOCK_REQUEST` | 0x6d670014 | software expectation |  | kernel request number of the set-genlock call; the X server's error text names it MGRAS_SET_GENLOCK |
+| `MGRAS_VIDEO_TEXTURE_XFER_REQUEST` | 0x6d670016 | software expectation |  | kernel request number of the video-texture transfer, a 0x28-byte record |
+| `PCD_SERIAL_PORT` | 0x70400 | software expectation |  | one-bit-per-byte serial port the seven-byte clock program is shifted to; the device behind it is the ICS1562 pixel-clock doubler per IRIX source; see software/kernel/default-video-bringup.md |
+| `PP1_SELECT_ADDR` | 0x71c08 | software expectation | driver and firmware readings | pixel processor select: which pixel processors the XMAP registers reach |
 | `RDRAM_ADDR_PORT_ADDR` | 0x2c570 | inferred | driver and firmware readings | RDRAM address port in the raster window, as the diagnostic uses it |
 | `RDRAM_BUFFER_PORT_ADDR` | 0x2c5b4 | inferred | driver and firmware readings | buffer pointer for the RDRAM path, as the diagnostic uses it |
-| `RDRAM_DATA_PORT_ADDR` | 0x2c574 | established | driver and firmware readings | RDRAM data port; the kernel reads it with each raster engine selected in turn |
+| `RDRAM_DATA_PORT_ADDR` | 0x2c574 | software expectation | driver and firmware readings | RDRAM data port; the kernel reads it with each raster engine selected in turn |
 | `RSS_RE_SELECT_PIO_ADDR` | 0x2c448 | inferred | driver and firmware readings | the same raster register as the diagnostic reaches it through the programmed I/O window |
-| `RSS_RE_SELECT_REG` | 0x112 | established | driver and firmware readings | raster register that selects one raster engine; the kernel writes the engine number as its value |
+| `RSS_RE_SELECT_REG` | 0x112 | software expectation | driver and firmware readings | raster register that selects one raster engine; the kernel writes the engine number as its value |
 | `VC3_DISPLAY_GENLOCK` | 0x40 | inferred |  | bit 6 of VC3 register 0x1e, set by the second argument of the genlock request; the diagnostic prints it as VC3 GENLOCK |
 | `VC3_DISPLAY_GENSYNC` | 0x20 | inferred |  | bit 5 of VC3 register 0x1e, set by the first argument of the genlock request; the diagnostic prints it as VC3 GENSYNC |
 | `VC3_DISPLAY_RETRACE_ENABLE` | 0x1 | inferred |  | bit 0 of VC3 register 0x1e, set by MgrasEnableRetraceInterrupts; that it gates the retrace message is inferred |
 | `VC3_DISPLAY_TIMING_BITS` | 0x1e | inferred |  | bits 4:1 of VC3 register 0x1e: all set by the diagnostic's start-timing and cleared by its stop-timing; bit 1 is also the bit the kernel's blackout routine sets |
-| `VC3_FRAME_TABLE_SRAM_ADDR` | 0x380 | established |  | VC3 SRAM halfword address the kernel loads the frame table at; the line sequences go at 0; see software/kernel/default-video-bringup.md |
-| `VC3_REG_CONFIG` | 0x1f | established |  | VC3 register index written 0x0100 by the diagnostic's PLL set-up (message: VC3 Config register is set to 1) and the index selected to read the VC3 revision (bits 7:6) at attach |
-| `VC3_REG_CURS_CONTROL` | 0x1d | established |  | VC3 register index written zero by the diagnostic's start and stop timing; the chip header calls it cursor control. See devices/mgras/video-sync.md |
-| `VC3_REG_CURS_EP` | 0x1 | established |  | VC3 register index, named in the diagnostic's VC3 register test; the VC3 chip page lists the same index |
-| `VC3_REG_CURS_TBL_PTR` | 0xc | established |  | VC3 register index, named in the diagnostic's VC3 register test; the VC3 chip page lists the same index |
-| `VC3_REG_CURS_X_LOC` | 0x2 | established |  | VC3 register index, named in the diagnostic's VC3 register test; the VC3 chip page lists the same index. Hardware cursor X |
-| `VC3_REG_CURS_Y_LOC` | 0x3 | established |  | VC3 register index, named in the diagnostic's VC3 register test; the VC3 chip page lists the same index. Hardware cursor Y |
-| `VC3_REG_CUR_CURSOR_X` | 0xe | established |  | VC3 register index, named in the diagnostic's VC3 register test; the VC3 chip page lists the same index |
-| `VC3_REG_DID_EP1` | 0x4 | established |  | VC3 register index, named in the diagnostic's VC3 register test; the VC3 chip page lists the same index. First display-ID entry point, with its own frame and line tables |
-| `VC3_REG_DID_EP2` | 0x5 | established |  | VC3 register index, named in the diagnostic's VC3 register test; the VC3 chip page lists the same index. Second display-ID entry point |
-| `VC3_REG_DID_FRAMETAB1` | 0x10 | established |  | VC3 register index, named in the diagnostic's VC3 register test; the VC3 chip page lists the same index. Frame table of the first display-ID entry point |
-| `VC3_REG_DID_FRAMETAB2` | 0x12 | established |  | VC3 register index, named in the diagnostic's VC3 register test; the VC3 chip page lists the same index. Frame table of the second display-ID entry point |
-| `VC3_REG_DID_LINETAB1` | 0x11 | established |  | VC3 register index, named in the diagnostic's VC3 register test; the VC3 chip page lists the same index. Line table of the first display-ID entry point |
-| `VC3_REG_DID_LINETAB2` | 0x13 | established |  | VC3 register index, named in the diagnostic's VC3 register test; the VC3 chip page lists the same index. Line table of the second display-ID entry point |
-| `VC3_REG_DISPLAY_CONTROL` | 0x1e | established |  | VC3 register index the kernel and the diagnostic write for retrace enable, timing enable and genlock; the diagnostic reads it back. See devices/mgras/video-sync.md |
-| `VC3_REG_RAM_ADDR` | 0x7 | established |  | VC3 register index, named in the diagnostic's VC3 register test; the VC3 chip page lists the same index. Reads back the SRAM address it was loaded with |
-| `VC3_REG_SCAN_LENGTH` | 0x6 | established |  | VC3 register index, named in the diagnostic's VC3 register test; the VC3 chip page lists the same index |
-| `VC3_REG_VERT_LINE_COUNT` | 0xb | established |  | VC3 register index, named in the diagnostic's VC3 register test; the VC3 chip page lists the same index |
-| `VC3_REG_VID_EP` | 0x0 | established |  | VC3 register index, named in the diagnostic's VC3 register test; the VC3 chip page lists the same index. Main display frame table pointer; see software/kernel/display-timing.md |
-| `VC3_REG_VT_FRAME_TBL_PTR` | 0x8 | established |  | VC3 register index, named in the diagnostic's VC3 register test; the VC3 chip page lists the same index |
-| `VC3_REG_VT_LINES_RUN` | 0xa | established |  | VC3 register index, named in the diagnostic's VC3 register test; the VC3 chip page lists the same index |
-| `VC3_REG_VT_LINE_SEQ_PTR` | 0x9 | established |  | VC3 register index, named in the diagnostic's VC3 register test; the VC3 chip page lists the same index |
-| `VC3_REG_WORKING_CURS_Y` | 0xd | established |  | VC3 register index, named in the diagnostic's VC3 register test; the VC3 chip page lists the same index |
-| `WIDGET_CONTROL_OFFSET` | 0x20 | established |  | widget control word as the reset reaches it: 32-bit access at this offset of the board window, not +4. The reset restores the word it read when it first found the board; no constant value; see software/kernel/default-video-bringup.md |
-| `WINDOW_MODE_MAIN_ADDR` | 0x71e00 | established | driver and firmware readings | display mode words for window IDs 0 to 31, under XMAP index (ID & 0x1f) << 2 |
-| `WINDOW_MODE_OVERLAY_ADDR` | 0x71e80 | established | driver and firmware readings | display mode words for overlay window IDs 32 to 39 |
-| `WINDOW_SELECT_ADDR` | 0x71d80 | established | driver and firmware readings | one bit per window ID, written at each buffer swap; overlay IDs use XMAP index 4. What a set bit shows is inferred |
-| `XMAP_INDEX_ADDR` | 0x71c88 | established | driver and firmware readings | byte index that picks the XMAP register the XMAP data ports reach |
+| `VC3_FRAME_TABLE_SRAM_ADDR` | 0x380 | software expectation |  | VC3 SRAM halfword address the kernel loads the frame table at; the line sequences go at 0; see software/kernel/default-video-bringup.md |
+| `VC3_REG_CONFIG` | 0x1f | software expectation |  | VC3 register index written 0x0100 by the diagnostic's PLL set-up (message: VC3 Config register is set to 1) and the index selected to read the VC3 revision (bits 7:6) at attach |
+| `VC3_REG_CURS_CONTROL` | 0x1d | software expectation |  | VC3 register index written zero by the diagnostic's start and stop timing; the chip header calls it cursor control. See devices/mgras/video-sync.md |
+| `VC3_REG_CURS_EP` | 0x1 | software expectation |  | VC3 register index, named in the diagnostic's VC3 register test; the VC3 chip page lists the same index |
+| `VC3_REG_CURS_TBL_PTR` | 0xc | software expectation |  | VC3 register index, named in the diagnostic's VC3 register test; the VC3 chip page lists the same index |
+| `VC3_REG_CURS_X_LOC` | 0x2 | software expectation |  | VC3 register index, named in the diagnostic's VC3 register test; the VC3 chip page lists the same index. Hardware cursor X |
+| `VC3_REG_CURS_Y_LOC` | 0x3 | software expectation |  | VC3 register index, named in the diagnostic's VC3 register test; the VC3 chip page lists the same index. Hardware cursor Y |
+| `VC3_REG_CUR_CURSOR_X` | 0xe | software expectation |  | VC3 register index, named in the diagnostic's VC3 register test; the VC3 chip page lists the same index |
+| `VC3_REG_DID_EP1` | 0x4 | software expectation |  | VC3 register index, named in the diagnostic's VC3 register test; the VC3 chip page lists the same index. First display-ID entry point, with its own frame and line tables |
+| `VC3_REG_DID_EP2` | 0x5 | software expectation |  | VC3 register index, named in the diagnostic's VC3 register test; the VC3 chip page lists the same index. Second display-ID entry point |
+| `VC3_REG_DID_FRAMETAB1` | 0x10 | software expectation |  | VC3 register index, named in the diagnostic's VC3 register test; the VC3 chip page lists the same index. Frame table of the first display-ID entry point |
+| `VC3_REG_DID_FRAMETAB2` | 0x12 | software expectation |  | VC3 register index, named in the diagnostic's VC3 register test; the VC3 chip page lists the same index. Frame table of the second display-ID entry point |
+| `VC3_REG_DID_LINETAB1` | 0x11 | software expectation |  | VC3 register index, named in the diagnostic's VC3 register test; the VC3 chip page lists the same index. Line table of the first display-ID entry point |
+| `VC3_REG_DID_LINETAB2` | 0x13 | software expectation |  | VC3 register index, named in the diagnostic's VC3 register test; the VC3 chip page lists the same index. Line table of the second display-ID entry point |
+| `VC3_REG_DISPLAY_CONTROL` | 0x1e | software expectation |  | VC3 register index the kernel and the diagnostic write for retrace enable, timing enable and genlock; the diagnostic reads it back. See devices/mgras/video-sync.md |
+| `VC3_REG_RAM_ADDR` | 0x7 | software expectation |  | VC3 register index, named in the diagnostic's VC3 register test; the VC3 chip page lists the same index. Reads back the SRAM address it was loaded with |
+| `VC3_REG_SCAN_LENGTH` | 0x6 | software expectation |  | VC3 register index, named in the diagnostic's VC3 register test; the VC3 chip page lists the same index |
+| `VC3_REG_VERT_LINE_COUNT` | 0xb | software expectation |  | VC3 register index, named in the diagnostic's VC3 register test; the VC3 chip page lists the same index |
+| `VC3_REG_VID_EP` | 0x0 | software expectation |  | VC3 register index, named in the diagnostic's VC3 register test; the VC3 chip page lists the same index. Main display frame table pointer; see software/kernel/display-timing.md |
+| `VC3_REG_VT_FRAME_TBL_PTR` | 0x8 | software expectation |  | VC3 register index, named in the diagnostic's VC3 register test; the VC3 chip page lists the same index |
+| `VC3_REG_VT_LINES_RUN` | 0xa | software expectation |  | VC3 register index, named in the diagnostic's VC3 register test; the VC3 chip page lists the same index |
+| `VC3_REG_VT_LINE_SEQ_PTR` | 0x9 | software expectation |  | VC3 register index, named in the diagnostic's VC3 register test; the VC3 chip page lists the same index |
+| `VC3_REG_WORKING_CURS_Y` | 0xd | software expectation |  | VC3 register index, named in the diagnostic's VC3 register test; the VC3 chip page lists the same index |
+| `WIDGET_CONTROL_OFFSET` | 0x20 | software expectation |  | widget control word as the reset reaches it: 32-bit access at this offset of the board window, not +4. The reset restores the word it read when it first found the board; no constant value; see software/kernel/default-video-bringup.md |
+| `WINDOW_MODE_MAIN_ADDR` | 0x71e00 | software expectation | driver and firmware readings | display mode words for window IDs 0 to 31, under XMAP index (ID & 0x1f) << 2 |
+| `WINDOW_MODE_OVERLAY_ADDR` | 0x71e80 | software expectation | driver and firmware readings | display mode words for overlay window IDs 32 to 39 |
+| `WINDOW_SELECT_ADDR` | 0x71d80 | software expectation | driver and firmware readings | one bit per window ID, written at each buffer swap; overlay IDs use XMAP index 4. What a set bit shows is inferred |
+| `XMAP_INDEX_ADDR` | 0x71c88 | software expectation | driver and firmware readings | byte index that picks the XMAP register the XMAP data ports reach |
 
 ## Test vectors
 

@@ -36,20 +36,20 @@
 {"doc":"software/ucode/microcode-files.md#source-side-files-not-loaded-by-the-loader-the-ge-sources-are-in-the-mg-directory","grade":"named-only","row":112,"section":"Source-side files (not loaded by the loader; the GE sources are in the `MG/` directory)","state":"To do"}
 {"doc":"software/ucode/microcode-files.md#source-side-files-not-loaded-by-the-loader-the-ge-sources-are-in-the-mg-directory","grade":"named-only","row":113,"section":"Source-side files (not loaded by the loader; the GE sources are in the `MG/` directory)","state":"To do"}
 {"doc":"software/ucode/microcode-files.md#source-side-files-not-loaded-by-the-loader-the-ge-sources-are-in-the-mg-directory","grade":"named-only","row":114,"section":"Source-side files (not loaded by the loader; the GE sources are in the `MG/` directory)","state":"To do"}
-{"doc":"software/kernel/microcode-download.md#which-file-established","grade":"named-only","row":115,"section":"Which file, established","state":"To do"}
+{"doc":"software/kernel/microcode-download.md#which-file-software-expectation","grade":"named-only","row":115,"section":"Which file, software expectation","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#batched-register-blocks-and-table-loads","grade":"named-only","row":116,"section":"Batched register blocks and table loads","state":"To do"}
-{"doc":"software/kernel/microcode-download.md#which-file-established","grade":"named-only","row":117,"section":"Which file, established","state":"To do"}
-{"doc":"software/kernel/microcode-download.md#which-file-established","grade":"named-only","row":118,"section":"Which file, established","state":"To do"}
+{"doc":"software/kernel/microcode-download.md#which-file-software-expectation","grade":"named-only","row":117,"section":"Which file, software expectation","state":"To do"}
+{"doc":"software/kernel/microcode-download.md#which-file-software-expectation","grade":"named-only","row":118,"section":"Which file, software expectation","state":"To do"}
 {"doc":"devices/ge11/geometry-tokens.md#ge11-geometry-tokens-the-path-from-the-host-to-the-geometry-engine","grade":"named-only","row":119,"section":"GE11 geometry tokens: the path from the host to the geometry engine","state":"To do"}
-{"doc":"software/kernel/microcode-download.md#what-the-loader-tells-the-kernel-afterwards-established","grade":"named-only","row":120,"section":"What the loader tells the kernel afterwards, established","state":"To do"}
+{"doc":"software/kernel/microcode-download.md#what-the-loader-tells-the-kernel-afterwards-software-expectation","grade":"named-only","row":120,"section":"What the loader tells the kernel afterwards, software expectation","state":"To do"}
 {"doc":"devices/ge11/README.md#ge11","grade":"named-only","row":121,"section":"ge11","state":"To do"}
 {"doc":"software/ucode/microcode-files.md#loaded-files-base-set-hashes","grade":"named-only","row":122,"section":"Loaded files (base set, hashes)","state":"To do"}
 {"doc":"devices/ge11/README.md#ge11","grade":"named-only","row":123,"section":"ge11","state":"To do"}
 {"doc":"software/ucode/microcode-files.md#loaded-files-base-set-hashes","grade":"named-only","row":124,"section":"Loaded files (base set, hashes)","state":"To do"}
 {"doc":"devices/ge11/README.md#ge11","grade":"named-only","row":125,"section":"ge11","state":"To do"}
-{"doc":"software/kernel/microcode-download.md#which-file-established","grade":"named-only","row":126,"section":"Which file, established","state":"To do"}
+{"doc":"software/kernel/microcode-download.md#which-file-software-expectation","grade":"named-only","row":126,"section":"Which file, software expectation","state":"To do"}
 {"doc":"devices/ge11/geometry-tokens.md#what-a-handler-does","grade":"named-only","row":127,"section":"What a handler does","state":"To do"}
-{"doc":"software/kernel/microcode-download.md#which-file-established","grade":"named-only","row":128,"section":"Which file, established","state":"To do"}
+{"doc":"software/kernel/microcode-download.md#which-file-software-expectation","grade":"named-only","row":128,"section":"Which file, software expectation","state":"To do"}
 {"doc":"devices/hq3/README.md#hq3","grade":"named-only","row":129,"section":"hq3","state":"To do"}
 {"doc":"software/ucode/microcode-files.md#loaded-files-base-set-hashes","grade":"named-only","row":130,"section":"Loaded files (base set, hashes)","state":"To do"}
 {"doc":"software/ucode/microcode-files.md#releases","grade":"understood","row":131,"section":"Releases","state":"Done"}

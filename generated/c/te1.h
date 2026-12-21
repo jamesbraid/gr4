@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 6f81d4a6315abdf4128c8369a5d2cfb15e9eb6a6239866cd592ff76d9e5f4432 */
+/* input sha256 c7687a899fdcf864045b72c446093998d913730612d0b2674bf533c76d4765f9 */
 /* texture engine and texture RAM registers of the Impact graphics subsystem */
 #ifndef TE_GEN_H
 #define TE_GEN_H
@@ -433,7 +433,8 @@
  * so a height of 8192 reads back as zero. Formerly txclampsize.
  */
 /* texture_clamp_size: rw32, space te1_regs, reset unknown; driver readings */
-#define TE_TEXTURE_CLAMP_SIZE_OFFSET                 0xf18cu /* established */
+/* software expectation */
+#define TE_TEXTURE_CLAMP_SIZE_OFFSET                 0xf18cu
 #define TE_TEXTURE_CLAMP_SIZE_CLAMP_WIDTH_SHIFT      13 /* inferred */
 #define TE_TEXTURE_CLAMP_SIZE_CLAMP_WIDTH_MASK       0x1fffu
 #define TE_TEXTURE_CLAMP_SIZE_CLAMP_WIDTH_INPLACE (TE_TEXTURE_CLAMP_SIZE_CLAMP_WIDTH_MASK << TE_TEXTURE_CLAMP_SIZE_CLAMP_WIDTH_SHIFT)
@@ -553,8 +554,10 @@
  * Formerly tl_mode.
  */
 /* texture_loader_mode: w32, space te1_regs, reset unknown; driver readings */
-#define TE_TEXTURE_LOADER_MODE_OFFSET                0xf1a1u /* established */
-#define TE_TEXTURE_LOADER_MODE_FIXED_SHIFT           16 /* established */
+/* software expectation */
+#define TE_TEXTURE_LOADER_MODE_OFFSET                0xf1a1u
+/* software expectation */
+#define TE_TEXTURE_LOADER_MODE_FIXED_SHIFT           16
 #define TE_TEXTURE_LOADER_MODE_FIXED_MASK            0x7u
 #define TE_TEXTURE_LOADER_MODE_FIXED_INPLACE (TE_TEXTURE_LOADER_MODE_FIXED_MASK << TE_TEXTURE_LOADER_MODE_FIXED_SHIFT)
 #define TE_TEXTURE_LOADER_MODE_FIELD_14_SHIFT        14 /* inferred */
@@ -584,7 +587,8 @@
  */
 /* texture_loader_level_spec: w32, space te1_regs, reset unknown; driver
  * readings */
-#define TE_TEXTURE_LOADER_LEVEL_SPEC_OFFSET          0xf1a2u /* established */
+/* software expectation */
+#define TE_TEXTURE_LOADER_LEVEL_SPEC_OFFSET          0xf1a2u
 #define TE_TEXTURE_LOADER_LEVEL_SPEC_LOG2_HEIGHT_SHIFT 8 /* inferred */
 #define TE_TEXTURE_LOADER_LEVEL_SPEC_LOG2_HEIGHT_MASK 0xfu
 #define TE_TEXTURE_LOADER_LEVEL_SPEC_LOG2_HEIGHT_INPLACE (TE_TEXTURE_LOADER_LEVEL_SPEC_LOG2_HEIGHT_MASK << TE_TEXTURE_LOADER_LEVEL_SPEC_LOG2_HEIGHT_SHIFT)
@@ -693,14 +697,19 @@
 #define TE_TE_REV_B_4TRAM_CHECKSUM                   0x236379000ull
 /* inferred */
 #define TE_TE_REV_D_CHECKSUM                         0x2aa70d210ull
-#define TE_TRAM_BLOCKS_PER_PATH                      0x100u /* established */
-#define TE_TRAM_BLOCK_SIZE_SHIFT                     0xcu /* established */
-#define TE_TRAM_TEXTURE_BYTES                        0x400000u /* established */
-/* established */
+/* software expectation */
+#define TE_TRAM_BLOCKS_PER_PATH                      0x100u
+/* software expectation */
+#define TE_TRAM_BLOCK_SIZE_SHIFT                     0xcu
+/* software expectation */
+#define TE_TRAM_TEXTURE_BYTES                        0x400000u
+/* software expectation */
 #define TE_TRAM_WORD_0                               0x1c011401u
-#define TE_TRAM_WORD_0_HIGH_HALF                     0x1c01u /* established */
-#define TE_TRAM_WORD_0_LOW_HALF                      0x1401u /* established */
-/* established */
+/* software expectation */
+#define TE_TRAM_WORD_0_HIGH_HALF                     0x1c01u
+/* software expectation */
+#define TE_TRAM_WORD_0_LOW_HALF                      0x1401u
+/* software expectation */
 #define TE_TRAM_WORD_1                               0xc000400u
 
 #endif /* TE_GEN_H */

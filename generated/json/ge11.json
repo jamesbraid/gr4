@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "9ee14ff25f8722d81dee60efd376dcf060d712e2f8682acc0eac90b5352f286f",
+ "input_sha256": "80fb71ffc9b420fb3e427374dd6202a60ed5ba6c7a9950f5ef9ceef703d65af5",
  "schema": "defs-flat/1",
  "source": "devices/ge11/registers.toml",
  "profile": "public",
@@ -366,7 +366,7 @@
    "name": "UCODE_FILL_WORD",
    "value": 3131951870,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -375,7 +375,7 @@
    "name": "UCODE_IMAGE_LINES",
    "value": 59392,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -384,7 +384,7 @@
    "name": "UCODE_LINE_BYTES",
    "value": 12,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -393,7 +393,7 @@
    "name": "UCODE_LOAD_ADDRESS",
    "value": 2097152,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -402,7 +402,7 @@
    "name": "UCODE_START_DIAG_SELECT_DATA",
    "value": 256,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -411,7 +411,7 @@
    "name": "UCODE_START_TRIM",
    "value": 39777,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -420,7 +420,7 @@
    "name": "UCODE_START_TRIM_REV_ABOVE_2",
    "value": 1171,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -429,7 +429,7 @@
    "name": "UCODE_VERIFY_END_DATA",
    "value": 208,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   },
   {
@@ -438,7 +438,7 @@
    "name": "UCODE_VERIFY_MODE_DATA",
    "value": 209,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver and diagnostic readings"
   }
  ]

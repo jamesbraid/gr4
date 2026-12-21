@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "52edee96a5b15b3a29774ee6a6e174e22108fec187649dcfd5faa88b1f39d821",
+ "input_sha256": "9edde1fa50ed6bd7f353e724bc43e65dfbf534dae15e1c29ab12314f0c42cb97",
  "schema": "defs-flat/1",
  "source": "devices/pp1/registers.toml",
  "profile": "public",
@@ -152,7 +152,7 @@
    "name": "drb_pointers.page_b",
    "hi": 19,
    "lo": 10,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver readings"
   },
   {
@@ -161,7 +161,7 @@
    "name": "drb_pointers.page_a",
    "hi": 9,
    "lo": 0,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver readings"
   },
   {
@@ -202,7 +202,7 @@
    "name": "drb_size.raster_engines_minus_1",
    "hi": 7,
    "lo": 6,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver readings"
   },
   {
@@ -211,7 +211,7 @@
    "name": "drb_size.tile_columns_36bit",
    "hi": 5,
    "lo": 2,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver readings"
   },
   {
@@ -220,7 +220,7 @@
    "name": "drb_size.tile_columns_9bit",
    "hi": 1,
    "lo": 0,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver readings"
   },
   {
@@ -439,7 +439,7 @@
    "name": "DRB_POINTERS_COMMAND_WORD",
    "value": 1666308,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver readings"
   },
   {
@@ -448,7 +448,7 @@
    "name": "DRB_SIZE_COMMAND_WORD",
    "value": 1666564,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "driver readings"
   }
  ]

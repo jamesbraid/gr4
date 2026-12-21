@@ -1,7 +1,7 @@
 <!-- generated from devices/hq3/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 3fcdfcface2760553b33f74f35436dec4d85bbd9eee23080d5f9080fd173a78a -->
+<!-- input sha256 a78f91b4c444b7f1a491c4cfb69e6246c26e9212896e441db5fae3cd8a2e0cf2 -->
 
 # host interface and command processor registers for the Impact graphics subsystem
 
@@ -27,11 +27,11 @@ Every item has a grade: established, observed, software expectation, inferred, a
 | `rss_diag` | 0x3000 | rw | 32 |  | hq3_regs | unknown | inferred | driver and diagnostic readings |
 | `config` | 0x4000 | rw | 32 |  | hq3_regs | unknown | inferred | driver and diagnostic readings |
 | `flag_ctx` | 0x4001 | rw | 32 |  | hq3_regs | unknown | inferred | driver and diagnostic readings |
-| `flag_set_priv` | 0x4002 | rw | 32 |  | hq3_regs | unknown | established | driver and diagnostic readings |
+| `flag_set_priv` | 0x4002 | rw | 32 |  | hq3_regs | unknown | software expectation | driver and diagnostic readings |
 | `flag_clr_priv` | 0x4003 | w | 32 |  | hq3_regs | unknown | inferred | driver and diagnostic readings |
-| `flag_enab_set` | 0x4004 | rw | 32 |  | hq3_regs | unknown | established | driver and diagnostic readings |
+| `flag_enab_set` | 0x4004 | rw | 32 |  | hq3_regs | unknown | software expectation | driver and diagnostic readings |
 | `flag_enab_clr` | 0x4005 | w | 32 |  | hq3_regs | unknown | inferred | driver and diagnostic readings |
-| `intr_enab_set` | 0x4006 | rw | 32 |  | hq3_regs | unknown | established | driver and diagnostic readings |
+| `intr_enab_set` | 0x4006 | rw | 32 |  | hq3_regs | unknown | software expectation | driver and diagnostic readings |
 | `intr_enab_clr` | 0x4007 | w | 32 |  | hq3_regs | unknown | inferred | driver and diagnostic readings |
 | `cfifo_hiwater` | 0x4008 | rw | 32 |  | hq3_regs | unknown | inferred | driver and diagnostic readings |
 | `cfifo_lowater` | 0x4009 | rw | 32 |  | hq3_regs | unknown | inferred | driver and diagnostic readings |
@@ -81,7 +81,7 @@ Every item has a grade: established, observed, software expectation, inferred, a
 | 7 | `diag_loopback` | inferred |  | driver and diagnostic readings | The diagnostic names it a path between the GIO side and the command processor. Every start-up store sets it and the context switch clears it with the stall bit; what it does in normal use is unknown. The header's ASIC identification and revision layout of this word (bits 31:8, 7:4) is not supported and is not carried here: the diagnostic's register test writes and reads back bits 14:0. |
 | 5:4 | `diag_route` | inferred | ge0=2, ge1=3 | driver and diagnostic readings |  |
 | 3 | `ucode_stall` | inferred |  | driver and diagnostic readings |  |
-| 2 | `big_endian` | unknown |  | driver and diagnostic readings | Name established (HQ3_CONFIG_BIGENDIAN); every shipped write sets it. Effect when clear unknown (byte-order.md). |
+| 2 | `big_endian` | unknown |  | driver and diagnostic readings | Name software expectation (HQ3_CONFIG_BIGENDIAN); every shipped write sets it. Effect when clear unknown (byte-order.md). |
 
 ### Register `flag_ctx`
 
@@ -97,10 +97,10 @@ Every item has a grade: established, observed, software expectation, inferred, a
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 31 | `dfifo_below_low` | established |  | driver and diagnostic readings |  |
-| 30 | `dfifo_above_high` | established |  | driver and diagnostic readings |  |
-| 27 | `cfifo_below_low` | established |  | driver and diagnostic readings |  |
-| 26 | `cfifo_above_high` | established |  | driver and diagnostic readings |  |
+| 31 | `dfifo_below_low` | software expectation |  | driver and diagnostic readings |  |
+| 30 | `dfifo_above_high` | software expectation |  | driver and diagnostic readings |  |
+| 27 | `cfifo_below_low` | software expectation |  | driver and diagnostic readings |  |
+| 26 | `cfifo_above_high` | software expectation |  | driver and diagnostic readings |  |
 
 ### Register `intr_enab_clr`
 
@@ -144,8 +144,8 @@ Every item has a grade: established, observed, software expectation, inferred, a
 | 6 | `bus_bypass` | inferred |  | driver and diagnostic readings |  |
 | 3 | `tlb_update` | inferred |  | driver and diagnostic readings |  |
 | 2 | `ext_pipe_register` | inferred |  | driver and diagnostic readings |  |
-| 1 | `display_bus_big_endian` | unknown |  | driver and diagnostic readings | Name established (HQ3_GIOCFG_DCB_BIGENDIAN); every shipped write sets it. Effect when clear unknown (byte-order.md). |
-| 0 | `host_big_endian` | unknown |  | driver and diagnostic readings | Name established (HQ3_GIOCFG_GIO_BIGENDIAN); every shipped write sets it. Effect when clear unknown (byte-order.md). |
+| 1 | `display_bus_big_endian` | unknown |  | driver and diagnostic readings | Name software expectation (HQ3_GIOCFG_DCB_BIGENDIAN); every shipped write sets it. Effect when clear unknown (byte-order.md). |
+| 0 | `host_big_endian` | unknown |  | driver and diagnostic readings | Name software expectation (HQ3_GIOCFG_GIO_BIGENDIAN); every shipped write sets it. Effect when clear unknown (byte-order.md). |
 
 ### Register `reg_4080`
 
@@ -212,11 +212,11 @@ Array of 32 registers, stride 1.
 | 18 | `ge_diag` | inferred |  | driver and diagnostic readings |  |
 | 17 | `ge_data` | inferred |  | driver and diagnostic readings |  |
 | 16 | `done` | inferred |  | driver and diagnostic readings |  |
-| 15 | `dma_access_or_stack_overflow` | established |  | driver and diagnostic readings |  |
-| 14 | `cfifo_privilege_violation` | established |  | driver and diagnostic readings |  |
-| 13 | `dma_address_error` | established |  | driver and diagnostic readings |  |
+| 15 | `dma_access_or_stack_overflow` | software expectation |  | driver and diagnostic readings |  |
+| 14 | `cfifo_privilege_violation` | software expectation |  | driver and diagnostic readings |  |
+| 13 | `dma_address_error` | software expectation |  | driver and diagnostic readings |  |
 | 10 | `buffer_swap` | inferred |  | driver and diagnostic readings |  |
-| 9 | `ucode_error` | established |  | driver and diagnostic readings |  |
+| 9 | `ucode_error` | software expectation |  | driver and diagnostic readings |  |
 | 7 | `tlb_miss` | inferred |  | driver and diagnostic readings |  |
 | 6 | `context_loaded` | inferred |  | driver and diagnostic readings |  |
 | 4 | `dma_done` | inferred |  | driver and diagnostic readings |  |
@@ -274,13 +274,13 @@ entry point stores first; the data words follow.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 31 | `pixel` | established |  | driver and diagnostic readings |  |
+| 31 | `pixel` | software expectation |  | driver and diagnostic readings |  |
 | 30 | `pad_flag` | inferred |  | driver and diagnostic readings |  |
-| 29:23 | `convert` | established |  | driver and diagnostic readings |  |
-| 22 | `kernel` | established |  | driver and diagnostic readings |  |
-| 21 | `sync` | established |  | driver and diagnostic readings |  |
-| 20:8 | `command` | established |  | driver and diagnostic readings |  |
-| 7:0 | `bytes` | established |  | driver and diagnostic readings |  |
+| 29:23 | `convert` | software expectation |  | driver and diagnostic readings |  |
+| 22 | `kernel` | software expectation |  | driver and diagnostic readings |  |
+| 21 | `sync` | software expectation |  | driver and diagnostic readings |  |
+| 20:8 | `command` | software expectation |  | driver and diagnostic readings |  |
+| 7:0 | `bytes` | software expectation |  | driver and diagnostic readings |  |
 
 ### Word `CFIFO_INLINE`
 
@@ -312,16 +312,16 @@ own context at creation). Formerly CTX_W1.
 | 30 | `nothing_saved` | inferred |  | driver and diagnostic readings |  |
 | 29 | `window_changed` | inferred |  | driver and diagnostic readings |  |
 | 28 | `field_28` | unknown |  | driver and diagnostic readings | Formerly bit28. |
-| 27 | `xserver_shadow` | established |  | driver and diagnostic readings |  |
-| 26 | `banks_changed` | established |  | driver and diagnostic readings |  |
+| 27 | `xserver_shadow` | software expectation |  | driver and diagnostic readings |  |
+| 26 | `banks_changed` | software expectation |  | driver and diagnostic readings |  |
 
 ## Constants
 
 | Constant | Value | Grade | Source | Description |
 |---|---|---|---|---|
-| `BFIFO_DELAY_DEFAULT` | 0x64 | established | driver and diagnostic readings | diagnostic |
-| `BFIFO_HIWATER_DEFAULT` | 0x8 | established | driver and diagnostic readings | diagnostic |
-| `BFIFO_LOWATER_DEFAULT` | 0x2 | established | driver and diagnostic readings | diagnostic |
+| `BFIFO_DELAY_DEFAULT` | 0x64 | software expectation | driver and diagnostic readings | diagnostic |
+| `BFIFO_HIWATER_DEFAULT` | 0x8 | software expectation | driver and diagnostic readings | diagnostic |
+| `BFIFO_LOWATER_DEFAULT` | 0x2 | software expectation | driver and diagnostic readings | diagnostic |
 | `BFIFO_MAX` | 0x10 | inferred | driver and diagnostic readings |  |
 | `CFIFO_CLASS_DMA_BANK_HOST` | 0x8 | inferred | driver and diagnostic readings | class field of the host-memory DMA descriptor bank, header 0x0008 in bits 31:16; the register number is in bits 15:8 |
 | `CFIFO_CLASS_DMA_BANK_SECOND` | 0xa | inferred | driver and diagnostic readings | class field of the second DMA bank, used by the GL client's pixel read path; the meaning of registers 0x02, 0x03, 0x04 and 0x06 on a read is unknown. Formerly CFIFO_CLASS_DMA_BANK_0A. |
@@ -397,56 +397,56 @@ own context at creation). Formerly CTX_W1.
 | `CFIFO_CMD_VALIDATE_BANKS` | 0x98 | inferred | driver and diagnostic readings | names the bank the next frame draws, two copies of the count. Role from the hand-written header, payload size unchecked. |
 | `CFIFO_CMD_VIEWPORT` | 0x33 | inferred | driver and diagnostic readings | glViewport, four int words: x, y, width, height |
 | `CFIFO_CMD_WINDOW_CLIP_PACKET` | 0xe4 | inferred | driver and diagnostic readings | kernel: the window clip-word packet of a loaded context, 60 payload bytes; see software/opengl/gl-commands.md. Formerly CFIFO_CMD_CLIP_BIND. |
-| `CFIFO_DELAY_DEFAULT` | 0x64 | established | driver and diagnostic readings | diagnostic |
-| `CFIFO_HIWATER_DEFAULT` | 0x28 | established | driver and diagnostic readings | diagnostic |
-| `CFIFO_LOWATER_DEFAULT` | 0x14 | established | driver and diagnostic readings | diagnostic |
-| `CTX_BANK_WORD_FIRST` | 0x10 | established | driver and diagnostic readings |  |
-| `CTX_BANK_WORD_SECOND` | 0x11 | established | driver and diagnostic readings |  |
+| `CFIFO_DELAY_DEFAULT` | 0x64 | software expectation | driver and diagnostic readings | diagnostic |
+| `CFIFO_HIWATER_DEFAULT` | 0x28 | software expectation | driver and diagnostic readings | diagnostic |
+| `CFIFO_LOWATER_DEFAULT` | 0x14 | software expectation | driver and diagnostic readings | diagnostic |
+| `CTX_BANK_WORD_FIRST` | 0x10 | software expectation | driver and diagnostic readings |  |
+| `CTX_BANK_WORD_SECOND` | 0x11 | software expectation | driver and diagnostic readings |  |
 | `CTX_XSERVER_WORD_FIRST` | 0x12 | inferred | driver and diagnostic readings |  |
 | `CTX_XSERVER_WORD_LAST` | 0x27 | inferred | driver and diagnostic readings |  |
-| `DFIFO_DELAY_DEFAULT` | 0x64 | established | driver and diagnostic readings | diagnostic |
-| `DFIFO_HIWATER_DEFAULT` | 0x28 | established | driver and diagnostic readings | diagnostic |
-| `DFIFO_LOWATER_DEFAULT` | 0x14 | established | driver and diagnostic readings | diagnostic |
-| `INIT_BFIFO_DELAY` | 0x8c | established | driver and diagnostic readings |  |
-| `INIT_BFIFO_HIWATER` | 0x6 | established | driver and diagnostic readings |  |
-| `INIT_BFIFO_LOWATER` | 0x2 | established | driver and diagnostic readings |  |
-| `INIT_CFIFO_DELAY` | 0x64 | established | driver and diagnostic readings |  |
-| `INIT_CFIFO_HIWATER` | 0x20 | established | driver and diagnostic readings |  |
-| `INIT_CFIFO_LOWATER` | 0x14 | established | driver and diagnostic readings |  |
-| `INIT_CONFIG` | 0x7e8c | established | driver and diagnostic readings | base of the value the kernel stores in the configuration word in its start-up and start routines (ORed with the engine count). The reset and board-information routines store this with the engine-count bit set; see the README row for the configuration word. |
-| `INIT_DFIFO_DELAY` | 0xfff | established | driver and diagnostic readings |  |
-| `INIT_DFIFO_HIWATER` | 0x28 | established | driver and diagnostic readings |  |
-| `INIT_DFIFO_LOWATER` | 0x14 | established | driver and diagnostic readings |  |
-| `INIT_FLAG_ENABLE` | 0x11000f | established | driver and diagnostic readings |  |
-| `INIT_GIO_CONFIG` | 0x765b900f | established | driver and diagnostic readings |  |
-| `INIT_INTR_ENABLE` | 0x4400e200 | established | driver and diagnostic readings |  |
-| `TLB_ENTRIES` | 0x20 | established | driver and diagnostic readings |  |
-| `TLB_PAGE_SHIFT` | 0xc | established | driver and diagnostic readings |  |
-| `TOKEN_CLIENT_GE_DMA_SETUP` | 0x9d | established | driver and diagnostic readings | client's geometry-engine DMA set-up (the name is the routine's, the role is inferred): header 0x00009d10 followed by four payload words, sent by the pixel-send and texture-load paths only; see software/opengl/gl-commands.md |
+| `DFIFO_DELAY_DEFAULT` | 0x64 | software expectation | driver and diagnostic readings | diagnostic |
+| `DFIFO_HIWATER_DEFAULT` | 0x28 | software expectation | driver and diagnostic readings | diagnostic |
+| `DFIFO_LOWATER_DEFAULT` | 0x14 | software expectation | driver and diagnostic readings | diagnostic |
+| `INIT_BFIFO_DELAY` | 0x8c | software expectation | driver and diagnostic readings |  |
+| `INIT_BFIFO_HIWATER` | 0x6 | software expectation | driver and diagnostic readings |  |
+| `INIT_BFIFO_LOWATER` | 0x2 | software expectation | driver and diagnostic readings |  |
+| `INIT_CFIFO_DELAY` | 0x64 | software expectation | driver and diagnostic readings |  |
+| `INIT_CFIFO_HIWATER` | 0x20 | software expectation | driver and diagnostic readings |  |
+| `INIT_CFIFO_LOWATER` | 0x14 | software expectation | driver and diagnostic readings |  |
+| `INIT_CONFIG` | 0x7e8c | software expectation | driver and diagnostic readings | base of the value the kernel stores in the configuration word in its start-up and start routines (ORed with the engine count). The reset and board-information routines store this with the engine-count bit set; see the README row for the configuration word. |
+| `INIT_DFIFO_DELAY` | 0xfff | software expectation | driver and diagnostic readings |  |
+| `INIT_DFIFO_HIWATER` | 0x28 | software expectation | driver and diagnostic readings |  |
+| `INIT_DFIFO_LOWATER` | 0x14 | software expectation | driver and diagnostic readings |  |
+| `INIT_FLAG_ENABLE` | 0x11000f | software expectation | driver and diagnostic readings |  |
+| `INIT_GIO_CONFIG` | 0x765b900f | software expectation | driver and diagnostic readings |  |
+| `INIT_INTR_ENABLE` | 0x4400e200 | software expectation | driver and diagnostic readings |  |
+| `TLB_ENTRIES` | 0x20 | software expectation | driver and diagnostic readings |  |
+| `TLB_PAGE_SHIFT` | 0xc | software expectation | driver and diagnostic readings |  |
+| `TOKEN_CLIENT_GE_DMA_SETUP` | 0x9d | software expectation | driver and diagnostic readings | client's geometry-engine DMA set-up (the name is the routine's, the role is inferred): header 0x00009d10 followed by four payload words, sent by the pixel-send and texture-load paths only; see software/opengl/gl-commands.md |
 | `TOKEN_CLIENT_POLYGON_STIPPLE_LOAD` | 0x4e | inferred | driver and diagnostic readings | client's polygon stipple upload: header 0x00004e80 followed by 32 words, 128 bytes; see software/opengl/gl-commands.md |
-| `TOKEN_READBACK_BEGIN` | 0x96 | established | driver and diagnostic readings |  |
-| `TOKEN_READBACK_END` | 0x97 | established | driver and diagnostic readings |  |
-| `TOKEN_SECOND_TEXMODE` | 0x5f | established | driver and diagnostic readings | operand, meaning inferred |
-| `TOKEN_START_GE_COUNT` | 0xff | established | driver and diagnostic readings | MgrasStart queues header 0x0000ff04 with the engine count byte before it clears the stall bit (the object builds it with a shift); the program forwards the word to the geometry engine's context routine (inferred); devices/ge11/geometry-tokens.md |
-| `TOKEN_TEX_BASE_WRITE` | 0xeb | established | driver and diagnostic readings | kernel texture base write: word 0x0000eb04 with the base in its low half, stored at the command window plus the base argument; the board's reading of it is not checked |
-| `TOKEN_TEX_READ_SETUP` | 0xe5 | established | driver and diagnostic readings | texture read-back set-up, sent by the kernel and the client: header 0x0000e50c with 12 payload bytes: a row count, a format word and one fixed third word; see software/opengl/gl-commands.md |
-| `TOKEN_TEX_RESTORE_PREP` | 0xe3 | established | driver and diagnostic readings | kernel texture restore, sent after the transfer register set-up and before the write set-up; payload not read |
-| `TOKEN_TEX_WRITE_SETUP` | 0xd8 | established | driver and diagnostic readings | kernel texture restore write set-up: header 0x0000d80c with three payload words, the transfer's word count split into 9-bit parts |
-| `TOKEN_TRANSFER_DONE` | 0xda | established | driver and diagnostic readings | ordering, meaning inferred |
-| `UCODE_CONFIG_DEFAULT_GIO` | 0x7e8c | established | driver and diagnostic readings | configuration word the Indigo2 initialise stores, ORed with its argument; the start stores this ORed with the engine count and with bit 3 cleared |
-| `UCODE_CONFIG_DEFAULT_XIO` | 0x108c | established | driver and diagnostic readings | the same default on the Octane and Origin group; the Octane start also ORs in bit 18 (meaning unknown) |
+| `TOKEN_READBACK_BEGIN` | 0x96 | software expectation | driver and diagnostic readings |  |
+| `TOKEN_READBACK_END` | 0x97 | software expectation | driver and diagnostic readings |  |
+| `TOKEN_SECOND_TEXMODE` | 0x5f | software expectation | driver and diagnostic readings | operand, meaning inferred |
+| `TOKEN_START_GE_COUNT` | 0xff | software expectation | driver and diagnostic readings | MgrasStart queues header 0x0000ff04 with the engine count byte before it clears the stall bit (the object builds it with a shift); the program forwards the word to the geometry engine's context routine (inferred); devices/ge11/geometry-tokens.md |
+| `TOKEN_TEX_BASE_WRITE` | 0xeb | software expectation | driver and diagnostic readings | kernel texture base write: word 0x0000eb04 with the base in its low half, stored at the command window plus the base argument; the board's reading of it is not checked |
+| `TOKEN_TEX_READ_SETUP` | 0xe5 | software expectation | driver and diagnostic readings | texture read-back set-up, sent by the kernel and the client: header 0x0000e50c with 12 payload bytes: a row count, a format word and one fixed third word; see software/opengl/gl-commands.md |
+| `TOKEN_TEX_RESTORE_PREP` | 0xe3 | software expectation | driver and diagnostic readings | kernel texture restore, sent after the transfer register set-up and before the write set-up; payload not read |
+| `TOKEN_TEX_WRITE_SETUP` | 0xd8 | software expectation | driver and diagnostic readings | kernel texture restore write set-up: header 0x0000d80c with three payload words, the transfer's word count split into 9-bit parts |
+| `TOKEN_TRANSFER_DONE` | 0xda | software expectation | driver and diagnostic readings | ordering, meaning inferred |
+| `UCODE_CONFIG_DEFAULT_GIO` | 0x7e8c | software expectation | driver and diagnostic readings | configuration word the Indigo2 initialise stores, ORed with its argument; the start stores this ORed with the engine count and with bit 3 cleared |
+| `UCODE_CONFIG_DEFAULT_XIO` | 0x108c | software expectation | driver and diagnostic readings | the same default on the Octane and Origin group; the Octane start also ORs in bit 18 (meaning unknown) |
 | `UCODE_DISPATCH_SLOT_WORDS` | 0x2 | inferred | driver and diagnostic readings | words per dispatch slot; the slot of command t is program word 2t and holds a jump to its handler (software expectation, inferred for the board); devices/ge11/geometry-tokens.md |
-| `UCODE_FORCE_STATUS_SET_GIO` | 0x62000000 | established | driver and diagnostic readings | stored to the board configuration word of the display-bus group during the engine verify; 0x60000000 clears it; 50 ms waits around the stores |
-| `UCODE_FORCE_STATUS_SET_XIO` | 0xea000000 | established | driver and diagnostic readings | the same store on the Octane and Origin group; 0xe8000000 clears it |
-| `UCODE_IMAGE_WORDS` | 0x1400 | established | driver and diagnostic readings | words in every hq3 image (20480 bytes); bits 31:24 are zero |
-| `UCODE_LISTING_CONTEXT_BASE_OFFSET` | 0x380 | established | driver and diagnostic readings | byte offset in the host-interface listing of the context-area base word, which the loader sends the kernel |
-| `UCODE_LISTING_CONTEXT_SIZE_OFFSET` | 0x384 | established | driver and diagnostic readings | byte offset of the context size word |
-| `UCODE_LISTING_READ_BYTES` | 0x82c | established | driver and diagnostic readings | bytes the loader reads from the listing: 11 header words and 512 symbol words |
-| `UCODE_RAM_OFFSET_GIO` | 0x40000 | established | driver and diagnostic readings | host-interface microcode RAM on the Indigo2 group, word i at +4i; 6144 words of 24 bits (software expectation, kernel download routine); software/ucode/microcode-files.md |
-| `UCODE_RAM_OFFSET_XIO` | 0x50000 | established | driver and diagnostic readings | the same RAM on the Octane and Origin group |
+| `UCODE_FORCE_STATUS_SET_GIO` | 0x62000000 | software expectation | driver and diagnostic readings | stored to the board configuration word of the display-bus group during the engine verify; 0x60000000 clears it; 50 ms waits around the stores |
+| `UCODE_FORCE_STATUS_SET_XIO` | 0xea000000 | software expectation | driver and diagnostic readings | the same store on the Octane and Origin group; 0xe8000000 clears it |
+| `UCODE_IMAGE_WORDS` | 0x1400 | software expectation | driver and diagnostic readings | words in every hq3 image (20480 bytes); bits 31:24 are zero |
+| `UCODE_LISTING_CONTEXT_BASE_OFFSET` | 0x380 | software expectation | driver and diagnostic readings | byte offset in the host-interface listing of the context-area base word, which the loader sends the kernel |
+| `UCODE_LISTING_CONTEXT_SIZE_OFFSET` | 0x384 | software expectation | driver and diagnostic readings | byte offset of the context size word |
+| `UCODE_LISTING_READ_BYTES` | 0x82c | software expectation | driver and diagnostic readings | bytes the loader reads from the listing: 11 header words and 512 symbol words |
+| `UCODE_RAM_OFFSET_GIO` | 0x40000 | software expectation | driver and diagnostic readings | host-interface microcode RAM on the Indigo2 group, word i at +4i; 6144 words of 24 bits (software expectation, kernel download routine); software/ucode/microcode-files.md |
+| `UCODE_RAM_OFFSET_XIO` | 0x50000 | software expectation | driver and diagnostic readings | the same RAM on the Octane and Origin group |
 | `UCODE_RAM_WORDS` | 0x1800 | inferred | driver and diagnostic readings | RAM size in words (a 24 KB window, one 32-bit store per word); the shipped images fill the first 5120, and the download compare keeps 24 bits of each word |
-| `UCODE_VERIFY_FLAG_WAIT` | 0x40000 | established | driver and diagnostic readings | bit of the privileged flag word that the Indigo2 verify waits for before each read; the Octane verify does not wait |
-| `UCODE_WORD_MASK` | 0xffffff | established | driver and diagnostic readings | mask both sides of the read-back compare after the host-interface download |
+| `UCODE_VERIFY_FLAG_WAIT` | 0x40000 | software expectation | driver and diagnostic readings | bit of the privileged flag word that the Indigo2 verify waits for before each read; the Octane verify does not wait |
+| `UCODE_WORD_MASK` | 0xffffff | software expectation | driver and diagnostic readings | mask both sides of the read-back compare after the host-interface download |
 
 ## Test vectors
 

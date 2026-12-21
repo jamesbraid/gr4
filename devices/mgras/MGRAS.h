@@ -209,7 +209,7 @@ typedef union {
  */
 
 /* GIO Graphics Slots (Indigo2 / IP22 / IP26 / IP28) */
-#define MGRAS_SLOT_GFX_BASE     0x1F000000  /* Slot 0 base physical address (established: IP22/IP28 board table; see indigo2-second-board.md) */
+#define MGRAS_SLOT_GFX_BASE     0x1F000000  /* Slot 0 base physical address (software expectation: IP22/IP28 board table; see indigo2-second-board.md) */
 #define MGRAS_SLOT_GFX_SIZE     0x00400000  /* 4 MB slot decode window */
 #define MGRAS_MAP_SIZE          0x00100000  /* 1 MB active register window */
 
@@ -296,14 +296,14 @@ typedef union {
  * mgrasBlankScreen, found by a Ghidra scan for stores into the board
  * window) writes the index pair.
  *
- * MCO register map. ESTABLISHED by that kernel object, text offsets 0x0
+ * MCO register map. SOFTWARE EXPECTATION by that kernel object, text offsets 0x0
  * (probe), 0x30c (FPGA load), 0x590 and 0x96c (the two DAC families),
  * 0xb24 (timing chip), 0x11a0 (device 11 timing word), 0x127c (control
  * registers) and 0x1328 (7162 register pointer). The part names are
- * ESTABLISHED by that object's routine names and by the option's
+ * SOFTWARE EXPECTATION by that object's routine names and by the option's
  * diagnostic command list (6.5.7 ide IP30 command registry).
  *   CRS 0 byte (0x62C08)  board ID on read; on write the FPGA
- *       configuration data byte. Probe: ESTABLISHED per build from the
+ *       configuration data byte. Probe: SOFTWARE EXPECTATION per build from the
  *       routine's machine words, and the builds differ in shape by CPU
  *       board, not by release. Per-build table with hashes and routine
  *       addresses: questions/README.md, "Board-ID probe, per build".
@@ -324,7 +324,7 @@ typedef union {
  *         write and 0 after it. Whether the two address sets name one
  *         board register is UNKNOWN: both are only the machine words'
  *         offsets from the object's argument.
- *       Established by routine facts, not by a bus measurement. No IP22
+ *       Software expectation by routine facts, not by a bus measurement. No IP22
  *       or IP28 object of 6.5.30 is held, so how those two boards probe
  *       in 6.5.30 is unknown (not inferred from IP27/IP30).
  *   CRS 1 byte (0x62C88)  FPGA configuration control (write) and status
@@ -335,23 +335,23 @@ typedef union {
  *       zero bytes are clocked out. Bits 2, 1, 0 are configuration-line
  *       readback, status and configuration-done (INFERRED from the order
  *       of the diagnostic's failure messages; the expected values are
- *       ESTABLISHED, the pin names are not). The kernel waits 100 ms after
+ *       SOFTWARE EXPECTATION, the pin names are not). The kernel waits 100 ms after
  *       each of the first two writes and after the padding.
  *   CRS 2 byte (0x62D08)  index. It selects a port; CRS 3 byte (0x62D88)
  *       is that port's data. The index is a bank in the high nibble and a
  *       port in the low:
  *         bank 2 (0x20) and bank 3 (0x30)  ADV7162 true-colour DACs, 7162
- *             channels 1 and 2 (ESTABLISHED: a per-channel base table in
+ *             channels 1 and 2 (SOFTWARE EXPECTATION: a per-channel base table in
  *             the kernel holds 0x20 and 0x30 for them)
  *         bank 0 (0x00) and bank 1 (0x10)  ADV473-class overlay-palette
  *             DACs, channels 3 and 4 (table entries 0x00 and 0x10)
  *         0x80, 0x90, 0xA0  board control registers 1, 2, 3
- *             (ESTABLISHED: the routine at 0x127c selects exactly these).
+ *             (SOFTWARE EXPECTATION: the routine at 0x127c selects exactly these).
  *             Register 2 takes the value 5 in the clock-start routine (text offset 0x1248); the
  *             diagnostic text says writing it starts the on-board
  *             oscillator that clocks the video timing chip (what each bit
  *             does is UNKNOWN).
- *       ADV7162 ports (base + n), ESTABLISHED by config_7162 and the gamma
+ *       ADV7162 ports (base + n), SOFTWARE EXPECTATION by config_7162 and the gamma
  *       loader: base+0 is a 10-bit register address pointer, written as
  *       two bytes, the low 8 bits then bits 9:8; base+1 is the palette
  *       data port, 256 entries of six bytes (red, green, blue, each its
@@ -366,13 +366,13 @@ typedef union {
  *       sheet's reset sequence for that register; that the board wires its
  *       index low bits to those select lines is INFERRED). The loader also points the pointer at 3
  *       and reads base+2: a healthy part returns 0x79, so register 3 is
- *       the part's identification register (ESTABLISHED, the kernel
+ *       the part's identification register (SOFTWARE EXPECTATION, the kernel
  *       compares against it).
  *       ADV473-class ports: 0 is the palette write address (the kernel
  *       writes 0, then streams entries), 1 the palette data, three bytes
  *       per entry (the high bytes of the 16-bit gamma values), 256
  *       entries, and 6 the command register (the kernel writes one table
- *       byte there); all ESTABLISHED. Port 2 is INFERRED to be the pixel
+ *       byte there); all SOFTWARE EXPECTATION. Port 2 is INFERRED to be the pixel
  *       read mask: it is the port the X server writes 0 and 0xFF to (see
  *       below), and that is where this DAC family keeps the mask.
  *   CRS 4 byte (0x62E08) and CRS 5 two-byte (0x62EB0)  the MCO's own video
@@ -382,10 +382,10 @@ typedef union {
  *       timing RAM, reached by selecting register 7 and writing the RAM
  *       start address. The kernel loads two tables this way, at RAM
  *       offsets 0 and 0x400, and verifies each by reading it back. The
- *       kernel calls the chip VC2, not VC3. The sequence is ESTABLISHED;
+ *       kernel calls the chip VC2, not VC3. The sequence is SOFTWARE EXPECTATION;
  *       what each register number means is UNKNOWN.
  *
- * Display-bus timing words for device 11 (ESTABLISHED, text offset 0x11a0 of that object):
+ * Display-bus timing words for device 11 (SOFTWARE EXPECTATION, text offset 0x11a0 of that object):
  * 0x318 for the CRS 0 and CRS 1 FPGA ports, 0x6319 for the index and data
  * ports (the X server sets the same value), 0x631A for the timing chip's
  * ports. The same routine can write 0x318 into device 0's word (0x68000)
@@ -561,7 +561,7 @@ typedef struct {
  * as a 16-bit access (0x61910). That is register pointer 4 of the same
  * ADV7162 part the MCO board carries: a mask that is 0 when blanked and all
  * ones when not (see the MCO blanking sequence above). The register number
- * is ESTABLISHED by the pointer write, and that it is the pixel mask
+ * is SOFTWARE EXPECTATION by the pointer write, and that it is the pixel mask
  * register by the ADV7160/ADV7162 data sheet (register 004H). */
 
 typedef struct {
@@ -612,24 +612,24 @@ typedef struct {
  * as decoded above. Other releases place the routines elsewhere.
  */
 
-/* Established as code: byte store (device 3, register 3, one byte). `MgrasBlankScreen` at 0x4ee8 stores 1
+/* Software expectation as code: byte store (device 3, register 3, one byte). `MgrasBlankScreen` at 0x4ee8 stores 1
  * here at 0x4f78 on its blank path and 3 at 0x4fd0 on its unblank path, after waiting for the low five bits
  * of the status word at +0x70100 to fall below 4. That the byte is a broadcast colormap command, and
  * that the paths blank and unblank the display, are software expectations. */
 #define MGRAS_ACC_CMAP_ALL_CMD  0x60d88
 
-/* Established as code: byte 1 of the halfword at device 6, register 0, the low-order byte on this
+/* Software expectation as code: byte 1 of the halfword at device 6, register 0, the low-order byte on this
  * big-endian bus. `MgrasBlankScreen` stores 4 here at 0x4f6c and 0x4fc0 on both paths. That it is the
  * RAMDAC address, selecting the register that the following byte store fills, is a software expectation. */
 #define MGRAS_ACC_DAC_ADDR_LO   0x61811
 
-/* Established as code: one-byte store (device 6, register-2 window). `MgrasBlankScreen` stores 0 here at
+/* Software expectation as code: one-byte store (device 6, register-2 window). `MgrasBlankScreen` stores 0 here at
  * 0x4f70 on its blank path and 0xff at 0x4fc8 on its unblank path, straight after storing 4 at +0x61811.
  * That it is the RAMDAC window, and that the register is the pixel mask (register 4 in the ADV7162
  * data sheet), are inferred. */
 #define MGRAS_ACC_DAC_PIXMASK   0x61910
 
-/* Established as code: word store (device 8, register 0). The driver stores a word whose top byte is a
+/* Software expectation as code: word store (device 8, register 0). The driver stores a word whose top byte is a
  * register number and whose bytes 1 and 2 are a 16-bit value (`sw` at 0x3f04 in `MgrasLoadVC3SRAM`):
  * number 7 with the SRAM start address, numbers 1, 2 and 3 with 0x0400, 0x0280 and 0x0200 in
  * `MgrasClearCursor` (0x401c to 0x4028), and number 0x1e with the shadow word kept at +0x2c of the
@@ -639,7 +639,7 @@ typedef struct {
  * and position, retrace enable, blackout, timing), are software expectations. */
 #define MGRAS_ACC_VC3_INDEXDATA 0x62038
 
-/* Established as code: halfword port (device 8, register 3). After a store of number 7 at +0x62038
+/* Software expectation as code: halfword port (device 8, register 3). After a store of number 7 at +0x62038
  * gives a start address, `MgrasLoadVC3SRAM` (0x3eb4) stores the caller's halfwords here one by one
  * (`sh` at 0x3f48, count in a3), and `MgrasVerifyVC3SRAM` (0x3c7c) reads them back (`lhu` at 0x3d70 and
  * 0x3e14), comparing each with its source halfword and counting mismatches. That the port is the VC3 SRAM
@@ -1127,7 +1127,7 @@ typedef struct mgras_info_s {
     uint32_t            board_rev;          /* Board revision number */
     uint32_t            ge_count;           /* Number of GE11 ASICs (1 or 2) */
     uint32_t            re_count;           /* Number of RE4 ASICs (1 or 2) */
-    uint32_t            pp1_count;          /* Number of PP1 ASICs (2 High, 4 Maximum; established) */
+    uint32_t            pp1_count;          /* Number of PP1 ASICs (2 High, 4 Maximum; software expectation) */
     uint32_t            tram_count;         /* Number of TRAM chips (0, 1, or 4) */
     uint32_t            tram_size_mb;       /* Texture memory in MB (0, 1, or 4) */
     uint32_t            has_zbuffer;        /* Z-buffer present flag */

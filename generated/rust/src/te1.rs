@@ -1,7 +1,7 @@
 // @generated from devices/te1/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 6f81d4a6315abdf4128c8369a5d2cfb15e9eb6a6239866cd592ff76d9e5f4432
+// input sha256 c7687a899fdcf864045b72c446093998d913730612d0b2674bf533c76d4765f9
 // texture engine and texture RAM registers of the Impact graphics subsystem
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -542,7 +542,7 @@ pub mod texture_read_buffer {
         }
     }
 }
-/// Clamp limits in texels: the base level's width and height without a border, shifted left by the first level. The client computes the word as the width (established)
+/// Clamp limits in texels: the base level's width and height without a border, shifted left by the first level. The client computes the word as the width (software expectation)
 pub mod texture_clamp_size {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xf18c;
@@ -692,11 +692,11 @@ pub mod texture_loader_write_buffer {
         }
     }
 }
-/// Formerly tl_mode. (established)
+/// Formerly tl_mode. (software expectation)
 pub mod texture_loader_mode {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xf1a1;
-    pub mod fixed { // bits 18:16, established
+    pub mod fixed { // bits 18:16, software expectation
         pub const SHIFT: u32 = 16;
         pub const MASK: u32 = 0x7;
         pub const fn get(v: u32) -> u32 {
@@ -767,7 +767,7 @@ pub mod texture_loader_mode {
         }
     }
 }
-/// Level being loaded: its number and its log2 width and height. The client sends the level's own size here, not the destination corners of the transfer. (established)
+/// Level being loaded: its number and its log2 width and height. The client sends the level's own size here, not the destination corners of the transfer. (software expectation)
 pub mod texture_loader_level_spec {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xf1a2;
@@ -905,13 +905,13 @@ pub mod texture_loader_copy_bottom {
 pub const TE_REV_B_1TRAM_CHECKSUM: u32 = 0xbdfc48fc; // inferred
 pub const TE_REV_B_4TRAM_CHECKSUM: u64 = 0x236379000; // inferred
 pub const TE_REV_D_CHECKSUM: u64 = 0x2aa70d210; // inferred
-pub const TRAM_BLOCKS_PER_PATH: u32 = 0x100; // established
-pub const TRAM_BLOCK_SIZE_SHIFT: u32 = 0xc; // established
-pub const TRAM_TEXTURE_BYTES: u32 = 0x400000; // established
-pub const TRAM_WORD_0: u32 = 0x1c011401; // established
-pub const TRAM_WORD_0_HIGH_HALF: u32 = 0x1c01; // established
-pub const TRAM_WORD_0_LOW_HALF: u32 = 0x1401; // established
-pub const TRAM_WORD_1: u32 = 0xc000400; // established
+pub const TRAM_BLOCKS_PER_PATH: u32 = 0x100; // software expectation
+pub const TRAM_BLOCK_SIZE_SHIFT: u32 = 0xc; // software expectation
+pub const TRAM_TEXTURE_BYTES: u32 = 0x400000; // software expectation
+pub const TRAM_WORD_0: u32 = 0x1c011401; // software expectation
+pub const TRAM_WORD_0_HIGH_HALF: u32 = 0x1c01; // software expectation
+pub const TRAM_WORD_0_LOW_HALF: u32 = 0x1401; // software expectation
+pub const TRAM_WORD_1: u32 = 0xc000400; // software expectation
 
 #[cfg(test)]
 mod tests {

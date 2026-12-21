@@ -1,12 +1,12 @@
 """generated from devices/xtalk/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 9e3f811820cee9dcc8186d0d6699415d54a5d0bfc7ad20fca711fcbcfc0b0f76
+input sha256 91a5e57e9ff9813078368e1d2860dfcc709ce760941f84abb0f65cb2ba68a4c0
 expected power-up values of the host interface's crosstalk"""
 
 UNIT = 'xtalk'
 REGISTERS = {}
-WORDS = {'LLP_CONFIG': {'width': 32, 'grade': 'established'}, 'WIDGET_CONTROL': {'width': 32, 'grade': 'established'}, 'WIDGET_ERR_CMD': {'width': 32, 'grade': 'established'}, 'WIDGET_ID': {'width': 32, 'grade': 'established'}, 'WIDGET_INTDEST_UPPER': {'width': 32, 'grade': 'established'}, 'WIDGET_STATUS': {'width': 32, 'grade': 'established'}}
+WORDS = {'LLP_CONFIG': {'width': 32, 'grade': 'software expectation'}, 'WIDGET_CONTROL': {'width': 32, 'grade': 'software expectation'}, 'WIDGET_ERR_CMD': {'width': 32, 'grade': 'software expectation'}, 'WIDGET_ID': {'width': 32, 'grade': 'software expectation'}, 'WIDGET_INTDEST_UPPER': {'width': 32, 'grade': 'software expectation'}, 'WIDGET_STATUS': {'width': 32, 'grade': 'software expectation'}}
 FIELDS = {'LLP_CONFIG': {'retry_limit': (25, 16), 'null_timeout': (15, 10), 'max_burst': (9, 0)}, 'WIDGET_CONTROL': {'force_bad_packet': (16, 16), 'crossbar_credit': (15, 12), 'clear_receive_count': (11, 11), 'clear_transmit_count': (10, 10), 'system_endian': (9, 9), 'max_transactions': (8, 4), 'widget_number': (3, 0)}, 'WIDGET_ERR_CMD': {'destination_id': (31, 28), 'source_id': (27, 24), 'packet_type': (23, 20), 'transaction_number': (19, 15), 'coherent': (14, 14), 'data_size': (13, 12), 'bandwidth_reservation': (11, 11), 'valid_byte_per_message': (10, 10), 'error': (9, 9), 'barrier': (8, 8)}, 'WIDGET_ID': {'revision': (31, 28), 'part': (27, 12), 'manufacturer': (11, 1)}, 'WIDGET_INTDEST_UPPER': {'vector': (31, 24), 'target_widget': (19, 16), 'address_high': (15, 0)}, 'WIDGET_STATUS': {'llp_receive_count': (31, 24), 'llp_transmit_count': (23, 16), 'pending': (4, 0)}}
 ENUMS = {}
 FIELD_ENUM = {}

@@ -6,7 +6,7 @@ What a driver or a model of the video controller (VC3) needs beyond the register
 
 - The IRIX 6.5.7 standalone diagnostic's VC3 tests and the PROM graphics library's board initialisation, read as source. Routine names are locators only.
 - The 6.5.22 and 6.5.30 kernel objects, as read in [default video bring-up](../../software/kernel/default-video-bringup.md) and [video and sync hooks](../mgras/video-sync.md).
-- Established is used only for what the source does (a store, load, constant or message). What that implies for the chip is a software expectation: no VC3 manual is held (a search of the Library found none) and nothing was measured, so no hardware behaviour here rests on a datasheet or a capture.
+- Software expectation is used only for what the source does (a store, load, constant or message). It says nothing certain about the chip: no VC3 manual is held (a search of the Library found none) and nothing was measured, so no hardware behaviour here rests on a datasheet or a capture.
 
 ## Access and byte order
 
@@ -17,14 +17,14 @@ The VC3 is display-bus device 8 with its control word `0x210a`. On Octane its wi
 - **Read.** After a byte write of the index, a 16-bit read at `+0xb0` returns the register. Only the diagnostic reads; the kernel reads just the line count and the revision.
 - **SRAM.** Register 7 is the SRAM address. A 16-bit store to `+0x190` writes one SRAM halfword at that address and steps it, so a table loads by one address write and a run of data stores (inferred from the loaders, which set the address once). `+0x180` is a 64-bit variant of the same port. Software waits for display-bus room before bursts (the display-bus fill counter is below 8, or lower for short writes).
 
-The bus is big-endian: a 16-bit value is stored as written and the top bits of the 32-bit word carry the register number. Established as the stores.
+The bus is big-endian: a 16-bit value is stored as written and the top bits of the 32-bit word carry the register number. Software expectation as the stores.
 
 ## Reset values
 
 No source states a power-on value for any register or SRAM word, and the shipped software always writes before use. Two reset paths are known:
 
 - Register `0x1f` bit 0: writing 0 is a soft reset and writing 1 releases it ([configuration register](#configuration-register)).
-- A board-level VC3 reset line, bit 5 of the board configuration word at `0x072408`. The timing set-up writes the running value with the bit cleared to hold the VC3 in reset, and the diagnostic's PLL set-up writes it before the config register. See [the board configuration word](../mgras/video-sync.md#14-the-board-configuration-word-at-0x072408). Established as stores; the chip's own state after either reset is unknown.
+- A board-level VC3 reset line, bit 5 of the board configuration word at `0x072408`. The timing set-up writes the running value with the bit cleared to hold the VC3 in reset, and the diagnostic's PLL set-up writes it before the config register. See [the board configuration word](../mgras/video-sync.md#14-the-board-configuration-word-at-0x072408). Software expectation as stores; the chip's own state after either reset is unknown.
 
 ## Bring-up sequence
 
@@ -44,14 +44,14 @@ Index `0x1f`. Writers set bit 0 always and bit 1 for a pixel clock under 85 MHz.
 
 | Bit | Written by | Read by | Notes |
 |---|---|---|---|
-| 0 | every writer | the diagnostic prints soft reset when 0 | established |
-| 1 | PROM and kernel for pixel clocks under 85 MHz | the diagnostic's text says "fast mode" when set | the two disagree on polarity. The writers' store is established as a store and the diagnostic's message as text; which one matches the chip is unknown, and the writers are followed as a software expectation because every board runs them ([registers](registers.md#register-config)) |
+| 0 | every writer | the diagnostic prints soft reset when 0 | software expectation |
+| 1 | PROM and kernel for pixel clocks under 85 MHz | the diagnostic's text says "fast mode" when set | the two disagree on polarity. The writers' store is software expectation as a store and the diagnostic's message as text; which one matches the chip is unknown, and the writers are followed as a software expectation because every board runs them ([registers](registers.md#register-config)) |
 | 2 | no | cursor error: reported as an error when set | |
 | 3, 4 | no | display-ID 1 and 2 FIFO underflow: reported as information when set | the header's name is "buffer collision" |
 | 5 | no | timing generator FIFO underflow: reported as an error when set | the header's name is "sync error" |
 | 7:6 | no | revision; reported as an error when bit 6 is set | |
 
-Whether a write of the config register clears the flags is not known; the diagnostic writes 1 first, then reads them and prints "flag cleared" for zeros. Established for the reads.
+Whether a write of the config register clears the flags is not known; the diagnostic writes 1 first, then reads them and prints "flag cleared" for zeros. Software expectation for the reads.
 
 ## Interrupts
 
@@ -69,21 +69,21 @@ The register-by-bit table, with who sets each bit and the genlock bits 5 and 6, 
 
 ## Error behaviour
 
-The chip raises no error interrupt. Software finds faults by reading back: the diagnostic's register test stops the timing, then writes walking-one and walking-zero patterns to each of registers 0 to `0x13` in turn (cursor control and display control are excluded) and requires each to read back exactly, including the line counter and the cursor mirrors, which hold the written value while timing is stopped. The SRAM tests run over word addresses 0 to 8191 with the mask `0x7ffe` for the address-bus walk: a walking address test with inverted data, a data-bus walk at address 0, an address-uniqueness pass with the address and then its complement, and six rotating patterns. A register whose reads do not return what was written fails the board. The config flags above are the only hardware-reported errors. Established for the diagnostic's code.
+The chip raises no error interrupt. Software finds faults by reading back: the diagnostic's register test stops the timing, then writes walking-one and walking-zero patterns to each of registers 0 to `0x13` in turn (cursor control and display control are excluded) and requires each to read back exactly, including the line counter and the cursor mirrors, which hold the written value while timing is stopped. The SRAM tests run over word addresses 0 to 8191 with the mask `0x7ffe` for the address-bus walk: a walking address test with inverted data, a data-bus walk at address 0, an address-uniqueness pass with the address and then its complement, and six rotating patterns. A register whose reads do not return what was written fails the board. The config flags above are the only hardware-reported errors. Software expectation for the diagnostic's code.
 
 The cursor position test writes X then Y (Y last), waits two frames at each of a grid of positions, and requires register `0x0e` (current cursor X) and register 3 (cursor Y) to read back the values written.
 
 ## Timing and ordering
 
-- At first bring-up nothing stops the video timing before the line and frame tables load: the display control register is written only after them. The diagnostic, by contrast, writes zero to display control before every register and SRAM test. Whether the chip tolerates table writes while running is unknown. Established for the order.
-- SRAM stores in a burst: the address is written once; the diagnostic's loaders sometimes write it again and read back to verify. Established.
-- Cursor: control register 0 first, then the glyph, then the entry point, then position. The diagnostic writes Y last and says so in a comment. Established.
+- At first bring-up nothing stops the video timing before the line and frame tables load: the display control register is written only after them. The diagnostic, by contrast, writes zero to display control before every register and SRAM test. Whether the chip tolerates table writes while running is unknown. Software expectation for the order.
+- SRAM stores in a burst: the address is written once; the diagnostic's loaders sometimes write it again and read back to verify. Software expectation.
+- Cursor: control register 0 first, then the glyph, then the entry point, then position. The diagnostic writes Y last and says so in a comment. Software expectation.
 - Retrace-ordered updates (XMAP buffer select, DID frame table swaps) wait for the line counter to read 0 and then act; the counter must pass at least 200 and wrap each frame, which a model must provide ([what the diagnostic tests](../mgras/video-sync.md#42-what-each-step-needs-of-the-video-side)).
 - Reads of a register may follow a write only after the write has drained from the display-bus FIFO; the diagnostic polls the fill counter.
 
 ## Revision differences
 
-Bits 7:6 of the config register are the revision. The kernel prints it as letters from A. The diagnostic tests only bit 6 (and never bit 7), so values 0 and 2 pass. Every owner capture in the [captured-values table](../mgras/board-identity.md#captured-values) prints VC3 revision A (inferred, from posted `gfxinfo` output, not from a chip read). Other revisions of the chip are not recorded anywhere held. Established for the check, unknown for the differences.
+Bits 7:6 of the config register are the revision. The kernel prints it as letters from A. The diagnostic tests only bit 6 (and never bit 7), so values 0 and 2 pass. Every owner capture in the [captured-values table](../mgras/board-identity.md#captured-values) prints VC3 revision A (inferred, from posted `gfxinfo` output, not from a chip read). Other revisions of the chip are not recorded anywhere held. Software expectation for the check, unknown for the differences.
 
 ## Software expectations
 

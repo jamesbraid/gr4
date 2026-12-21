@@ -19,8 +19,8 @@ grade = "inferred"
 space = "pp1_regs"
 
 [registers.drb_pointers.fields]
-page_b = { bits = [19, 10], grade = "established" }
-page_a = { bits = [9, 0], grade = "established" }
+page_b = { bits = [19, 10], grade = "software expectation" }
+page_a = { bits = [9, 0], grade = "software expectation" }
 
 [[registers.drb_pointers.tests]]
 value = 0x101c0
@@ -52,9 +52,9 @@ space = "pp1_regs"
 auto_flush_off = { bits = [10, 10], grade = "inferred" }
 # UNSURE: the words match an identifier the PROM uses; the meaning is inferred
 dma_line_count_mask = { bits = [9, 8], grade = "inferred" }
-raster_engines_minus_1 = { bits = [7, 6], grade = "established" }
-tile_columns_36bit = { bits = [5, 2], grade = "established", doc = "Formerly xtiles36." }
-tile_columns_9bit = { bits = [1, 0], grade = "established", doc = "Formerly xtiles9." }
+raster_engines_minus_1 = { bits = [7, 6], grade = "software expectation" }
+tile_columns_36bit = { bits = [5, 2], grade = "software expectation", doc = "Formerly xtiles36." }
+tile_columns_9bit = { bits = [1, 0], grade = "software expectation", doc = "Formerly xtiles9." }
 
 [[registers.drb_size.tests]]
 value = 0x25a
@@ -305,5 +305,5 @@ space = "pp1_regs"
 doc = "Buffer selection of the overlay display buffer. Role inferred from the hand-written header, not measured."
 
 [constants]
-DRB_POINTERS_COMMAND_WORD = { value = 0x196d04, grade = "established", doc = "kernel constant table" }
-DRB_SIZE_COMMAND_WORD = { value = 0x196e04, grade = "established", doc = "kernel constant table" }
+DRB_POINTERS_COMMAND_WORD = { value = 0x196d04, grade = "software expectation", doc = "kernel constant table" }
+DRB_SIZE_COMMAND_WORD = { value = 0x196e04, grade = "software expectation", doc = "kernel constant table" }

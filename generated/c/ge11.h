@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 9ee14ff25f8722d81dee60efd376dcf060d712e2f8682acc0eac90b5352f286f */
+/* input sha256 80fb71ffc9b420fb3e427374dd6202a60ed5ba6c7a9950f5ef9ceef703d65af5 */
 /* geometry engine control registers for the Impact graphics subsystem */
 #ifndef GE_GEN_H
 #define GE_GEN_H
@@ -116,15 +116,23 @@
 #define GE_OFIFO_CONTROL_DIAG_MODE_INPLACE (GE_OFIFO_CONTROL_DIAG_MODE_MASK << GE_OFIFO_CONTROL_DIAG_MODE_SHIFT)
 
 #define GE_OFIFO_WATERMARK_DEFAULT                   0x38u /* inferred */
-/* established */
+/* software expectation */
 #define GE_UCODE_FILL_WORD                           0xbaadcafeu
-#define GE_UCODE_IMAGE_LINES                         0xe800u /* established */
-#define GE_UCODE_LINE_BYTES                          0xcu /* established */
-#define GE_UCODE_LOAD_ADDRESS                        0x200000u /* established */
-#define GE_UCODE_START_DIAG_SELECT_DATA              0x100u /* established */
-#define GE_UCODE_START_TRIM                          0x9b61u /* established */
-#define GE_UCODE_START_TRIM_REV_ABOVE_2              0x493u /* established */
-#define GE_UCODE_VERIFY_END_DATA                     0xd0u /* established */
-#define GE_UCODE_VERIFY_MODE_DATA                    0xd1u /* established */
+/* software expectation */
+#define GE_UCODE_IMAGE_LINES                         0xe800u
+/* software expectation */
+#define GE_UCODE_LINE_BYTES                          0xcu
+/* software expectation */
+#define GE_UCODE_LOAD_ADDRESS                        0x200000u
+/* software expectation */
+#define GE_UCODE_START_DIAG_SELECT_DATA              0x100u
+/* software expectation */
+#define GE_UCODE_START_TRIM                          0x9b61u
+/* software expectation */
+#define GE_UCODE_START_TRIM_REV_ABOVE_2              0x493u
+/* software expectation */
+#define GE_UCODE_VERIFY_END_DATA                     0xd0u
+/* software expectation */
+#define GE_UCODE_VERIFY_MODE_DATA                    0xd1u
 
 #endif /* GE_GEN_H */

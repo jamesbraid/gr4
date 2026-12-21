@@ -171,7 +171,7 @@ extern "C" {
 #define RE4_REG_XFRINITFACTOR       0x0154      /* Zoom initial factor */
 #define RE4_REG_XFRFACTOR           0x0155      /* Zoom step factor */
 /* XFRFACTOR / XFRINITFACTOR: 17 bits testable (IDE diagnostics). Encoding
- * (established, libGLcore.so host-to-raster setup routine and its
+ * (software expectation, libGLcore.so host-to-raster setup routine and its
  * twin for the DMA path, which write 0x155 then 0x154 through the shadow
  * writer): 8.8 fixed point, 0x100 = 1.0. With no zoom both are 0x100. When
  * magnifying, both hold the zoom factor times 256 and the destination width
@@ -180,11 +180,11 @@ extern "C" {
  * (((source words << 8) / step - destination width) << 8) + step, a
  * remainder-carrying start (inferred reading of the arithmetic).
  * The no-zoom pair is stored when a state word of the destination is 5, 6 or
- * 7 (established, 6.5.0 and 6.5.30 builds). The word is a transfer-kind
+ * 7 (software expectation, 6.5.0 and 6.5.30 builds). The word is a transfer-kind
  * selector, not a pixel-format class: in the 6.5.0 build the library's
  * pixel-descriptor builder stores its caller's constant, 0 draw, 1 copy,
  * 2 read, 3 and 4 texture load, 6 and 7 span return and read, 8 and 9 copy
- * to texture, and no site passes 5 (established for the constants, kind
+ * to texture, and no site passes 5 (software expectation for the constants, kind
  * names inferred from the routine names; questions/README.md entry 9).
  * The earlier pairs recorded here (0x101423AC / 0 and 0x3BFC00 /
  * 0x1010090) cannot be these registers' values by this routine: they
@@ -393,7 +393,7 @@ extern "C" {
  *         0x00BBGGRR). libGLcore ORs it into its default transfer-mode
  *         shadow at context creation and clears it in the copy paths
  *         (raster to raster, raster to texture), so the PIO-order reading
- *         is not the whole meaning: ESTABLISHED that the library sets and
+ *         is not the whole meaning: SOFTWARE EXPECTATION that the library sets and
  *         clears it, INFERRED what it does. A stride field reaching up to
  *         bit 22 cannot be right, since RGB order sits at 22: every writer in the
  *         library and the X server masks the stride as 3 bits (16:14).
@@ -403,7 +403,7 @@ extern "C" {
  *   19    zoom: scale by XFRFACTOR (the client sets it only for a whole-number x zoom above 1)
  *   20    decimate: XFRFACTOR is a source step (the client sets it for every x zoom below 1 and every
  *         non-whole one above 1, where it first has the geometry engine replicate each pixel n times;
- *         neither bit at zoom 1; established, client library, registers.toml xfer_zoom_step)
+ *         neither bit at zoom 1; software expectation, client library, registers.toml xfer_zoom_step)
  *   22    RGBorder: 1 = red first in host memory, 0 = ABGR
  * glReadPixels of RGBA bytes in two parts (6.5.13f and 6.5.30m, traced): 0xC10080 at
  * destination offset 0xD68 then 0xC10480 at 0x212C, and 0xC00080 then 0xC10480.

@@ -1,7 +1,7 @@
 <!-- generated from devices/te1/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 6f81d4a6315abdf4128c8369a5d2cfb15e9eb6a6239866cd592ff76d9e5f4432 -->
+<!-- input sha256 c7687a899fdcf864045b72c446093998d913730612d0b2674bf533c76d4765f9 -->
 
 # texture engine and texture RAM registers of the Impact graphics subsystem
 
@@ -59,7 +59,7 @@ Every item has a grade: established, observed, software expectation, inferred, a
 | `max_pixel_ba` | 0xf189 | rw | 32 |  | te1_regs | unknown | inferred | driver readings |
 | `multi_dimensional_texture_addressing` | 0xf18a | rw | 32 |  | te1_regs | unknown | inferred | driver readings |
 | `texture_read_buffer` | 0xf18b | rw | 32 |  | te1_regs | unknown | inferred | driver readings |
-| `texture_clamp_size` | 0xf18c | rw | 32 |  | te1_regs | unknown | established | driver readings |
+| `texture_clamp_size` | 0xf18c | rw | 32 |  | te1_regs | unknown | software expectation | driver readings |
 | `texture_engine_reset` | 0xf18e | w | 32 |  | te1_regs | unknown | inferred | driver readings |
 | `texture_level_table_index` | 0xf190 | rw | 32 |  | te1_regs | unknown | inferred | driver readings |
 | `texture_mipmap_levels` | 0xf191 | w | 32 |  | te1_regs | unknown | inferred | driver readings |
@@ -69,8 +69,8 @@ Every item has a grade: established, observed, software expectation, inferred, a
 | `texture_toggle_context` | 0xf195 | w | 32 |  | te1_regs | unknown | inferred | driver readings |
 | `texture_engine_revision` | 0xf196 | r | 32 |  | te1_regs | unknown | inferred | driver readings |
 | `texture_loader_write_buffer` | 0xf1a0 | w | 32 |  | te1_regs | unknown | inferred | driver readings |
-| `texture_loader_mode` | 0xf1a1 | w | 32 |  | te1_regs | unknown | established | driver readings |
-| `texture_loader_level_spec` | 0xf1a2 | w | 32 |  | te1_regs | unknown | established | driver readings |
+| `texture_loader_mode` | 0xf1a1 | w | 32 |  | te1_regs | unknown | software expectation | driver readings |
+| `texture_loader_level_spec` | 0xf1a2 | w | 32 |  | te1_regs | unknown | software expectation | driver readings |
 | `texture_loader_index` | 0xf1a3 | w | 32 |  | te1_regs | unknown | inferred | driver readings |
 | `texture_loader_mipmap_block` | 0xf1a4 | w | 32 |  | te1_regs | unknown | inferred | driver readings |
 | `texture_loader_border_block` | 0xf1a5 | w | 32 |  | te1_regs | unknown | inferred | driver readings |
@@ -406,7 +406,7 @@ Formerly tl_mode.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 18:16 | `fixed` | established |  | driver readings |  |
+| 18:16 | `fixed` | software expectation |  | driver readings |  |
 | 14 | `field_14` | inferred |  | driver readings | Formerly bit14. |
 | 12:9 | `enables` | inferred |  | driver readings |  |
 | 8 | `field_8` | inferred |  | driver readings | Formerly flag8. |
@@ -491,13 +491,13 @@ Copy rectangle bottom edge for a framebuffer copy, 14 bits in the diagnostic's m
 | `TE_REV_B_1TRAM_CHECKSUM` | 0xbdfc48fc | inferred |  | render checksum the diagnostic expects from texture engine revision B with one texture RAM unit |
 | `TE_REV_B_4TRAM_CHECKSUM` | 0x236379000 | inferred |  | render checksum the diagnostic expects from texture engine revision B with four texture RAM units |
 | `TE_REV_D_CHECKSUM` | 0x2aa70d210 | inferred |  | render checksum the diagnostic expects from texture engine revision D |
-| `TRAM_BLOCKS_PER_PATH` | 0x100 | established | driver readings | texture blocks each raster path's texture RAM is divided into; the kernel's block table has 256 entries |
-| `TRAM_BLOCK_SIZE_SHIFT` | 0xc | established | driver readings | a block is the unit count shifted left by this many bits, so four units give 16 KiB blocks |
-| `TRAM_TEXTURE_BYTES` | 0x400000 | established |  | texture memory of one TRAM ASIC, one per texture engine; OCTANE Technical Report section 4.2.5 |
-| `TRAM_WORD_0` | 0x1c011401 | established | diagnostic transcript | diagnostic. Formerly TRAM_REV_WORD0. |
-| `TRAM_WORD_0_HIGH_HALF` | 0x1c01 | established | diagnostic transcript | diagnostic. Formerly TRAM_REV_WORD0_HIGH_HALF. |
-| `TRAM_WORD_0_LOW_HALF` | 0x1401 | established | diagnostic transcript | diagnostic. Formerly TRAM_REV_WORD0_LOW_HALF. |
-| `TRAM_WORD_1` | 0xc000400 | established | diagnostic transcript | diagnostic. Formerly TRAM_REV_WORD1. |
+| `TRAM_BLOCKS_PER_PATH` | 0x100 | software expectation | driver readings | texture blocks each raster path's texture RAM is divided into; the kernel's block table has 256 entries |
+| `TRAM_BLOCK_SIZE_SHIFT` | 0xc | software expectation | driver readings | a block is the unit count shifted left by this many bits, so four units give 16 KiB blocks |
+| `TRAM_TEXTURE_BYTES` | 0x400000 | software expectation |  | texture memory of one TRAM ASIC, one per texture engine; OCTANE Technical Report section 4.2.5 |
+| `TRAM_WORD_0` | 0x1c011401 | software expectation | diagnostic transcript | diagnostic. Formerly TRAM_REV_WORD0. |
+| `TRAM_WORD_0_HIGH_HALF` | 0x1c01 | software expectation | diagnostic transcript | diagnostic. Formerly TRAM_REV_WORD0_HIGH_HALF. |
+| `TRAM_WORD_0_LOW_HALF` | 0x1401 | software expectation | diagnostic transcript | diagnostic. Formerly TRAM_REV_WORD0_LOW_HALF. |
+| `TRAM_WORD_1` | 0xc000400 | software expectation | diagnostic transcript | diagnostic. Formerly TRAM_REV_WORD1. |
 
 ## Test vectors
 
