@@ -76,13 +76,13 @@ The diagnostic header's own comments put the privileged command FIFO at `0x0500f
 
 On an XIO board the same roles sit at other offsets, graded in [the Indigo2 group against the Octane group](../../software/kernel/interrupts-and-hq3-group.md#the-indigo2-hq3-group-against-the-octane-hq4-group): the interrupt enable word `0x050018` pairs with `0x011040` (established as role), the privileged command port `0x050080` with `0x130400` (inferred), the user flag set `0x070008` with `0x020010` (inferred) and the user command port `0x070080` with `0x020400` (inferred); the user flag clear `0x07000c` has no counterpart found. The HQ3 offsets themselves are not decoded as those ports on an XIO board.
 
-This group is the Indigo2 board's (GIO64). An XIO board (Octane, Origin) decodes the HQ4 group instead, at `0x011000`, `0x020000`, `0x040000` and `0x130400`, with the HQ microcode RAM at `0x050000` and the display-bus device windows at `0x060000` to `0x07ffff`; the two groups are paired register by register in [the Indigo2 group against the Octane group](../../software/kernel/interrupts-and-hq3-group.md#the-indigo2-hq3-group-against-the-octane-hq4-group) (established for the kernel's accesses; the pairing of the user flag, user status and bus status words is inferred). So a board model on XIO answers `0x050018`, `0x070008` and `0x070080` as the microcode RAM and device windows, not as the HQ3 flag, interrupt-enable and command ports; an engine written to the HQ3 numbering must be fed through the HQ4 offsets above, with the HQ3 offsets as its internal addresses only.
+This group is the Indigo2 board's (GIO64). An XIO board (Octane, Origin) decodes the HQ4 group instead: the context-selection wait word at `0x008000`, the interrupt block at `0x011000`, status, flags and FIFO level at `0x020000`, the geometry-engine read-back at `0x028000`, the FIFO threshold and flow-control words at `0x040000`, the HQ microcode RAM at `0x050000`, the geometry-engine program ports at `0x058040`, the display-bus device windows at `0x060000` to `0x07ffff`, the video DMA block at `0x081000`, the command port at `0x120400`, and the mapping port and context-start word at `0x130400` and `0x130500` (each offset graded in the `HQ_*` entries of [the IMPACT register definitions](../mgras/registers.md)); the two groups are paired register by register in [the Indigo2 group against the Octane group](../../software/kernel/interrupts-and-hq3-group.md#the-indigo2-hq3-group-against-the-octane-hq4-group) (established for the kernel's accesses; the pairing of the user flag, user status and bus status words is inferred). So a board model on XIO answers `0x050018`, `0x070008` and `0x070080` as the microcode RAM and device windows, not as the HQ3 flag, interrupt-enable and command ports; an engine written to the HQ3 numbering must be fed through the HQ4 offsets above, with the HQ3 offsets as its internal addresses only.
 
 ## Behaviour checklist
 
 | Section | Answer |
 |---|---|
-| register map | [Registers](registers.md#registers), whose offsets are register indexes (Indigo2 byte offset = `0x40000 + 4 * index`), with the commented layout in [HQ3.h](HQ3.h); the Octane window map is in [HQ4 host interface](../../software/kernel/hq4-host-interface.md#interrupt-block) |
+| register map | [Registers](registers.md#registers), whose offsets are register indexes (Indigo2 byte offset = `0x40000 + 4 * index`), with the commented layout in [HQ3.h](HQ3.h); the Octane and Origin offsets are in [the IMPACT register definitions](../mgras/registers.md) and the interrupt block is in [HQ4 host interface](../../software/kernel/hq4-host-interface.md#interrupt-block) |
 | reset values | Unknown: no register has a measured hardware reset value; only the start-up values the drivers write are known ([reset values](token-routing.md#reset-values)); would be settled by a read of the host-interface registers on a board before any driver has run |
 | bring-up sequence | [Reset and configuration words (Indigo2)](../../software/kernel/indigo2-host-startup.md#reset-and-configuration-words) and [the loader's order (both boards)](../../software/kernel/microcode-download.md#the-loaders-order) |
 | interrupts | [Interrupt sources](../../software/kernel/hq4-host-interface.md#interrupt-sources) and [the retrace interrupt](../../software/kernel/hq4-host-interface.md#retrace-interrupt) |
@@ -98,3 +98,15 @@ This group is the Indigo2 board's (GIO64). An XIO board (Octane, Origin) decodes
 | board wiring | [Offset group of the Indigo2 board (HQ3 on GIO64)](#offset-group-of-the-indigo2-board-hq3-on-gio64) and [where the Octane board's interrupt packets go](../../software/kernel/hq4-host-interface.md#where-the-boards-interrupt-packets-go) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at c8ce354eac9d on 2026-12-21: 4 gaps fixed, 3 hardware-only, 7 model approximations listed below.
+
+- Offsets `0x020028`, `0x020038` and `0x020044` are answered as a retrace acknowledge and two retrace status words, but no held source names a board register there ([the retrace interrupt](../../software/kernel/hq4-host-interface.md#retrace-interrupt)).
+- Status `0x020000` reads `0x53`: bit 6 (name only, unknown) set and bit 8 (`dfifo_below_low`, inferred) clear. Bus status `0x020100` and DMA status `0x020200` read 0.
+- Pending bits 0, 1 and 2 of `0x011020` stand for retrace, widget error and low-water. Nothing held places those sources in that word, and low-water rises as soon as `0x011050` bit 4 is set.
+- The swap interrupt (bit 10) is raised once the queued work drains, with no wait for a retrace; the board's timing is unknown ([buffer swap](../../software/kernel/hq4-host-interface.md#buffer-swap-command)).
+- HQ program memory decodes 5,120 words; the RAM is 6,144 words (inferred), and the shipped images fill the first 5,120.
+- All thirteen words at `0x040000` to `0x040030` are stored; only six have a named role. `0x040068`, `0x040070` and `0x040078` are flow-control words, not scheduler words ([flow-control words](../../software/kernel/hq4-host-interface.md#flow-control-words)).
+- Tokens `0xa1`, `0xa2` and `0x8b` are treated as answered by the HQ; the shipped program forwards them to the geometry engine's `miscl` routines ([token routing](token-routing.md)).

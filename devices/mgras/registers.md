@@ -1,7 +1,7 @@
 <!-- generated from devices/mgras/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 2a37b064a876336b59a31ad09e002ed4942503ee5ca8b072f3a59266e300b287 -->
+<!-- input sha256 d58535e9c058d428d3dc9c3d2143610b7c4282228c207103ec50a6877f808cc9 -->
 
 # board-level words of the Impact graphics subsystem
 
@@ -386,7 +386,9 @@ revision. Inferred from the kernel object.
 | `HQ_FIFO_CTL5_OFFSET` | 0x40030 | inferred |  | FIFO control word; the diagnostic's start-up writes 0x0a. Role inferred |
 | `HQ_FIFO_LOWATER_OFFSET` | 0x40008 | established |  | FIFO low-water level. The flush routine writes the wanted level plus one before it sleeps and 0x14 when it wakes. The diagnostic's start-up writes 0x14 too |
 | `HQ_FIFO_STATUS_OFFSET` | 0x20008 | inferred |  | FIFO status. Its low byte is the level the flush routine waits to fall to. The wait for an empty FIFO requires that byte to be exactly zero |
-| `HQ_FLOW_TIMEOUT_OFFSET` | 0x40078 | inferred |  | flow-control timeout; the diagnostic's register test uses mask 0x3ff |
+| `HQ_FLOW_CTL_OFFSET` | 0x40068 | inferred |  | stored 0 at set-up and after each attach, 1 before a detach; read as credit flow disabled while detached, inferred from routine names |
+| `HQ_FLOW_TAG_OFFSET` | 0x40070 | established |  | flow-control word the kernel stores at set-up as (master widget << 8) \| (tag << 3) with bit 12 set, and rewrites bits 7:3 of after every graphics attach; roles of the fields are inferred, bit 12 unknown (hq4-host-interface.md, Flow-control words) |
+| `HQ_FLOW_TIMEOUT_OFFSET` | 0x40078 | inferred |  | flow-control timeout; the diagnostic's register test uses mask 0x3ff. The kernel writes 100 (Octane) or all ones (Origin) at set-up; which bits the register keeps is unknown |
 | `HQ_GE_SELECT_ADDR` | 0x11000 | established | driver and firmware readings | host interface control word; the geometry engine select field is HQ_GE_SELECT |
 | `HQ_GL_DMA_STATUS_OFFSET` | 0x20200 | inferred | driver and firmware readings | DMA status word; after a DMA read the client waits for the bits named by HQ_GL_DMA_STATUS_WAIT_MASK to clear |
 | `HQ_GL_DMA_STATUS_WAIT_MASK` | 0x1eff | inferred | driver and firmware readings | mask of DMA status bits the client waits to see clear after a DMA read; what each bit means is unknown |

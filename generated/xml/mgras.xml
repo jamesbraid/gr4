@@ -2,7 +2,7 @@
 <!-- generated from devices/mgras/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 2a37b064a876336b59a31ad09e002ed4942503ee5ca8b072f3a59266e300b287 -->
+<!-- input sha256 d58535e9c058d428d3dc9c3d2143610b7c4282228c207103ec50a6877f808cc9 -->
 <genxml unit="mgras" prefix="MGRAS" title="board-level words of the Impact graphics subsystem" from="driver and firmware readings">
   <doc>Board-level words of the Impact graphics subsystem.</doc>
   <enum name="bdvers2_product">
@@ -402,6 +402,8 @@ revision. Inferred from the kernel object.</doc>
   <constant name="HQ_FIFO_CTL5_OFFSET" value="0x40030" grade="inferred"/>
   <constant name="HQ_FIFO_LOWATER_OFFSET" value="0x40008" grade="established"/>
   <constant name="HQ_FIFO_STATUS_OFFSET" value="0x20008" grade="inferred"/>
+  <constant name="HQ_FLOW_CTL_OFFSET" value="0x40068" grade="inferred"/>
+  <constant name="HQ_FLOW_TAG_OFFSET" value="0x40070" grade="established"/>
   <constant name="HQ_FLOW_TIMEOUT_OFFSET" value="0x40078" grade="inferred"/>
   <constant name="HQ_GE_SELECT_ADDR" value="0x11000" grade="established"/>
   <constant name="HQ_GL_DMA_STATUS_OFFSET" value="0x20200" grade="inferred"/>

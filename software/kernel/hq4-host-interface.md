@@ -104,6 +104,8 @@ sources.
 ### Reading the source bits without their enables
 
 The general handler sees a bit only through the enable word, so the handler's own reads say nothing about an unenabled bit. Two other readers do. The swap scheduler tests `0x020010 & 0x401` (the flags word, [gl-commands.md](../opengl/gl-commands.md#port-and-status-offsets)) before it sets the bit 10 enable, and clears a hit through `0x011028`; the client polls the same word for bit 16 (sync complete), 17 (query ready) and 20 (flush), none of which is in the default enable. So **established** that bit 10 and bits 16, 17 and 20 show in the flags word with their enables clear; that the flags word and the interrupt status word are the same latches seen through and without the mask is inferred from the clear write. For bits 19 and 28, the context-switch handshake, no shipped code reads them except through the enable mask (the switch sleeps on the interrupt), so whether a poll of `0x020010` would see them is **unknown**. The 6.5.7 library names the HQ4 enables separately: `flag_intr_enab_*` for the flag sources and `stat_intr_enab_*` for the status source (the low-water interrupt), which fits the two enable words above. **Settled by:** a read of `0x020010` across a context switch with the interrupt enables clear, on a board or model.
+The general handler tests only bits 9, 10, 13 to 16, 19, 28 and 29, and the low-water and retrace interrupts have their own vectors. Whether
+`0x011020` shows either of those two sources, and at which bit, is **unknown**: no shipped code reads it for them.
 
 ## Retrace interrupt
 
@@ -120,6 +122,12 @@ The general handler sees a bit only through the enable word, so the handler's ow
   board for a retrace. Its retrace handler reads status, reprograms the XMAP
   buffer selection and wakes waiters. The only latch it clears is the Hub's
   pending bit. Established from the handler's code.
+- The handler reads and writes no board word at `0x020028`, `0x020038` or `0x020044`. The accesses at those displacements in
+  `MgrasRetraceHandler` (6.5.30 `unix.IP27` at `0xc00000000038e11c`: `0x38e54c`, `0x38e558`, `0x38e560`, `0x38e598`, `0x38e5c8`
+  to `0x38e600`) use a record pointer: a halfword at +0x28, a doubleword at +0x38 and a word at +0x44 of the 40-byte
+  per-window swap records the handler walks. Its board accesses are the status word `0x020000` (bit 19, up to ten polls a
+  microsecond apart), the room word `0x020100` and the XMAP stores at `0x071c88`, `0x071d80`, `0x071e00` and `0x071e80`.
+  Established as the code. No source held names a board register at those three offsets.
 - Inferred: the board sends one interrupt per retrace while the VC3 bit is set.
 - The kernel's graphics fault path sleeps on a resource's retrace wait queue
   until the retrace handler validates it. Established.
@@ -245,6 +253,12 @@ Inferred: the `0x3700` word makes the board raise bit 10 once the queue ahead of
 it has drained, so the flip is ordered after the rendering. The XMAP buffer
 selection takes effect at the retrace, which the
 [raster and display notes](../../devices/mgras/two-re.md#scanout-and-window-select-bits) cover.
+
+The header's name for this command, `HQ_TOK_SCHEDULE_SWAP` (a hand-written comment: "buffer swap at the next retrace; raises
+command-processor flag 0", [HQ3.h](../../devices/hq3/HQ3.h)), does not say when the board raises bit 10. The kernel's own sequence puts the
+interrupt before any retrace: the finish routine runs from it and stores the select mask itself. So whether the board holds bit 10 back
+until a retrace or raises it when the queue drains is **unknown** (the page's reading is the drain, inferred); a read of `0x020010` with a
+swap queued and the display stopped would settle it.
 
 ### The swap finish: which registers it writes and when
 
@@ -448,6 +462,31 @@ how it releases that semaphore was not followed.
 The widget registers that the diagnostic also names, the request timeout and the
 interrupt destination words, belong to the crossbow contract, not this page.
 
+## Flow-control words
+
+Three stored words next to the thresholds belong to the host's graphics flow control (the `gfx_flow_*` kernel routines that
+count a CPU's outstanding stores to the board). The kernel writes them; the only one it loads back is `0x040070`, in the
+read-modify-write below, and no routine read for this page loads `0x040068` or `0x040078`.
+
+- `0x040078`: the kernel writes 100 at board set-up in the 6.5.30 Octane object (`MgrasInitialize`, `mgras.o` in `IP30boot/mgras.a`, store at `0x1d84`) and
+  all ones in the 6.5.30 Origin kernel (the matching store at `0xc0000000003827c0` of `unix.IP27`). Established as the stores. The
+  diagnostic tests it with mask `0x3ff` (above), so how many of the stored bits the register keeps is unknown.
+- `0x040070`: at set-up the kernel stores `(master << 8) | (tag << 3) | 0x1000`, where `master` is the byte that
+  `mgras_attach` takes from `xwidget_info_masterid_get` (the crosstalk widget that owns the board; `0x1d90` in `MgrasInitialize`) and `tag` is
+  what `gfx_flow_credit_tnum_get` returns. After every `gfx_flow_attach_me` the kernel reads the word back, replaces bits 7:3 with that
+  tag and stores it (the mask is `0xffffff07`, so the other bits, including bit 12, stay). Those are `MgrasValidateEramRes`, `MgrasStart`,
+  `MgrasDestroyDDRN`, `MgrasMapGfx`, `MgrasPcxSwap`, `MgrasResume` and `MgrasCtxsw` in the 6.5.30 Octane object (loads at `0x1554`, `0x20c4`, `0x2f98`,
+  `0x3b7c`, `0x3f18`, `0x52a4` and `0x7ef0`). The tag is the constant 17 in the 6.5.30 Origin kernel (`gfx_flow_credit_tnum_get` at `0xc0000000003964b4`), and in the
+  6.5.30 Octane kernel (SHA-256 `607a432f441d15f747d34d593a115c691bf87bcd16275114be894db31fae125b`, `unix.IP30` at `0xa80000002038f664`) a word of the flow record plus 24.
+  Established as the stores and the field positions. That bits 7:3 hold a transaction tag the board returns with its flow-control
+  credits and bits 15:8 name the host widget those credits go to is inferred from the routine names and the field positions; what bit 12 does is unknown.
+- `0x040068`: stored 0 at set-up and after every attach above, and 1 once in `MgrasCtxsw` (`0x7fd0`) just before `gfx_flow_detach_me`.
+  Both kernels' `gfx_flow_detach_requires_credit_flow_disable` returns 1. So bit 0 reads as "credit flow disabled" while no CPU is attached; inferred
+  from those names, since no routine reads the word. A model trace shows the OpenGL client's query poll loop touching it once per pass ([the client command details](../opengl/gl-command-details.md)); the loop was not read here, so what that access does is unknown.
+
+A model can keep all three as stored words that read back what was written. The roles would be settled by reading the
+host-interface program's flow-control code or by the flow-control section of a data sheet; neither is held.
+
 ## Octane page list
 
 A DMA source-mapping list on Octane is an array of 32-bit words. Each word is a
@@ -568,5 +607,8 @@ Question: how software takes the head back for a panic or STOP screen, and what 
 - The `0x130400` window carries the kernel's table-register writes, as described
   in [questions/README.md](../../questions/README.md). Whether it also carries a DMA
   source-mapping port, with its own framing, is not settled here.
+- What the flow-control words `0x040068`, `0x040070` and `0x040078` do on the board, and which bits of each it keeps (see "Flow-control words"). Only the host-interface
+  program's flow-control code or a data sheet would settle it.
+- Whether the swap interrupt (bit 10) waits for a retrace, and whether `0x011020` shows the low-water or retrace source (see "Buffer swap command" and "Reading the source bits without their enables").
 - The `0x020000` answer values for the flag-17 query are unknown. See
   [gl-commands.md](../opengl/gl-commands.md#queries-fences-and-transfers).

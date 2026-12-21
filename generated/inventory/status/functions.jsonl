@@ -21,7 +21,7 @@
 {"doc":"devices/ge11/eram-and-two-engines.md#ge11-external-memory-context-slots-and-two-engine-transfers","grade":"named-only","row":20,"section":"GE11 external memory, context slots and two-engine transfers","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#82-in-the-kernel","grade":"named-only","row":21,"section":"8.2 In the kernel","state":"To do"}
 {"doc":"devices/ge11/eram-and-two-engines.md#ge11-external-memory-context-slots-and-two-engine-transfers","grade":"named-only","row":22,"section":"GE11 external memory, context slots and two-engine transfers","state":"To do"}
-{"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":23,"section":"A command cut short","state":"To do"}
+{"doc":"software/kernel/hq4-host-interface.md#flow-control-words","grade":"named-only","row":23,"section":"Flow-control words","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#readings-usrcpusysgenip28bootmgrasamgras_inito","grade":"named-only","row":24,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":25,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#82-in-the-kernel","grade":"named-only","row":26,"section":"8.2 In the kernel","state":"To do"}
@@ -47,7 +47,7 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":46,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":47,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":48,"section":"A command cut short","state":"To do"}
-{"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":49,"section":"A command cut short","state":"To do"}
+{"doc":"software/kernel/hq4-host-interface.md#flow-control-words","grade":"named-only","row":49,"section":"Flow-control words","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":50,"section":"A command cut short","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":51,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"software/kernel/ioctl-requests.md#the-generic-graphics-device-queries-that-find-an-impact-board","grade":"named-only","row":52,"section":"The generic graphics-device queries that find an IMPACT board","state":"To do"}
@@ -286,7 +286,7 @@
 {"doc":"devices/ge11/eram-and-two-engines.md#ge11-external-memory-context-slots-and-two-engine-transfers","grade":"named-only","row":311,"section":"GE11 external memory, context slots and two-engine transfers","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#82-in-the-kernel","grade":"named-only","row":312,"section":"8.2 In the kernel","state":"To do"}
 {"doc":"devices/ge11/eram-and-two-engines.md#ge11-external-memory-context-slots-and-two-engine-transfers","grade":"named-only","row":313,"section":"GE11 external memory, context slots and two-engine transfers","state":"To do"}
-{"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":314,"section":"A command cut short","state":"To do"}
+{"doc":"software/kernel/hq4-host-interface.md#flow-control-words","grade":"named-only","row":314,"section":"Flow-control words","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#readings-usrcpusysgenip28bootmgrasamgras_inito","grade":"named-only","row":315,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":316,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#82-in-the-kernel","grade":"named-only","row":317,"section":"8.2 In the kernel","state":"To do"}
@@ -312,7 +312,7 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":337,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":338,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":339,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
-{"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":340,"section":"A command cut short","state":"To do"}
+{"doc":"software/kernel/hq4-host-interface.md#flow-control-words","grade":"named-only","row":340,"section":"Flow-control words","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":341,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":342,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"software/kernel/ioctl-requests.md#the-generic-graphics-device-queries-that-find-an-impact-board","grade":"named-only","row":343,"section":"The generic graphics-device queries that find an IMPACT board","state":"To do"}
@@ -548,7 +548,7 @@
 {"doc":"devices/ge11/eram-and-two-engines.md#ge11-external-memory-context-slots-and-two-engine-transfers","grade":"named-only","row":575,"section":"GE11 external memory, context slots and two-engine transfers","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#82-in-the-kernel","grade":"named-only","row":576,"section":"8.2 In the kernel","state":"To do"}
 {"doc":"devices/ge11/eram-and-two-engines.md#ge11-external-memory-context-slots-and-two-engine-transfers","grade":"named-only","row":577,"section":"GE11 external memory, context slots and two-engine transfers","state":"To do"}
-{"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":578,"section":"A command cut short","state":"To do"}
+{"doc":"software/kernel/hq4-host-interface.md#flow-control-words","grade":"named-only","row":578,"section":"Flow-control words","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#readings-usrcpusysgenip28bootmgrasamgras_inito","grade":"named-only","row":579,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":580,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#82-in-the-kernel","grade":"named-only","row":581,"section":"8.2 In the kernel","state":"To do"}
@@ -574,7 +574,7 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":601,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":602,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":603,"section":"A command cut short","state":"To do"}
-{"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":604,"section":"A command cut short","state":"To do"}
+{"doc":"software/kernel/hq4-host-interface.md#flow-control-words","grade":"named-only","row":604,"section":"Flow-control words","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":605,"section":"A command cut short","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":606,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"software/kernel/ioctl-requests.md#the-generic-graphics-device-queries-that-find-an-impact-board","grade":"named-only","row":607,"section":"The generic graphics-device queries that find an IMPACT board","state":"To do"}
@@ -819,7 +819,7 @@
 {"doc":"devices/ge11/eram-and-two-engines.md#ge11-external-memory-context-slots-and-two-engine-transfers","grade":"named-only","row":1097,"section":"GE11 external memory, context slots and two-engine transfers","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#82-in-the-kernel","grade":"named-only","row":1098,"section":"8.2 In the kernel","state":"To do"}
 {"doc":"devices/ge11/eram-and-two-engines.md#ge11-external-memory-context-slots-and-two-engine-transfers","grade":"named-only","row":1099,"section":"GE11 external memory, context slots and two-engine transfers","state":"To do"}
-{"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":1100,"section":"A command cut short","state":"To do"}
+{"doc":"software/kernel/hq4-host-interface.md#flow-control-words","grade":"named-only","row":1100,"section":"Flow-control words","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#readings-usrcpusysgenip28bootmgrasamgras_inito","grade":"named-only","row":1101,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1102,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#82-in-the-kernel","grade":"named-only","row":1103,"section":"8.2 In the kernel","state":"To do"}
@@ -845,7 +845,7 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":1123,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1124,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":1125,"section":"A command cut short","state":"To do"}
-{"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":1126,"section":"A command cut short","state":"To do"}
+{"doc":"software/kernel/hq4-host-interface.md#flow-control-words","grade":"named-only","row":1126,"section":"Flow-control words","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":1127,"section":"A command cut short","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1128,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"software/kernel/ioctl-requests.md#the-generic-graphics-device-queries-that-find-an-impact-board","grade":"named-only","row":1129,"section":"The generic graphics-device queries that find an IMPACT board","state":"To do"}
@@ -1084,7 +1084,7 @@
 {"doc":"devices/ge11/eram-and-two-engines.md#ge11-external-memory-context-slots-and-two-engine-transfers","grade":"named-only","row":1388,"section":"GE11 external memory, context slots and two-engine transfers","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#82-in-the-kernel","grade":"named-only","row":1389,"section":"8.2 In the kernel","state":"To do"}
 {"doc":"devices/ge11/eram-and-two-engines.md#ge11-external-memory-context-slots-and-two-engine-transfers","grade":"named-only","row":1390,"section":"GE11 external memory, context slots and two-engine transfers","state":"To do"}
-{"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":1391,"section":"A command cut short","state":"To do"}
+{"doc":"software/kernel/hq4-host-interface.md#flow-control-words","grade":"named-only","row":1391,"section":"Flow-control words","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#readings-usrcpusysgenip28bootmgrasamgras_inito","grade":"named-only","row":1392,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1393,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#82-in-the-kernel","grade":"named-only","row":1394,"section":"8.2 In the kernel","state":"To do"}
@@ -1110,7 +1110,7 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":1414,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1415,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":1416,"section":"A command cut short","state":"To do"}
-{"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":1417,"section":"A command cut short","state":"To do"}
+{"doc":"software/kernel/hq4-host-interface.md#flow-control-words","grade":"named-only","row":1417,"section":"Flow-control words","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":1418,"section":"A command cut short","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1419,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"software/kernel/ioctl-requests.md#the-generic-graphics-device-queries-that-find-an-impact-board","grade":"named-only","row":1420,"section":"The generic graphics-device queries that find an IMPACT board","state":"To do"}

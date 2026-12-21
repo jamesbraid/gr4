@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 2a37b064a876336b59a31ad09e002ed4942503ee5ca8b072f3a59266e300b287 */
+/* input sha256 d58535e9c058d428d3dc9c3d2143610b7c4282228c207103ec50a6877f808cc9 */
 /* board-level words of the Impact graphics subsystem */
 #ifndef MGRAS_GEN_H
 #define MGRAS_GEN_H
@@ -459,6 +459,8 @@
 #define MGRAS_HQ_FIFO_CTL5_OFFSET                    0x40030u /* inferred */
 #define MGRAS_HQ_FIFO_LOWATER_OFFSET                 0x40008u /* established */
 #define MGRAS_HQ_FIFO_STATUS_OFFSET                  0x20008u /* inferred */
+#define MGRAS_HQ_FLOW_CTL_OFFSET                     0x40068u /* inferred */
+#define MGRAS_HQ_FLOW_TAG_OFFSET                     0x40070u /* established */
 #define MGRAS_HQ_FLOW_TIMEOUT_OFFSET                 0x40078u /* inferred */
 #define MGRAS_HQ_GE_SELECT_ADDR                      0x11000u /* established */
 #define MGRAS_HQ_GL_DMA_STATUS_OFFSET                0x20200u /* inferred */

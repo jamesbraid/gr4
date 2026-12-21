@@ -1,7 +1,7 @@
 // @generated from devices/mgras/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 2a37b064a876336b59a31ad09e002ed4942503ee5ca8b072f3a59266e300b287
+// input sha256 d58535e9c058d428d3dc9c3d2143610b7c4282228c207103ec50a6877f808cc9
 // board-level words of the Impact graphics subsystem
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -776,6 +776,8 @@ pub const HQ_FIFO_CTL4_OFFSET: u32 = 0x40028; // inferred
 pub const HQ_FIFO_CTL5_OFFSET: u32 = 0x40030; // inferred
 pub const HQ_FIFO_LOWATER_OFFSET: u32 = 0x40008; // established
 pub const HQ_FIFO_STATUS_OFFSET: u32 = 0x20008; // inferred
+pub const HQ_FLOW_CTL_OFFSET: u32 = 0x40068; // inferred
+pub const HQ_FLOW_TAG_OFFSET: u32 = 0x40070; // established
 pub const HQ_FLOW_TIMEOUT_OFFSET: u32 = 0x40078; // inferred
 pub const HQ_GE_SELECT_ADDR: u32 = 0x11000; // established
 pub const HQ_GL_DMA_STATUS_OFFSET: u32 = 0x20200; // inferred

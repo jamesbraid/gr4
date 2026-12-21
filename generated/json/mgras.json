@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "2a37b064a876336b59a31ad09e002ed4942503ee5ca8b072f3a59266e300b287",
+ "input_sha256": "d58535e9c058d428d3dc9c3d2143610b7c4282228c207103ec50a6877f808cc9",
  "schema": "defs-flat/1",
  "source": "devices/mgras/registers.toml",
  "profile": "public",
@@ -1235,6 +1235,22 @@
    "value": 131080,
    "count": 1,
    "grade": "inferred"
+  },
+  {
+   "unit": "mgras",
+   "kind": "constant",
+   "name": "HQ_FLOW_CTL_OFFSET",
+   "value": 262248,
+   "count": 1,
+   "grade": "inferred"
+  },
+  {
+   "unit": "mgras",
+   "kind": "constant",
+   "name": "HQ_FLOW_TAG_OFFSET",
+   "value": 262256,
+   "count": 1,
+   "grade": "established"
   },
   {
    "unit": "mgras",
