@@ -1,25 +1,33 @@
 # gr4
 
-SGI IMPACT graphics, code-named Mardi Gras (MGRAS in the drivers and diagnostics; GR4 is the family name this repository and its upstream use). It is the 3D graphics board family for the Indigo2 (Solid, High and Maximum IMPACT, on the GIO64 bus, covering the R4000, R8000 and R10000 Indigo2) and for the Octane (SI, SSI and MXI at its 1997 launch, then the E-series SE, SSE and MXE announced in February 1998, on the XIO bus). SGI also sold an "SI Viz Console" XIO board set for the Origin 2000, inferred to be a Solid IMPACT set ([Origin XIO slot](devices/mgras/origin-xio-slot.md)). Sources: [sgistuff.net](http://www.sgistuff.net/hardware/graphics/impact.html), the [Octane technical report](references/documents/octane-technical-report.pdf), SGI's February 1998 Octane press release (both indexed in [references/documents/INDEX.md](references/documents/INDEX.md)) and Wikipedia's [Octane](https://en.wikipedia.org/wiki/SGI_Octane) and [Indigo2](https://en.wikipedia.org/wiki/SGI_Indigo%C2%B2) articles.
+Notes on SGI IMPACT graphics, code-named Mardi Gras (MGRAS in IRIX), and the IRIX code that drives it.
 
-The chips, by the names the published documents use:
+IMPACT was SGI's 3D graphics for the Indigo2, as Solid, High and Maximum IMPACT on the GIO64 bus, and for the
+Octane from 1997, as SI, SSI and MXI on XIO and then the faster SE, SSE and MXE in 1998.
 
-| Chip | What it is | Public name from |
-|---|---|---|
-| HQ3 (Indigo2), HQ4 (Octane) | Host interface and command processor: GIO64 or Crosstalk bus interface, command FIFOs, DMA, a microcode sequencer that feeds the geometry engines. The [hq3 pages](devices/hq3/README.md) cover both names; whether the hardware reports one name is an [open question](questions/README.md). | Indigo2 IMPACT Product Guide (HQ3); Octane technical report 4.2.1 (HQ4) |
-| GE11 | Geometry Engine ASIC: transforms, lighting, clipping, and image operations such as convolution; one or two per board. | Octane technical report 4.2.2 |
-| RE4 | Raster Engine: rasterises what the GE11 sends; one or two per board, the second takes alternate spans. | Octane technical report 4.2.3 |
-| PP1 | Pixel Processor (the report says Pixel Engine): the interface to the Rambus RDRAM frame buffer, with blending, depth and dithering. | Octane technical report 4.2.3; sgistuff.net |
-| TE1 | Texture Engine: iterates texture coordinates beside the RE4. | Octane technical report 4.2.4 |
-| TRAM | Texture RAM ASIC: 4 MB of texture memory with a cache and interpolation, on a daughterboard with the TE1 (the Indigo2 option board carries 1 MB, 4 MB with the upgrade). | Octane technical report 4.2.5; Indigo2 IMPACT Product Guide |
-| VC3 | High-resolution video timing generator; the [VC3 pages](devices/vc3/README.md) also place the hardware cursor and display-ID frame composition here. | Octane technical report 4.2.6 |
-| CMAP | Two colour map ICs. | Octane technical report 4.2.6 |
-| VIO1 | Two video interface ASICs between the colour maps, the RAMDAC and the optional video, compression or presenter board. | Octane technical report 4.2.6 |
-| RAMDAC | The digital to analog converter and its pixel-clock PLL: an Analog Devices ADV7162 (inferred from the identification register value the software requires; no part marking is held). | Octane technical report 4.2.6; [Analog Devices ADV7160/ADV7162 data sheet](devices/cmap/dac-and-xmap.md) |
+The HQ3 (HQ4 on the Octane) is the host interface: it takes commands and DMA from the host and runs the microcode
+that feeds the GE11 geometry engines. The RE4 raster engine draws, and its two PP1 pixel processors own the Rambus
+frame buffer. Texture boards add a TE1 texture engine and TRAM texture memory beside each RE4. On the video side the
+VC3 generates timing and the cursor, two CMAP chips hold the colour maps, and the VIO1 and an ADV7162 RAMDAC drive
+the monitor and any video option. Solid IMPACT is one GE11, one RE4 and two PP1 with no texture; High adds texture;
+Maximum doubles everything. The Octane boards follow the same pattern.
 
-Boards: Indigo2 Solid IMPACT is one board (one GE11, one RE4, two PP1, no texture engine); High IMPACT adds a TE1 and texture RAM; Maximum IMPACT has two GE11, two RE4, two TE1 and four PP1 ([Indigo2 IMPACT Product Guide, September 1996](devices/mgras/board-facts.md#silicon-and-per-tier-numbers)). Octane SI is one GE11, one RE4 and two PP1; SI with Texture adds one TE1 and 4 MB of TRAM; SSI has two GE11, two RE4 and four PP1; MXI adds two TE1 and 8 MB of TRAM (Octane technical report, table 4.1).
+It's read from the shipped IRIX binaries (6.5.0 to 6.5.30), SGI's published documents and OpenBSD's impact(4)
+driver. Every fact notes where it came from and whether it's established, inferred or unknown.
 
-Reverse-engineering notes for these boards, read from the shipped IRIX binaries and the published documents. [AGENTS.md](AGENTS.md) has the scope, the evidence rules and the finish line. The IRIX files themselves are not tracked; [references/irix-files.md](references/irix-files.md) says which to copy into the ignored `root/` directory.
+This is the `origami-re` branch of techomancer's [gr4](https://github.com/techomancer/gr4).
+
+## What's where
+
+- [devices/](devices/README.md): one directory per chip, with how it works, its `registers.toml` (the facts, with a
+  rating and source each), the generated `registers.md` and the C header.
+- [software/](software/README.md): how IRIX drives the board, from the kernel, OpenGL, X and IRIS GL to the
+  microcode.
+- [generated/](generated/): C, Rust, Python, JSON and XML built from the `registers.toml` files. Don't edit them.
+- [questions/](questions/README.md): open questions, each with what would settle it.
+- [references/](references/documents/INDEX.md): the published documents, and [irix-files.md](references/irix-files.md)
+  for which IRIX files to copy into `root/`.
+- [tools/ghidra/](tools/ghidra/README.md): the Ghidra scripts.
 
 <!-- re-status:begin -->
 <!-- Generated by `retools/tools/inventory.py status`. Do not edit. -->
@@ -40,70 +48,3 @@ Done is a role written, graded and cited; Partial is located but not yet explain
 Checklist key `ba9afc6020f8` (136 files in scope); cross-workspace check: crime c7dde701b41d, kona 4f7b988ce39e, odsy 5d2837251a1c, skipped gr2: no roles.json at 4877ad454bb4.
 <!-- re-status:end -->
 
-## Start here
-
-- To use the definitions in code, go to [generated/c](generated/c/) and [generated/rust](generated/rust/). Python, JSON and XML forms are in [generated/](generated/).
-- To understand one unit, open its directory under [devices/](devices/): a README on how the hardware works, the hand-edited `registers.toml`, the generated `registers.md` table and the commented C header for the chip.
-- How IRIX drives the hardware (kernel, OpenGL client, X driver, IrisGL, microcode) is under [software/](software/). The routine readings are in the `readings/` directory of each subject.
-- What is covered, and how well, is the status summary [generated/inventory/summary.json](generated/inventory/summary.json). Open questions, each with what would settle it, are in [questions/](questions/README.md). The published documents the notes cite are indexed in [references/documents/](references/documents/INDEX.md).
-
-## Documentation index
-
-One line per tracked document. Descriptions come from each document's own
-opening heading or first sentence.
-
-### Top level and references
-
-- [AGENTS.md](AGENTS.md): Reverse-engineering project to document the SGI Impact Graphics (GR4/MGRAS) subsystem.
-- [references/irix-files.md](references/irix-files.md): Checklist of proprietary IRIX 6.5.0 binaries needed for MGRAS reverse engineering.
-- [questions/README.md](questions/README.md): Ledger of header unknowns and what shipped software settles.
-
-### Devices (`devices/`)
-
-- [devices/mgras/board-facts.md](devices/mgras/board-facts.md): Facts from published SGI documents the headers did not yet carry.
-- [devices/mgras/raster-reference.md](devices/mgras/raster-reference.md): The raster arithmetic of the IMPACT pipeline stage by stage (setup, edges, interpolation, depth, stencil, blend, fog, texture, lines, dither), with grades and what would settle each unknown.
-- [devices/mgras/ide-raster-tests.md](devices/mgras/ide-raster-tests.md): What the shipped Octane diagnostic's raster tests store, compare and settle, test by test, with the table layout, stored sums and fits to the stored images.
-- [devices/mgras/antialiasing.md](devices/mgras/antialiasing.md): What the published Octane description says the board does for antialiased points and lines, with grades and open questions.
-- [devices/mgras/board-identity.md](devices/mgras/board-identity.md): How IRIX reads the IMPACT board identity words, the product and revision codes, and what captured boards read back.
-- [devices/mgras/origin-xio-slot.md](devices/mgras/origin-xio-slot.md): Whether SGI shipped an IMPACT board for an Origin: the SI Viz Console, inferred to be a Solid IMPACT board set, for the Origin 2000 and SGI 2100, with the published statements and what they do not show.
-- [devices/mgras/packed-colour.md](devices/mgras/packed-colour.md): The pixel path OpenBSD's impact(4) driver relies on after the firmware: how a packed colour word reaches the screen, component order, alpha, and which buffer it draws into.
-- [devices/mgras/prom-handoff.md](devices/mgras/prom-handoff.md): What the Origin's I/O PROM and the Octane's PROM do to an IMPACT board before the operating system starts, the state the text console leaves, and what changes with console=d.
-- [devices/mgras/two-re.md](devices/mgras/two-re.md): How the two-raster-engine boards split the screen, select a pixel processor and reach their two geometry engines, with grades and open questions.
-- [devices/mgras/visual-buffers.md](devices/mgras/visual-buffers.md): The published Octane frame buffer building blocks, the 1280 by 1024 visuals per model and the stereo modes.
-- [devices/mgras/video-sync.md](devices/mgras/video-sync.md): What the IMPACT graphics side offers for swap and sync, external status, video into the framebuffer, and what the shipped diagnostic checks, with a list of what a model must do to pass.
-- [devices/te1/texture-path.md](devices/te1/texture-path.md): The texture engine and texture RAM: block sizes, the texel formats the client maps to, the filter, wrap and environment encodings, the save and restore words and the open questions, with grades.
-- [devices/re4/2d-transactions.md](devices/re4/2d-transactions.md): The write sequences the public OpenBSD driver uses for RE4 rectangle fills and console glyph rows, with grades and open questions.
-- [devices/ge11/program-format.md](devices/ge11/program-format.md): What the shipped GE11 microcode images show about the 72-bit instruction word, with grades and the conflicts with GE11.h.
-- [devices/ge11/geometry-tokens.md](devices/ge11/geometry-tokens.md): How a host command reaches the GE11: the framing, the host-interface program's dispatch slots, the engine addresses its handlers send, the kernel's tokens, and the six header names no shipped software supports.
-
-### Software (`software/`)
-
-- [software/kernel/display-timing.md](software/kernel/display-timing.md): How the IRIX kernel programs MGRAS video timing, the PLL and VC3 clock arithmetic, and the stock 1280 by 1024 retrace rate.
-- [software/kernel/hq4-host-interface.md](software/kernel/hq4-host-interface.md): The HQ4 host interface as the IRIX software drives it: the interrupt block and sources, the context-switch handshake, the swap command, the status waits, the FIFO thresholds and the Octane page-list layout, with grades and open questions.
-- [software/kernel/hq4-image-write.md](software/kernel/hq4-image-write.md): How a host pushes pixels into an IMPACT board's raster engine: the page-list DMA sequence on an Origin (IP27) host against an Octane (IP30) host, and the inline writes that need no DMA and no geometry microcode.
-- [software/kernel/ioctl-requests.md](software/kernel/ioctl-requests.md): Each ioctl request number from the graphics device driver, as the code sends it, with the sender and what it means.
-- [software/opengl/client-selection-feedback.md](software/opengl/client-selection-feedback.md): How the IRIX GL client runs selection mode, the command forms it writes and how it reads hit records back.
-- [software/opengl/gl-commands.md](software/opengl/gl-commands.md): The word framing and command forms the IRIX GL client writes to the command port, the status and flag offsets it polls, and the kernel's context image and clip words.
-- [software/opengl/pixel-texture.md](software/opengl/pixel-texture.md): The words the IRIX GL client writes for pixel texture (record 0x18a and its bits), its colour-table upload and the four-dimensional image path, with grades and open questions.
-- [software/opengl/tram-corruption-analysis.md](software/opengl/tram-corruption-analysis.md): TRAM page desynchronization and texture corruption analysis for libGLcore.
-- [software/ucode/microcode-files.md](software/ucode/microcode-files.md): The IMPACT microcode files a loader needs: names, hashes, byte layouts and the load sequence with the address of each store in the shipped loader and kernel.
-
-### Published documents (`references/documents/`)
-
-- [references/documents/octane-technical-report.pdf](references/documents/octane-technical-report.pdf): Octane technical report, stored unmodified; source and checksum in the sources index.
-- [references/documents/INDEX.md](references/documents/INDEX.md): Index of stored published documents with SHA-256 and source URLs.
-
-Not listed one by one:
-
-- `references/documents/`: 73 more stored documents (44 PDF, 22 HTML, 7 other files) and their `SHA256SUMS`. Use [references/documents/INDEX.md](references/documents/INDEX.md).
-- `generated/inventory/*.jsonl` and `*.json`: generated extraction tables and status, not documents.
-- `*/readings/`: the routine readings, one page per binary.
-
-## Hardware definitions
-
-- [devices/](devices/): the hardware facts, one `registers.toml` per unit. Each register, field, word and constant has a grade and a source. Edit facts here.
-- [generated/](generated/): generated from the `registers.toml` files and committed; never edit by hand. Each unit's reference page, `registers.md`, sits next to its source in [devices/](devices/).
-
-## Other
-
-- [tools/ghidra/README.md](tools/ghidra/README.md): Ghidra tooling; everything that runs inside Ghidra lives here.
