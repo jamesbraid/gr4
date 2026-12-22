@@ -118,8 +118,10 @@ The timing arithmetic, file layout and retrace behaviour are in [display-timing.
 
 Calls, in order: `MgrasInitDac`, `MgrasSyncREPPs`, `MgrasSyncPPRDRAMs`, `MgrasSetTiming`,
 `MgrasInitVC3`, `MgrasInitXMAP`, `MgrasInitCCR`, `MgrasInitRSS`, `MgrasInitCMAP`,
-`MgrasBlankScreen(unblank)`. The synchronisation, XMAP, CCR, RSS and CMAP routines are not covered
-here. The routines that touch the DAC and VC3:
+`MgrasBlankScreen(unblank)`. The raster-engine and RDRAM synchronisation, current calibration and raster state
+routines are on [the Indigo2 cold-start page](indigo2-raster-cold-start.md), traced in the Indigo2 object (its offsets
+are the Indigo2 ones, `0x10000` below these); the XMAP and CMAP routines are not covered here. The routines that touch
+the DAC and VC3:
 
 **`MgrasInitDac` (0x262c; identical stores on IP30).** The DAC address register is the byte pair
 `0x071810` (high) and `0x071811` (low); a halfword store to `0x071810` writes both. Data goes to the

@@ -5,7 +5,7 @@ What a driver or a model of the pixel processor (PP1) needs beyond the register 
 ## Sources and grades
 
 - The IRIX 6.5.7 PROM graphics library (pixel processor and RDRAM synchronisation, current calibration, the raster state start-up) and the standalone diagnostic (RDRAM, RAC and XMAP tests), read as source. Routine names are locators only. The numeric values of the library's named constants (delays, current values, RDRAM vendor fields) are not in the tree, so they are named here and not given.
-- The 6.5.22 and 6.5.30 kernel objects through [default video bring-up](../../software/kernel/default-video-bringup.md). The library's own comment says its RDRAM synchronisation differs from the kernel's, so the sequence below is the PROM's and diagnostic's, and the kernel's is not compared.
+- The 6.5.22 and 6.5.30 kernel objects through [default video bring-up](../../software/kernel/default-video-bringup.md). The library's own comment says its RDRAM synchronisation differs from the kernel's, so the sequence below is the PROM's and diagnostic's. The Indigo2 kernel's routine was traced afterwards ([cold start](../../software/kernel/indigo2-raster-cold-start.md)) and runs the same steps in the same order.
 - The OpenBSD `impact(4)` driver, as already compared in [PROM handoff](../mgras/prom-handoff.md). The X.Org `impact` driver 0.2.0 (user space) for the same registers; Linux has no mainline kernel driver for the board that was found.
 - Established is used only for what the source does (a store, load, constant or comment). What that implies for the chip is a software expectation: no manual is held for the PP1 or the Rambus parts' board-specific use, and nothing was measured, so no hardware behaviour here rests on a datasheet or a capture.
 
@@ -136,7 +136,7 @@ Two PP1 chips per raster engine, each with a three-RDRAM Rambus channel; each PP
 | Unknown | What would settle it |
 |---|---|
 | Power-on value of every register | A read from a board before the PROM writes them, or the chip description |
-| Numeric delays and the NEC and Toshiba constants | The library's constants header (the IRIX source names them and defines none), or a timed trace of a PROM boot on a board. The kernel's equivalent routine (`MgrasSyncPPRDRAMs`, 6.5.30 IP30) has its own order and literals, so they cannot be assigned to the library's names |
+| Whether the numeric delays and vendor constants the Indigo2 kernel uses are the PROM's | The library's constants header (the IRIX source names them and defines none), or a timed trace of a PROM boot on a board. The Indigo2 kernel's `MgrasSyncPPRDRAMs` has the library's order and numeric literals ([cold start](../../software/kernel/indigo2-raster-cold-start.md#1-mgrassyncpprdrams-mgras_inito-0x2bc8)); matching them to the library's names is by order only |
 | Whether the PP1 latches bits 31:11 of the DRB size register | Write it with the top byte 0 and `0x90` on a board and compare a full-screen fill |
 | Where pixel (x, y) lives in the RDRAM | A trace of the RDRAM writes for single pixels |
 | The kernel's RDRAM sequence, if it differs from the library's | Read the kernel object's equivalent routine against the sequence above |
