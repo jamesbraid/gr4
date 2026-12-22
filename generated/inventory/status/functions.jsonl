@@ -73,13 +73,13 @@
 {"doc":"","grade":"named-only","row":73,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":76,"section":"","state":"To do"}
 {"doc":"software/kernel/ioctl-requests.md#the-generic-graphics-device-queries-that-find-an-impact-board","grade":"named-only","row":77,"section":"The generic graphics-device queries that find an IMPACT board","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras_ccv.o.md#readings-usrcpusysgenip28bootmgrasamgras_ccvo","grade":"named-only","row":78,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_ccv.o)`","state":"To do"}
+{"doc":"software/kernel/indigo2-raster-cold-start.md#2-mgrasinitccr-mgras_ccvo-0x54c","grade":"named-only","row":78,"section":"2. `MgrasInitCCR` (`mgras_ccv.o` 0x54c)","state":"To do"}
 {"doc":"devices/mgras/two-re.md#addresses-of-the-select-register-writers","grade":"named-only","row":79,"section":"Addresses of the select-register writers","state":"To do"}
 {"doc":"devices/mgras/two-re.md#addresses-of-the-select-register-writers","grade":"named-only","row":80,"section":"Addresses of the select-register writers","state":"To do"}
 {"doc":"devices/mgras/two-re.md#addresses-of-the-select-register-writers","grade":"named-only","row":81,"section":"Addresses of the select-register writers","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_ccv.o.md#readings-usrcpusysgenip28bootmgrasamgras_ccvo","grade":"named-only","row":82,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_ccv.o)`","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras_ccv.o.md#readings-usrcpusysgenip28bootmgrasamgras_ccvo","grade":"named-only","row":83,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_ccv.o)`","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras_ccv.o.md#readings-usrcpusysgenip28bootmgrasamgras_ccvo","grade":"named-only","row":84,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_ccv.o)`","state":"To do"}
+{"doc":"software/kernel/indigo2-raster-cold-start.md#2-mgrasinitccr-mgras_ccvo-0x54c","grade":"named-only","row":83,"section":"2. `MgrasInitCCR` (`mgras_ccv.o` 0x54c)","state":"To do"}
+{"doc":"software/kernel/indigo2-raster-cold-start.md#2-mgrasinitccr-mgras_ccvo-0x54c","grade":"named-only","row":84,"section":"2. `MgrasInitCCR` (`mgras_ccv.o` 0x54c)","state":"To do"}
 {"doc":"","grade":"named-only","row":85,"section":"","state":"To do"}
 {"doc":"devices/mgras/two-re.md#addresses-of-the-select-register-writers","grade":"named-only","row":86,"section":"Addresses of the select-register writers","state":"To do"}
 {"doc":"devices/mgras/two-re.md#every-write-of-the-raster-engine-select-register","grade":"named-only","row":87,"section":"Every write of the raster engine select register","state":"To do"}
@@ -139,10 +139,10 @@
 {"doc":"devices/cmap/README.md#cmap","grade":"named-only","row":142,"section":"cmap","state":"To do"}
 {"doc":"devices/cmap/README.md#cmap","grade":"named-only","row":143,"section":"cmap","state":"To do"}
 {"doc":"devices/cmap/behaviour.md#palette-addressing-and-the-entry-counter","grade":"named-only","row":144,"section":"Palette addressing and the entry counter","state":"To do"}
-{"doc":"devices/mgras/prom-handoff.md#what-the-code-does-in-order","grade":"named-only","row":145,"section":"What the code does, in order","state":"To do"}
+{"doc":"software/kernel/indigo2-raster-cold-start.md#4-mgrassyncrepp-mgras_inito-0x2744-the-call-before","grade":"located","row":145,"section":"4. `MgrasSyncREPP` (`mgras_init.o` 0x2744), the call before","state":"Partial"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"named-only","row":146,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"To do"}
-{"doc":"devices/mgras/two-re.md#every-write-of-the-raster-engine-select-register","grade":"named-only","row":147,"section":"Every write of the raster engine select register","state":"To do"}
-{"doc":"devices/hq3/token-routing.md#where-the-shipped-code-writes-commands-0x124400-0x120400-and-0x020400","grade":"named-only","row":148,"section":"Where the shipped code writes commands: 0x124400, 0x120400 and 0x020400","state":"To do"}
+{"doc":"software/kernel/indigo2-raster-cold-start.md#1-mgrassyncpprdrams-mgras_inito-0x2bc8","grade":"located","row":147,"section":"1. `MgrasSyncPPRDRAMs` (`mgras_init.o` 0x2bc8)","state":"Partial"}
+{"doc":"software/kernel/indigo2-raster-cold-start.md#3-mgrasinitrss-mgras_inito-0x31d8","grade":"located","row":148,"section":"3. `MgrasInitRSS` (`mgras_init.o` 0x31d8)","state":"Partial"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"named-only","row":149,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"To do"}
 {"doc":"software/kernel/display-timing.md#built-in-timing-records","grade":"located","row":150,"section":"Built-in timing records","state":"Partial"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"named-only","row":151,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"To do"}
@@ -338,13 +338,13 @@
 {"doc":"","grade":"named-only","row":363,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":364,"section":"","state":"To do"}
 {"doc":"software/kernel/ioctl-requests.md#the-generic-graphics-device-queries-that-find-an-impact-board","grade":"named-only","row":365,"section":"The generic graphics-device queries that find an IMPACT board","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras_ccv.o.md#readings-usrcpusysgenip28bootmgrasamgras_ccvo","grade":"named-only","row":366,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_ccv.o)`","state":"To do"}
+{"doc":"software/kernel/indigo2-raster-cold-start.md#2-mgrasinitccr-mgras_ccvo-0x54c","grade":"named-only","row":366,"section":"2. `MgrasInitCCR` (`mgras_ccv.o` 0x54c)","state":"To do"}
 {"doc":"devices/mgras/two-re.md#addresses-of-the-select-register-writers","grade":"named-only","row":367,"section":"Addresses of the select-register writers","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_ccv.o.md#readings-usrcpusysgenip28bootmgrasamgras_ccvo","grade":"understood","row":368,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_ccv.o)`","state":"Done"}
 {"doc":"devices/mgras/two-re.md#addresses-of-the-select-register-writers","grade":"named-only","row":369,"section":"Addresses of the select-register writers","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_ccv.o.md#readings-usrcpusysgenip28bootmgrasamgras_ccvo","grade":"named-only","row":370,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_ccv.o)`","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras_ccv.o.md#readings-usrcpusysgenip28bootmgrasamgras_ccvo","grade":"named-only","row":371,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_ccv.o)`","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras_ccv.o.md#readings-usrcpusysgenip28bootmgrasamgras_ccvo","grade":"named-only","row":372,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_ccv.o)`","state":"To do"}
+{"doc":"software/kernel/indigo2-raster-cold-start.md#2-mgrasinitccr-mgras_ccvo-0x54c","grade":"named-only","row":371,"section":"2. `MgrasInitCCR` (`mgras_ccv.o` 0x54c)","state":"To do"}
+{"doc":"software/kernel/indigo2-raster-cold-start.md#2-mgrasinitccr-mgras_ccvo-0x54c","grade":"named-only","row":372,"section":"2. `MgrasInitCCR` (`mgras_ccv.o` 0x54c)","state":"To do"}
 {"doc":"","grade":"named-only","row":373,"section":"","state":"To do"}
 {"doc":"devices/mgras/two-re.md#addresses-of-the-select-register-writers","grade":"named-only","row":374,"section":"Addresses of the select-register writers","state":"To do"}
 {"doc":"devices/mgras/two-re.md#every-write-of-the-raster-engine-select-register","grade":"named-only","row":375,"section":"Every write of the raster engine select register","state":"To do"}
@@ -402,10 +402,10 @@
 {"doc":"devices/cmap/README.md#cmap","grade":"named-only","row":427,"section":"cmap","state":"To do"}
 {"doc":"devices/cmap/README.md#cmap","grade":"named-only","row":428,"section":"cmap","state":"To do"}
 {"doc":"devices/cmap/behaviour.md#palette-addressing-and-the-entry-counter","grade":"named-only","row":429,"section":"Palette addressing and the entry counter","state":"To do"}
-{"doc":"devices/mgras/prom-handoff.md#what-the-code-does-in-order","grade":"named-only","row":430,"section":"What the code does, in order","state":"To do"}
+{"doc":"software/kernel/indigo2-raster-cold-start.md#4-mgrassyncrepp-mgras_inito-0x2744-the-call-before","grade":"located","row":430,"section":"4. `MgrasSyncREPP` (`mgras_init.o` 0x2744), the call before","state":"Partial"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"named-only","row":431,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"To do"}
-{"doc":"devices/mgras/two-re.md#every-write-of-the-raster-engine-select-register","grade":"named-only","row":432,"section":"Every write of the raster engine select register","state":"To do"}
-{"doc":"devices/hq3/token-routing.md#where-the-shipped-code-writes-commands-0x124400-0x120400-and-0x020400","grade":"named-only","row":433,"section":"Where the shipped code writes commands: 0x124400, 0x120400 and 0x020400","state":"To do"}
+{"doc":"software/kernel/indigo2-raster-cold-start.md#1-mgrassyncpprdrams-mgras_inito-0x2bc8","grade":"located","row":432,"section":"1. `MgrasSyncPPRDRAMs` (`mgras_init.o` 0x2bc8)","state":"Partial"}
+{"doc":"software/kernel/indigo2-raster-cold-start.md#3-mgrasinitrss-mgras_inito-0x31d8","grade":"located","row":433,"section":"3. `MgrasInitRSS` (`mgras_init.o` 0x31d8)","state":"Partial"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#irix-6522-ip28-archive","grade":"understood","row":434,"section":"IRIX 6.5.22 IP28 archive","state":"Done"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#irix-6522-ip28-archive","grade":"understood","row":435,"section":"IRIX 6.5.22 IP28 archive","state":"Done"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#irix-6522-ip28-archive","grade":"understood","row":436,"section":"IRIX 6.5.22 IP28 archive","state":"Done"}
@@ -602,13 +602,13 @@
 {"doc":"","grade":"named-only","row":630,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":633,"section":"","state":"To do"}
 {"doc":"software/kernel/ioctl-requests.md#the-generic-graphics-device-queries-that-find-an-impact-board","grade":"named-only","row":634,"section":"The generic graphics-device queries that find an IMPACT board","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras_ccv.o.md#readings-usrcpusysgenip28bootmgrasamgras_ccvo","grade":"named-only","row":635,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_ccv.o)`","state":"To do"}
+{"doc":"software/kernel/indigo2-raster-cold-start.md#2-mgrasinitccr-mgras_ccvo-0x54c","grade":"named-only","row":635,"section":"2. `MgrasInitCCR` (`mgras_ccv.o` 0x54c)","state":"To do"}
 {"doc":"devices/mgras/two-re.md#addresses-of-the-select-register-writers","grade":"named-only","row":636,"section":"Addresses of the select-register writers","state":"To do"}
 {"doc":"devices/mgras/two-re.md#addresses-of-the-select-register-writers","grade":"named-only","row":637,"section":"Addresses of the select-register writers","state":"To do"}
 {"doc":"devices/mgras/two-re.md#addresses-of-the-select-register-writers","grade":"named-only","row":638,"section":"Addresses of the select-register writers","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_ccv.o.md#readings-usrcpusysgenip28bootmgrasamgras_ccvo","grade":"named-only","row":639,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_ccv.o)`","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras_ccv.o.md#readings-usrcpusysgenip28bootmgrasamgras_ccvo","grade":"named-only","row":640,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_ccv.o)`","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras_ccv.o.md#readings-usrcpusysgenip28bootmgrasamgras_ccvo","grade":"named-only","row":641,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_ccv.o)`","state":"To do"}
+{"doc":"software/kernel/indigo2-raster-cold-start.md#2-mgrasinitccr-mgras_ccvo-0x54c","grade":"named-only","row":640,"section":"2. `MgrasInitCCR` (`mgras_ccv.o` 0x54c)","state":"To do"}
+{"doc":"software/kernel/indigo2-raster-cold-start.md#2-mgrasinitccr-mgras_ccvo-0x54c","grade":"named-only","row":641,"section":"2. `MgrasInitCCR` (`mgras_ccv.o` 0x54c)","state":"To do"}
 {"doc":"","grade":"named-only","row":642,"section":"","state":"To do"}
 {"doc":"devices/mgras/two-re.md#addresses-of-the-select-register-writers","grade":"named-only","row":643,"section":"Addresses of the select-register writers","state":"To do"}
 {"doc":"devices/mgras/two-re.md#every-write-of-the-raster-engine-select-register","grade":"named-only","row":644,"section":"Every write of the raster engine select register","state":"To do"}
@@ -668,10 +668,10 @@
 {"doc":"devices/cmap/README.md#cmap","grade":"named-only","row":699,"section":"cmap","state":"To do"}
 {"doc":"devices/cmap/README.md#cmap","grade":"named-only","row":700,"section":"cmap","state":"To do"}
 {"doc":"devices/cmap/behaviour.md#palette-addressing-and-the-entry-counter","grade":"named-only","row":701,"section":"Palette addressing and the entry counter","state":"To do"}
-{"doc":"devices/mgras/prom-handoff.md#what-the-code-does-in-order","grade":"named-only","row":702,"section":"What the code does, in order","state":"To do"}
+{"doc":"software/kernel/indigo2-raster-cold-start.md#4-mgrassyncrepp-mgras_inito-0x2744-the-call-before","grade":"located","row":702,"section":"4. `MgrasSyncREPP` (`mgras_init.o` 0x2744), the call before","state":"Partial"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"named-only","row":703,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"To do"}
-{"doc":"devices/mgras/two-re.md#every-write-of-the-raster-engine-select-register","grade":"named-only","row":704,"section":"Every write of the raster engine select register","state":"To do"}
-{"doc":"devices/hq3/token-routing.md#where-the-shipped-code-writes-commands-0x124400-0x120400-and-0x020400","grade":"named-only","row":705,"section":"Where the shipped code writes commands: 0x124400, 0x120400 and 0x020400","state":"To do"}
+{"doc":"software/kernel/indigo2-raster-cold-start.md#1-mgrassyncpprdrams-mgras_inito-0x2bc8","grade":"located","row":704,"section":"1. `MgrasSyncPPRDRAMs` (`mgras_init.o` 0x2bc8)","state":"Partial"}
+{"doc":"software/kernel/indigo2-raster-cold-start.md#3-mgrasinitrss-mgras_inito-0x31d8","grade":"located","row":705,"section":"3. `MgrasInitRSS` (`mgras_init.o` 0x31d8)","state":"Partial"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"named-only","row":706,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"To do"}
 {"doc":"software/kernel/display-timing.md#built-in-timing-records","grade":"located","row":707,"section":"Built-in timing records","state":"Partial"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"named-only","row":708,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"To do"}
@@ -871,13 +871,13 @@
 {"doc":"","grade":"named-only","row":1150,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":1153,"section":"","state":"To do"}
 {"doc":"software/kernel/ioctl-requests.md#the-generic-graphics-device-queries-that-find-an-impact-board","grade":"named-only","row":1154,"section":"The generic graphics-device queries that find an IMPACT board","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras_ccv.o.md#readings-usrcpusysgenip28bootmgrasamgras_ccvo","grade":"named-only","row":1155,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_ccv.o)`","state":"To do"}
+{"doc":"software/kernel/indigo2-raster-cold-start.md#2-mgrasinitccr-mgras_ccvo-0x54c","grade":"named-only","row":1155,"section":"2. `MgrasInitCCR` (`mgras_ccv.o` 0x54c)","state":"To do"}
 {"doc":"devices/mgras/two-re.md#addresses-of-the-select-register-writers","grade":"named-only","row":1156,"section":"Addresses of the select-register writers","state":"To do"}
 {"doc":"devices/mgras/two-re.md#addresses-of-the-select-register-writers","grade":"named-only","row":1157,"section":"Addresses of the select-register writers","state":"To do"}
 {"doc":"devices/mgras/two-re.md#addresses-of-the-select-register-writers","grade":"named-only","row":1158,"section":"Addresses of the select-register writers","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_ccv.o.md#readings-usrcpusysgenip28bootmgrasamgras_ccvo","grade":"named-only","row":1159,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_ccv.o)`","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras_ccv.o.md#readings-usrcpusysgenip28bootmgrasamgras_ccvo","grade":"named-only","row":1160,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_ccv.o)`","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras_ccv.o.md#readings-usrcpusysgenip28bootmgrasamgras_ccvo","grade":"named-only","row":1161,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_ccv.o)`","state":"To do"}
+{"doc":"software/kernel/indigo2-raster-cold-start.md#2-mgrasinitccr-mgras_ccvo-0x54c","grade":"named-only","row":1160,"section":"2. `MgrasInitCCR` (`mgras_ccv.o` 0x54c)","state":"To do"}
+{"doc":"software/kernel/indigo2-raster-cold-start.md#2-mgrasinitccr-mgras_ccvo-0x54c","grade":"named-only","row":1161,"section":"2. `MgrasInitCCR` (`mgras_ccv.o` 0x54c)","state":"To do"}
 {"doc":"","grade":"named-only","row":1162,"section":"","state":"To do"}
 {"doc":"devices/mgras/two-re.md#addresses-of-the-select-register-writers","grade":"named-only","row":1163,"section":"Addresses of the select-register writers","state":"To do"}
 {"doc":"devices/mgras/two-re.md#every-write-of-the-raster-engine-select-register","grade":"named-only","row":1164,"section":"Every write of the raster engine select register","state":"To do"}
@@ -937,10 +937,10 @@
 {"doc":"devices/cmap/README.md#cmap","grade":"named-only","row":1219,"section":"cmap","state":"To do"}
 {"doc":"devices/cmap/README.md#cmap","grade":"named-only","row":1220,"section":"cmap","state":"To do"}
 {"doc":"devices/cmap/behaviour.md#palette-addressing-and-the-entry-counter","grade":"named-only","row":1221,"section":"Palette addressing and the entry counter","state":"To do"}
-{"doc":"devices/mgras/prom-handoff.md#what-the-code-does-in-order","grade":"named-only","row":1222,"section":"What the code does, in order","state":"To do"}
+{"doc":"software/kernel/indigo2-raster-cold-start.md#4-mgrassyncrepp-mgras_inito-0x2744-the-call-before","grade":"located","row":1222,"section":"4. `MgrasSyncREPP` (`mgras_init.o` 0x2744), the call before","state":"Partial"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"named-only","row":1223,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"To do"}
-{"doc":"devices/mgras/two-re.md#every-write-of-the-raster-engine-select-register","grade":"named-only","row":1224,"section":"Every write of the raster engine select register","state":"To do"}
-{"doc":"devices/hq3/token-routing.md#where-the-shipped-code-writes-commands-0x124400-0x120400-and-0x020400","grade":"named-only","row":1225,"section":"Where the shipped code writes commands: 0x124400, 0x120400 and 0x020400","state":"To do"}
+{"doc":"software/kernel/indigo2-raster-cold-start.md#1-mgrassyncpprdrams-mgras_inito-0x2bc8","grade":"located","row":1224,"section":"1. `MgrasSyncPPRDRAMs` (`mgras_init.o` 0x2bc8)","state":"Partial"}
+{"doc":"software/kernel/indigo2-raster-cold-start.md#3-mgrasinitrss-mgras_inito-0x31d8","grade":"located","row":1225,"section":"3. `MgrasInitRSS` (`mgras_init.o` 0x31d8)","state":"Partial"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"named-only","row":1226,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"To do"}
 {"doc":"software/kernel/display-timing.md#built-in-timing-records","grade":"located","row":1227,"section":"Built-in timing records","state":"Partial"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"named-only","row":1228,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"To do"}
@@ -1138,13 +1138,13 @@
 {"doc":"","grade":"named-only","row":1443,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":1446,"section":"","state":"To do"}
 {"doc":"software/kernel/ioctl-requests.md#the-generic-graphics-device-queries-that-find-an-impact-board","grade":"named-only","row":1447,"section":"The generic graphics-device queries that find an IMPACT board","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras_ccv.o.md#readings-usrcpusysgenip28bootmgrasamgras_ccvo","grade":"named-only","row":1448,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_ccv.o)`","state":"To do"}
+{"doc":"software/kernel/indigo2-raster-cold-start.md#2-mgrasinitccr-mgras_ccvo-0x54c","grade":"named-only","row":1448,"section":"2. `MgrasInitCCR` (`mgras_ccv.o` 0x54c)","state":"To do"}
 {"doc":"devices/mgras/two-re.md#addresses-of-the-select-register-writers","grade":"named-only","row":1449,"section":"Addresses of the select-register writers","state":"To do"}
 {"doc":"devices/mgras/two-re.md#addresses-of-the-select-register-writers","grade":"named-only","row":1450,"section":"Addresses of the select-register writers","state":"To do"}
 {"doc":"devices/mgras/two-re.md#addresses-of-the-select-register-writers","grade":"named-only","row":1451,"section":"Addresses of the select-register writers","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_ccv.o.md#readings-usrcpusysgenip28bootmgrasamgras_ccvo","grade":"named-only","row":1452,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_ccv.o)`","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras_ccv.o.md#readings-usrcpusysgenip28bootmgrasamgras_ccvo","grade":"named-only","row":1453,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_ccv.o)`","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras_ccv.o.md#readings-usrcpusysgenip28bootmgrasamgras_ccvo","grade":"named-only","row":1454,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_ccv.o)`","state":"To do"}
+{"doc":"software/kernel/indigo2-raster-cold-start.md#2-mgrasinitccr-mgras_ccvo-0x54c","grade":"named-only","row":1453,"section":"2. `MgrasInitCCR` (`mgras_ccv.o` 0x54c)","state":"To do"}
+{"doc":"software/kernel/indigo2-raster-cold-start.md#2-mgrasinitccr-mgras_ccvo-0x54c","grade":"named-only","row":1454,"section":"2. `MgrasInitCCR` (`mgras_ccv.o` 0x54c)","state":"To do"}
 {"doc":"","grade":"named-only","row":1455,"section":"","state":"To do"}
 {"doc":"devices/mgras/two-re.md#addresses-of-the-select-register-writers","grade":"named-only","row":1456,"section":"Addresses of the select-register writers","state":"To do"}
 {"doc":"devices/mgras/two-re.md#every-write-of-the-raster-engine-select-register","grade":"named-only","row":1457,"section":"Every write of the raster engine select register","state":"To do"}
@@ -1204,10 +1204,10 @@
 {"doc":"devices/cmap/README.md#cmap","grade":"named-only","row":1512,"section":"cmap","state":"To do"}
 {"doc":"devices/cmap/README.md#cmap","grade":"named-only","row":1513,"section":"cmap","state":"To do"}
 {"doc":"devices/cmap/behaviour.md#palette-addressing-and-the-entry-counter","grade":"named-only","row":1514,"section":"Palette addressing and the entry counter","state":"To do"}
-{"doc":"devices/mgras/prom-handoff.md#what-the-code-does-in-order","grade":"named-only","row":1515,"section":"What the code does, in order","state":"To do"}
+{"doc":"software/kernel/indigo2-raster-cold-start.md#4-mgrassyncrepp-mgras_inito-0x2744-the-call-before","grade":"located","row":1515,"section":"4. `MgrasSyncREPP` (`mgras_init.o` 0x2744), the call before","state":"Partial"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"named-only","row":1516,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"To do"}
-{"doc":"devices/mgras/two-re.md#every-write-of-the-raster-engine-select-register","grade":"named-only","row":1517,"section":"Every write of the raster engine select register","state":"To do"}
-{"doc":"devices/hq3/token-routing.md#where-the-shipped-code-writes-commands-0x124400-0x120400-and-0x020400","grade":"named-only","row":1518,"section":"Where the shipped code writes commands: 0x124400, 0x120400 and 0x020400","state":"To do"}
+{"doc":"software/kernel/indigo2-raster-cold-start.md#1-mgrassyncpprdrams-mgras_inito-0x2bc8","grade":"located","row":1517,"section":"1. `MgrasSyncPPRDRAMs` (`mgras_init.o` 0x2bc8)","state":"Partial"}
+{"doc":"software/kernel/indigo2-raster-cold-start.md#3-mgrasinitrss-mgras_inito-0x31d8","grade":"located","row":1518,"section":"3. `MgrasInitRSS` (`mgras_init.o` 0x31d8)","state":"Partial"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"named-only","row":1519,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"To do"}
 {"doc":"software/kernel/display-timing.md#built-in-timing-records","grade":"located","row":1520,"section":"Built-in timing records","state":"Partial"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"named-only","row":1521,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"To do"}
@@ -1531,10 +1531,10 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasprobe-in-usrcpusysgenip28bootmgrasamgras_inito-at-0x770","grade":"located","row":2086,"section":"`MgrasProbe` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x770","state":"Partial"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasprobe-in-usrcpusysgenip28bootmgrasamgras_inito-at-0x770","grade":"located","row":2087,"section":"`MgrasProbe` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x770","state":"Partial"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasprobe-in-usrcpusysgenip28bootmgrasamgras_inito-at-0x770","grade":"located","row":2088,"section":"`MgrasProbe` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x770","state":"Partial"}
-{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasprobe-in-usrcpusysgenip28bootmgrasamgras_inito-at-0x770","grade":"located","row":2089,"section":"`MgrasProbe` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x770","state":"Partial"}
+{"doc":"software/kernel/indigo2-raster-cold-start.md#4-mgrassyncrepp-mgras_inito-0x2744-the-call-before","grade":"located","row":2089,"section":"4. `MgrasSyncREPP` (`mgras_init.o` 0x2744), the call before","state":"Partial"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasprobe-in-usrcpusysgenip28bootmgrasamgras_inito-at-0x770","grade":"understood","row":2090,"section":"`MgrasProbe` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x770","state":"Done"}
-{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasprobe-in-usrcpusysgenip28bootmgrasamgras_inito-at-0x770","grade":"located","row":2091,"section":"`MgrasProbe` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x770","state":"Partial"}
-{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasprobe-in-usrcpusysgenip28bootmgrasamgras_inito-at-0x770","grade":"located","row":2092,"section":"`MgrasProbe` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x770","state":"Partial"}
+{"doc":"software/kernel/indigo2-raster-cold-start.md#1-mgrassyncpprdrams-mgras_inito-0x2bc8","grade":"located","row":2091,"section":"1. `MgrasSyncPPRDRAMs` (`mgras_init.o` 0x2bc8)","state":"Partial"}
+{"doc":"software/kernel/indigo2-raster-cold-start.md#3-mgrasinitrss-mgras_inito-0x31d8","grade":"located","row":2092,"section":"3. `MgrasInitRSS` (`mgras_init.o` 0x31d8)","state":"Partial"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasprobe-in-usrcpusysgenip28bootmgrasamgras_inito-at-0x770","grade":"understood","row":2093,"section":"`MgrasProbe` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x770","state":"Done"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasprobe-in-usrcpusysgenip28bootmgrasamgras_inito-at-0x770","grade":"understood","row":2094,"section":"`MgrasProbe` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x770","state":"Done"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasprobe-in-usrcpusysgenip28bootmgrasamgras_inito-at-0x770","grade":"understood","row":2095,"section":"`MgrasProbe` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x770","state":"Done"}
