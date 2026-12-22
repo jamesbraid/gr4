@@ -57,7 +57,7 @@ Reading these against the diagnostic, whose IP30 branch builds the same fields f
 - Bit 22 of the TLB mode word is set only in the IP30 build. The diagnostic's own text calls the bit a compatibility
   mode, and builds the word it writes for that register as "bits above the table base, bit 22, widget number". The
   IP30 table has 32-bit entries and the IP27 table 64-bit entries. So the answer to "what selects the entry size" is
-  most likely bit 22 of `0x040918`: clear selects 64-bit entries, set selects 32-bit entries with the extra page-number
+  bit 22 of `0x040918`: clear selects 64-bit entries, set selects 32-bit entries with the extra page-number
   bits held in DMA mode B. Inferred: both builds' code agrees with the reading, and no board was read.
 - Bit 21 (`0x00200000`) is set in both builds' words and is not in the diagnostic's value. Meaning unknown.
 

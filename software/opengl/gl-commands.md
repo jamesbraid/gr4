@@ -334,7 +334,7 @@ and the same rules:
   (`+3252` or `+3412`) gives `0x600` below 5 bits, `0x500` for 5 to 8 and `0x400`
   from 9. For 5 to 8 bits the code ORs in `0x2000` when another word (`+3300` or
   `+3460`) is set, giving `0x2500`. The routine uses the same word to pick plane
-  masks, so it probably means double buffering (**inferred**).
+  masks, so it means double buffering (**inferred**).
 - Neither flag set: the word is 0.
 
 After the stores the routine copies bits 10:8 and bit 13 of the second word into a
@@ -380,7 +380,7 @@ must do it, using the matrix it holds at that moment: **inferred** from the GL r
 transforms it.
 
 **Matrix stack depth.** `__glMgrim_PushMatrix` (`0xd97ccc0`) and `PopMatrix` test a
-state word (raising `GL_INVALID_OPERATION` when it is 1, probably inside
+state word (raising `GL_INVALID_OPERATION` when it is 1, which is inferred to mean inside
 `glBegin`) and otherwise store their token (`0x2f00`, `0x2e00`). The client keeps no
 depth count and raises no overflow or underflow error. It does report limits to
 `glGet`. Context creation in the 6.5.30 `IP27GR532` client stores 32 at `+3788`,
@@ -536,7 +536,7 @@ Only `glCallList` can make the head fetch a buffer. `glDrawArrays` and `glDrawEl
 - **What the DMA path sends.** After flushing any pending pool writes (`__glMgrDLFlushPool`) it stores the header `0x00080c08` to the command port, then two words from the list's pool record (offsets 0 and 4 of the record at offset 56 of the list entry; the first segment's byte offset in the list space and its length in words, per [HQ3.h](../../devices/hq3/HQ3.h)), and marks the pool busy (word at offset 28 set to 1). The header is class `0x0008` (the host-memory DMA descriptor bank above), register `0x0c`, eight payload bytes: the host address generator's display-list jump register, `HAG_REG_DL_JUMP_NO_WAIT` in [HQ3.h](../../devices/hq3/HQ3.h). **Established** for the three stores; **inferred** that the board then reads the list body from host memory itself.
 - **Completion.** `__glMgrDLDMASync` (`0xda8e0d4`), when the pool is marked busy, sends the DMA-read sync `0x000e0100`, then loops on `sginap(0)` while the low four bits of the status word at window offset `0x70104` are nonzero, and clears the busy mark. **Established.** The pool's pages are registered with the kernel through requests `0x6d670024` and `0x6d67000b` (`__glMgrInitDLDMA`, `__glMgrTermDLPool`, `__glMgrDLBreakdownDMA`; [ioctl-requests.md](../kernel/ioctl-requests.md)); the sub-command word at offset 32 of the request is 3 in the terminate path and 4 in the breakdown path.
 - **`glCallLists`** is not compiled for DMA in the product documentation (fact 22); its client routine was not read here.
-- **`glDrawArrays` and `glDrawArraysEXT`.** `__glim_DrawArraysEXT` (`0xdba22a8`) checks the arguments, then calls one of 33 `__glDrawArrays*` variants through a table in the context, indexed by a context word (presumably the set of enabled arrays, **inferred**). Each variant calls `glBegin`, a per-vertex element function through a pointer in the context once per vertex, and `glEnd`. None of the 33 stores to the command port itself, calls `ioctl` or sets up DMA (no store to `+0x74080`, no `ioctl`, no descriptor words in the module). **Established** for the code in the listing, and that no `0x9d10` or bank `0x0008` word is sent for vertex arrays.
+- **`glDrawArrays` and `glDrawArraysEXT`.** `__glim_DrawArraysEXT` (`0xdba22a8`) checks the arguments, then calls one of 33 `__glDrawArrays*` variants through a table in the context, indexed by a context word (the set of enabled arrays, **inferred**). Each variant calls `glBegin`, a per-vertex element function through a pointer in the context once per vertex, and `glEnd`. None of the 33 stores to the command port itself, calls `ioctl` or sets up DMA (no store to `+0x74080`, no `ioctl`, no descriptor words in the module). **Established** for the code in the listing, and that no `0x9d10` or bank `0x0008` word is sent for vertex arrays.
 - **`glDrawElements`.** `__glim_DrawElements` (`0xdba2b2c`, 460 bytes, read in full) rejects a begin-mode error (`GL_INVALID_OPERATION`), a negative count (`GL_INVALID_VALUE`), a mode of 10 or more or a type other than unsigned byte, short or int (`GL_INVALID_ENUM`), then calls `glBegin`, calls `glArrayElement` once per index (reading bytes, halfwords or words from the index array), and calls `glEnd`. **Established.** So it is re-issued vertex by vertex exactly like immediate mode.
 - **Answer to the question as asked.** The head fetches a buffer for `glCallList` on a list that passed validation. For vertex arrays and element arrays, and for any list the interpreter runs, everything is re-issued through the main port as programmed-I/O words. The per-element function an array draw calls is the immediate-mode attribute entry (inferred, not traced here).
 

@@ -28,7 +28,7 @@ survives. Unknown means nothing held settles it.
 - **Unknown, the direction of the weight.** The report says the weights are
   "proportional to the distance" from the pixel centres. Read literally, the pixel
   farthest from the point gets the most weight, which is the reverse of the line
-  rule in 4.4.4. The wording is probably loose. The filter shape and the weight
+  rule in 4.4.4. The wording is inferred to be loose. The filter shape and the weight
   table are not given.
 - **Established.** Vertices keep 8 bits of fraction after projection (4.4.1), so the
   sub-pixel position the weights depend on is kept. The RE4's 8-bit subpixel

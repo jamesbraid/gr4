@@ -178,7 +178,7 @@ probes and times the board as above. So an IMPACT board is left unprogrammed on 
 
 - Whether the shipped Octane PROM 4.17 still behaves as the 6.5.7 library does for `console=d`: the IO6 PROM's console test
   is confirmed in the image, but `pon_morediags` and `pon_graphics` were not found in `IP30prom.bin` (its strings are not
-  reached by a direct address pair; they are likely reached through the global pointer). A trace of the image's global-pointer
+  reached by a direct address pair; they are inferred to be reached through the global pointer). A trace of the image's global-pointer
   loads, or a console=d boot of a board, would settle it.
 - The meaning of `Config` bits 5, 7, 10 and 11 in `0xcac` and of main-mode bit 10 (the library's field names for the rest of
   the word, a Bresenham rounding and an iterator bias, are not numbered in the held source; the RSS init writes both as 0).

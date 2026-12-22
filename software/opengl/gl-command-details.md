@@ -344,8 +344,8 @@ the x zoom is not carried only by the box width, the client also sends raster re
   length of the table's leading repeats: inferred).
 - Large replication splits the row: at 3.25 the draw sends `0x20` and pass count 2 where the others send `0x40` and
   1, and the pass-size words of the blocks at `0xd91` and `0x187` halve (`0x104` to `0x84`, `0xa, 0x10` to `0x5,
-  0x8`, `4` to `2`): the 16-pixel row goes through in two passes of 8 pixels, 32 components each (inferred,
-  presumably to keep the replicated row in the engine's working memory).
+  0x8`, `4` to `2`): the 16-pixel row goes through in two passes of 8 pixels, 32 components each (inferred: it keeps
+  the replicated row in the engine's working memory).
 
 The zoomed pixel-texture setup (the branch of `__glMgrInitPixelTexture` taken when the pixel descriptor's `+0x8c` is
 not 5, 6 or 7) reads the raster position with a 49151.5 rounding bias and the zooms from context `+0x2e8` and
