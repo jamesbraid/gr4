@@ -18,7 +18,7 @@ capture or run backs any claim here.
 |---|---|---|
 | What does `host_big_endian` (bit 0) do? | Not stated by any source. Named for the host's byte order; every shipped writer sets it. | unknown (name established) |
 | What does `display_bus_big_endian` (bit 1) do? | Not stated. Named for the display bus (DCB). The one diagnostic that clears it only reads the register back. | unknown (name established) |
-| Does the driver have to clear them for a little-endian host? | Not for the Octane: with them set, as shipped, the board decodes the wire as a big-endian host's, which is the fixed-lane rule below. For the Indigo2 it is unknown whether the GIO64 endian bit overrides them. | inferred (Octane), unknown (Indigo2) |
+| Does the driver have to clear them for a little-endian host? | Not for the Octane: with them set, as shipped, the board decodes the wire as a big-endian host's, which is the fixed-lane rule below. For the Indigo2 it is unknown whether the GIO64 endian bit overrides them; the memory controller's own endian bit and its lack of a graphics-slot pair are on [the start-up page](../../software/kernel/indigo2-host-startup.md#slot-width-endian-mode-and-byte-lanes-on-the-host-bus). | inferred (Octane), unknown (Indigo2) |
 | 64-bit `sd` of value `V` | Octane: one Crosstalk doubleword write whose data is `V`, byte for byte as a big-endian `sd` of `V` would send it. Indigo2: the same 64 data bits on AD[63:0], with the bus's little-endian bit set. | inferred |
 | 32-bit `sw` of value `V` at address `a` | Octane: the same doubleword packet, `V` in the half a big-endian host reaches at `a XOR 4`. Indigo2: `V` on AD[31:0] for `a` mod 8 = 0 and AD[63:32] for 4, the opposite of a big-endian host. | inferred |
 | Formatter for host pixel data | Its mode word has an endian field (0 = BE_TO_BE, 1 = LE_TO_BE, 2 = BE_TO_LE) that no shipped software sets to anything but 0. What 1 and 2 do is unknown. | established (field), unknown (effect) |
@@ -83,7 +83,7 @@ two numbering rules above.
 | | `sw V`, `a` mod 8 = 4 | Doubleword packet at `a - 4`, `V` on bits 63:32 (DS0 to DS3), the lanes a big-endian `sw` at `a - 4` uses. | inferred |
 | | `sb`, `sh` | Lane `a XOR 7`, `a XOR 6`, as above. | inferred |
 | Indigo2 (R4x00 or R10000, MC, GIO64 slot) | `sd V` | 8-byte transfer, little-endian bit set, AD[63:0] = `V` (byte 0 on AD[7:0]). A big-endian `sd` sends the same 64 bits with the bit clear. | inferred (the MC performs 64-bit CPU transfers to a slot once `GIO64_ARB` size is set, established in the PROM graphics library's init module) |
-| | `sw V` | 4-byte transfer, little-endian bit set; `V` on AD[31:0] for `a` mod 8 = 0 and AD[63:32] for 4. Whether the MC and the MUX chip also copy the word to the other half is unknown. | inferred / unknown |
+| | `sw V` | 4-byte transfer, little-endian bit set; `V` on AD[31:0] for `a` mod 8 = 0 and AD[63:32] for 4. The MUX specification lists only a direct pass or a half swap for processor writes to a slot (section 1.4.2, printed p. 12), no copy to the other half; which of the two the MC selects per slot width is not stated. | inferred / unknown |
 
 The board's side, with bits 0 and 1 left at their shipped value of 1 (inferred, reading the bits as "host is big
 endian"): the board decodes lanes as a big-endian host's would. Inferred: IRIX and OpenBSD reach every 32-bit HQ4 register with `lw`/`sw`
@@ -158,7 +158,7 @@ Read for the little-endian question after the rest of this page was written (gr4
 | Whether HQ3 follows the GIO64 endian bit or the configuration bit. | The same Indigo2 test: a little-endian `sw` to `+0x50114` and a read at both words. |
 | Whether HQ4 returns its identity or a register in both halves of the doubleword. | A 64-bit read of `+0` and `+4` on any Octane (read-only, no side effects at those two words); the existing board capture, if it holds a 64-bit read. |
 | The HQ4 command window's decode of a lone low-half word. | The host-interface microcode listing (`hq3_revB_HQ4.bin` and its `.u`) once decoded, or a model of the input logic. |
-| Whether the MC and MUX duplicate a 32-bit CPU word on a 64-bit slot. | The MC and MUX specifications (held, not read for this) or an Indigo2 capture. |
+| Which write path (direct or half-swapped) the MC selects for a 32-bit store to a 64-bit slot. Reads are settled: a 64-bit slot passes the 64 bits straight through and only a 32-bit slot has its low word duplicated onto both halves (MUX specification section 1.4.1, printed p. 10). | The MC's selection logic, or an Indigo2 capture. |
 | Formatter modes 1 and 2, and the formatter's input path. | The host-interface microcode listing; the formatter tests of the diagnostic if a build that carries them is found. |
 | Whether the diagnostic's `GIO_BIGENDIAN` and `GIO_LITENDIAN` slots (26 and 27) are registers next to the HQ3 bus word, and what a write to them does. | The HQ3 chip description (none held); a write-and-read of `+0x50118` and `+0x5011c` on an Indigo2, the owner's agreement needed. |
 | What bits 11:9 of the formatter mode (`0x600`, `0x200`, `0xe00`) select. | The formatter's description; the host-interface program's formatter handler once decoded. |
