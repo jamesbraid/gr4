@@ -86,6 +86,13 @@ The per-layout reading near the end of this page (calls are group 0, returns are
   words is a return that takes effect after those three words. The image
   supports this only as a lead. It is not a fact.
 
+## Integer and address arithmetic
+
+The IRIX 6.5.7 IDE graphics diagnostic checks two results on the geometry engine. **established** as software expectations, because the diagnostic fails a board that differs:
+
+- The integer add saturates at the signed limit: 0x7fffffff + 0x7fffffff gives 0x7fffffff.
+- The address unit adds 18-bit values and wraps in them: 0x3fffe + 2 gives 0, and 0x3ffff + 0x3ffff gives 0x3fffe in the low 18 bits.
+
 ## Unknown and out of scope
 
 - **Unknown.** Arithmetic semantics. No operation's effect is established by
