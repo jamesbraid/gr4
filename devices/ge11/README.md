@@ -71,3 +71,9 @@ The kernel's load and check path reads no pass or fail word from the production 
 | board wiring | [Engines per board](image-container.md#engines-per-board); no pin or GPIO assignment is visible to software |
 
 Checklist: complete
+
+## Cold read
+
+Last read at b8f5c39b8ed9 on 2026-12-23: 0 gaps fixed, 2 hardware-only, 1 model approximations listed below. Partial: same-directory pages eram-and-two-engines, ge-to-re-stream, geometry-tokens, image-container, pixel-program-and-state-words, program-format, vertex-token-path, registers.md and readings/ not read.
+
+- Reset value of every control register: the model starts them at zero.
