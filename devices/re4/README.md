@@ -42,3 +42,10 @@ Also searched as: RE4, Raster Engine 4, RSS, raster subsystem, raster engine, RE
 | board wiring | [Engines per board and pixel processors per engine](../mgras/two-re.md#counts); no pin or GPIO assignment is visible to software |
 
 Checklist: complete
+
+## Cold read
+
+Last read at b8f5c39b8ed9 on 2026-12-23: 0 gaps fixed, 2 hardware-only, 2 model approximations listed below. Partial: raster-state.md, transfer-mode.md, zoom-and-line-flags.md, 2d-transactions.md and registers.md not read.
+
+- Reset value of the raster state registers: the model starts them at zero.
+- Writes to unimplemented registers 0x2d0 to 0x3ff: the model ignores them, which the page leaves unknown.
