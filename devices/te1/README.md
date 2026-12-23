@@ -42,3 +42,10 @@ Also searched as: TE1, TR1, TRAM, TRAM1, TETRAM Controller, texture engine, text
 | board wiring | [Physical device count per path](texture-traces.md#detecting-texture-ram): four TRAMs per path, one per colour, inferred from the report and the diagnostic |
 
 Checklist: complete
+
+## Cold read
+
+Last read at b8f5c39b8ed9 on 2026-12-23: 0 gaps fixed, 2 hardware-only, 2 model approximations listed below. Partial: texture-traces.md, texture-path.md, pixel-texture-captures.md and registers.md not read; IRIX client traces are cited from the page, not re-read.
+
+- Reset state of TE1, TRAM contents and the texture base: the model starts TRAM empty and the base at zero.
+- Out-of-range texture register or block number: the model ignores the access, which the page leaves unknown.
