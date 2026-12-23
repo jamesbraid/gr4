@@ -37,3 +37,7 @@ Also searched as: CMAP0, CMAP1, colormap, colour map, palette, CLUT, RAMDAC, Tru
 | board wiring | [Board wiring](behaviour.md#board-wiring) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at b8f5c39b8ed9 on 2026-12-23: 4 gaps fixed, 10 hardware-only, 0 model approximations listed below. Partial: the caller that fills the 36-byte display-ID records behind main mode bits 11 and 12 (see dac-and-xmap.md, main mode words) was not located in the held X server objects.

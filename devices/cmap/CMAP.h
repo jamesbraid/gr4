@@ -72,7 +72,8 @@ extern "C" {
 
 /*
  * ============================================================================
- * CMAP DCB REGISTERS (Devices 3, 4, 5)
+ * CMAP DCB REGISTERS (Devices 3, 4, 5), offsets from the Indigo2 base 0x60000;
+ * Octane adds 0x10000 (see behaviour.md, board wiring)
  * ============================================================================
  */
 #define CMAP_DCB_OFFSET_ALL         0x60C00     /* Broadcast write to CMAP0 & CMAP1 (Device 3) */
