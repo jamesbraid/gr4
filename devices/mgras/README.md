@@ -62,3 +62,9 @@ Source: driver and firmware readings.
 | board wiring | [Octane and Origin attachment](board-identity.md#octane-and-origin-attachment), [Origin XIO slot](origin-xio-slot.md#what-the-manuals-say) and [the second GIO slot](indigo2-second-board.md#naming-three-numberings-for-one-slot) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at b8f5c39b8ed9 on 2026-12-23: 0 gaps fixed, 1 hardware-only, 1 model approximations listed below. Partial: same-directory pages (13, including two-re.md, video-sync.md, board-identity.md, prom-handoff.md, registers.md) not read; cross-directory software pages not followed.
+
+- Power-on state of the host interface, raster, texture, video and pixel-processor registers: the model starts them at zero and relies on the PROM writes.
