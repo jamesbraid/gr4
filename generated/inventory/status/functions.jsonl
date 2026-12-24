@@ -51,7 +51,7 @@
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":50,"section":"A command cut short","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":51,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"software/kernel/ioctl-requests.md#the-generic-graphics-device-queries-that-find-an-impact-board","grade":"named-only","row":52,"section":"The generic graphics-device queries that find an IMPACT board","state":"To do"}
-{"doc":"devices/mgras/indigo2-second-board.md#open-items","grade":"named-only","row":53,"section":"Open items","state":"To do"}
+{"doc":"devices/hq3/README.md#dma-write-fence-flag-16","grade":"named-only","row":53,"section":"DMA write fence (flag 16)","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#35-who-uses-it","grade":"named-only","row":54,"section":"3.5 Who uses it","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":55,"section":"A command cut short","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#flag-bit-20-0x100000-in-the-flags-word","grade":"named-only","row":56,"section":"Flag bit 20 (`0x100000`) in the flags word","state":"To do"}
@@ -203,8 +203,8 @@
 {"doc":"software/opengl/visual-texture-and-context-words.md#texture-register-records","grade":"named-only","row":206,"section":"Texture register records","state":"To do"}
 {"doc":"devices/mgras/two-re.md#texture-memory-on-two-engine-boards","grade":"named-only","row":207,"section":"Texture memory on two-engine boards","state":"To do"}
 {"doc":"devices/hq3/token-routing.md#where-the-shipped-code-writes-commands-0x124400-0x120400-and-0x020400","grade":"named-only","row":208,"section":"Where the shipped code writes commands: 0x124400, 0x120400 and 0x020400","state":"To do"}
-{"doc":"software/kernel/hq4-host-interface.md#flag-bit-20-0x100000-in-the-flags-word","grade":"named-only","row":209,"section":"Flag bit 20 (`0x100000`) in the flags word","state":"To do"}
-{"doc":"software/opengl/gl-command-details.md#begin-and-end-emitters","grade":"named-only","row":210,"section":"Begin and end emitters","state":"To do"}
+{"doc":"devices/hq3/README.md#dma-write-fence-flag-16","grade":"named-only","row":209,"section":"DMA write fence (flag 16)","state":"To do"}
+{"doc":"devices/hq3/README.md#dma-write-fence-flag-16","grade":"named-only","row":210,"section":"DMA write fence (flag 16)","state":"To do"}
 {"doc":"devices/mgras/two-re.md#texture-path-counts-save-restore-and-passes-on-mxi-and-emxi","grade":"named-only","row":211,"section":"Texture path counts, save, restore and passes on MXI and EMXI","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#emitter-addresses-of-the-state-and-enable-calls","grade":"named-only","row":212,"section":"Emitter addresses of the state and enable calls","state":"To do"}
 {"doc":"devices/mgras/two-re.md#texture-path-counts-save-restore-and-passes-on-mxi-and-emxi","grade":"named-only","row":213,"section":"Texture path counts, save, restore and passes on MXI and EMXI","state":"To do"}
@@ -316,7 +316,7 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":341,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":342,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"software/kernel/ioctl-requests.md#the-generic-graphics-device-queries-that-find-an-impact-board","grade":"named-only","row":343,"section":"The generic graphics-device queries that find an IMPACT board","state":"To do"}
-{"doc":"devices/mgras/indigo2-second-board.md#open-items","grade":"named-only","row":344,"section":"Open items","state":"To do"}
+{"doc":"devices/hq3/README.md#dma-write-fence-flag-16","grade":"named-only","row":344,"section":"DMA write fence (flag 16)","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#35-who-uses-it","grade":"named-only","row":345,"section":"3.5 Who uses it","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":346,"section":"A command cut short","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#flag-bit-20-0x100000-in-the-flags-word","grade":"named-only","row":347,"section":"Flag bit 20 (`0x100000`) in the flags word","state":"To do"}
@@ -469,8 +469,8 @@
 {"doc":"software/opengl/visual-texture-and-context-words.md#texture-register-records","grade":"named-only","row":494,"section":"Texture register records","state":"To do"}
 {"doc":"devices/mgras/two-re.md#texture-memory-on-two-engine-boards","grade":"named-only","row":495,"section":"Texture memory on two-engine boards","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"located","row":496,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"Partial"}
-{"doc":"software/kernel/hq4-host-interface.md#flag-bit-20-0x100000-in-the-flags-word","grade":"named-only","row":497,"section":"Flag bit 20 (`0x100000`) in the flags word","state":"To do"}
-{"doc":"software/opengl/gl-command-details.md#begin-and-end-emitters","grade":"named-only","row":498,"section":"Begin and end emitters","state":"To do"}
+{"doc":"devices/hq3/README.md#dma-write-fence-flag-16","grade":"named-only","row":497,"section":"DMA write fence (flag 16)","state":"To do"}
+{"doc":"devices/hq3/README.md#dma-write-fence-flag-16","grade":"named-only","row":498,"section":"DMA write fence (flag 16)","state":"To do"}
 {"doc":"devices/mgras/two-re.md#texture-path-counts-save-restore-and-passes-on-mxi-and-emxi","grade":"named-only","row":499,"section":"Texture path counts, save, restore and passes on MXI and EMXI","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#emitter-addresses-of-the-state-and-enable-calls","grade":"named-only","row":500,"section":"Emitter addresses of the state and enable calls","state":"To do"}
 {"doc":"devices/mgras/two-re.md#texture-path-counts-save-restore-and-passes-on-mxi-and-emxi","grade":"named-only","row":501,"section":"Texture path counts, save, restore and passes on MXI and EMXI","state":"To do"}
@@ -578,7 +578,7 @@
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":605,"section":"A command cut short","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":606,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"software/kernel/ioctl-requests.md#the-generic-graphics-device-queries-that-find-an-impact-board","grade":"named-only","row":607,"section":"The generic graphics-device queries that find an IMPACT board","state":"To do"}
-{"doc":"devices/mgras/indigo2-second-board.md#open-items","grade":"named-only","row":608,"section":"Open items","state":"To do"}
+{"doc":"devices/hq3/README.md#dma-write-fence-flag-16","grade":"named-only","row":608,"section":"DMA write fence (flag 16)","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#35-who-uses-it","grade":"named-only","row":609,"section":"3.5 Who uses it","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":610,"section":"A command cut short","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#flag-bit-20-0x100000-in-the-flags-word","grade":"named-only","row":611,"section":"Flag bit 20 (`0x100000`) in the flags word","state":"To do"}
@@ -734,8 +734,8 @@
 {"doc":"software/opengl/visual-texture-and-context-words.md#texture-register-records","grade":"named-only","row":765,"section":"Texture register records","state":"To do"}
 {"doc":"devices/mgras/two-re.md#texture-memory-on-two-engine-boards","grade":"named-only","row":766,"section":"Texture memory on two-engine boards","state":"To do"}
 {"doc":"devices/hq3/token-routing.md#where-the-shipped-code-writes-commands-0x124400-0x120400-and-0x020400","grade":"named-only","row":767,"section":"Where the shipped code writes commands: 0x124400, 0x120400 and 0x020400","state":"To do"}
-{"doc":"software/kernel/hq4-host-interface.md#flag-bit-20-0x100000-in-the-flags-word","grade":"named-only","row":768,"section":"Flag bit 20 (`0x100000`) in the flags word","state":"To do"}
-{"doc":"software/opengl/gl-command-details.md#begin-and-end-emitters","grade":"named-only","row":769,"section":"Begin and end emitters","state":"To do"}
+{"doc":"devices/hq3/README.md#dma-write-fence-flag-16","grade":"named-only","row":768,"section":"DMA write fence (flag 16)","state":"To do"}
+{"doc":"devices/hq3/README.md#dma-write-fence-flag-16","grade":"named-only","row":769,"section":"DMA write fence (flag 16)","state":"To do"}
 {"doc":"devices/mgras/two-re.md#texture-path-counts-save-restore-and-passes-on-mxi-and-emxi","grade":"named-only","row":770,"section":"Texture path counts, save, restore and passes on MXI and EMXI","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#emitter-addresses-of-the-state-and-enable-calls","grade":"named-only","row":771,"section":"Emitter addresses of the state and enable calls","state":"To do"}
 {"doc":"devices/mgras/two-re.md#texture-path-counts-save-restore-and-passes-on-mxi-and-emxi","grade":"named-only","row":772,"section":"Texture path counts, save, restore and passes on MXI and EMXI","state":"To do"}
@@ -849,7 +849,7 @@
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":1127,"section":"A command cut short","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1128,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"software/kernel/ioctl-requests.md#the-generic-graphics-device-queries-that-find-an-impact-board","grade":"named-only","row":1129,"section":"The generic graphics-device queries that find an IMPACT board","state":"To do"}
-{"doc":"devices/mgras/indigo2-second-board.md#open-items","grade":"named-only","row":1130,"section":"Open items","state":"To do"}
+{"doc":"devices/hq3/README.md#dma-write-fence-flag-16","grade":"named-only","row":1130,"section":"DMA write fence (flag 16)","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#35-who-uses-it","grade":"named-only","row":1131,"section":"3.5 Who uses it","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":1132,"section":"A command cut short","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#flag-bit-20-0x100000-in-the-flags-word","grade":"named-only","row":1133,"section":"Flag bit 20 (`0x100000`) in the flags word","state":"To do"}
@@ -1001,8 +1001,8 @@
 {"doc":"software/opengl/visual-texture-and-context-words.md#texture-register-records","grade":"named-only","row":1283,"section":"Texture register records","state":"To do"}
 {"doc":"devices/mgras/two-re.md#texture-memory-on-two-engine-boards","grade":"named-only","row":1284,"section":"Texture memory on two-engine boards","state":"To do"}
 {"doc":"devices/hq3/token-routing.md#where-the-shipped-code-writes-commands-0x124400-0x120400-and-0x020400","grade":"named-only","row":1285,"section":"Where the shipped code writes commands: 0x124400, 0x120400 and 0x020400","state":"To do"}
-{"doc":"software/kernel/hq4-host-interface.md#flag-bit-20-0x100000-in-the-flags-word","grade":"named-only","row":1286,"section":"Flag bit 20 (`0x100000`) in the flags word","state":"To do"}
-{"doc":"software/opengl/gl-command-details.md#begin-and-end-emitters","grade":"named-only","row":1287,"section":"Begin and end emitters","state":"To do"}
+{"doc":"devices/hq3/README.md#dma-write-fence-flag-16","grade":"named-only","row":1286,"section":"DMA write fence (flag 16)","state":"To do"}
+{"doc":"devices/hq3/README.md#dma-write-fence-flag-16","grade":"named-only","row":1287,"section":"DMA write fence (flag 16)","state":"To do"}
 {"doc":"devices/mgras/two-re.md#texture-path-counts-save-restore-and-passes-on-mxi-and-emxi","grade":"named-only","row":1288,"section":"Texture path counts, save, restore and passes on MXI and EMXI","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#emitter-addresses-of-the-state-and-enable-calls","grade":"named-only","row":1289,"section":"Emitter addresses of the state and enable calls","state":"To do"}
 {"doc":"devices/mgras/two-re.md#texture-path-counts-save-restore-and-passes-on-mxi-and-emxi","grade":"named-only","row":1290,"section":"Texture path counts, save, restore and passes on MXI and EMXI","state":"To do"}
@@ -1114,7 +1114,7 @@
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":1418,"section":"A command cut short","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1419,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"software/kernel/ioctl-requests.md#the-generic-graphics-device-queries-that-find-an-impact-board","grade":"named-only","row":1420,"section":"The generic graphics-device queries that find an IMPACT board","state":"To do"}
-{"doc":"devices/mgras/indigo2-second-board.md#open-items","grade":"named-only","row":1421,"section":"Open items","state":"To do"}
+{"doc":"devices/hq3/README.md#dma-write-fence-flag-16","grade":"named-only","row":1421,"section":"DMA write fence (flag 16)","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#35-who-uses-it","grade":"named-only","row":1422,"section":"3.5 Who uses it","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":1423,"section":"A command cut short","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#flag-bit-20-0x100000-in-the-flags-word","grade":"named-only","row":1424,"section":"Flag bit 20 (`0x100000`) in the flags word","state":"To do"}
@@ -1270,8 +1270,8 @@
 {"doc":"software/opengl/visual-texture-and-context-words.md#texture-register-records","grade":"named-only","row":1578,"section":"Texture register records","state":"To do"}
 {"doc":"devices/mgras/two-re.md#texture-memory-on-two-engine-boards","grade":"named-only","row":1579,"section":"Texture memory on two-engine boards","state":"To do"}
 {"doc":"devices/hq3/token-routing.md#where-the-shipped-code-writes-commands-0x124400-0x120400-and-0x020400","grade":"named-only","row":1580,"section":"Where the shipped code writes commands: 0x124400, 0x120400 and 0x020400","state":"To do"}
-{"doc":"software/kernel/hq4-host-interface.md#flag-bit-20-0x100000-in-the-flags-word","grade":"named-only","row":1581,"section":"Flag bit 20 (`0x100000`) in the flags word","state":"To do"}
-{"doc":"software/opengl/gl-command-details.md#begin-and-end-emitters","grade":"named-only","row":1582,"section":"Begin and end emitters","state":"To do"}
+{"doc":"devices/hq3/README.md#dma-write-fence-flag-16","grade":"named-only","row":1581,"section":"DMA write fence (flag 16)","state":"To do"}
+{"doc":"devices/hq3/README.md#dma-write-fence-flag-16","grade":"named-only","row":1582,"section":"DMA write fence (flag 16)","state":"To do"}
 {"doc":"devices/mgras/two-re.md#texture-path-counts-save-restore-and-passes-on-mxi-and-emxi","grade":"named-only","row":1583,"section":"Texture path counts, save, restore and passes on MXI and EMXI","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#emitter-addresses-of-the-state-and-enable-calls","grade":"named-only","row":1584,"section":"Emitter addresses of the state and enable calls","state":"To do"}
 {"doc":"devices/mgras/two-re.md#texture-path-counts-save-restore-and-passes-on-mxi-and-emxi","grade":"named-only","row":1585,"section":"Texture path counts, save, restore and passes on MXI and EMXI","state":"To do"}
@@ -1681,7 +1681,7 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras_retrace.o.md#readings-usrcpusysgenip28bootmgrasamgras_retraceo","grade":"named-only","row":2248,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_retrace.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_retrace.o.md#readings-usrcpusysgenip28bootmgrasamgras_retraceo","grade":"named-only","row":2254,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_retrace.o)`","state":"To do"}
 {"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"named-only","row":2258,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"To do"}
-{"doc":"devices/mgras/video-sync.md#32-the-video-texture-request-0x6d670016","grade":"named-only","row":2259,"section":"3.2 The video-texture request (`0x6d670016`)","state":"To do"}
+{"doc":"devices/hq3/README.md#dma-write-fence-flag-16","grade":"named-only","row":2259,"section":"DMA write fence (flag 16)","state":"To do"}
 {"doc":"software/kernel/readings/rrm.o.md#readings-usrcpusysgenip28bootrrmo","grade":"named-only","row":2262,"section":"Readings: `usr/cpu/sysgen/IP28boot/rrm.o`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_retrace.o.md#readings-usrcpusysgenip28bootmgrasamgras_retraceo","grade":"named-only","row":2269,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_retrace.o)`","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#11-what-exists","grade":"named-only","row":2277,"section":"1.1 What exists","state":"To do"}
@@ -1692,6 +1692,7 @@
 {"doc":"software/kernel/ioctl-requests.md#the-generic-graphics-device-queries-that-find-an-impact-board","grade":"named-only","row":2326,"section":"The generic graphics-device queries that find an IMPACT board","state":"To do"}
 {"doc":"devices/ge11/readings/usr-gfx-MGRAS-HQ3-ge11dump.HQ3.md#hw_release_pipe-in-usrgfxmgrashq3ge11dumphq3-at-0x409114","grade":"located","row":2331,"section":"`hw_release_pipe` in `usr/gfx/MGRAS/HQ3/ge11dump.HQ3` at 0x409114","state":"Partial"}
 {"doc":"devices/ge11/readings/usr-gfx-MGRAS-HQ3-ge11dump.HQ3.md#hw_acquire_pipe-in-usrgfxmgrashq3ge11dumphq3-at-0x4091b0","grade":"located","row":2332,"section":"`hw_acquire_pipe` in `usr/gfx/MGRAS/HQ3/ge11dump.HQ3` at 0x4091b0","state":"Partial"}
+{"doc":"devices/hq3/README.md#dma-write-fence-flag-16","grade":"named-only","row":3388,"section":"DMA write fence (flag 16)","state":"To do"}
 {"doc":"","grade":"named-only","row":3722,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":3744,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":3962,"section":"","state":"To do"}
@@ -1793,7 +1794,7 @@
 {"doc":"devices/mgras/two-re.md#addresses-of-the-select-register-writers","grade":"named-only","row":6971,"section":"Addresses of the select-register writers","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#__glmgrasinitdefaultvalues-in-usrgfxarchip28gr432libglcoreso-at-0xda719b8","grade":"understood","row":6972,"section":"`__glMgrasInitDefaultValues` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xda719b8","state":"Done"}
 {"doc":"software/opengl/client-pixel-read.md#glcopypixels","grade":"named-only","row":6973,"section":"glCopyPixels","state":"To do"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#__glmgrasinitdefaultvalues-in-usrgfxarchip28gr432libglcoreso-at-0xda719b8","grade":"understood","row":6976,"section":"`__glMgrasInitDefaultValues` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xda719b8","state":"Done"}
+{"doc":"devices/re4/transfer-mode.md#what-glreadpixels-sends","grade":"understood","row":6976,"section":"What glReadPixels sends","state":"Done"}
 {"doc":"devices/re4/zoom-and-line-flags.md#pixel-transfer-zoom-registers","grade":"named-only","row":6977,"section":"Pixel transfer zoom registers","state":"To do"}
 {"doc":"devices/re4/zoom-and-line-flags.md#pixel-transfer-zoom-registers","grade":"named-only","row":6978,"section":"Pixel transfer zoom registers","state":"To do"}
 {"doc":"devices/hq3/token-routing.md#token-names-against-engine-modules","grade":"named-only","row":6979,"section":"Token names against engine modules","state":"To do"}
@@ -1986,8 +1987,8 @@
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_dotexread-in-usrgfxarchip28gr432libglcoreso-at-0xdac0444","grade":"understood","row":7465,"section":"`mgrTM_DoTexRead` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdac0444","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_dotexread-in-usrgfxarchip28gr432libglcoreso-at-0xdac0444","grade":"located","row":7467,"section":"`mgrTM_DoTexRead` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdac0444","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#mgrtm_dotexread-in-usrgfxarchip28gr432libglcoreso-at-0xdac0444","grade":"located","row":7468,"section":"`mgrTM_DoTexRead` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xdac0444","state":"Partial"}
-{"doc":"software/kernel/hq4-host-interface.md#flag-bit-20-0x100000-in-the-flags-word","grade":"named-only","row":7469,"section":"Flag bit 20 (`0x100000`) in the flags word","state":"To do"}
-{"doc":"software/opengl/gl-command-details.md#begin-and-end-emitters","grade":"named-only","row":7470,"section":"Begin and end emitters","state":"To do"}
+{"doc":"devices/hq3/README.md#dma-write-fence-flag-16","grade":"named-only","row":7469,"section":"DMA write fence (flag 16)","state":"To do"}
+{"doc":"devices/hq3/README.md#dma-write-fence-flag-16","grade":"named-only","row":7470,"section":"DMA write fence (flag 16)","state":"To do"}
 {"doc":"devices/mgras/two-re.md#texture-path-counts-save-restore-and-passes-on-mxi-and-emxi","grade":"named-only","row":7472,"section":"Texture path counts, save, restore and passes on MXI and EMXI","state":"To do"}
 {"doc":"software/kernel/ioctl-requests.md#the-generic-graphics-device-queries-that-find-an-impact-board","grade":"named-only","row":7473,"section":"The generic graphics-device queries that find an IMPACT board","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#emitter-addresses-of-the-state-and-enable-calls","grade":"named-only","row":7474,"section":"Emitter addresses of the state and enable calls","state":"To do"}
@@ -2013,7 +2014,7 @@
 {"doc":"devices/hq3/HQ3.h:1007","grade":"named-only","row":7514,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:1004","grade":"named-only","row":7515,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:1004","grade":"named-only","row":7517,"section":"","state":"To do"}
-{"doc":"devices/ge11/GE11.h:550","grade":"named-only","row":7559,"section":"","state":"To do"}
+{"doc":"devices/ge11/GE11.h:549","grade":"named-only","row":7559,"section":"","state":"To do"}
 {"doc":"devices/mgras/two-re.md#addresses-of-the-select-register-writers","grade":"named-only","row":7608,"section":"Addresses of the select-register writers","state":"To do"}
 {"doc":"software/opengl/client-pixel-read.md#glreadpixels","grade":"named-only","row":7610,"section":"glReadPixels","state":"To do"}
 {"doc":"devices/mgras/two-re.md#addresses-of-the-select-register-writers","grade":"named-only","row":7619,"section":"Addresses of the select-register writers","state":"To do"}
@@ -2117,7 +2118,7 @@
 {"doc":"software/opengl/gl-command-details.md#per-call-arithmetic-the-client-applies","grade":"understood","row":11107,"section":"Per-call arithmetic the client applies","state":"Done"}
 {"doc":"software/kernel/hq4-host-interface.md#status-bits-and-waits","grade":"named-only","row":11108,"section":"Status bits and waits","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#flag-bit-20-0x100000-in-the-flags-word","grade":"named-only","row":11109,"section":"Flag bit 20 (`0x100000`) in the flags word","state":"To do"}
-{"doc":"devices/ge11/GE11.h:693","grade":"named-only","row":11111,"section":"","state":"To do"}
+{"doc":"devices/ge11/GE11.h:692","grade":"named-only","row":11111,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#per-call-arithmetic-the-client-applies","grade":"named-only","row":11117,"section":"Per-call arithmetic the client applies","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#per-call-arithmetic-the-client-applies","grade":"named-only","row":11119,"section":"Per-call arithmetic the client applies","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#per-call-arithmetic-the-client-applies","grade":"named-only","row":11132,"section":"Per-call arithmetic the client applies","state":"To do"}
@@ -2297,10 +2298,12 @@
 {"doc":"software/xsgi/screen-copy-and-image-transfer.md#sources-and-grades","grade":"named-only","row":12551,"section":"Sources and grades","state":"To do"}
 {"doc":"software/opengl/client-controls.md#single-row-ximage-reads","grade":"named-only","row":12552,"section":"Single-row XImage reads","state":"To do"}
 {"doc":"software/opengl/client-controls.md#single-row-ximage-reads","grade":"named-only","row":12553,"section":"Single-row XImage reads","state":"To do"}
+{"doc":"devices/cmap/dac-and-xmap.md#main-mode-words-and-the-colour-map-groups","grade":"named-only","row":12565,"section":"Main mode words and the colour map groups","state":"To do"}
 {"doc":"devices/vc3/cursor-and-did.md#sources-and-grades","grade":"named-only","row":12571,"section":"Sources and grades","state":"To do"}
 {"doc":"devices/vc3/cursor-and-did.md#window-ids-and-clip-ids","grade":"named-only","row":12573,"section":"Window IDs and clip IDs","state":"To do"}
-{"doc":"devices/vc3/cursor-and-did.md#window-ids-and-clip-ids","grade":"named-only","row":12582,"section":"Window IDs and clip IDs","state":"To do"}
-{"doc":"devices/cmap/dac-and-xmap.md#main-mode-words-and-the-colour-map-groups","grade":"named-only","row":12594,"section":"Main mode words and the colour map groups","state":"To do"}
+{"doc":"devices/cmap/dac-and-xmap.md#main-mode-words-and-the-colour-map-groups","grade":"named-only","row":12574,"section":"Main mode words and the colour map groups","state":"To do"}
+{"doc":"devices/cmap/dac-and-xmap.md#main-mode-words-and-the-colour-map-groups","grade":"named-only","row":12582,"section":"Main mode words and the colour map groups","state":"To do"}
+{"doc":"devices/cmap/dac-and-xmap.md#main-mode-words-and-the-colour-map-groups","grade":"named-only","row":12586,"section":"Main mode words and the colour map groups","state":"To do"}
 {"doc":"software/xsgi/screen-copy-and-image-transfer.md#what-the-x-server-does-for-a-screen-copy","grade":"named-only","row":12617,"section":"What the X server does for a screen copy","state":"To do"}
 {"doc":"software/xsgi/screen-copy-and-image-transfer.md#sources-and-grades","grade":"named-only","row":12618,"section":"Sources and grades","state":"To do"}
 {"doc":"software/xsgi/screen-copy-and-image-transfer.md#sources-and-grades","grade":"named-only","row":12619,"section":"Sources and grades","state":"To do"}
@@ -2309,7 +2312,7 @@
 {"doc":"devices/mgras/two-re.md#which-colour-buffer-scanout-shows","grade":"named-only","row":12626,"section":"Which colour buffer scanout shows","state":"To do"}
 {"doc":"software/xsgi/screen-copy-and-image-transfer.md#sources-and-grades","grade":"named-only","row":12666,"section":"Sources and grades","state":"To do"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-impactpc.so.md#readings-usrlibx11dyddximpactpcso","grade":"named-only","row":12685,"section":"Readings: `usr/lib/X11/dyDDX/impactpc.so`","state":"To do"}
-{"doc":"devices/mgras/draw-buffer-pointers.md#reading-the-pointer-word-register-0x16d","grade":"named-only","row":12690,"section":"Reading the pointer word (register 0x16D)","state":"To do"}
+{"doc":"devices/cmap/dac-and-xmap.md#where-bits-11-and-12-come-from","grade":"named-only","row":12690,"section":"Where bits 11 and 12 come from","state":"To do"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-impactpc.so.md#readings-usrlibx11dyddximpactpcso","grade":"located","row":12691,"section":"Readings: `usr/lib/X11/dyDDX/impactpc.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-impactpc.so.md#readings-usrlibx11dyddximpactpcso","grade":"located","row":12692,"section":"Readings: `usr/lib/X11/dyDDX/impactpc.so`","state":"Partial"}
 {"doc":"devices/cmap/dac-and-xmap.md#main-mode-words-and-the-colour-map-groups","grade":"named-only","row":12693,"section":"Main mode words and the colour map groups","state":"To do"}
@@ -2333,7 +2336,7 @@
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-impactpc.so.md#readings-usrlibx11dyddximpactpcso","grade":"understood","row":12929,"section":"Readings: `usr/lib/X11/dyDDX/impactpc.so`","state":"Done"}
 {"doc":"devices/vc3/cursor-and-did.md#sources-and-grades","grade":"named-only","row":12932,"section":"Sources and grades","state":"To do"}
 {"doc":"software/xsgi/text-and-8bit-modes.md#sources-and-grades","grade":"named-only","row":12935,"section":"Sources and grades","state":"To do"}
-{"doc":"software/kernel/host-transfer-tables.md#who-programs-the-display-servers-slot-and-whether-it-restores-it","grade":"named-only","row":12938,"section":"Who programs the display server's slot, and whether it restores it","state":"To do"}
+{"doc":"devices/hq3/README.md#dma-write-fence-flag-16","grade":"named-only","row":12938,"section":"DMA write fence (flag 16)","state":"To do"}
 {"doc":"devices/mgras/draw-buffer-pointers.md#reading-the-pointer-word-register-0x16d","grade":"named-only","row":12939,"section":"Reading the pointer word (register 0x16D)","state":"To do"}
 {"doc":"software/xsgi/text-and-8bit-modes.md#sources-and-grades","grade":"named-only","row":12942,"section":"Sources and grades","state":"To do"}
 {"doc":"software/xsgi/clip-and-window-ids.md#gl-windows-the-kernels-four-masks-and-the-clip-id-fallback","grade":"named-only","row":12943,"section":"GL windows: the kernel's four masks and the clip-ID fallback","state":"To do"}

@@ -1,4 +1,4 @@
-{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-impactpc.so.md#readings-usrlibx11dyddximpactpcso","grade":"named-only","row":0,"section":"Readings: `usr/lib/X11/dyDDX/impactpc.so`","state":"To do"}
+{"doc":"devices/cmap/dac-and-xmap.md#where-bits-11-and-12-come-from","grade":"named-only","row":0,"section":"Where bits 11 and 12 come from","state":"To do"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-impactpc.so.md#readings-usrlibx11dyddximpactpcso","grade":"named-only","row":1,"section":"Readings: `usr/lib/X11/dyDDX/impactpc.so`","state":"To do"}
 {"doc":"devices/mgras/visual-buffers.md#colour-chain-depth-colour-map-gamma-and-dac-mgras--impact-octane-and-indigo2","grade":"named-only","row":2,"section":"Colour chain: depth, colour map, gamma and DAC (MGRAS / IMPACT, Octane and Indigo2)","state":"To do"}
 {"doc":"devices/ge11/readings/usr-gfx-MGRAS-HQ3-ge11dump.HQ3.md#hw_acquire_pipe-in-usrgfxmgrashq3ge11dumphq3-at-0x4091b0","grade":"named-only","row":3,"section":"`hw_acquire_pipe` in `usr/gfx/MGRAS/HQ3/ge11dump.HQ3` at 0x4091b0","state":"To do"}

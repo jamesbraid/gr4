@@ -1,5 +1,5 @@
 {
-  "checklist_key": "ba9afc6020f893e0807d289f28b66cb58c1ea94f3762743ca1969a7ba46b66da",
+  "checklist_key": "4234f487476c47f9c62885b7bb97a59103d13e71772e940f2fd77c769fb8bc47",
   "functions_in": [
     {
       "address_unknown": 0,
@@ -2400,16 +2400,16 @@
       "done": 4,
       "grades": {
         "located": 10,
-        "named-only": 53,
+        "named-only": 55,
         "no-software-dependency": 0,
         "understood": 4,
-        "undocumented": 549
+        "undocumented": 547
       },
       "multi_unit": 0,
       "out_of_scope": 0,
       "partial": 10,
       "pct_done": "0.6",
-      "pct_mentioned": "10.9",
+      "pct_mentioned": "11.2",
       "pct_partial_or_done": "2.3",
       "reused": 0,
       "rows": 616,
@@ -2486,17 +2486,17 @@
       "done": 347,
       "grades": {
         "located": 177,
-        "named-only": 1008,
+        "named-only": 1010,
         "no-software-dependency": 0,
         "understood": 347,
-        "undocumented": 3859
+        "undocumented": 3857
       },
       "multi_unit": 23,
       "out_of_scope": 7705,
       "partial": 177,
       "pct_done": "6.4",
       "pct_done_copies": "5.8",
-      "pct_mentioned": "28.4",
+      "pct_mentioned": "28.5",
       "pct_partial_or_done": "9.7",
       "reused": 0,
       "rows": 5391,
@@ -2511,10 +2511,10 @@
       "done": 339,
       "grades": {
         "located": 159,
-        "named-only": 378,
+        "named-only": 380,
         "no-software-dependency": 0,
         "understood": 339,
-        "undocumented": 3644
+        "undocumented": 3642
       },
       "out_of_scope": 7703,
       "partial": 159,
