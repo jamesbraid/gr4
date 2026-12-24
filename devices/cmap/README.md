@@ -40,4 +40,4 @@ Checklist: complete
 
 ## Cold read
 
-Last read at b8f5c39b8ed9 on 2026-12-23: 4 gaps fixed, 10 hardware-only, 0 model approximations listed below. Partial: the caller that fills the 36-byte display-ID records behind main mode bits 11 and 12 (see dac-and-xmap.md, main mode words) was not located in the held X server objects.
+Last read at f22f1c83f8e7 on 2026-12-24: 1 gaps fixed, 10 hardware-only, 0 model approximations listed below. Partial: which client code sets main mode bits 11 and 12 (see dac-and-xmap.md, main mode words) was not traced.
