@@ -1,7 +1,7 @@
 // @generated from devices/te1/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 6f81d4a6315abdf4128c8369a5d2cfb15e9eb6a6239866cd592ff76d9e5f4432
+// input sha256 5c52789ceb81cc2f2a34d6fd4119b76941d2eae647521671af7ba944228b330a
 // texture engine and texture RAM registers of the Impact graphics subsystem
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -342,7 +342,7 @@ pub mod texture_size {
         }
     }
 }
-/// Written only by the client's texture-manager initialisation; the value written was not recovered. The diagnostic's mask is 26 bits. Its meaning is unk (inferred)
+/// The client writes 0, in a context setup list and again in a later state list (SI-with-texture command trace). The diagnostic's mask is 26 bits. Its me (inferred)
 pub mod texture_manager_init {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xf182;

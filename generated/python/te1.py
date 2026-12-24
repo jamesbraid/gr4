@@ -1,7 +1,7 @@
 """generated from devices/te1/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 6f81d4a6315abdf4128c8369a5d2cfb15e9eb6a6239866cd592ff76d9e5f4432
+input sha256 5c52789ceb81cc2f2a34d6fd4119b76941d2eae647521671af7ba944228b330a
 texture engine and texture RAM registers of the Impact graphics subsystem"""
 
 UNIT = 'te1'

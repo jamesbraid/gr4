@@ -2,7 +2,7 @@
 <!-- generated from devices/te1/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 6f81d4a6315abdf4128c8369a5d2cfb15e9eb6a6239866cd592ff76d9e5f4432 -->
+<!-- input sha256 5c52789ceb81cc2f2a34d6fd4119b76941d2eae647521671af7ba944228b330a -->
 <genxml unit="te1" prefix="TE" title="texture engine and texture RAM registers of the Impact graphics subsystem" from="driver readings">
   <doc>Texture engine and texture RAM registers and loader registers of the Impact graphics subsystem.</doc>
   <space name="te1_regs" unit="reg"/>
@@ -114,9 +114,9 @@ high nibbles of each pair, with the same value. Formerly txsize.</doc>
     <field name="width_log2" start="0" size="4" type="uint" grade="inferred"/>
   </struct>
   <struct name="TEXTURE_MANAGER_INIT" size="4" grade="inferred" from="driver readings" register="yes" offset="0xf182" access="rw" space="te1_regs" reset="unknown">
-    <doc>Written only by the client's texture-manager initialisation; the value written
-was not recovered. The diagnostic's mask is 26 bits. Its meaning is unknown.
-Formerly txtile.</doc>
+    <doc>The client writes 0, in a context setup list and again in a later state list
+(SI-with-texture command trace). The diagnostic's mask is 26 bits. Its meaning is
+unknown. Formerly txtile.</doc>
   </struct>
   <struct name="TEXTURE_LOD" size="4" grade="inferred" from="driver readings" register="yes" offset="0xf183" access="rw" space="te1_regs" reset="unknown">
     <doc>Level-of-detail clamp. The minimum level is sent as the level times 64, with six
@@ -159,8 +159,10 @@ initialisation. Its meaning is unknown.</doc>
   </struct>
   <struct name="MULTI_DIMENSIONAL_TEXTURE_ADDRESSING" size="4" grade="inferred" from="driver readings" register="yes" offset="0xf18a" access="rw" space="te1_regs" reset="unknown">
     <doc>Multi-dimensional texture addressing, 29 bits in the diagnostic's mask. Used
-for volume and four-dimensional textures only. The field layout is fitted to a
-single volume load and is inferred. Formerly mddma_cntrl.</doc>
+for volume and four-dimensional textures only. The field layout is fitted to the
+client's traced words and is inferred. Bit 0 is set for a pixel texture draw and
+cleared after it; bit 18 is set in the pixel texture words and clear in the
+ordinary textured draw words (inferred). Formerly mddma_cntrl.</doc>
     <field name="depth_term" start="26" size="4" type="uint" grade="inferred"/>
     <field name="block_pair_log2" start="23" size="3" type="uint" grade="inferred"/>
     <field name="size3_log2" start="14" size="4" type="uint" grade="inferred"/>

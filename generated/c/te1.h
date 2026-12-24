@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 6f81d4a6315abdf4128c8369a5d2cfb15e9eb6a6239866cd592ff76d9e5f4432 */
+/* input sha256 5c52789ceb81cc2f2a34d6fd4119b76941d2eae647521671af7ba944228b330a */
 /* texture engine and texture RAM registers of the Impact graphics subsystem */
 #ifndef TE_GEN_H
 #define TE_GEN_H
@@ -291,10 +291,10 @@
 #define TE_TEXTURE_SIZE_WIDTH_LOG2_INPLACE (TE_TEXTURE_SIZE_WIDTH_LOG2_MASK << TE_TEXTURE_SIZE_WIDTH_LOG2_SHIFT)
 
 /*
- * Written only by the client's texture-manager initialisation; the value
- * written
- * was not recovered. The diagnostic's mask is 26 bits. Its meaning is unknown.
- * Formerly txtile.
+ * The client writes 0, in a context setup list and again in a later state list
+ * (SI-with-texture command trace). The diagnostic's mask is 26 bits. Its
+ * meaning is
+ * unknown. Formerly txtile.
  */
 /* texture_manager_init: rw32, space te1_regs, reset unknown; driver readings */
 #define TE_TEXTURE_MANAGER_INIT_OFFSET               0xf182u /* inferred */
@@ -384,8 +384,11 @@
 /*
  * Multi-dimensional texture addressing, 29 bits in the diagnostic's mask. Used
  * for volume and four-dimensional textures only. The field layout is fitted to
- * a
- * single volume load and is inferred. Formerly mddma_cntrl.
+ * the
+ * client's traced words and is inferred. Bit 0 is set for a pixel texture draw
+ * and
+ * cleared after it; bit 18 is set in the pixel texture words and clear in the
+ * ordinary textured draw words (inferred). Formerly mddma_cntrl.
  */
 /* multi_dimensional_texture_addressing: rw32, space te1_regs, reset unknown;
  * driver readings */
