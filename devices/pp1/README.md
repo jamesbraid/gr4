@@ -39,3 +39,13 @@ Source: driver readings.
 | board wiring | [Board wiring](behaviour.md#board-wiring) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at f22f1c83f8e7 on 2026-12-24: 6 gaps fixed, 6 hardware-only, 5 model approximations listed below.
+
+- A cold reset clears the raster registers, with no power-on value in the source (QEMU `mgras.rst`, Reset). Partial: whether the raster state survives a warm reset.
+- The model dithers shaded RGB draws into 8-8-8-8 pixels with the 4 by 4 Bayer matrix whatever GL_DITHER says, and dithers 12-bit pixel pairs only under a fill-mode bit of its own that its GL front end sets (iris `iris-mgras/src/rss.rs` at 9cfac1c725a9, the engine pinned by QEMU's `subprojects/sgi-engines.wrap`). Partial: whether 12-bit and 4-4-4-4 pixels dither on a board.
+- One XMAP register file serves all PP1s (QEMU `mgras.rst`), while the board has an XMAP in each PP1 ([DAC and XMAP](../cmap/dac-and-xmap.md#xmap-access)).
+- The board table reports PP1 revision 0, 4 or 7 (QEMU `sgi-mgras.c`); this page leaves the XMAP revision read's 0-or-1 against bits 2:0 conflict open. Partial: that conflict.
+- The model reads the raster engine to PP1 link as a fixed in-sync word (`0x10101`) and the RDRAM data port as 8 for each raster engine present (QEMU `mgras.rst`), and has no RDRAM or RAC behaviour, so RDRAM start-up and calibration are not exercised. Partial: the RAC bit names, and whether `0x17e` and `0x17f` exist.
