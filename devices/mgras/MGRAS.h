@@ -466,7 +466,7 @@ typedef union {
  */
 
 /*
- * PP1 XMAP DCB Interface (0x1F060000 - Device 0; absolute address inferred)
+ * PP1 XMAP DCB Interface (device 7: 0x61C00 on the Indigo2, 0x71C00 on the crosstalk boards)
  *
  * Integrated into each PP1 (Pixel Processor) ASIC.
  * Provides per-pixel Window ID (WID / DID 0..31) decoding, buffer selection
@@ -510,7 +510,7 @@ typedef struct {
     uint8_t             pad9[0x400 - MGRAS_XMAP_RE_RAC - 4];
 } _pp1xmap;
 
-/* CMAP DCB Interface (0x1F061400, 0x1F061800, 0x1F061C00) */
+/* CMAP DCB Interface (devices 3 to 5: 0x60C00, 0x61000, 0x61400 on the Indigo2) */
 #define MGRAS_CMAP_ADDRLO       (MGRAS_DCB_CRS(0) | MGRAS_DCB_DATAWIDTH_1)
 #define MGRAS_CMAP_ADDR         (MGRAS_DCB_CRS(0) | MGRAS_DCB_DATAWIDTH_2 | MGRAS_DCB_ENCRSINC)
 #define MGRAS_CMAP_ADDRHI       (MGRAS_DCB_CRS(1) | MGRAS_DCB_DATAWIDTH_1)
@@ -541,7 +541,7 @@ typedef struct {
 } _MScmap;
 
 /*
- * TrueColor RAMDAC DCB Interface (0x1F061000 - Device 4)
+ * TrueColor RAMDAC DCB Interface (device 6: 0x61800 on the Indigo2)
  *
  * Analog Devices ADV7162 (inferred from its ID register) TrueColor 220 MHz triple 10-bit video RAMDAC.
  * Contains:

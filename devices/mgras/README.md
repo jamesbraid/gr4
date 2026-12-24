@@ -58,13 +58,24 @@ Source: driver and firmware readings.
 | software expectations (IRIX, PROM, Linux) | [The identity reads in the order IRIX makes them](board-identity.md#the-identity-reads-in-the-order-irix-makes-them), [the diagnostic's raster tests](ide-raster-tests.md#what-the-tests-do-not-settle) and [the GL client](../../software/opengl/gl-command-details.md#grades-and-sources) |
 | pixel formats and arithmetic | [Raster arithmetic table](raster-reference.md#table), [packed colour](packed-colour.md#the-visual-word-by-word) and [visual buffers](visual-buffers.md#building-blocks) |
 | algorithms | [Antialiased points and lines](antialiasing.md#lines) and [the two-engine row split](two-re.md#which-engine-draws-which-rows) |
-| errata and driver workarounds | [Contradictions found in the published documents](board-facts.md#contradictions-found) and [board facts, open conflicts](visual-buffers.md#limits-and-open-conflicts) |
+| errata and driver workarounds | [PP1 errata and driver workarounds](../pp1/behaviour.md#errata-and-driver-workarounds), [the revision B pixel processor voltage-margin workaround](../pp1/behaviour.md#revision-differences); for the published documents, [Contradictions found in the published documents](board-facts.md#contradictions-found) and [board facts, open conflicts](visual-buffers.md#limits-and-open-conflicts) |
 | board wiring | [Octane and Origin attachment](board-identity.md#octane-and-origin-attachment), [Origin XIO slot](origin-xio-slot.md#what-the-manuals-say) and [the second GIO slot](indigo2-second-board.md#naming-three-numberings-for-one-slot) |
+
+Unknown: what bit 7 of the DMA kick byte means. The two transfer pages name it differently ([unconditional start](../../software/kernel/host-transfer-tables.md#the-kick-byte-im_dma_cntl_stat), [conditional start](../../software/kernel/hq4-image-write.md#host-to-board-image-write-the-sequence)). The IRIX 6.5.7 standalone diagnostic sends it clear and annotates that clear value as an unconditional start, which reads against the first name; kernel and client bytes have it set. One transfer run on a board with the bit each way would settle it.
 
 Checklist: complete
 
 ## Cold read
 
-Last read at b8f5c39b8ed9 on 2026-12-23: 0 gaps fixed, 1 hardware-only, 1 model approximations listed below. Partial: same-directory pages (13, including two-re.md, video-sync.md, board-identity.md, prom-handoff.md, registers.md) not read; cross-directory software pages not followed.
+Last read at f22f1c83f8e7 on 2026-12-24: 3 gaps fixed, 2 hardware-only, 10 model approximations listed below.
 
-- Power-on state of the host interface, raster, texture, video and pixel-processor registers: the model starts them at zero and relies on the PROM writes.
+- Reset: host, raster, texture, video and pixel-processor state starts cleared; the DAC gets pixel mask 0xff and an identity gamma ramp.
+- PP1SELECT is stored but does not route; all four pixel processors share one XMAP register file.
+- SSI and ESSI run the Maximum engine, with texture those boards do not report.
+- Plain SSI reports product 2; captured two-engine boards print 3.
+- E-series boards run the first-generation engine.
+- An idle HQ status reads 0x53, with no source for bit 6; FIFO, bus and DMA status read 0.
+- FIFO, HQ program, DMA and privilege error interrupts are never raised.
+- The swap interrupt is raised when earlier draws finish; the board's timing is unknown.
+- Timing files with PLL control bit 2 set get a halved pixel clock, which the pages call unknown.
+- The GE program is never run; TRAM layout, filtering and most unfitted raster arithmetic are the engine's own.

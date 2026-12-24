@@ -113,7 +113,7 @@ opposite sense. The library source cannot say which build the board was designed
 | Value | Bits set | Who, when |
 |---|---|---|
 | `0x40` | 6 | kernel, start of timing set-up (`mgras_init.o` `0x1540`) and in `MgrasInitHQ` (`0x111c`) |
-| `0xc8`, `0xe8`, `0xe9` | 7 6 3 / 7 6 5 3 / 7 6 5 3 0 | the IP27 kernel build's timing writes (see [display timing](../../software/kernel/display-timing.md)); not in this IP30 archive |
+| `0xc8`, `0xe8`, `0xe9` | 7 6 3 / 7 6 5 3 / 7 6 5 3 0 | timing writes of the 6.5.22 and 6.5.30 builds, IP27 and IP30 alike (see [display timing](../../software/kernel/display-timing.md)); not in the older IP30 archive read here |
 | `0x09` | 3 0 | diagnostic, NTSC/PAL token path (`ide` `0x20844f58`); bit 3 matches the `DGTL_SYNC_OUT pulled up` message |
 | `0x60`, `0x62` | 6 5 / 6 5 1 | both: running value; the `0x62` pulses clock the pixel-clock doubler's serial program (`ide` `0x20864284`, kernel `0x71b4`) |
 | `0x64` | 6 5 2 | kernel genlock, sync output on |
