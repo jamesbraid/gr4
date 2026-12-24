@@ -75,12 +75,10 @@ extern "C" {
  * GE11 MICROCODE & CONTROL REGISTERS (Offset 0x40000 - 0x4003C)
  * ============================================================================
  *
- * Grade: the window base and the execution-control GO bit are used by the
- * PROM loader and the kernel's GE11 load routine (see "Loading and
- * starting" below). The other register names, bit positions, widths and
- * watermark defaults in this block have no binary read behind them in this
- * file, so their evidence is UNKNOWN until each is read from the kernel
- * graphics objects or the PROM loader code that touches it.
+ * These are engine-internal addresses, reached through the diagnostic address
+ * and data ports, not host addresses (image-container.md). The IDE
+ * diagnostic's register list gives the fifteen control addresses (README.md).
+ * Bit positions and watermark defaults are INFERRED (registers.toml).
  */
 #define GE11_UCODE_BASE                 0x200000    /* Microcode physical load address */
 #define GE11_UCODE_SIZE                 (64 * 1024) /* 64K words standard */
@@ -144,11 +142,10 @@ extern "C" {
 #define GE11_ROUTE_RE_TO_HQ             BIT(8)      /* Loop RSS output back to HQ3 */
 
 /*
- * The microcode entry-point addresses (reset vector, token dispatch loop,
- * command-FIFO loop, host read-back, context-switch dispatch, the pass and
- * fail report words) are UNKNOWN for the production program. They settle
- * by reading the module names in the 6.5.0 mgras_ge.u line table and the
- * entry addresses in mgras_geif.u.
+ * The production program starts at word 0, has no command dispatch table of
+ * its own and idles on a self-transfer at word 0x4A (INFERRED,
+ * geometry-tokens.md). Its pass and fail report words are UNKNOWN
+ * (README.md).
  */
 
 /*
@@ -220,10 +217,10 @@ extern "C" {
  *     re-read from those binaries;
  *   - programs keep 0xFFFE0000 (special registers) and 0xFFFF0000 (output
  *     window) as 18-bit values with bit 17 set;
- *   - UNKNOWN: whether integer add (unit-1 code 0x40) saturates, whether
- *     the address unit (F = 0x3F adds A and C) wraps at 18 bits, and the
- *     width of the integer multiply result (unit-2 code 0x0F). Settling
- *     takes a trace of a 6.5.0 word that overflows each unit.
+ *   - the IDE diagnostic expects a saturating integer add and an address
+ *     unit that wraps at 18 bits (program-format.md, software expectation);
+ *   - UNKNOWN: the width of the integer multiply result (unit-2 code 0x0F).
+ *     A trace of a 6.5.0 word that overflows it would settle it.
  *
  * Operation codes, unit 1 (M[6:0]; 0x7F idle) with their 6.5.0 production
  * counts. The codes and counts are read from the 6.5.0 programs. What each
@@ -471,7 +468,9 @@ extern "C" {
  *      coordinates (S, T, W). Computes span derivatives (dc/dx, dz/dx, ds/dx) and major
  *      edge stepping derivatives (dc/de, dz/de, ds/de).
  *    - RE4 Register Streaming (OFIFO):
- *      Streams setup registers directly into RE4 space (0x7C000):
+ *      Colour and depth values go to RE4 through the output window at
+ *      0xFFFF6800 plus the register index (INFERRED, ge-to-re-stream.md); how
+ *      the program writes the position and slope registers is UNKNOWN:
  *        * TRI_YMID (0x0004), TRI_YMIN (0x0005)
  *        * TRI_DXDY0 (0x0006/7), TRI_DXDY1 (0x0008/9), TRI_DXDY2 (0x000A/B)
  *        * TRI_X0 (0x0000), TRI_X1 (0x0001), TRI_X2 (0x0002), TRI_YMAX (0x0003)

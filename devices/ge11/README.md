@@ -74,6 +74,9 @@ Checklist: complete
 
 ## Cold read
 
-Last read at b8f5c39b8ed9 on 2026-12-23: 0 gaps fixed, 2 hardware-only, 1 model approximations listed below. Partial: same-directory pages eram-and-two-engines, ge-to-re-stream, geometry-tokens, image-container, pixel-program-and-state-words, program-format, vertex-token-path, registers.md and readings/ not read.
+Last read at f22f1c83f8e7 on 2026-12-24: 7 gaps fixed, 2 hardware-only, 4 model approximations listed below.
 
-- Reset value of every control register: the model starts them at zero.
+- The model never runs the GE11 program; it draws from the client's command words as OpenGL specifies.
+- The engine's control registers are not modelled; data-port writes outside a program download are dropped.
+- Program read-back returns the stored download words in pairs.
+- Load balancing between two geometry engines is not modelled.

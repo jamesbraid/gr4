@@ -37,6 +37,7 @@ Grades: a value read from the program is a **software expectation**; a pattern a
 | `0x6c00` to `0x6dff` | 2, 16 | `clear`, `copypixels`, `ctxSaveRE`, `fastpix`, `miscl`, `texload` | register write that also executes | inferred |
 | `0x7800`, `0x7c00` | 2, 4 and 2, 5 | `fog`, `texload`; `point`, `trigeom`, `tritex` family | as `0x6800` and `0x6c00` with bit 12 set; used by the textured-primitive and fog code | inferred |
 | `0x8000` | 1, 1 | `simulate` | unknown | unknown |
+| `0xd900` | 1, 1 | `attrib` | the low ten bits are `0x100`, `xfer_abort`; whether that decode holds at or above `0x8000` is unknown, and a trace of this store would settle it | unknown |
 
 **Register numbering.** For `0x6800 <= A < 0x8000`, `A & 0x1ff` is the number of a raster register in [registers.toml](../re4/registers.toml), and the loads agree with those registers' roles. Examples, with the loads in the program:
 
@@ -100,5 +101,5 @@ In `sync` (word `0x6e1f` to `0x6e22`) the program stores `0x000b0b00` and the wo
 | The packet layout inside a FIFO (header, tag bits, word order, the thread bit's place) | header-shaped immediates; the store forms; the sibling's output port width (a 64-bit data lane with a destination and a type) | the same trace |
 | What `A` bits 12, 11 and 14:13 mean beyond the groups above | prefix census and module use | a model of the raster interface |
 | Whether the engine's stream reaches each raster engine separately or on a shared bus | no engine number in any address; the select register is loaded by read-back code only | a two-engine board or model |
-| What the `0x0200`, `0x3000`, `0x4000`, `0x5000` and `0x8000` windows carry | module use only | a trace |
+| What the `0x0200`, `0x3000`, `0x4000`, `0x5000`, `0x8000` and `0xd900` windows carry | module use only | a trace |
 | Which raster registers each token writes, routine by routine | per-module summary only; a routine's own window loads cannot be bounded without its labels (every routine-extent attempt ran into the neighbouring routine) | the engine's routine labels, or a trace of the stream for each token |

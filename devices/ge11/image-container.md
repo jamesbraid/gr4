@@ -153,7 +153,6 @@ transaction.
 
 | Item | This page | GE11.h reading | Reading |
 |---|---|---|---|
-| Program word width | 72-bit words in 12-byte records (byte-exact, above) | program memory of 64K to 256K words of 64 bits | The measurement stands; the header figure has no stated source |
 | Sharing work between two engines | published description: load balancing by the fill of each engine's command FIFO | alternating primitives, round robin | Not exclusive: balancing by fill alternates when fills are equal. HQ3 versus HQ4 may differ. No trace of either |
 | Control block address | GE11.h puts a control block at `0x40000` to `0x40038` in HQ3 space | on HQ4, `0x040000` to `0x040030` holds the command and data FIFO thresholds (`0x040008` is the low-water mark) | **Established** by the 6.5.30 IP30 download routine's stores: the block is not on the host bus at all. Its addresses (`0x40000`, `0x40010`, `0x40018`, `0x40038`) are values stored to the engine's own diagnostic address port, with the data to its data port: `0x058044` and `0x058040` for engine 0, `0x05804c` and `0x058048` for engine 1 on HQ4 (the Indigo2 pair is `0x050044` and `0x050040`). So do not model the GE11.h offsets at host addresses; they overlap the HQ4 threshold block only in number |
 | Context slot size | `0x17c7` words on 6.5.22 | `0x1854` words in one 6.5.30 eviction trace | The slot size depends on the IRIX release |
