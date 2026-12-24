@@ -91,8 +91,12 @@ The pixel-processor fill-mode pixel type field and masks that IRIX 6.5.22 sends 
 | 8-bit colour index | `0x600` (or `0x500`) | masks `0xff`, `0xff000` |
 
 The 12-bit pair formats double-buffer inside one word rather than on a second page, even where a second page fits.
-gr4 traced no dither bit in the fill mode although the client sends the dither enable. The plane-mask registers
+The plane-mask registers
 split as 31:0 for planes A and B (`0x163`, `0x164`) and 35:32 in `0x162`, which also masks the overlay index.
+
+The diagnostic's RDRAM readback of an RGB 12,12,12 pixel is a different view: two 18-bit words with the components
+interleaved from bit 0 as green, red, blue, most significant first, the first word holding component bits 11:6 and the
+second bits 5:0 (**established** as the diagnostic's decode, IRIX 6.5.7 diagnostic source).
 
 **Depth and stencil.** The only layout IRIX 6.5.22 offers is 24-bit depth with 8-bit stencil in one 32-bit word,
 depth in 23:0 and stencil in 31:24. A depth `glReadPixels` returns `Z << 8 | Z >> 16` (full 32-bit scale) and a
@@ -112,9 +116,14 @@ board read-back of a known 4,4,4,4 or RGB12 pattern would settle them.
 software-renderer table (used by its generic span code, not the MGRAS path) and an X server table of 0 to 15 in
 transposed order. The diagnostic has a dither test but no table. The shipped host-interface and GE11 images hold no
 such permutation either, and neither they nor the host-interface listing contain the word "dither". The 6.5.30 tree
-ships no RE4 or pixel-processor microcode. The same search of `ge11_revB_HQ4.bin` and `hq3_revB_HQ4.bin` also tried floats scaled by 1, 1/16, 1/17, 1/32, 1/64 and 1/65 and found nothing; `mg_dither` has options for anti-aliasing, colour index and dither off. **Unknown** whether the geometry engine or the pixel processor applies
-dither, and the pattern (the diagnostic-table fit to a 4 by 4 ordered matrix on [the raster reference](../mgras/raster-reference.md) is an inference, not a held table). A board read-back of a dithered ramp, or the diagnostic's dither test traced for its
-expected values, would settle it.
+ships no RE4 or pixel-processor microcode. The same search of `ge11_revB_HQ4.bin` and `hq3_revB_HQ4.bin` also tried floats scaled by 1, 1/16, 1/17, 1/32, 1/64 and 1/65 and found nothing; `mg_dither` has options for anti-aliasing, colour index and dither off.
+
+The pixel processor does the dithering (**established**, OCTANE Technical Report p. 4-12, as
+[the raster reference](../mgras/raster-reference.md#13-dither) cites it), and the diagnostic's dither test turns on two
+dither-enable fields of the PP1 fill mode (**established**, IRIX 6.5.7 diagnostic source;
+no held header places their bits). **Unknown:** the bit
+positions and the pattern (the 4 by 4 ordered matrix on the raster reference is a fit, not a held table). A board
+read-back of a dithered ramp with each fill-mode bit set in turn would settle both.
 
 ## RE4 registers not covered elsewhere
 
@@ -125,13 +134,28 @@ expected values, would settle it.
 | `0x00c` to `0x012`, `0x146` | antialiased-line start, end, deltas, subpixel adjustment and configuration | roles inferred, formats unknown |
 | `0x040` to `0x044` | integer line start and end (y in 31:16, x in 15:0), two error increments, initial error with octant; RE4 computes these itself when set-up bit is set | inferred |
 | `0x048`, `0x049` | block move delta (dy, dx) and saved octant; block copy's grammar stays unknown | inferred |
-| `0x15a`, `0x15b` | line stipple pattern (16 bits) and repeat | inferred |
+| `0x15a`, `0x15b` | line stipple pattern (a full 32-bit word; [the register page](registers.md#register-line_stipple_pattern)) and stipple control (count, repeat and length fields) | established (pattern width, as software writes it); inferred (control fields) |
 | `0x15e`, `0x15f` | RE status and a context toggle strobe | inferred |
 
 The window mode: the kernel builds it from the mask enables in bits 3:0 (mask k sets bit k minus 1) OR `1 << 4`, so
-windows of one to four rectangles get `0x11`, `0x13`, `0x17`, `0x1f`; another path writes `0x23`. Masks combine as
-the union of the enabled rectangles (inferred); the reading in [RE4.h](RE4.h) (`RE4_WINMODE_INSIDE`, one inside flag per mask in bits 7:4, with the positions for masks 2 to 4 assumed there from mask 1) contradicts the
-kernel's words, which set only bit 4 with four masks enabled.
+windows of one to four rectangles get `0x11`, `0x13`, `0x17`, `0x1f`; another path writes `0x23`. The IRIX 6.5.7 PROM
+graphics library names four inside-or-outside flags beside the four enables and starts all four at "out"
+(**established** for the names), and the X server's `0x11` puts mask 1's flag at bit 4
+([clipping](../../software/xsgi/clip-and-window-ids.md)). **Inferred:** the flags of masks 2 to 4 are bits 5 to 7, 1
+meaning inside. The kernel's words are context-image words, and whether the geometry engine copies them unchanged into
+this register is **unknown**. Copied unchanged, `0x13` to `0x1f` would keep pixels inside mask 1 and outside the other
+enabled masks. That fits traced context images holding the whole window in mask 1 and each covered part in a later mask
+(software expectation seen in a model run, QEMU `docs/system/mips/sgi/hardware/mgras.rst` at `632d1149b12c`), but not
+a reading of the masks as separate visible rectangles
+([the covered-window sample](../../software/opengl/gl-commands.md#kernel-context-image-and-eviction)). **Unknown:**
+which the board does, what `0x23` does and how overlapping masks combine; a board read-back of a fill under each word
+would settle it.
+
+**Start-up values.** The IRIX 6.5.7 PROM graphics library writes, as software start values
+and not hardware resets: scissor registers all ones, window origin 0, texture-environment and fog colours 0, the four
+screen masks to the last pixel of the screen, window mode with no mask enabled, transfer masks and line stipple
+pattern all ones, stipple length `0xf` with counts 0, Z 0, and a transfer mode with only the read-mask flag set among
+the flags (**established** as writes).
 
 ## The one-word packet to register 0x268
 
@@ -142,7 +166,7 @@ The PROM and the kernel both send `0x001a6804` with payload 0 to the main port. 
 |---|---|---|
 | The header decodes by the public framing, `0x00180004 \| reg << 8` with execute adding `0x400` to the register field (`0x00040000` in the header word, as in the worked packets on [the 2D transactions page](2d-transactions.md#numeric-fifo-packets)), as a state write of one word to register `0x268`: `0x1a68` is `0x1800 \| 0x268`, execute clear, count 4 | established as arithmetic | the two public drivers build the header this way for registers up to 9 bits |
 | Register `0x268` is named in the diagnostic's table as `Z_HI_LOW`, mask `0x7ff`; the other `0x2xx` entries are the `0x0xx` pair each plus `0x200` | established as a name | the diagnostic's table |
-| The diagnostic writes `0x268` as a double store of two data words, and its register table names it as the double view of `0x068` (`Z_HI`, mask `0x7ff`) with `0x069` (`Z_LOW`, mask `0x3ffffff`) | established for the double store and the name; that the two words land in `0x068` then `0x069` is inferred | the diagnostic's start-up code and table, gr4's extended register view |
+| The diagnostic writes `0x268` as a double store of two data words, and its register table names it as the double view of `0x068` (`Z_HI`, mask `0x7ff`) with `0x069` (`Z_LOW`, mask `0x3ffffff`) | established: the first word goes to `0x068`, the second to `0x069` | the diagnostic's start-up code and table, and its raster register test, which reads the pair back ([command formats](../../software/opengl/gl-commands.md)) |
 | The register field of a header is bits 9:0, bit 10 is execute, bit 11 is set by every public driver | established as the software's use; the board's decode is unknown | the diagnostic's formula, PROM and kernel packets |
 | Whether bit 9 is a register-number bit or selects the paired view of `n & 0x1ff` | unknown, not observable | every defined register behaves identically under either reading |
 | Registers `0x2d0` to `0x3ff` exist | unknown | no source names one; the host window `0x02c000` to `0x02cfff` holds 1,024 slots, so it does not bound the count |
@@ -199,6 +223,10 @@ inferred from this reading alone). The client's register 5 word as the emulator 
 sources read, and the 6.5.30 listing writes the slot there; that register 5 is a start is **inferred** from its place after
 the kick in a read and before it in a write. No caller read writes a 9 before the kick (**established** for the callers
 read; the Octane X server's own DMA read routine in `impactsr.so` was not read).
+
+The IRIX 6.5.7 diagnostic's own raster read writes `8`, the IR alias, then `9`, and its author's note says the DMA
+starts after the last write ([raster DMA read start](../../software/opengl/gl-commands.md#raster-dma-read-start),
+software expectation).
 
 Register 6 is a DMA type word of class `0x0a` (the public driver names it and writes `0xc` for host to board, `0xa` for
 reads); its bits are **unknown**. What starts the transfer is **unknown**: the one rule that fits every order is that it

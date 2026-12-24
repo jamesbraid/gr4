@@ -45,7 +45,9 @@ Checklist: complete
 
 ## Cold read
 
-Last read at b8f5c39b8ed9 on 2026-12-23: 0 gaps fixed, 2 hardware-only, 2 model approximations listed below. Partial: raster-state.md, transfer-mode.md, zoom-and-line-flags.md, 2d-transactions.md and registers.md not read.
+Last read at f22f1c83f8e7 on 2026-12-24: 10 gaps fixed, 12 hardware-only, 4 model approximations listed below. Partial: whether the geometry engine's program uses the diagnostic's triangle set-up arithmetic and rounding, the texture iterator formats, and which client routine splits a `glReadPixels` row (each needs a trace or a further disassembly).
 
-- Reset value of the raster state registers: the model starts them at zero.
-- Writes to unimplemented registers 0x2d0 to 0x3ff: the model ignores them, which the page leaves unknown.
+- Drawing rules not fitted to the diagnostic's stored tables (depth, points, blends, logic operations) are the model's own.
+- The model's pixel memory layout is its own.
+- A data-port read of one-byte colour-index pixels returns them in the high end of the first word, then zero.
+- The model dithers with thresholds fitted to the diagnostic's three colour tables.

@@ -40,20 +40,19 @@ transfer of a known two-pixel image with each of bits 17, 18 and 21 set alone.
 
 ## What glReadPixels sends
 
-Read in `__glMgrDoReadPixels` (6.5.13f at 0x0da58880, 6.5.30m at 0x0d9688d0; same instruction sequence in both). The
-routine rewrites the library's shadow of the transfer-mode word (context offset 0x9A2C): bits 3:0 from a per-context
-type byte (offset 0x7BF8), bits 7:4 from the low nibble of the GL format enumerant (GL_RED 0x1903 gives 3, GL_RGBA
-0x1908 gives 8), bits 10:8 cleared, bits 16:14 from a byte at context offset 0x7C1D masked with 7, and bit 18 cleared.
-Bits 23 and 22 are left as the library default (opaque, ABGR). **Established.**
+Two routines of the client write the word. Addresses are in the IP28GR432 `libGLcore.so` (SHA-256 prefix
+`eca0027567a5ae88`).
 
-So `0xc10080` is RGBA, one-byte components, no begin skip, a stride skip of 4 bytes, and `0xc10480` is the same with a
-begin skip of 4. A GL client DMA read that splits a row into an 8-byte-aligned part and a remainder sends the first
-form for the aligned part and the second for the remainder whose destination address ends in 4 (observed words, e.g.
-1265 columns at destination offset `0xd68` then 15 columns at `0x212c`; destination `0xd68` ends in 0 and `0x212c` in
-4). That **bits 10:8 carry the destination address modulo 8 of the part** is the reading that fits those words and the
-field name; the code that writes the field back into the shadow, and the one that splits the row, were not found in
-either build. **Inferred.** The byte at 0x7C1D (observed 4 for a row whose last part is one 4-byte pixel and 0 for a
-multiple of 8) is likewise open.
+- `__glMgrDoReadPixels` (0xda86564; the 6.5.13f build at 0x0da58880 and 6.5.30m at 0x0d9688d0 have the same
+  sequence) sets defaults in the shadow word: bits 3:0 from the pixel descriptor's type code, bits 7:4 from the low
+  nibble of the GL format (GL_RED 0x1903 gives 3, GL_RGBA 0x1908 gives 8), bits 10:8 cleared, bits 16:14 from a
+  descriptor byte, bit 18 cleared. Bits 23 and 22 stay at the library default (opaque, ABGR). **Established.**
+- `__glMgrRE4DMARd` (0xdae389c) then dispatches by type. Its integer-type path (0xdadff28 to 0xdae002c) rewrites both
+  skip fields before it writes register `0x159`: **bits 10:8 = destination address mod 8** and **bits 16:14 = (host row
+  stride - bytes in a row) mod 8**. It also writes the transfer size (`0x153`) and the block corners (`0x046`, `0x047`).
+  **Established.** The float-type paths were not needed for this and are not described.
 
-Unknown: how the client derives bits 10:8 and 16:14 for a split read, would be settled by reads to destinations with
-each low-three-bit value 1 to 7 and row lengths of each size modulo 8, recording the words.
+A split GL read at width 1280 (stride 5120 bytes) shows both: 1265 RGBA-byte columns at destination offset `0xd68`
+send `0xc10080` (address mod 8 = 0, padding 60 mod 8 = 4), and the 15-column remainder at `0x212c` sends `0xc10480`
+(address mod 8 = 4, padding 5060 mod 8 = 4), assuming the buffer is 8-byte aligned. **Unknown:** which routine splits
+the row, not needed for the fields; a disassembly of the callers of `__glMgrRE4DMARd` would settle it.

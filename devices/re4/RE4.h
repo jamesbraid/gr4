@@ -119,8 +119,8 @@ extern "C" {
 #define RE4_REG_DBX                 0x0065      /* dBlue/dX span slope */
 #define RE4_REG_DAE                 0x0066      /* dAlpha/dEdge slope */
 #define RE4_REG_DAX                 0x0067      /* dAlpha/dX span slope */
-#define RE4_REG_Z_HI                0x0068      /* Z depth start (high 16 bits) */
-#define RE4_REG_Z_LOW               0x0069      /* Z depth start (low 16 bits) */
+#define RE4_REG_Z_HI                0x0068      /* Z depth start, high part (11 bits) */
+#define RE4_REG_Z_LOW               0x0069      /* Z depth start, low part (26 bits) */
 #define RE4_REG_DZX_HI              0x006A      /* dZ/dX span slope (high) */
 #define RE4_REG_DZX_LOW             0x006B      /* dZ/dX span slope (low) */
 #define RE4_REG_DZE_HI              0x006C      /* dZ/dEdge slope (high) */
@@ -214,7 +214,8 @@ extern "C" {
  * with "execute" (direct window +0x1000, or HQ_CMD_RSS_EXECUTE) runs the IR
  * after the write lands. Fields: opcode (bits 3:0), setup
  * (bit 4: compute the primitive's setup from its start/end registers),
- * first and last line endpoint flags (positions not known yet).
+ * first (bit 5) and last (bit 6) line endpoint flags (the Octane
+ * diagnostic's instruction write routine; zoom-and-line-flags.md).
  *
  * Opcodes, from the X server and GE11 ucode:
  *   0x0  RE4_IR_OP_AREA_LTOR: 3D triangle area fill whose spans walk Left-to-Right
@@ -319,6 +320,8 @@ extern "C" {
  */
 #define RE4_IR_OPCODE_MASK          0x0000000F
 #define RE4_IR_SETUP                BIT(4)
+#define RE4_IR_EPF_FIRST            BIT(5)
+#define RE4_IR_EPF_LAST             BIT(6)
 #define RE4_IR_OP_AREA_LTOR         0x0         /* Triangle area: Left-to-Right spans */
 #define RE4_IR_OP_AREA_RTOL         0x1         /* Triangle area: Right-to-Left spans */
 #define RE4_IR_OP_GL_LINE           0x2         /* OpenGL subpixel line */
@@ -408,8 +411,9 @@ extern "C" {
  * glReadPixels of RGBA bytes in two parts (6.5.13f and 6.5.30m, traced): 0xC10080 at
  * destination offset 0xD68 then 0xC10480 at 0x212C, and 0xC00080 then 0xC10480.
  * Bit 16 is bit 2 of the stride skip (4 bytes); the library clears 18 and 10:8
- * and sets 16:14 from a per-context byte; 10:8 matches the destination offset &
- * 7 (inferred). See questions/README.md entry 17.
+ * and sets 16:14 from a descriptor byte, then its DMA read routine sets 10:8 to
+ * the destination address mod 8 and 16:14 to (row stride - row bytes) mod 8
+ * (established, the OpenGL client library's code; transfer-mode.md).
  *   23    always set for pixel draws (the bitmap-opaque bit)
  * Host components are the framebuffer's top bits (no rounding) when
  * reading wider than the framebuffer stores, and truncated when writing.
@@ -418,14 +422,15 @@ extern "C" {
  *
  * Zoom (XFRFACTOR 0x155, XFRINITFACTOR 0x154): the factor is 8.8 fixed
  * point (256 = 1). The GE does the y zoom (1 / zoom_y) and the integer
- * part of an x replication; the raster engine samples source pixel
- * floor((2j + 1) * f / 512) for destination column j (pixel centres),
- * zooming or decimating. The direction and extents of the destination
+ * part of an x replication; the raster engine is thought to sample source pixel
+ * floor((2j + 1) * f / 512) for destination column j (pixel centres; UNVERIFIED,
+ * see zoom-and-line-flags.md), zooming or decimating. The direction and extents of the destination
  * come from ERAM 0xDA8 (HQ3.h): a negative zoom shows there as x1 < x0
  * or y1 < y0.
  */
 #define RE4_XFRMODE_COMP_TYPE_MASK  (0xF << 0)
 #define RE4_XFRMODE_FORMAT_MASK     (0xF << 4)
+/* The next four are early guesses; only CI8 agrees with the traced format list above. */
 #define RE4_XFRMODE_FORMAT_CI8      (0 << 4)    /* 8-bit Color Index */
 #define RE4_XFRMODE_FORMAT_RGBA16   (1 << 4)    /* 16-bit RGBA (5551 or 4444) */
 #define RE4_XFRMODE_FORMAT_RGBA32   (2 << 4)    /* 32-bit RGBA / TrueColor */

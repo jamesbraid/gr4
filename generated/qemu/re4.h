@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 e3cd206ae89298226d6583468d27fcdb992e3573dd03ea867c608e27f74d6c2d */
+/* input sha256 05c77e6a6f50d83148aa74c2df2c6d52477632fa4d445283c553bf853329f1ed */
 /* raster engine register contract for the Impact graphics */
 /* Names are MGRAS_RE4_*; name source: ours. */
 /* A register-indexed space has _INDEX numbers, not byte offsets. */
@@ -50,6 +50,8 @@
 #define MGRAS_RE4_AALINE_ADJUST_INDEX 57362 /* inferred */
 
 #define MGRAS_RE4_INSTR_INDEX 57363 /* established */
+FIELD(MGRAS_RE4_INSTR, ENDPOINT_LAST, 6, 1) /* established */
+FIELD(MGRAS_RE4_INSTR, ENDPOINT_FIRST, 5, 1) /* established */
 FIELD(MGRAS_RE4_INSTR, SETUP, 4, 1) /* established */
 FIELD(MGRAS_RE4_INSTR, OPCODE, 0, 4) /* established */
 #define MGRAS_RE4_INSTR_OPCODE_AREA_LEFT_TO_RIGHT 0 /* established */

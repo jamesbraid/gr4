@@ -1,7 +1,7 @@
 <!-- generated from devices/re4/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 e3cd206ae89298226d6583468d27fcdb992e3573dd03ea867c608e27f74d6c2d -->
+<!-- input sha256 05c77e6a6f50d83148aa74c2df2c6d52477632fa4d445283c553bf853329f1ed -->
 
 # raster engine register contract for the Impact graphics
 
@@ -154,10 +154,14 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 Instruction register. A write that asks for execution runs the primitive
 it selects after the value lands. A second number reaches the same
-register for the 2D primitives.
+register for the 2D primitives. The two line endpoint flags, bits 5 and 6, are
+placed from the Octane diagnostic's instruction write routine
+(zoom-and-line-flags.md); what the board does with them is inferred.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
+| 6 | `endpoint_last` | established |  | driver and traffic readings |  |
+| 5 | `endpoint_first` | established |  | driver and traffic readings |  |
 | 4 | `setup` | established |  | driver and traffic readings |  |
 | 3:0 | `opcode` | established | area_left_to_right=0, area_right_to_left=1, aaline=2, point=4, line=5, block=8 | driver and traffic readings |  |
 
@@ -433,9 +437,12 @@ mode 2 in bits 7:4 (established; what mode 2 does is unknown). The X server
 draws each primitive once per clip box, with 0x11 written here for each box and
 0 after the last one (established, X server listing). That the raster engine
 keeps only pixels inside the enabled boxes is inferred from that redraw.
-The per-mask inside flags in the fields below are not settled. The kernel sets
-only bit 4 when four masks are enabled, which fits one mode field in bits 7:4
-better. The shipped library source names the four enables and four inside-or-outside
+Those are context-image words; whether the geometry engine copies them unchanged
+into this register is unknown. Traced context images of partly covered windows
+hold the whole window in mask 1 and each covered part in later masks, which fits
+bit 4 alone meaning inside mask 1 and outside the others (software expectation
+seen in a model run; QEMU docs/system/mips/sgi/hardware/mgras.rst at
+632d1149b12c). The shipped library source names the four enables and four inside-or-outside
 fields, sets all four inside-or-outside fields to its "out" value at start-up
 and the kernel object stores 0 there, so out is 0 and inside is 1 (established:
 source names and the object's literal for the register).
@@ -508,15 +515,14 @@ the diagnostic's start-up sets (EnableReadMask 1, all other flags 0; the
 client library's default word has bit 18 set and bit 17 clear), inferred.
 By their names, begin skip bytes counts bytes at the start of a row that are
 not pixel data and stride skip bytes counts pad bytes between rows; the
-words a split GL read sends (0xc10080 for a part ending at an 8-byte
-boundary, 0xc10480 for a part whose destination address ends in 4) fit
-begin skip bytes = destination address mod 8 (inferred). For a GL read the client clears 10:8, sets 16:14 from a
-per-context byte and clears bit 18 (so 0x10000 is a stride skip of 4 bytes).
+client's DMA read routine sets begin skip bytes to the destination address mod
+8 and stride skip bytes to (host row stride - bytes in a row) mod 8
+(established, the OpenGL client library's code; transfer-mode.md), which gives the
+traced words 0xc10080 and 0xc10480 (0x10000 is a stride skip of 4 bytes).
 Bit 19 is set by the client only for a whole-number x zoom above 1 and bit 20
 for every other zoom except 1 (below 1, or non-whole above 1), neither at
 zoom 1 (established, client library; see xfer_zoom_step), so bit 20 marks the
-step form of the zoom words, not only a zoom below 1. Where the client sets
-10:8 for the unaligned part of a split read was not found (unknown).
+step form of the zoom words, not only a zoom below 1.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
