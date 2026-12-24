@@ -41,10 +41,19 @@ Rectangular RGBA8 volumes (enabled and cleared `0x18a`; each pair differs by bit
 width and height deltas for the listed shapes only. At 64 texels wide the ordinary MDDMA words were `0x08800918` and
 `0x08800998` and the enabled pixel words `0x08840919` and `0x08840999` (depth four).
 
-The first record's `0x18a` bit meanings are **unknown**: the values are client words, not decoded fields. Where
+The `0x18a` values are client words; [their decode](#what-the-0x18a-words-encode) is inferred. Where
 volume sampling was exercised in an emulator the client's output matched at the sizes tested (up to 64 by 64 by 4
 and 32 by 32 by 16 and 16 by 16 by 64, each 65,536 source bytes); that bound is a limit of the emulator's storage,
 not a texture-RAM capacity.
+
+## What the `0x18a` words encode
+
+**Inferred** from the words above and the 128 by 128 by 64 load on [the traces page](texture-traces.md#volume-loads).
+Bits 5:2, 9:6 and 13:10 are log2 of the volume's width, height and depth for every listed shape (2 by 8 by 2 gives 1, 3,
+1; 8 by 2 by 4 gives 3, 1, 2). Bits 25:23 are 0 for the small volumes, 1 for the 64-wide ones and 3 for 128 by 128.
+Bits 29:26 equal bits 25:23 plus log2 depth, less one, in every word (15 for one slice, `0x3c040045`, whose bit 29 falls outside the diagnostic's 29-bit mask). By the same
+decode the two 64-wide shapes are 64 by 16 by 4 and 64 by 64 by 4. Bit 0 is set for the pixel texture draw and cleared
+after it. Bit 18 is set in every pixel texture word and clear in every ordinary draw word.
 
 ## Texture colour table
 
@@ -80,6 +89,6 @@ with distinct alpha values would settle it.
 ## What is not shown
 
 Texture storage layout inside a volume, the physical capacity of texture RAM for volumes, the board's sampling
-arithmetic and the meaning of every `0x18a` bit stay **unknown**. A capture on a board, or the diagnostic's volume tests
+arithmetic and what the board does with `0x18a` stay **unknown**. A capture on a board, or the diagnostic's volume tests
 decoded, would settle them. Float readback of rows of 48 or more RGBA floats failed in the emulator and is not a board
 statement.

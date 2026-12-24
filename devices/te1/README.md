@@ -45,7 +45,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at f22f1c83f8e7 on 2026-12-24: 7 gaps fixed, 2 hardware-only, 5 model approximations listed below. Partial: the volume, perfly, town-database, pixel-texture and 6.5.22 trace words were not re-read (their raw traces were not found in the held mgras evidence; a new trace of each scene would settle them); registers.toml still says the value written to TXTILE was not recovered, though a held trace shows 0, and needs a regeneration.
+Last read at e8f9ec56f479 on 2026-12-24: 2 gaps fixed, 2 hardware-only, 5 model approximations listed below. Partial: whether the `perfly`, town-database, volume and pixel texture trace words were transcribed exactly (their raw traces are not held; a new trace of each scene would settle it).
 
 - Reset state: the model starts TRAM zeroed and the texture base at zero.
 - Out-of-range block numbers and table indices wrap (256 pages, 32 entries); the board's behaviour is unknown.

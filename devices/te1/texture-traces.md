@@ -17,6 +17,11 @@ word makes the board do is **inferred** unless stated, because an emulator trace
 a board does. The gr4 readings (public gr4 workspace commit `494e4f78558ecdc06f4f43fa77d5c99fcd95b4a2`, `TE1.h`)
 come from IRIX 6.5.22 traces on its own Indigo2 emulator and are **inferred**.
 
+The raw SI-with-texture traces held are those of small 2D test scenes. The words from the `perfly`, town-database,
+volume and pixel texture runs are carried from notes taken in those sessions. **Unknown:** whether each was
+transcribed exactly; a new trace of each scene would settle it. The 6.5.22 words can be checked against the comments
+in `TE1.h` at the gr4 commit.
+
 ## Detecting texture RAM
 
 `MgrasGatherInfo` reads two 32-bit words once each at attach and keeps only the top byte of each: `0x072488`
@@ -191,7 +196,7 @@ sends for that level (`0`, `4`, `0xc` for level 0 of three textures) and the fif
 
 A volume loads slice by slice. The traced 64-deep volume used TEXMODE2 `0x8101c4`, TXSIZE `0x307778`, TL_MODE
 `0x34026` and TL_SPEC `0x780`, with 64 brackets of two 64 by 128 transfers (block pairs). MDDMA_CNTRL (`0x18a`) was
-`0x218019dc`; its field split (25:23 and 29:26) is **inferred** from this one sample.
+`0x218019dc`; [its field split](pixel-texture-captures.md#what-the-0x18a-words-encode) is **inferred**.
 
 ## Kernel and client save and restore
 

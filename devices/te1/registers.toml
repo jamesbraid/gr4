@@ -67,9 +67,9 @@ width = 32
 grade = "inferred"
 space = "te1_regs"
 doc = """
-Written only by the client's texture-manager initialisation; the value written
-was not recovered. The diagnostic's mask is 26 bits. Its meaning is unknown.
-Formerly txtile."""
+The client writes 0, in a context setup list and again in a later state list
+(SI-with-texture command trace). The diagnostic's mask is 26 bits. Its meaning is
+unknown. Formerly txtile."""
 
 [registers.texture_lod]
 name_source = "ours"
@@ -176,8 +176,10 @@ grade = "inferred"
 space = "te1_regs"
 doc = """
 Multi-dimensional texture addressing, 29 bits in the diagnostic's mask. Used
-for volume and four-dimensional textures only. The field layout is fitted to a
-single volume load and is inferred. Formerly mddma_cntrl."""
+for volume and four-dimensional textures only. The field layout is fitted to the
+client's traced words and is inferred. Bit 0 is set for a pixel texture draw and
+cleared after it; bit 18 is set in the pixel texture words and clear in the
+ordinary textured draw words (inferred). Formerly mddma_cntrl."""
 
 [registers.multi_dimensional_texture_addressing.fields]
 size0_log2 = { bits = [5, 2], grade = "inferred" }

@@ -279,8 +279,9 @@ Level of detail, approximated from OpenGL 1.2.1 section 3.8.5:
 - MDDMA_CNTRL is used for volume and four-dimensional textures only. Its four
   4-bit size fields hold log2 of the four sizes, bits 25:23 hold the log2 of the
   blocks a pair of slices takes, and bits 29:26 hold that plus the log2 depth, less
-  one. Inferred: the layout is fitted to one volume load, and no other load was
-  read.
+  one (15 for a single slice). Inferred: the layout is fitted to the client's
+  traced words for volumes of several shapes ([the words and their
+  decode](pixel-texture-captures.md#what-the-0x18a-words-encode)).
 - A volume loads one slice per bracket (`0x9b00` to `0x9c00`). The client keeps a
   parity bit and advances its block word after each odd slice. Established from
   the client's loop. What places each slice in the block is unknown.
