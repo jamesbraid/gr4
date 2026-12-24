@@ -35,7 +35,7 @@ No firmware, microcode or FPGA image is loaded: no routine for it exists in the 
 ## Byte order and access widths
 
 - The guest is big-endian. VGI1 registers are 8 bytes wide and are read and written with one 8-byte access; the identification register therefore reads as the bytes `00 00 00 00 00 00 RR 11` at offsets 0 to 7, and the 32-bit read at offset 4 returns `0x0000RR11` in the guest's order. Software expectation (the driver's 8-byte load and a big-endian guest; no measurement).
-- Every DCB register of the five blocks (AB, CC, GAL, TMI inside GAL, CSC) is a byte. The block's direct registers sit at a stride of `0x80` from offset 8 within it. 16-bit TMI values are written as two bytes through the indirect pair. The CSC table and coefficients go low byte first. Established.
+- Every DCB register of the four blocks (AB, CC, GAL and CSC; TMI sits inside GAL) is a byte. The block's direct registers sit at a stride of `0x80` from offset 8 within it. 16-bit TMI values are written as two bytes through the indirect pair. The CSC table and coefficients go low byte first. Established.
 - The two descriptor and data-address registers hold 64-bit values; a model must not split them into 32-bit halves. Established for width. The bit layout is on the README page (section 4); the `dataaddr` units remain unknown there.
 
 ## Interrupts and DMA
@@ -106,4 +106,4 @@ No firmware, microcode or FPGA image is loaded: no routine for it exists in the 
 | CSC arithmetic and the setup-word format codes | chip manual, or known-table load with pixel read-back |
 | Which flex-cable lines carry the display control bus | schematic or board photograph with pinout |
 | What the two cache switches and the revision-1 pokes change | trace of the driver's completion path and revision-1 board behaviour |
-| Whether the PROM writes the video option at all | answered for the stock IP30 PROM 4.17 (see [software expectations](#software-expectations)); other PROM revisions are not held |
+| Whether the PROM writes the video option at all (partly answered: a constant scan of the stock IP30 PROM 4.17 finds no store of `0x4210`, inferred, see [software expectations](#software-expectations)) | a scan of other PROM revisions, or a trace of their boot writes |
