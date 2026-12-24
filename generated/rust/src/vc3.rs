@@ -1,7 +1,7 @@
 // @generated from devices/vc3/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 1e2553171dff431f953432445fee062bbff2ba336161b63d9b3f6ff2c867a799
+// input sha256 75bc313daaeba1db5f6fef2cdae5e391fa778261cc198b13c8e6ecf0bc5fde19
 // VC3 video controller registers of the Impact graphics subsystem
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -107,7 +107,7 @@ pub mod vt_lines_run {
     pub const WIDTH: u32 = 16;
     pub const OFFSET: u64 = 0xa;
 }
-/// Current vertical line. The kernel reads it (the only numbered register it reads); the diagnostic's register test also writes walking patterns here and (established)
+/// Current vertical line. The kernel reads it, and with `config` for the revision these are the only numbered registers it reads; the diagnostic's regist (established)
 pub mod vert_line_count {
     pub const WIDTH: u32 = 16;
     pub const OFFSET: u64 = 0xb;

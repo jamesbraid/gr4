@@ -2,7 +2,7 @@
 <!-- generated from devices/vc3/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 1e2553171dff431f953432445fee062bbff2ba336161b63d9b3f6ff2c867a799 -->
+<!-- input sha256 75bc313daaeba1db5f6fef2cdae5e391fa778261cc198b13c8e6ecf0bc5fde19 -->
 <genxml unit="vc3" prefix="VC3" title="VC3 video controller registers of the Impact graphics subsystem">
   <doc>Video timing, hardware cursor and display-ID controller on the display bus. Its internal
 registers are numbered 0 to 31 and are reached through a small set of ports in the chip's
@@ -66,7 +66,7 @@ repository legend; a bit named in a header and never seen used is inferred.</doc
     <doc>Video timing run count of lines. Walking-pattern read-back is expected.</doc>
   </struct>
   <struct name="VERT_LINE_COUNT" size="2" grade="established" register="yes" offset="0xb" access="rw" space="vc3_index" reset="unknown">
-    <doc>Current vertical line. The kernel reads it (the only numbered register it reads); the diagnostic's register test also writes walking patterns here and expects them back, which is odd for a running counter and is recorded as the software's expectation.</doc>
+    <doc>Current vertical line. The kernel reads it, and with `config` for the revision these are the only numbered registers it reads; the diagnostic's register test also writes walking patterns here and expects them back, which is odd for a running counter and is recorded as the software's expectation.</doc>
   </struct>
   <struct name="CURS_TBL_PTR" size="2" grade="established" register="yes" offset="0xc" access="rw" space="vc3_index" reset="unknown">
     <doc>Cursor table pointer. Walking-pattern read-back is expected.</doc>

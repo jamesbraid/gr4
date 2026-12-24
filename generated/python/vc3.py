@@ -1,7 +1,7 @@
 """generated from devices/vc3/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 1e2553171dff431f953432445fee062bbff2ba336161b63d9b3f6ff2c867a799
+input sha256 75bc313daaeba1db5f6fef2cdae5e391fa778261cc198b13c8e6ecf0bc5fde19
 VC3 video controller registers of the Impact graphics subsystem"""
 
 UNIT = 'vc3'

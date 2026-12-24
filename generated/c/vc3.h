@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 1e2553171dff431f953432445fee062bbff2ba336161b63d9b3f6ff2c867a799 */
+/* input sha256 75bc313daaeba1db5f6fef2cdae5e391fa778261cc198b13c8e6ecf0bc5fde19 */
 /* VC3 video controller registers of the Impact graphics subsystem */
 #ifndef VC3_GEN_H
 #define VC3_GEN_H
@@ -126,10 +126,10 @@
 #define VC3_VT_LINES_RUN_OFFSET                      0xau /* established */
 
 /*
- * Current vertical line. The kernel reads it (the only numbered register it
- * reads); the diagnostic's register test also writes walking patterns here and
- * expects them back, which is odd for a running counter and is recorded as the
- * software's expectation.
+ * Current vertical line. The kernel reads it, and with `config` for the
+ * revision these are the only numbered registers it reads; the diagnostic's
+ * register test also writes walking patterns here and expects them back, which
+ * is odd for a running counter and is recorded as the software's expectation.
  */
 /* vert_line_count: rw16, space vc3_index, reset unknown */
 #define VC3_VERT_LINE_COUNT_OFFSET                   0xbu /* established */
