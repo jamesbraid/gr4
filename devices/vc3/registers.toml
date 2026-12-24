@@ -165,7 +165,7 @@ offset = 0x0b
 access = "rw"
 width = 16
 grade = "established"
-doc = "Current vertical line. The kernel reads it (the only numbered register it reads); the diagnostic's register test also writes walking patterns here and expects them back, which is odd for a running counter and is recorded as the software's expectation."
+doc = "Current vertical line. The kernel reads it, and with `config` for the revision these are the only numbered registers it reads; the diagnostic's register test also writes walking patterns here and expects them back, which is odd for a running counter and is recorded as the software's expectation."
 
 [registers.curs_tbl_ptr]
 space = "vc3_index"
@@ -289,7 +289,7 @@ cursor_error = { bits = [2, 2], grade = "inferred", doc = "Cursor error flag: th
 did_error1 = { bits = [3, 3], grade = "inferred", doc = "First display-ID table FIFO underflow: the diagnostic reports it as information when set. The header calls it a buffer collision." }
 did_error2 = { bits = [4, 4], grade = "inferred", doc = "Second display-ID table FIFO underflow: the diagnostic reports it as information when set. The header calls it a buffer collision." }
 timing_error = { bits = [5, 5], grade = "inferred", doc = "Timing generator FIFO underflow: the diagnostic reports it as an error when set. The header calls it a sync error." }
-revision = { bits = [7, 6], grade = "inferred", doc = "Chip revision, read by the kernel through the data port; 0 is revision A and later values follow consecutively (board-identity.md). The diagnostic reports an error when bit 6 is set, so it expects 0." }
+revision = { bits = [7, 6], grade = "inferred", doc = "Chip revision, read by the kernel through the data port; 0 is revision A and the kernel prints later values as consecutive letters (board-identity.md). The diagnostic reports an error when bit 6 is set, so it passes 0 and 2." }
 
 [[registers.config.tests]]
 value = 0x1

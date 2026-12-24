@@ -1,7 +1,7 @@
 <!-- generated from devices/vc3/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 1e2553171dff431f953432445fee062bbff2ba336161b63d9b3f6ff2c867a799 -->
+<!-- input sha256 75bc313daaeba1db5f6fef2cdae5e391fa778261cc198b13c8e6ecf0bc5fde19 -->
 
 # VC3 video controller registers of the Impact graphics subsystem
 
@@ -126,7 +126,7 @@ Video timing run count of lines. Walking-pattern read-back is expected.
 
 ### Register `vert_line_count`
 
-Current vertical line. The kernel reads it (the only numbered register it reads); the diagnostic's register test also writes walking patterns here and expects them back, which is odd for a running counter and is recorded as the software's expectation.
+Current vertical line. The kernel reads it, and with `config` for the revision these are the only numbered registers it reads; the diagnostic's register test also writes walking patterns here and expects them back, which is odd for a running counter and is recorded as the software's expectation.
 
 ### Register `curs_tbl_ptr`
 
@@ -195,7 +195,7 @@ Master configuration. The PROM and kernel write 1, or 3 when the pixel clock is 
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 7:6 | `revision` | inferred |  |  | Chip revision, read by the kernel through the data port; 0 is revision A and later values follow consecutively (board-identity.md). The diagnostic reports an error when bit 6 is set, so it expects 0. |
+| 7:6 | `revision` | inferred |  |  | Chip revision, read by the kernel through the data port; 0 is revision A and the kernel prints later values as consecutive letters (board-identity.md). The diagnostic reports an error when bit 6 is set, so it passes 0 and 2. |
 | 5 | `timing_error` | inferred |  |  | Timing generator FIFO underflow: the diagnostic reports it as an error when set. The header calls it a sync error. |
 | 4 | `did_error2` | inferred |  |  | Second display-ID table FIFO underflow: the diagnostic reports it as information when set. The header calls it a buffer collision. |
 | 3 | `did_error1` | inferred |  |  | First display-ID table FIFO underflow: the diagnostic reports it as information when set. The header calls it a buffer collision. |
