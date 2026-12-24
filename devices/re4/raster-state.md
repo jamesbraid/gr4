@@ -49,9 +49,27 @@ C top, B middle, A bottom.
   is negated for right to left. The edge step is the y gradient plus the truncated major slope times the span step,
   less one span step when direction and slope sign disagree. Z follows the same rule.
 
-**Unknown.** The rounding RE4 applies to the fixed-point values, whether the engine program uses exactly the
-diagnostic's arithmetic, and the texture iterator formats. A trace of the register writes the engine program makes
-for one known triangle would settle the first two.
+**Texture iterators, as the diagnostic writes them** (**established** as its arithmetic, IRIX 6.5.7 diagnostic source;
+what the chip makes of the words is **inferred**). Each value and step is converted to a signed 64-bit integer, high
+word to the `_U` register and low word to `_L`. The scale is 2^12 for S/W, T/W, 1/W and their steps, except the edge
+and x steps of 1/W (`0x086` to `0x089`), which use 2^24. The diagnostic first rescales the three vertices' 1/w so that
+the largest is about 2^18 - 1, and multiplies s, in texels with up to 7 extra fraction bits, by it. Start values and
+edge and span steps follow the colour rules above. The routine works in unsigned integers and, in what is apparently a
+slip, does not scale t to texels, so it shows the register formats more than a working set-up. Its warped texture mode
+uses other scales (2^17, 2^29 and 2^37). The same diagnostic's register test compares only 26 bits of each `_L` word,
+which does not fit a plain 32 + 32 split, so where the chip puts the binary point across a pair is **unknown**;
+drawing one textured triangle on a board with single bits of a pair set in turn would settle it.
+
+**The engine program** holds the +49151.5 bias as a float immediate (**established**, 6.5.0 `mgras_ge.hex`, words
+`0x7b6e`, `0x7d4c`, `0x7d4e`, `0x8e20`, `0xc44b`), but none of those words is in a triangle set-up module, and the
+colour scale `0xfff000` as a float is in no 32-bit immediate of that program. The untextured set-up modules `triflatz`,
+`trigeom` and `trirgbz` (words `0x2956` to `0x2b39`) hold no nonzero 32-bit immediate, so none of them loads a float
+scale directly.
+
+**Unknown.** The rounding RE4 applies to the fixed-point values, and whether the engine program uses the
+diagnostic's arithmetic, rounding and texture scales: several of the operations its set-up modules use are not decoded
+([GE11.h](../ge11/GE11.h)). A trace of the register writes the program makes for one known triangle, textured, would
+settle both for those inputs.
 
 ## Pixel storage
 

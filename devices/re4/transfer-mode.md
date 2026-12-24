@@ -54,5 +54,11 @@ Two routines of the client write the word. Addresses are in the IP28GR432 `libGL
 
 A split GL read at width 1280 (stride 5120 bytes) shows both: 1265 RGBA-byte columns at destination offset `0xd68`
 send `0xc10080` (address mod 8 = 0, padding 60 mod 8 = 4), and the 15-column remainder at `0x212c` sends `0xc10480`
-(address mod 8 = 4, padding 5060 mod 8 = 4), assuming the buffer is 8-byte aligned. **Unknown:** which routine splits
-the row, not needed for the fields; a disassembly of the callers of `__glMgrRE4DMARd` would settle it.
+(address mod 8 = 4, padding 5060 mod 8 = 4), assuming the buffer is 8-byte aligned.
+
+`__glMgrDoReadPixels` itself splits the row (**established**, same library, 0xda86a44 to 0xda86a94 and the second
+pass from 0xda86df4). After clipping, a rectangle of width w below 42 is read once. From 42 up, the first piece is
+24 * floor((w + 7) / 24) - 7 columns and the second is the rest, if any, read at x advanced by the first piece's
+width. Both the DMA and the data-port reader are called this way. This gives the 1265 + 15 above, and the 41 + 7 and
+41 + 23 of [the captured reads](../../software/opengl/client-pixel-read.md#what-the-captured-reads-sent). Why the
+client splits there is **unknown**.

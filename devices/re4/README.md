@@ -45,7 +45,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at f22f1c83f8e7 on 2026-12-24: 10 gaps fixed, 12 hardware-only, 4 model approximations listed below. Partial: whether the geometry engine's program uses the diagnostic's triangle set-up arithmetic and rounding, the texture iterator formats, and which client routine splits a `glReadPixels` row (each needs a trace or a further disassembly).
+Last read at e8f9ec56f479 on 2026-12-24: 12 gaps fixed, 12 hardware-only, 4 model approximations listed below. Partial: whether the geometry engine's program uses the diagnostic's triangle set-up arithmetic, rounding and texture scales, and where the chip puts the binary point in a texture iterator register pair.
 
 - Drawing rules not fitted to the diagnostic's stored tables (depth, points, blends, logic operations) are the model's own.
 - The model's pixel memory layout is its own.

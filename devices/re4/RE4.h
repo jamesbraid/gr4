@@ -283,9 +283,8 @@ extern "C" {
  *    with Setup = 0.
  *
  * 4. TRIANGLE SETUP REGISTER SPECIFICATION:
- *    (INFERRED from the GE11 microcode alone. Details the microcode does not
- *    show, such as the +49151.5 position bias, are UNKNOWN as to evidence
- *    and settle with a trace of the setup writes for one triangle.)
+ *    (INFERRED from the GE11 microcode. raster-state.md gives the evidence for
+ *    the +49151.5 position bias and what a trace would still have to settle.)
  *    Vertices are sorted by window Y (Y up: top C, middle B, bottom A; cw.y >= bw.y >= aw.y):
  *    - Positions: Written as IEEE-754 single-precision floats biased by +49151.5.
  *      In the range [32768, 65536), a float's 23-bit mantissa aligns such that the
