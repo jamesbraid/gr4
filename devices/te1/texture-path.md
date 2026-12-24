@@ -194,7 +194,8 @@ TEXMODE2 bits, for the drawn texture:
 - Bits 11, 12 and 13: the S, T and R wrap is a clamp mode (not repeat).
 - Bit 14: the last clamp mode set was GL_CLAMP rather than clamp-to-border. It is
   one flag for all three axes.
-- Bit 16: set on every texture the client has drawn with. Unknown in meaning.
+- Bit 16: set on both traced 6.5.30 textures. The public gr4 work reports it clear for a texture with border texels,
+  so it is a no-border flag (inferred, [further readings](texture-traces.md#further-readings-from-gr4)).
 
 | Minification filter | Bit 8 | Bit 6 | Bits 5 and 19 |
 | --- | --- | --- | --- |
@@ -223,7 +224,7 @@ Level of detail, approximated from OpenGL 1.2.1 section 3.8.5:
   bits. Bits 3:0 hold the last level for a mipmap filter. For a non-mipmap filter
   the client writes 1 there, which is unexplained. The minimum is `trunc(64 * m) & 0x3ff` with `m` the base level plus `TEXTURE_MIN_LOD_SGIS`
   clamped to the last level (0 by default); the last level is the base level plus the ceiling of `TEXTURE_MAX_LOD_SGIS`, clamped to the last
-  loaded level, for a mipmapped minification filter. Bits 15:10 come from context state and were 0 in both traced loads. Software expectation.
+  loaded level, for a mipmapped minification filter. Bits 15:10 come from context state and were 0 in both traced loads; the public gr4 work reports them as twice the index of the last nonzero detail weight (inferred). Software expectation.
 - TEXMODE2 bit 4 is 1 only for a 4- or 8-bit kept format while `glHint(GL_TEXTURE_MULTI_BUFFER_HINT_SGIX)` is `GL_FASTEST`; bits 5 and 19 are
   1 when the minification filter is a mipmap filter and more than one level is drawn. An incomplete mipmap chain sends `0x0c00` and leaves
   TEXMODE1 bit 0 clear. Software expectation, from the client's arithmetic and two traced values.
@@ -343,7 +344,7 @@ Their texture meanings, from the client's and kernel's listings:
 
 | Unknown | What would settle it |
 | --- | --- |
-| Whether any texture register decodes in the two-megabyte aperture, including the texture RAM revision register's access path | the diagnostic's TRAM test with its `-r` option, or a physical read |
+| Whether any texture register decodes in the two-megabyte aperture | the diagnostic's register trace on a textured board, or a physical read |
 | Physical device count per path (four 1 MB devices is inferred) | a photograph of the original texture daughterboard, or the diagnostic run on a single-path board |
 | How texels are laid out in texture RAM | a physical capture through the save path |
 | Host layout of formats and types other than RGBA bytes | the pixel program each format's load uses, read from the client |
@@ -352,7 +353,7 @@ Their texture meanings, from the client's and kernel's listings:
 | Whether the board or the geometry engine gives GL_REPLACE its result | a physical render of replace against modulate on one quad |
 | What TEXMODE2 bit 4, TL_MODE bit 8, TEXRBUFFER and TL_WBUFFER do at draw time | a physical multi-buffer hint draw, and the client's writer for the buffer words |
 | Bits outside the diagnostic's masks: TEXMODE1 bit 19, TL_MODE bits 17:16 and 7 and 9 to 11, TXLOD bits 25:21 and 15:10, TEXMODE2 bit 16 | the diagnostic's register tests read on a textured board, or a physical read-back |
-| TXTILE, TRAM_CNTRL, MAX_PIXEL meanings, the value the initialiser writes to TXTILE and what version 0 against 1 in TEVERSION bits 3:0 denotes (the client writes 0x800800 to the first MAX_PIXEL word, a per-board table word to the second and 0x101 to TRAM_CNTRL; the diagnostic's TEVERSION decode is in the register table) | a trace of the initialiser's sends on a textured board, or a physical read-back |
+| TXTILE, TRAM_CNTRL, MAX_PIXEL meanings and what version 0 against 1 in TEVERSION bits 3:0 denotes (the client writes 0 to TXTILE, 0x800800 to the first MAX_PIXEL word, a per-board table word to the second and 0x101 to TRAM_CNTRL; the diagnostic's TEVERSION decode is in the register table) | a trace of the initialiser's sends on a textured board, or a physical read-back |
 | Border colour reduction per class, and whether the board samples uploaded border texels | a render with a coloured border on a clamped alpha or luminance texture, and a revision-matched specification |
 | What TXBORDER names physically, and where the board stores border texels | a published layout specification, or controlled texture RAM read-back with a known pattern |
 | What the board does with a wide-level load branch in the client | a physical capture of the same load |

@@ -45,7 +45,10 @@ Checklist: complete
 
 ## Cold read
 
-Last read at b8f5c39b8ed9 on 2026-12-23: 0 gaps fixed, 2 hardware-only, 2 model approximations listed below. Partial: texture-traces.md, texture-path.md, pixel-texture-captures.md and registers.md not read; IRIX client traces are cited from the page, not re-read.
+Last read at f22f1c83f8e7 on 2026-12-24: 7 gaps fixed, 2 hardware-only, 5 model approximations listed below. Partial: the volume, perfly, town-database, pixel-texture and 6.5.22 trace words were not re-read (their raw traces were not found in the held mgras evidence; a new trace of each scene would settle them); registers.toml still says the value written to TXTILE was not recovered, though a held trace shows 0, and needs a regeneration.
 
-- Reset state of TE1, TRAM contents and the texture base: the model starts TRAM empty and the base at zero.
-- Out-of-range texture register or block number: the model ignores the access, which the page leaves unknown.
+- Reset state: the model starts TRAM zeroed and the texture base at zero.
+- Out-of-range block numbers and table indices wrap (256 pages, 32 entries); the board's behaviour is unknown.
+- Texel layout inside a TRAM block is the engine's own.
+- Filtering, wrap, detail and texture-environment arithmetic is the engine's own.
+- The texture base is added to the level tables' block numbers; the hardware's arithmetic is unknown.

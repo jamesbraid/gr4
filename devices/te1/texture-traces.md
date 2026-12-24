@@ -117,7 +117,9 @@ each large level (a 256 by 256 RGB4 texture takes 8 blocks, border block 8, next
 
 The words below are what the 6.5.30 client and kernel sent for one program that created a texture, loaded it and
 drew one textured quad on an SI board with texture (a four-by-two RGBA image, then the same with three mipmap levels).
-They are **established** as sent. The image's texel `i` is R `0x10+i`, G `0x40+i`, B `0x80+i`, A `0xc0+i`.
+They are **established** as sent; the one-level and three-level columns below were checked again against the held
+traces (the `gl-texture-rgba4-quad.replay` test data in QEMU at `632d1149b12c`, and `texrgbaq1.trace` in the
+evidence store's `mgras-texture-ingress-20260930`). The image's texel `i` is R `0x10+i`, G `0x40+i`, B `0x80+i`, A `0xc0+i`.
 
 ### Upload
 
@@ -287,6 +289,9 @@ client sends; what the board does with them is not.
   context by the texture-manager initialiser, `0x800800` and a per-board table word. `0x187` (TRAM control) carries
   `0x101` in the context setup pair list. The restore helper at `0xd99fe10` also writes TL_MIPMAP, while an ordinary load
   passes the level's TXMIPMAP and TXBORDER values to the GE at `0xe3d` instead.
+  In a held SI-with-texture trace the client also writes `0x182` (TXTILE) as 0, beside `0x188` and `0x189` at
+  `0x7ff7ff` in one setup list and at `0x800800` in a later one (**established** as sent; trace
+  `mgras-texture-ingress-20260930/cap/texrgbaq1.trace` in the evidence store).
 - **Texture generation words.** `glTexGen` mode goes out as `0x00005a0c` (coordinate `0x2000`-`0x2003`, `0x2500`, mode),
   the plane selector as `0x00005b08` (coordinate, selector `0x2501` object or `0x2502` eye) and the plane as `0x00005c10`
   with four floats (`0x18005c10` with four integers for the integer form), sent by the texgen routine at `0xd960670`.
@@ -357,10 +362,6 @@ client sends; what the board does with them is not.
   board with no texture RAM, so a TEXMODE1 write alone does not show a texture board. The texture-presence reads are
   `0x072488` and `0x072408` (see above); a reading whose product field is 1 (`0x21` in the top byte) makes the kernel
   record no texture on either path, and `0x0f` also means absent (inferred).
-- **Colour appearance.** With texels that differ only in the low four bits, a 4-bit texture drew a uniform quad whose
-  stored colour was `0x114488` (seen as `0x3475b0` through the window colour map); with texels differing in the high four
-  bits the screen showed each cell as one colour (stored grey `0x888888`), and the trilinear RGBA8 scene drew white with
-  TEXMODE2 `0x901e4`.
 
 ## Further traced words from the texture datasheet migration
 
@@ -473,7 +474,7 @@ carried from the earlier datasheet and were not re-decoded.
   bit 16 and change TL_MODE bits 10 and 12 together.
 - **Loader border flags.** The diagnostic names four loader border controls (store the border at the outer edge, replicate
   the edge into the border, use border data at the S boundary between texel groups, store the border on top). Their TL_MODE
-  bit positions are **unknown**; a trace of a load with each border option set, or the loader's register description, would settle them. TL_MODE bit 14 is set on every load; the diagnostic's word for it reads "bottom-up".
+  bit positions are **unknown**; a trace of a load with each border option set, or the loader's register description, would settle them. TL_MODE bit 14 is set on every ordinary load (a copy clears it, see the TL_MODE composition above); the diagnostic's word for it reads "bottom-up".
 - **TRAM select as one device a component.** With four TRAMs, each component of a four-component cell lives in a
   different TRAM, so a select slot names one device (one-component textures) or a pair (two). It fits the page counts, the
   absence of slots for RGB and RGBA, the 1 MB board being limited to 16-bit texels, and the report's note that 12-bit
@@ -487,7 +488,8 @@ carried from the earlier datasheet and were not re-decoded.
   two to red and alpha, missing components read 0, so an alpha texture reads back (A, 0, 0, 0) where OpenGL 1.1 wants
   (0, 0, 0, A). This is the client's departure, not the board's.
 - **Texture engine revisions.** Two TE1 revisions, B (early IMPACT) and D (Octane and late Indigo2), are told apart by
-  three diagnostic expected values: `0x2aa70d210` for revision D, `0x0bdf48fc` for revision B with one TRAM and
+  three diagnostic expected values: `0x2aa70d210` for revision D, `0xbdfc48fc` for revision B with one TRAM
+  ([diagnostic instruction words](../mgras/ide-raster-tests.md)) and
   `0x236379000` for revision B with four. What the values checksum is not stated; the diagnostic identifies revisions by
   a render checksum.
 - **Widths.** Stored texel components are 4, 8 or 12 bits, one to four components (**established**, report PDF page 84;
