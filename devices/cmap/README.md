@@ -40,4 +40,4 @@ Checklist: complete
 
 ## Cold read
 
-Last read at f22f1c83f8e7 on 2026-12-24: 1 gaps fixed, 10 hardware-only, 0 model approximations listed below. Partial: which client code sets main mode bits 11 and 12 (see dac-and-xmap.md, main mode words) was not traced.
+Last read at e8f9ec56f479 on 2026-12-24: 1 gaps fixed, 10 hardware-only, 0 model approximations listed below. Partial: whether a GL client builds a mode word of its own, beside the X server's reserved table, was not traced (see dac-and-xmap.md, main mode words).

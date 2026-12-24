@@ -82,7 +82,25 @@ The colour-map group table in the X server module `impactsr.so` (SHA-256 prefix 
 
 The records are filled by the resource-manager code in the same object. The routine's third argument is the screen's resource-manager structure, holding one 36-byte record per display ID from offset `0x98`: the request flags at offset 8, the mode word at `0xc`, a flag halfword at `0x10`. `SetDIDMode` (`impactpc.so` 0x5e3921f8) calls `mgrasValidateMode` through slot `0x28` of the table `mgrasRRMPriv`, unless flag bit 3 is set and the record already matches the window. It then sets bit 3 and copies the window's request flags (window record offset `0x20`) and mode word (`0x24`, as the routine just rewrote it) into the record (0x5e3922e4 to 0x5e3922fc). `SetReservedID` (0x5e393c24) also loads them, from the record's own words at `0x18` and `0x1c` (0x5e393e40 to 0x5e393e4c). The saved word is taken before the bit 10 and bit 30 rules. So a main ID with bit 3 set keeps its saved format and bits 21:11; a later window still supplies the colour map block and bits 31:22, and the bit 10 and bit 30 rules run again. `SetReservedID` clears bit 3 of the old record when it moves a window off an ID (0x5e393d68). `mgrasInitDIDState` (0x5e3d5e28) starts main records with a zero mode word and overlay records with request flags `0x3c00`. Established by disassembly.
 
-A window's mode word arrives as an argument of the resource manager's calls: `rrmBindRNToClip` stores it at offset `0x24` (0x5e38dc74), and so does the routine at entry `0x28` of `rrmFunctionTable` (0x5e390f38; store at 0x5e390fb8, keeping the old bits 14:13). Unknown: which client code sets bits 11 and 12, and so which window IDs carry them; would be settled by tracing the mode argument in the client GL library, or by printing record offset `0xc` for one window of each visual class on a running server.
+A window's mode word arrives as an argument of the resource manager's calls: `rrmBindRNToClip` stores it at offset `0x24` (0x5e38dc74), and so does the routine at entry `0x28` of `rrmFunctionTable` (0x5e390f38; store at 0x5e390fb8, keeping the old bits 14:13). Unknown: whether a client also builds its own word; the caller of those two routines was not traced. Would be settled by following the mode argument back from `rrmProcessRequestQueue` and the X server core.
+
+### Where bits 11 and 12 come from
+
+The server presets them. `vc3Init` (`impactpc.so` 0x5e366e20; loop from 0x5e3670e0) walks a static table at `0x5e5085c8` of 23 twelve-byte records, each a display ID, its request flags and a mode word. For each one it sends ID and word to the kernel (ioctl `0x6d670001`) and calls `rrmSetReservedDID` with all three; that these land in the record words `SetReservedID` reads is inferred (`mgrasValidateReservedMode`, 0x5e4a4774, passes the record's words at `0x18` and `0x1c` to the same call). Established as the table and the calls.
+
+| Display ID | Flags | Mode word | Bits 12:11 |
+|---|---|---|---|
+| 0 to 7 | 0 | `0x601 + 0x20 * ID` | neither |
+| 8 | 0 | `0x403` | neither |
+| 9, 13 | 1 | `0x7a4` | neither |
+| 10, 11 | 3 | `0x7a5`, `0x7a7` | neither |
+| 12 | 1 | `0x17a8` | bit 12 |
+| 14, 15, 16 | 0, 3, 3 | `0xc13`, `0xfb5`, `0xfb7` | bit 11 |
+| `0x20` to `0x25` | `0x3c00` | `0xc1`, `0xc9`, `0xd1`, `0xd9`, `0x1f1`, `0x1f9` | overlay words |
+
+The table is adjusted by a screen value at offset `0x80` of the screen structure. ID 9 gets format bits `0x11` and flag 2 ORed in when it is 0 or 1, giving `0x7b5`; ID 12 only when it is 1, giving `0x17b9` (the trace's ID 12 word). Records with bit 11 set (IDs 14 to 16) are installed only when it is 1 (0x5e367468). `mgrasInit` takes it from bits 17:16 of the `MgrasFlag` entry of the video timing table (`/var/X11/Xvc/Impact%d_TimingTable`): 3 gives 1, 2 gives 0, 1 gives 2, 0 gives 3 (0x5e3db7a4 to 0x5e3db7d8, 0x5e3dbd38 and 0x5e3dbde0); before that lookup it holds a default of 1 or 2 (0x5e3d3744). Established by disassembly; what the two bits describe is unknown.
+
+The traced ID 17 word `0x1419` is ID 12's `0x17b9` with the colour map block (bits 9:5) set to 0, so other IDs probably get bit 12 from a reserved word (inferred from that one value). The words `0x17a8`, `0x17b9`, `0xc13`, `0xfb5`, `0xfb7` and `0x1419` appear in none of the held `glx.so`, `libGL.so` or `libGLcore.so` (IP28GR432) as data words or load-immediates. [Packed colour](../mgras/packed-colour.md#main-mode-words-in-the-irix-x-server) reads the matching table in `impactsr.so` with each word paired to the following number; in `impactpc.so`, `vc3Init`'s stride shows the ID and flags precede their word.
 
 ## Checks and errors
 
@@ -101,7 +119,8 @@ None of the three has an interrupt line or a DMA master. The DAC and the colour 
 | Unknown | What would settle it |
 |---|---|
 | Power-on contents of the DAC palette RAM and of the XMAP (the DAC's registers are in its data sheet, above) | A read before the PROM writes it, or the XMAP data sheet, which is not held |
-| Which client sets main mode bits 11 and 12, what they and overlay bits 9:8 do | Trace the mode argument in the client GL library; for the effect, set each bit on a board and read the screen |
+| What main mode bits 11 and 12 and overlay bits 9:8 do | Set each bit on a board and read the screen |
+| Whether a GL client builds a mode word of its own, beside the server's [reserved table](#where-bits-11-and-12-come-from) | Follow the mode argument back through the resource manager's request queue |
 | Which buffer a select bit shows | A known pattern in each buffer and a read of the screen on a board |
 | The XMAP revision convention on E-series boards | Run the diagnostic's XMAP revision check on such a board |
 | Byte lane used by a byte access to the DAC address port | One byte write at each lane followed by a register read on a board |

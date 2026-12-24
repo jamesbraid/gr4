@@ -236,10 +236,11 @@ extern "C" {
  * is, is unknown. The word the kernel receives (ioctl 0x3f9, payload word
  * at 0x5e4a4a50) is the result after the 7 rule and after a bit 30 rule
  * (set when request flags 2 and 4 are both set, cleared when only 2 is);
- * the copy kept in a1[0x24] (0x5e4a4a0c) is taken before both. Unknown:
- * which client code first sets bits 11 and 12; trace the mode argument in
- * the client GL library, or print the record word at +0xC for a window of
- * each visual class.
+ * the copy kept in a1[0x24] (0x5e4a4a0c) is taken before both.
+ * Bits 11 and 12 are preset in the server's reserved-ID table (vc3Init,
+ * table at 0x5e5085c8: bit 12 on ID 12, bit 11 on IDs 14-16; see
+ * dac-and-xmap.md). Unknown: whether a client also builds such a word; would
+ * be settled by following the mode argument through the request queue.
  * The format values do not follow the XMAP_VISUAL_*
  * guesses above:
  *   1   colour index, 8-bit PseudoColor desktop windows (DIDs 0-7, blocks
