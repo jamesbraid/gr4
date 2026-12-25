@@ -79,11 +79,12 @@ inferred from the pairing, not from a board.
 
 `MgrasGeneralInterrupt` reads the status word masked by the enable word and
 serves one source per call, in the order below. Each entry is established from
-the kernel's dispatch code.
+the kernel's dispatch code, except the enable of source 16, which is in the DMA
+fence routine.
 
 | Bit | Value | Handler action |
 | --- | --- | --- |
-| 16 | `0x10000` | releases a board semaphore and acknowledges the bit; no routine enables or waits on it |
+| 16 | `0x10000` | releases a board semaphore and acknowledges the bit; the IP30 6.5.30 kernel also enables it at `0x011040` and sleeps on it for a large DMA write (established as code; [DMA write fence](../../devices/hq3/README.md#dma-write-fence-flag-16)) |
 | 28 | `0x10000000` | releases the second context-switch semaphore |
 | 10 | `0x400` | clears its enable, acknowledges with `0x401` and runs the swap finish |
 | 29 | `0x20000000` | reports a flow-control or command-FIFO overflow |
