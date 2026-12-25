@@ -356,6 +356,40 @@ width = 32
 grade = "inferred"
 space = "hq3_regs"
 
+[registers.tlb_mode]
+name_source = "ours"
+offset = 0x246
+access = "rw"
+width = 32
+grade = "established"
+space = "hq3_regs"
+doc = "Graphics TLB mode register (HQ4). IRIX writes 0x00200000 plus the hub widget on Origin, 0x00680000 on Octane; see software/kernel/hq4-image-write.md."
+
+[registers.tlb_mode.fields]
+widget = { bits = [19, 16], grade = "established", doc = "Crosstalk widget that holds host memory. Also in dma_mode_a and the HAG control words; which copy the chip uses is unknown." }
+compat = { bits = [22, 22], grade = "inferred", doc = "Set: 4-byte page-list entries (Octane); clear: 8-byte entries (Origin)." }
+
+[registers.dma_mode_a]
+name_source = "ours"
+offset = 0x248
+access = "rw"
+width = 32
+grade = "established"
+space = "hq3_regs"
+doc = "DMA mode A register (HQ4). IRIX writes 0x80200000 plus the hub widget on Origin, 0x80280000 on Octane."
+
+[registers.dma_mode_a.fields]
+widget = { bits = [19, 16], grade = "established" }
+
+[registers.dma_mode_b]
+name_source = "ours"
+offset = 0x24a
+access = "rw"
+width = 32
+grade = "established"
+space = "hq3_regs"
+doc = "DMA mode B register (HQ4). IRIX writes 0; the Octane diagnostic writes the page-number bits above 22."
+
 [registers.status]
 # header IMPACT_STATUS (impactreg.h:30) matches, but the fields have no public source
 name_source = "ours"

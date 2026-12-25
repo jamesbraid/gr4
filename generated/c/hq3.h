@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 3fcdfcface2760553b33f74f35436dec4d85bbd9eee23080d5f9080fd173a78a */
+/* input sha256 999e78982f488ae7682be169b089ed7800757665ef4444bde2c49a35e2e3c09b */
 /* host interface and command processor registers for the Impact graphics
  * subsystem */
 #ifndef HQ_GEN_H
@@ -10,6 +10,39 @@
 
 #include <stdint.h>
 
+
+/*
+ * Graphics TLB mode register (HQ4). IRIX writes 0x00200000 plus the hub widget
+ * on Origin, 0x00680000 on Octane; see software/kernel/hq4-image-write.md.
+ */
+/* tlb_mode: rw32, space hq3_regs, reset unknown; driver and diagnostic readings
+ */
+#define HQ_TLB_MODE_OFFSET                           0x246u /* established */
+#define HQ_TLB_MODE_COMPAT_SHIFT                     22 /* inferred */
+#define HQ_TLB_MODE_COMPAT_MASK                      0x1u
+#define HQ_TLB_MODE_COMPAT_INPLACE (HQ_TLB_MODE_COMPAT_MASK << HQ_TLB_MODE_COMPAT_SHIFT)
+#define HQ_TLB_MODE_WIDGET_SHIFT                     16 /* established */
+#define HQ_TLB_MODE_WIDGET_MASK                      0xfu
+#define HQ_TLB_MODE_WIDGET_INPLACE (HQ_TLB_MODE_WIDGET_MASK << HQ_TLB_MODE_WIDGET_SHIFT)
+
+/*
+ * DMA mode A register (HQ4). IRIX writes 0x80200000 plus the hub widget on
+ * Origin, 0x80280000 on Octane.
+ */
+/* dma_mode_a: rw32, space hq3_regs, reset unknown; driver and diagnostic
+ * readings */
+#define HQ_DMA_MODE_A_OFFSET                         0x248u /* established */
+#define HQ_DMA_MODE_A_WIDGET_SHIFT                   16 /* established */
+#define HQ_DMA_MODE_A_WIDGET_MASK                    0xfu
+#define HQ_DMA_MODE_A_WIDGET_INPLACE (HQ_DMA_MODE_A_WIDGET_MASK << HQ_DMA_MODE_A_WIDGET_SHIFT)
+
+/*
+ * DMA mode B register (HQ4). IRIX writes 0; the Octane diagnostic writes the
+ * page-number bits above 22.
+ */
+/* dma_mode_b: rw32, space hq3_regs, reset unknown; driver and diagnostic
+ * readings */
+#define HQ_DMA_MODE_B_OFFSET                         0x24au /* established */
 
 /* pc: rw32, space hq3_regs, reset unknown; driver and diagnostic readings */
 #define HQ_PC_OFFSET                                 0x1800u /* inferred */

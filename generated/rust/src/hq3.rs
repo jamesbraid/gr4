@@ -1,12 +1,57 @@
 // @generated from devices/hq3/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 3fcdfcface2760553b33f74f35436dec4d85bbd9eee23080d5f9080fd173a78a
+// input sha256 999e78982f488ae7682be169b089ed7800757665ef4444bde2c49a35e2e3c09b
 // host interface and command processor registers for the Impact graphics subsystem
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
 #![cfg_attr(rustfmt, rustfmt_skip)]
 
+/// Graphics TLB mode register (HQ4). IRIX writes 0x00200000 plus the hub widget on Origin, 0x00680000 on Octane; see software/kernel/hq4-image-write.md. (established)
+pub mod tlb_mode {
+    pub const WIDTH: u32 = 32;
+    pub const OFFSET: u64 = 0x246;
+    pub mod compat { // bits 22:22, inferred
+        pub const SHIFT: u32 = 22;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod widget { // bits 19:16, established
+        pub const SHIFT: u32 = 16;
+        pub const MASK: u32 = 0xf;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+}
+/// DMA mode A register (HQ4). IRIX writes 0x80200000 plus the hub widget on Origin, 0x80280000 on Octane. (established)
+pub mod dma_mode_a {
+    pub const WIDTH: u32 = 32;
+    pub const OFFSET: u64 = 0x248;
+    pub mod widget { // bits 19:16, established
+        pub const SHIFT: u32 = 16;
+        pub const MASK: u32 = 0xf;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+}
+/// DMA mode B register (HQ4). IRIX writes 0; the Octane diagnostic writes the page-number bits above 22. (established)
+pub mod dma_mode_b {
+    pub const WIDTH: u32 = 32;
+    pub const OFFSET: u64 = 0x24a;
+}
 /// (inferred)
 pub mod pc {
     pub const WIDTH: u32 = 32;

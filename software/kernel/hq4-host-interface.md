@@ -500,11 +500,11 @@ its allocation. It was reverse-engineered against IRIX's X server, so it is not 
 but it ran on real Octanes.
 
 The IP27 build's table entries are 64 bits wide, not 32: the 6.5.30 `mgras_dma.o` of that build stores eight-byte entries
-and the IP30 build four-byte entries ([hq4-image-write.md](hq4-image-write.md)). IRIX writes `0x00290000` to register
-`0x040918` in its IP27 build (a 9 in bits 19:16, the master hub's widget number, over bit 21) and `0x00680000` in its IP30
-build. The Linux driver is reported to write the second value too (not re-read). Bit 22, set only in the IP30 build and
-called a compatibility mode in the Octane diagnostic, is now the leading candidate for the entry-size selector: clear for
-64-bit entries, set for 32-bit entries. Inferred. A board or model run that flips only that bit would settle it.
+and the IP30 build four-byte entries. IRIX writes the widget number to bits 19:16 of `0x040918`, `0x040920` and the
+per-slot control words, not to the slot's base registers; it writes `0x040918` as `0x00290000` on an Origin with hub widget 9 and
+`0x00680000` on an Octane. The Linux driver is reported to write the second value too (not re-read). Bit 22, set only on
+Octane, selects 32-bit entries (inferred). The stores and their ratings are in
+[which register carries the widget, and the entry size](hq4-image-write.md#which-register-carries-the-widget-and-the-entry-size).
 
 ## Identity and serial record
 

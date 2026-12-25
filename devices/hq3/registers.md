@@ -1,7 +1,7 @@
 <!-- generated from devices/hq3/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 3fcdfcface2760553b33f74f35436dec4d85bbd9eee23080d5f9080fd173a78a -->
+<!-- input sha256 999e78982f488ae7682be169b089ed7800757665ef4444bde2c49a35e2e3c09b -->
 
 # host interface and command processor registers for the Impact graphics subsystem
 
@@ -22,6 +22,9 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
+| `tlb_mode` | 0x246 | rw | 32 |  | hq3_regs | unknown | established | driver and diagnostic readings |
+| `dma_mode_a` | 0x248 | rw | 32 |  | hq3_regs | unknown | established | driver and diagnostic readings |
+| `dma_mode_b` | 0x24a | rw | 32 |  | hq3_regs | unknown | established | driver and diagnostic readings |
 | `pc` | 0x1800 | rw | 32 |  | hq3_regs | unknown | inferred | driver and diagnostic readings |
 | `cp_data` | 0x1c00 | rw | 32 |  | hq3_regs | unknown | inferred | driver and diagnostic readings |
 | `rss_diag` | 0x3000 | rw | 32 |  | hq3_regs | unknown | inferred | driver and diagnostic readings |
@@ -67,6 +70,27 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `gio_status` | 0xc040 | r | 32 |  | hq3_regs | unknown | inferred | driver and diagnostic readings |
 | `dma_busy` | 0xc041 | r | 32 |  | hq3_regs | unknown | inferred | driver and diagnostic readings |
 | `cfifo_gl` | 0xd020 | w | 64 |  | hq3_regs | unknown | inferred | driver and diagnostic readings |
+
+### Register `tlb_mode`
+
+Graphics TLB mode register (HQ4). IRIX writes 0x00200000 plus the hub widget on Origin, 0x00680000 on Octane; see software/kernel/hq4-image-write.md.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 22 | `compat` | inferred |  | driver and diagnostic readings | Set: 4-byte page-list entries (Octane); clear: 8-byte entries (Origin). |
+| 19:16 | `widget` | established |  | driver and diagnostic readings | Crosstalk widget that holds host memory. Also in dma_mode_a and the HAG control words; which copy the chip uses is unknown. |
+
+### Register `dma_mode_a`
+
+DMA mode A register (HQ4). IRIX writes 0x80200000 plus the hub widget on Origin, 0x80280000 on Octane.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 19:16 | `widget` | established |  | driver and diagnostic readings |  |
+
+### Register `dma_mode_b`
+
+DMA mode B register (HQ4). IRIX writes 0; the Octane diagnostic writes the page-number bits above 22.
 
 ### Register `pc`
 

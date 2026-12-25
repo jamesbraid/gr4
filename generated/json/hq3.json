@@ -1,11 +1,80 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "3fcdfcface2760553b33f74f35436dec4d85bbd9eee23080d5f9080fd173a78a",
+ "input_sha256": "999e78982f488ae7682be169b089ed7800757665ef4444bde2c49a35e2e3c09b",
  "schema": "defs-flat/1",
  "source": "devices/hq3/registers.toml",
  "profile": "public",
  "rows": [
+  {
+   "unit": "hq3",
+   "kind": "register",
+   "name": "tlb_mode",
+   "offset": 582,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 1,
+   "space": "hq3_regs",
+   "reset": "unknown",
+   "grade": "established",
+   "from": "driver and diagnostic readings"
+  },
+  {
+   "unit": "hq3",
+   "kind": "field",
+   "name": "tlb_mode.compat",
+   "hi": 22,
+   "lo": 22,
+   "grade": "inferred",
+   "from": "driver and diagnostic readings"
+  },
+  {
+   "unit": "hq3",
+   "kind": "field",
+   "name": "tlb_mode.widget",
+   "hi": 19,
+   "lo": 16,
+   "grade": "established",
+   "from": "driver and diagnostic readings"
+  },
+  {
+   "unit": "hq3",
+   "kind": "register",
+   "name": "dma_mode_a",
+   "offset": 584,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 1,
+   "space": "hq3_regs",
+   "reset": "unknown",
+   "grade": "established",
+   "from": "driver and diagnostic readings"
+  },
+  {
+   "unit": "hq3",
+   "kind": "field",
+   "name": "dma_mode_a.widget",
+   "hi": 19,
+   "lo": 16,
+   "grade": "established",
+   "from": "driver and diagnostic readings"
+  },
+  {
+   "unit": "hq3",
+   "kind": "register",
+   "name": "dma_mode_b",
+   "offset": 586,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 1,
+   "space": "hq3_regs",
+   "reset": "unknown",
+   "grade": "established",
+   "from": "driver and diagnostic readings"
+  },
   {
    "unit": "hq3",
    "kind": "register",

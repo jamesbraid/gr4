@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 3fcdfcface2760553b33f74f35436dec4d85bbd9eee23080d5f9080fd173a78a */
+/* input sha256 999e78982f488ae7682be169b089ed7800757665ef4444bde2c49a35e2e3c09b */
 /* host interface and command processor registers for the Impact graphics
  * subsystem */
 /* Names are MGRAS_HQ3_*; name source: ours. */
@@ -11,6 +11,15 @@
 #define HW_MGRAS_HQ3_REGS_H
 
 #include "hw/core/registerfields.h"
+
+#define MGRAS_HQ3_TLB_MODE_INDEX 582 /* established */
+FIELD(MGRAS_HQ3_TLB_MODE, COMPAT, 22, 1) /* inferred */
+FIELD(MGRAS_HQ3_TLB_MODE, WIDGET, 16, 4) /* established */
+
+#define MGRAS_HQ3_DMA_MODE_A_INDEX 584 /* established */
+FIELD(MGRAS_HQ3_DMA_MODE_A, WIDGET, 16, 4) /* established */
+
+#define MGRAS_HQ3_DMA_MODE_B_INDEX 586 /* established */
 
 #define MGRAS_HQ3_PC_INDEX 6144 /* inferred */
 

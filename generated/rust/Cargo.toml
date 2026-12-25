@@ -1,7 +1,7 @@
 # generated from devices/ and formats/ by defs-gen - do not edit, change the source
 # SPDX-License-Identifier: BSD-3-Clause
 # defs-gen 5
-# input sha256 0d2f8cd999de36fc42e5694252d88ed05574e7a9b39fe7cfae83c2acb77ee71a
+# input sha256 ca21b4c72016f3ab7db06cd6fc84cebeea53a5c384c2e81113f4eea170fed585
 [package]
 name = "gr4-defs"
 version = "0.1.0"

@@ -49,7 +49,7 @@ established as names, indices and readable widths; what the board does with a re
 | `0x30` to `0x34` | `MAX_IM1_TBL_PTR_OFFSET` to `MAX_DL_TBL_PTR_OFFSET` | 25 bits | largest table entry offset per slot (the diagnostic writes 505 for the GL pool) |
 | `0x35`, `0x36` | `HAG_STATE_FLAGS`, `HAG_STATE_REMAINDER` | 32; 18 bits | DMA engine progress state |
 | `0x37`, `0x39` | `DL_PUSH`, `DL_RETURN` | | display-list call and return; not readable |
-| `0x40`, `0x41` and up | `RESTORE_CFIFO`, `GIO_RESTORE_ADDRS` | | marked not read-write; `0x4b + s` is the word the kernel writes with `0x180000` when it releases slot `s` (what it does is unknown) |
+| `0x40`, `0x41` and up | `RESTORE_CFIFO`, `GIO_RESTORE_ADDRS` | | marked not read-write; `0x4b + s` is slot `s`'s control word: the kernel writes the target widget in bits 19:16 and, when it installs or releases a list, bit 20 ([stores](hq4-image-write.md#which-register-carries-the-widget-and-the-entry-size)) |
 
 Slot `s` selects table base `0x20 + 2s`, range `0x2b + s`, offset `0x30 + s`; the pool numbers in the diagnostics
 (`IM1` 0, `IM2` 1, `IM3` 2, `GL` 3, `DL` 4) are the slot numbers. The diagnostic builds a GL-pool table of 505

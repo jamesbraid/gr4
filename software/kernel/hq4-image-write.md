@@ -17,7 +17,11 @@ The HAG register names are in [HQ3.h](../../devices/hq3/HQ3.h).
 - IRIX 6.5.30 `IP30boot/mgras.a` members `mgras.o`, `mgras_init.o` and `mgras_dma.o` and the IP27 equivalents, read as disassembly for the initialise call chain and `MgrasInitDMA`; the 6.5.22 IP27, IP28 and IP30 `mgras.a` archives (unpacked from the 6.5.22 overlay; SHA-256 prefixes `3944f658d3b1`, `ce4cd9a23f54` and `1185767b3a1f`) for the same call from `MgrasInitHQ`.
 - IRIX 6.5.30 `usr/cpu/sysgen/IP27boot/mgras.a` (SHA-256 `c3b1faac9a98280b117cd9f054c4c737d1f9844d697b8ed17bfd7e70b8e7134f`)
   and `IP30boot/mgras.a` (`32a535dc595727594b6ddf50897d87fced83202f5f78d271d22d97ab330f4614`), member `mgras_dma.o`,
-  read as disassembly: `MgrasInitDMA`, `MgrasInstallTxTbl_Kern`, `mgrasFillTxTbl`. The kernel driver's own source is not in the tree.
+  read as disassembly: every routine there that writes the address generator, and `mgrasFillTxTbl`. The 6.5.22 copies of
+  `mgras_dma.o` in both builds make the same stores. The kernel driver's own source is not in the tree.
+- The Octane IDE graphics diagnostic `ide.IP30` 6.5.30 (SHA-256
+  `19d7a194cb417330475df9a187379404d413c72433cfc97fc9e238f0fe170d69`), disassembled at its host-to-raster DMA test, to tie
+  the diagnostic's register names to board offsets.
 
 The diagnostic is an Octane program. Its numbers are for the IP30 build. Where the kernel objects of the two hosts
 differ, the table below says so. Grades follow the legend in [AGENTS.md](../../AGENTS.md#7-published-documents). A diagnostic
@@ -45,21 +49,51 @@ register `0x4a` command with the payload in the table, five `0x000e0100` tokens,
 instructions. On IP27 the widget number is read from the master-hub global at run time, so `0x00290000` and `0x190000`
 hold only for hub widget 9. Established as code; the register mapping of the two zero commands is from the header form.
 
-Reading these against the diagnostic, whose IP30 branch builds the same fields from named registers:
+The three board words are the graphics TLB mode register (`0x040918`), DMA mode B (`0x040928`) and DMA mode A
+(`0x040920`). Established: the diagnostic source names them and the shipped `ide.IP30` stores its values at those offsets,
+`0x00480000` at `0x040918` (text `0xa8000000208486b8`), the page-number bits above 22 at `0x040928` (`0xa8000000208484a0`)
+and `0x00080000` at `0x040920` (`0xa8000000208484c8`).
 
-- `0x040918` is the graphics TLB mode register, `0x040920` DMA mode A and `0x040928` DMA mode B (inferred; the diagnostic
-  names the registers and builds a value of the same shape for each, and the offsets match the three words the kernel
-  writes at init in that order. The structure that carries the names is in a header not held here).
-- Bits 19:16 of the first two words name the widget that receives the board's DMA requests: the Octane's HEART is
-  widget 8 (the `0x8` in `0x680000` and `0x80280000`), and the IP27 build reads the master hub's widget number from a
-  kernel global (`sn0_global_masterid`, masked to four bits in the init routine). Established for the code, inferred for
-  the meaning.
-- Bit 22 of the TLB mode word is set only in the IP30 build. The diagnostic's own text calls the bit a compatibility
-  mode, and builds the word it writes for that register as "bits above the table base, bit 22, widget number". The
-  IP30 table has 32-bit entries and the IP27 table 64-bit entries. So the answer to "what selects the entry size" is
-  bit 22 of `0x040918`: clear selects 64-bit entries, set selects 32-bit entries with the extra page-number
-  bits held in DMA mode B. Inferred: both builds' code agrees with the reading, and no board was read.
-- Bit 21 (`0x00200000`) is set in both builds' words and is not in the diagnostic's value. Meaning unknown.
+## Which register carries the widget, and the entry size
+
+Offsets are text offsets in the 6.5.30 `mgras_dma.o` of each build. `W` is the master hub's widget number.
+
+| Store | IP27 value, offset | IP30 value, offset | Rating |
+| --- | --- | --- | --- |
+| `0x040918`, TLB mode | `0x00200000 \| W << 16`, `0x1ec` | `0x00680000`, `0x17c` | established |
+| `0x040920`, DMA mode A | `0x80200000 \| W << 16`, `0x20c` | `0x80280000`, `0x184` | established |
+| `0x040928`, DMA mode B | 0, `0x218` | 0, `0x188` | established |
+| Slot base, high word (HAG `0x20 + 2k`), bits 19:16 | 0 | 0 | established |
+| Control words `0x4b + k`, at set-up | `W << 16`, `0xa4` | `0x00080000`, `0x90` | established |
+| Control word `0x4a`, at set-up | `0x00100000 \| W << 16`, `0x1c0` | `0x00180000`, `0x154` | established |
+| Control word `0x4b + k`, when a list is installed | `0x00100000 \| W << 16`, `0x328` | `0x00180000`, `0x270` | established |
+
+The reset, edit, release and TLB-update routines store the install value again. A search of the other objects in the two
+`mgras.a` archives finds no other store to the board words `0x040918` to `0x040928`.
+
+**The base-high word carries no widget.** The kernel sends the `kvtophys` address of the page list as the 64-bit payload
+and ORs nothing into its upper half, so the high word is address bits 63:32 and bits 19:16 are zero (install: IP27 `0x2dc`,
+IP30 `0x244`; DMA start: `0x14b8`, `0x12cc`; append: `0x20c8`, `0x1ea8`; TLB update: `0x2b90`, `0x28ec`). The parked values
+(9 at set-up and reset, 1 or 5 at teardown) have a zero high word too. The DMA-start, append and update paths also set bit 0
+of the low word when a per-request flag, the one also passed to page locking, is nonzero; what the board does
+with that bit is unknown.
+
+**The widget is in bits 19:16 of `0x040918`, of `0x040920` and of every control word `0x4a` to `0x4f`.** IRIX writes the
+same number to all of them, so its code cannot show which copy the chip uses for which access: unknown. The register names
+suggest `0x040918` for page-list fetches and `0x040920` for data (inferred). The diagnostic's two DMA tests program only
+the two board words and send no `0x4a` to `0x4f` command, and the standalone build leaves `MgrasInitDMA` out, so they
+expect the board words to be enough (inferred; the control words' reset values are unknown).
+
+**Entry width.** The two builds are compiled for it: IP27 allocates, fills and indexes the list in 8-byte units (64-bit
+stores, list starting 24 bytes into its buffer), IP30 in 4-byte units (32-bit stores, 12 bytes in). Established. Apart from
+the widget number, the only bit of any set-up store that differs between the builds is bit 22 of `0x040918`. The Octane
+diagnostic sets it, calls it a compatibility mode and builds 32-bit entries. The same board parts are fitted in Origin
+machines ([board identity](../../devices/mgras/board-identity.md#octane-and-origin-attachment)), so the board is unlikely
+to fix the width itself. So bit 22 set selects 4-byte entries and clear 8-byte entries: inferred. No register dump or
+board capture of these words is held.
+
+Bit 21 (`0x00200000`) is set in both builds' words and is not in the diagnostic's value, and bit 31 of `0x040920` is set
+only by the kernel. Both are unknown.
 
 Page-list entry contents:
 
@@ -73,7 +107,7 @@ Page-list entry contents:
 
 Which entry format a transfer uses is not chosen per DMA slot or pool. Every transfer on a host reads the one
 translation table, in the entry width of that host (4 bytes on IP30, 8 on IP27, one entry per 4 KiB page, so four per
-16 KiB host page), and the width is set once, globally, by the table mode word (bit 22 of `0x040918`, inferred above).
+16 KiB host page), and the width is set once, globally, by the TLB mode word (bit 22 of `0x040918`, inferred above).
 The per-pool registers carry the table base, the page granularity (payload 0 for 4 KiB, the only value either driver
 sends) and the page count; whether another granularity code is accepted is unknown. A table entry is a page frame number, nothing else (above). **Established** for the two kernels' widths and the one granularity value; **inferred**
 for the selector.
@@ -229,9 +263,10 @@ The diagnostic's texture-memory DMA test (`mg_dma_tram`, `mgras_hq_redma_TRAM`) 
 
 ## Still unknown, and what would settle it
 
-- Entry-size selector: bit 22 of `0x040918` is the strong candidate (above); a run that flips only that bit with both entry
+- Entry-size selector: bit 22 of `0x040918` (inferred, above); a board run that flips only that bit with both entry
   widths would settle it.
-- The meaning of bits 21 and 20 of the mode and pool words that both builds set.
+- Which copy of the widget number the chip uses: a board run that gives the copies different widgets.
+- The meaning of bits 21 and 20 of the mode and control words that both builds set.
 - Whether a Hub accepts page numbers above the node field's reach the way a HEART-style 22-bit entry plus DMA mode B does;
   the IP27 driver never uses mode B.
 - Why the kernel's page-range word is `0xa` and the diagnostic's is 2 for the same register.
