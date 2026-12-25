@@ -13,6 +13,7 @@ window address depends on the board's map and is not given here. Grades follow t
 repository legend; a bit named in a header and never seen used is inferred.
 
 Unit `vc3`, macro prefix `VC3`.
+Default source: irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header.
 
 Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
@@ -26,34 +27,34 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
-| `index` | 0x8 | rw | 8 |  |  | unknown | established |  |
-| `index_data` | 0x38 | rw | 32 |  |  | unknown | established |  |
-| `data` | 0xb0 | rw | 16 |  |  | unknown | established |  |
-| `ram64` | 0x180 | rw | 64 |  |  | unknown | established |  |
-| `ram` | 0x190 | rw | 16 |  |  | unknown | established |  |
-| `vid_ep` | 0x0 | rw | 16 |  | vc3_index | unknown | established |  |
-| `curs_ep` | 0x1 | rw | 16 |  | vc3_index | unknown | established |  |
-| `curs_x` | 0x2 | rw | 16 |  | vc3_index | unknown | established |  |
-| `curs_y` | 0x3 | rw | 16 |  | vc3_index | unknown | established |  |
-| `did_ep1` | 0x4 | rw | 16 |  | vc3_index | unknown | established |  |
-| `did_ep2` | 0x5 | rw | 16 |  | vc3_index | unknown | established |  |
-| `scan_length` | 0x6 | rw | 16 |  | vc3_index | unknown | established |  |
-| `ram_addr` | 0x7 | rw | 16 |  | vc3_index | unknown | established |  |
-| `vt_frame_tbl_ptr` | 0x8 | rw | 16 |  | vc3_index | unknown | established |  |
-| `vt_line_seq_ptr` | 0x9 | rw | 16 |  | vc3_index | unknown | established |  |
-| `vt_lines_run` | 0xa | rw | 16 |  | vc3_index | unknown | established |  |
-| `vert_line_count` | 0xb | rw | 16 |  | vc3_index | unknown | established |  |
-| `curs_tbl_ptr` | 0xc | rw | 16 |  | vc3_index | unknown | established |  |
-| `working_curs_y` | 0xd | rw | 16 |  | vc3_index | unknown | established |  |
-| `cur_cursor_x` | 0xe | rw | 16 |  | vc3_index | unknown | established |  |
-| `unused` | 0xf | rw | 16 |  | vc3_index | unknown | inferred |  |
-| `did_frametab1` | 0x10 | rw | 16 |  | vc3_index | unknown | established |  |
-| `did_linetab1` | 0x11 | rw | 16 |  | vc3_index | unknown | established |  |
-| `did_frametab2` | 0x12 | rw | 16 |  | vc3_index | unknown | established |  |
-| `did_linetab2` | 0x13 | rw | 16 |  | vc3_index | unknown | established |  |
-| `curs_control` | 0x1d | rw | 16 |  | vc3_index | unknown | established |  |
-| `display_control` | 0x1e | rw | 16 |  | vc3_index | unknown | established |  |
-| `config` | 0x1f | rw | 16 |  | vc3_index | unknown | established |  |
+| `index` | 0x8 | rw | 8 |  |  | unknown | established | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header |
+| `index_data` | 0x38 | rw | 32 |  |  | unknown | established | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header |
+| `data` | 0xb0 | rw | 16 |  |  | unknown | established | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header |
+| `ram64` | 0x180 | rw | 64 |  |  | unknown | established | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header |
+| `ram` | 0x190 | rw | 16 |  |  | unknown | established | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header |
+| `vid_ep` | 0x0 | rw | 16 |  | vc3_index | unknown | established | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header |
+| `curs_ep` | 0x1 | rw | 16 |  | vc3_index | unknown | established | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header |
+| `curs_x` | 0x2 | rw | 16 |  | vc3_index | unknown | established | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header |
+| `curs_y` | 0x3 | rw | 16 |  | vc3_index | unknown | established | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header |
+| `did_ep1` | 0x4 | rw | 16 |  | vc3_index | unknown | established | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header |
+| `did_ep2` | 0x5 | rw | 16 |  | vc3_index | unknown | established | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header |
+| `scan_length` | 0x6 | rw | 16 |  | vc3_index | unknown | established | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header |
+| `ram_addr` | 0x7 | rw | 16 |  | vc3_index | unknown | established | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header |
+| `vt_frame_tbl_ptr` | 0x8 | rw | 16 |  | vc3_index | unknown | established | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header |
+| `vt_line_seq_ptr` | 0x9 | rw | 16 |  | vc3_index | unknown | established | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header |
+| `vt_lines_run` | 0xa | rw | 16 |  | vc3_index | unknown | established | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header |
+| `vert_line_count` | 0xb | rw | 16 |  | vc3_index | unknown | established | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header |
+| `curs_tbl_ptr` | 0xc | rw | 16 |  | vc3_index | unknown | established | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header |
+| `working_curs_y` | 0xd | rw | 16 |  | vc3_index | unknown | established | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header |
+| `cur_cursor_x` | 0xe | rw | 16 |  | vc3_index | unknown | established | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header |
+| `unused` | 0xf | rw | 16 |  | vc3_index | unknown | inferred | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header |
+| `did_frametab1` | 0x10 | rw | 16 |  | vc3_index | unknown | established | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header |
+| `did_linetab1` | 0x11 | rw | 16 |  | vc3_index | unknown | established | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header |
+| `did_frametab2` | 0x12 | rw | 16 |  | vc3_index | unknown | established | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header |
+| `did_linetab2` | 0x13 | rw | 16 |  | vc3_index | unknown | established | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header |
+| `curs_control` | 0x1d | rw | 16 |  | vc3_index | unknown | established | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header |
+| `display_control` | 0x1e | rw | 16 |  | vc3_index | unknown | established | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header |
+| `config` | 0x1f | rw | 16 |  | vc3_index | unknown | established | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header |
 
 ### Register `index`
 
@@ -65,8 +66,8 @@ Port: a three-byte write sets a numbered register in one store, the register num
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 31:24 | `register` | established |  |  |  |
-| 23:8 | `value` | established |  |  |  |
+| 31:24 | `register` | established |  | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header |  |
+| 23:8 | `value` | established |  | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header |  |
 
 ### Register `data`
 
@@ -166,10 +167,10 @@ Cursor control. The standalone initialisation sets the function and display bits
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 3 | `glyph_64` | inferred |  |  | Selects the 64 by 64 glyph rather than a smaller one; named only. |
-| 2 | `crosshair` | inferred |  |  | Full-screen crosshair cursor; named only. |
-| 1 | `display_enable` | established |  |  | Show the cursor. |
-| 0 | `function_enable` | established |  |  | Cursor logic enable. |
+| 3 | `glyph_64` | inferred |  | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header | Selects the 64 by 64 glyph rather than a smaller one; named only. |
+| 2 | `crosshair` | inferred |  | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header | Full-screen crosshair cursor; named only. |
+| 1 | `display_enable` | established |  | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header | Show the cursor. |
+| 0 | `function_enable` | established |  | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header | Cursor logic enable. |
 
 ### Register `display_control`
 
@@ -177,17 +178,17 @@ Display control. The kernel keeps a shadow of the value, never reads the registe
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 10 | `odd_field_timing` | inferred |  |  | Named only; no shipped use read. |
-| 9 | `odd_field` | inferred |  |  | Named only; no shipped use read. |
-| 8 | `field_only` | inferred |  |  | Named only; no shipped use read. |
-| 7 | `interlaced` | inferred |  |  | Follows the interlace flag of the timing format in the kernel. |
-| 6 | `genlock` | inferred |  |  | Genlock slave on: set from the second argument of the genlock request; the diagnostic prints it as GENLOCK. |
-| 5 | `gensync` | inferred |  |  | Sync output on: set from the first argument of the genlock request; the diagnostic prints it as GENSYNC. |
-| 4 | `did_enable2` | inferred |  |  | Named as enabling the second display-ID table; set by the diagnostic's start-timing. |
-| 3 | `did_enable1` | inferred |  |  | Named as enabling the first display-ID table; set by the diagnostic's start-timing. |
-| 2 | `video_enable` | inferred |  |  | Named as the master video enable (VIDEO_ENAB in the header); set by the diagnostic's start-timing. This is the name of record: the QEMU model's own label for the bit, display, is a local define and stands for the same bit. |
-| 1 | `blackout` | inferred |  |  | Set by the kernel's blackout routine and by the diagnostic's start-timing together with bits 4:2; the polarity of the name is unknown. |
-| 0 | `retrace_interrupt` | inferred |  |  | Set by the kernel's retrace enable; that it gates the once-per-frame retrace message is inferred. |
+| 10 | `odd_field_timing` | inferred |  | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header | Named only; no shipped use read. |
+| 9 | `odd_field` | inferred |  | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header | Named only; no shipped use read. |
+| 8 | `field_only` | inferred |  | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header | Named only; no shipped use read. |
+| 7 | `interlaced` | inferred |  | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header | Follows the interlace flag of the timing format in the kernel. |
+| 6 | `genlock` | inferred |  | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header | Genlock slave on: set from the second argument of the genlock request; the diagnostic prints it as GENLOCK. |
+| 5 | `gensync` | inferred |  | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header | Sync output on: set from the first argument of the genlock request; the diagnostic prints it as GENSYNC. |
+| 4 | `did_enable2` | inferred |  | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header | Named as enabling the second display-ID table; set by the diagnostic's start-timing. |
+| 3 | `did_enable1` | inferred |  | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header | Named as enabling the first display-ID table; set by the diagnostic's start-timing. |
+| 2 | `video_enable` | inferred |  | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header | Named as the master video enable (VIDEO_ENAB in the header); set by the diagnostic's start-timing. This is the name of record: the QEMU model's own label for the bit, display, is a local define and stands for the same bit. |
+| 1 | `blackout` | inferred |  | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header | Set by the kernel's blackout routine and by the diagnostic's start-timing together with bits 4:2; the polarity of the name is unknown. |
+| 0 | `retrace_interrupt` | inferred |  | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header | Set by the kernel's retrace enable; that it gates the once-per-frame retrace message is inferred. |
 
 ### Register `config`
 
@@ -195,28 +196,28 @@ Master configuration. The PROM and kernel write 1, or 3 when the pixel clock is 
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 7:6 | `revision` | inferred |  |  | Chip revision, read by the kernel through the data port; 0 is revision A and the kernel prints later values as consecutive letters (board-identity.md). The diagnostic reports an error when bit 6 is set, so it passes 0 and 2. |
-| 5 | `timing_error` | inferred |  |  | Timing generator FIFO underflow: the diagnostic reports it as an error when set. The header calls it a sync error. |
-| 4 | `did_error2` | inferred |  |  | Second display-ID table FIFO underflow: the diagnostic reports it as information when set. The header calls it a buffer collision. |
-| 3 | `did_error1` | inferred |  |  | First display-ID table FIFO underflow: the diagnostic reports it as information when set. The header calls it a buffer collision. |
-| 2 | `cursor_error` | inferred |  |  | Cursor error flag: the diagnostic reports it as an error when set. The header calls it a cursor FIFO underflow. |
-| 1 | `slow_clock` | inferred |  |  | Written 1 by the PROM and kernel when the monitor's pixel clock is below 85 MHz and 0 otherwise. The diagnostic's message for this bit says set means 85 MHz or more, the opposite of the writers; the writers are followed here as a software expectation, and which matches the chip is unknown. |
-| 0 | `unreset` | established |  |  | Release from reset: 0 is a soft reset in the diagnostic's own message, and every writer sets it. |
+| 7:6 | `revision` | inferred |  | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header | Chip revision, read by the kernel through the data port; 0 is revision A and the kernel prints later values as consecutive letters (board-identity.md). The diagnostic reports an error when bit 6 is set, so it passes 0 and 2. |
+| 5 | `timing_error` | inferred |  | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header | Timing generator FIFO underflow: the diagnostic reports it as an error when set. The header calls it a sync error. |
+| 4 | `did_error2` | inferred |  | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header | Second display-ID table FIFO underflow: the diagnostic reports it as information when set. The header calls it a buffer collision. |
+| 3 | `did_error1` | inferred |  | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header | First display-ID table FIFO underflow: the diagnostic reports it as information when set. The header calls it a buffer collision. |
+| 2 | `cursor_error` | inferred |  | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header | Cursor error flag: the diagnostic reports it as an error when set. The header calls it a cursor FIFO underflow. |
+| 1 | `slow_clock` | inferred |  | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header | Written 1 by the PROM and kernel when the monitor's pixel clock is below 85 MHz and 0 otherwise. The diagnostic's message for this bit says set means 85 MHz or more, the opposite of the writers; the writers are followed here as a software expectation, and which matches the chip is unknown. |
+| 0 | `unreset` | established |  | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header | Release from reset: 0 is a soft reset in the diagnostic's own message, and every writer sets it. |
 
 ## Constants
 
 | Constant | Value | Grade | Source | Description |
 |---|---|---|---|---|
-| `CURS_HOTSPOT_OFFSET` | 0x1f | established |  | The kernel adds 31 to both axes when it writes the cursor position, minus the shape's hot spot. That the hardware puts the glyph corner at register value minus 31 is the reading of that arithmetic. |
-| `DCB_DEVICE` | 0x8 | established |  | Display-bus device number of the chip; the window sits at device * 0x400 in the board's display-bus map. The kernel's and the diagnostic's accesses to the index, index_data and data ports land in this device's window on the Octane board map. |
-| `SRAM_CURS_GLYPH` | 0x400 | established |  | Start of the cursor glyph in SRAM, on a 256-word boundary. Shipped code loads a 32 by 32 glyph (128 words); a 64 by 64 one would run into the display-ID frame table at 0x500. |
-| `SRAM_DID_FRAMETAB1` | 0x500 | established |  | Start of the first display-ID frame table. The second follows it, then the two line tables fill the rest of SRAM up to SRAM_END. |
-| `SRAM_DID_FRAME_MAX_WORDS` | 0x43e | established |  | Room reserved for each display-ID frame table: 1085 lines plus an end-of-frame entry (the size is sized for HDTV). |
-| `SRAM_END` | 0x2000 | inferred |  | End of SRAM in 16-bit entries, exclusive. Two readings, not settled. The diagnostic's SRAM tests cover entries 0 to 8191 (its VC3_RAMSIZE constant). Its address mask, which the same constants call the last 16-bit entry, means 16384 entries if the address is a byte offset. The header's capacity line gives 32768 x 16 bits (four banks of 8192), which is also the sibling Newport VC2's RAM size (inferred). |
-| `SRAM_FRAMETAB` | 0x380 | established |  | Start of the frame tables in SRAM (128 words). |
-| `SRAM_FRAMETAB_WORDS` | 0x80 | established |  | Size of the frame-table area in words. |
-| `SRAM_LINETAB` | 0x0 | established |  | Start of the horizontal line tables in the chip's 16-bit SRAM (768 words). |
-| `SRAM_LINETAB_WORDS` | 0x300 | established |  | Size of the line-table area in words. |
+| `CURS_HOTSPOT_OFFSET` | 0x1f | established | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header | The kernel adds 31 to both axes when it writes the cursor position, minus the shape's hot spot. That the hardware puts the glyph corner at register value minus 31 is the reading of that arithmetic. |
+| `DCB_DEVICE` | 0x8 | established | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header | Display-bus device number of the chip; the window sits at device * 0x400 in the board's display-bus map. The kernel's and the diagnostic's accesses to the index, index_data and data ports land in this device's window on the Octane board map. |
+| `SRAM_CURS_GLYPH` | 0x400 | established | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header | Start of the cursor glyph in SRAM, on a 256-word boundary. Shipped code loads a 32 by 32 glyph (128 words); a 64 by 64 one would run into the display-ID frame table at 0x500. |
+| `SRAM_DID_FRAMETAB1` | 0x500 | established | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header | Start of the first display-ID frame table. The second follows it, then the two line tables fill the rest of SRAM up to SRAM_END. |
+| `SRAM_DID_FRAME_MAX_WORDS` | 0x43e | established | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header | Room reserved for each display-ID frame table: 1085 lines plus an end-of-frame entry (the size is sized for HDTV). |
+| `SRAM_END` | 0x2000 | inferred | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header | End of SRAM in 16-bit entries, exclusive. Two readings, not settled. The diagnostic's SRAM tests cover entries 0 to 8191 (its VC3_RAMSIZE constant). Its address mask, which the same constants call the last 16-bit entry, means 16384 entries if the address is a byte offset. The header's capacity line gives 32768 x 16 bits (four banks of 8192), which is also the sibling Newport VC2's RAM size (inferred). |
+| `SRAM_FRAMETAB` | 0x380 | established | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header | Start of the frame tables in SRAM (128 words). |
+| `SRAM_FRAMETAB_WORDS` | 0x80 | established | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header | Size of the frame-table area in words. |
+| `SRAM_LINETAB` | 0x0 | established | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header | Start of the horizontal line tables in the chip's 16-bit SRAM (768 words). |
+| `SRAM_LINETAB_WORDS` | 0x300 | established | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header | Size of the line-table area in words. |
 
 ## Test vectors
 

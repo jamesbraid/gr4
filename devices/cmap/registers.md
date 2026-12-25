@@ -13,6 +13,7 @@ the broadcast window writes both chips at once. The DAC and the XMAP router on t
 not covered here. Grades follow the repository legend.
 
 Unit `cmap`, macro prefix `CMAP`.
+Default source: irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header.
 
 Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
@@ -20,14 +21,14 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
-| `addr_lo` | 0x8 | rw | 8 |  |  | unknown | inferred |  |
-| `addr` | 0x30 | rw | 16 |  |  | unknown | established |  |
-| `addr_hi` | 0x88 | rw | 8 |  |  | unknown | inferred |  |
-| `pal` | 0x118 | rw | 32 |  |  | unknown | established |  |
-| `cmd` | 0x188 | rw | 8 |  |  | unknown | established |  |
-| `status` | 0x208 | r | 8 |  |  | unknown | established |  |
-| `rev` | 0x308 | r | 8 |  |  | unknown | established |  |
-| `reserved` | 0x388 | rw | 8 |  |  | unknown | established |  |
+| `addr_lo` | 0x8 | rw | 8 |  |  | unknown | inferred | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header |
+| `addr` | 0x30 | rw | 16 |  |  | unknown | established | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header |
+| `addr_hi` | 0x88 | rw | 8 |  |  | unknown | inferred | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header |
+| `pal` | 0x118 | rw | 32 |  |  | unknown | established | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header |
+| `cmd` | 0x188 | rw | 8 |  |  | unknown | established | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header |
+| `status` | 0x208 | r | 8 |  |  | unknown | established | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header |
+| `rev` | 0x308 | r | 8 |  |  | unknown | established | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header |
+| `reserved` | 0x388 | rw | 8 |  |  | unknown | established | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header |
 
 ### Register `addr_lo`
 
@@ -39,7 +40,7 @@ Port: palette entry address, a sixteen-bit store that the bus splits into the lo
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 12:0 | `entry` | inferred |  |  | Palette entry number as the chip receives it (low byte first); these bit positions are not those of the halfword software stores, which has the two bytes swapped. The address tests use bit 12 as the top bit. |
+| 12:0 | `entry` | inferred |  | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header | Palette entry number as the chip receives it (low byte first); these bit positions are not those of the halfword software stores, which has the two bytes swapped. The address tests use bit 12 as the top bit. |
 
 ### Register `addr_hi`
 
@@ -51,9 +52,9 @@ Port: palette entry data, a three-byte access. A write stores one entry at the c
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 31:24 | `red` | established |  |  |  |
-| 23:16 | `green` | established |  |  |  |
-| 15:8 | `blue` | established |  |  |  |
+| 31:24 | `red` | established |  | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header |  |
+| 23:16 | `green` | established |  | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header |  |
+| 15:8 | `blue` | established |  | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header |  |
 
 ### Register `cmd`
 
@@ -65,8 +66,8 @@ Port: status, read per chip. The loaders wait on it between runs of palette writ
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 3 | `ready` | inferred |  |  | Waited on for set by the older builds; read as FIFO ready. |
-| 2 | `busy` | inferred |  |  | Waited on for clear by the Octane build; read as FIFO busy. |
+| 3 | `ready` | inferred |  | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header | Waited on for set by the older builds; read as FIFO ready. |
+| 2 | `busy` | inferred |  | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header | Waited on for clear by the Octane build; read as FIFO busy. |
 
 ### Register `rev`
 
@@ -74,7 +75,7 @@ Port: chip revision, read per chip. The diagnostic masks the low three bits, req
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 2:0 | `revision` | established |  |  |  |
+| 2:0 | `revision` | established |  | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header |  |
 
 ### Register `reserved`
 
@@ -84,14 +85,14 @@ Port: the last select. The diagnostic's read-back writes 0 to it before reading 
 
 | Constant | Value | Grade | Source | Description |
 |---|---|---|---|---|
-| `CMD_ENABLE_TIMING_PIPES` | 0x3 | established |  | Value the diagnostic's timing initialisation writes to the command port; its debug message calls it enabling the timing pipes. |
-| `DCB_DEVICE_ALL` | 0x3 | established |  | Display-bus device number of the broadcast window that writes both chips: the cmapall window in the diagnostic header. The diagnostic writes the palette and command through it and reads each chip separately. |
-| `DCB_DEVICE_CMAP0` | 0x4 | established |  | Display-bus device number of the first chip. The board's start-up stores give device 4 its own control word, and the chip's revision byte is read from its window. |
-| `DCB_DEVICE_CMAP1` | 0x5 | established |  | Display-bus device number of the second chip, read the same way. |
-| `ENTRIES` | 0x2000 | established |  | Palette entries per chip. The diagnostic's address tests span all 8192. A diagnostic comment says the entry counter wraps to zero after the last (software expectation, no measurement). |
-| `ENTRY_BITS` | 0x18 | inferred |  | Width of a palette entry: the diagnostic compares 24 bits of each entry read back (8 bits each of red, green and blue). |
-| `REVISION_MAX_EXPECTED` | 0x4 | established |  | Highest revision value the diagnostic knows; above it the diagnostic warns that the software may not be compatible. |
-| `REVISION_MIN` | 0x2 | established |  | Lowest revision value the diagnostic accepts; below it the diagnostic fails the check. |
+| `CMD_ENABLE_TIMING_PIPES` | 0x3 | established | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header | Value the diagnostic's timing initialisation writes to the command port; its debug message calls it enabling the timing pipes. |
+| `DCB_DEVICE_ALL` | 0x3 | established | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header | Display-bus device number of the broadcast window that writes both chips: the cmapall window in the diagnostic header. The diagnostic writes the palette and command through it and reads each chip separately. |
+| `DCB_DEVICE_CMAP0` | 0x4 | established | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header | Display-bus device number of the first chip. The board's start-up stores give device 4 its own control word, and the chip's revision byte is read from its window. |
+| `DCB_DEVICE_CMAP1` | 0x5 | established | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header | Display-bus device number of the second chip, read the same way. |
+| `ENTRIES` | 0x2000 | established | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header | Palette entries per chip. The diagnostic's address tests span all 8192. A diagnostic comment says the entry counter wraps to zero after the last (software expectation, no measurement). |
+| `ENTRY_BITS` | 0x18 | inferred | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header | Width of a palette entry: the diagnostic compares 24 bits of each entry read back (8 bits each of red, green and blue). |
+| `REVISION_MAX_EXPECTED` | 0x4 | established | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header | Highest revision value the diagnostic knows; above it the diagnostic warns that the software may not be compatible. |
+| `REVISION_MIN` | 0x2 | established | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header | Lowest revision value the diagnostic accepts; below it the diagnostic fails the check. |
 
 ## Test vectors
 

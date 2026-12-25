@@ -16,12 +16,12 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 | Word | Width | Grade | Source |
 |---|---|---|---|
-| `LLP_CONFIG` | 32 | established |  |
-| `WIDGET_CONTROL` | 32 | established |  |
-| `WIDGET_ERR_CMD` | 32 | established |  |
-| `WIDGET_ID` | 32 | established |  |
-| `WIDGET_INTDEST_UPPER` | 32 | established |  |
-| `WIDGET_STATUS` | 32 | established |  |
+| `LLP_CONFIG` | 32 | established | IRIX kernel and standalone diagnostic sources |
+| `WIDGET_CONTROL` | 32 | established | IRIX kernel and standalone diagnostic sources |
+| `WIDGET_ERR_CMD` | 32 | established | IRIX kernel and standalone diagnostic sources |
+| `WIDGET_ID` | 32 | established | IRIX kernel and standalone diagnostic sources |
+| `WIDGET_INTDEST_UPPER` | 32 | established | IRIX kernel and standalone diagnostic sources |
+| `WIDGET_STATUS` | 32 | established | IRIX kernel and standalone diagnostic sources |
 
 ### Word `LLP_CONFIG`
 
@@ -31,9 +31,9 @@ timeout of 6, a retry limit of 0x3ff and a maximum burst of 16.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 25:16 | `retry_limit` | established |  |  |  |
-| 15:10 | `null_timeout` | established |  |  |  |
-| 9:0 | `max_burst` | established |  |  |  |
+| 25:16 | `retry_limit` | established |  | IRIX kernel and standalone diagnostic sources |  |
+| 15:10 | `null_timeout` | established |  | IRIX kernel and standalone diagnostic sources |  |
+| 9:0 | `max_burst` | established |  | IRIX kernel and standalone diagnostic sources |  |
 
 ### Word `WIDGET_CONTROL`
 
@@ -44,13 +44,13 @@ power-up value is 0x32f. The standalone graphics library saves this word when it
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 16 | `force_bad_packet` | established |  |  |  |
-| 15:12 | `crossbar_credit` | established |  |  |  |
-| 11 | `clear_receive_count` | established |  |  |  |
-| 10 | `clear_transmit_count` | established |  |  |  |
-| 9 | `system_endian` | inferred |  |  |  |
-| 8:4 | `max_transactions` | established |  |  |  |
-| 3:0 | `widget_number` | established |  |  |  |
+| 16 | `force_bad_packet` | established |  | IRIX kernel and standalone diagnostic sources |  |
+| 15:12 | `crossbar_credit` | established |  | IRIX kernel and standalone diagnostic sources |  |
+| 11 | `clear_receive_count` | established |  | IRIX kernel and standalone diagnostic sources |  |
+| 10 | `clear_transmit_count` | established |  | IRIX kernel and standalone diagnostic sources |  |
+| 9 | `system_endian` | inferred |  | IRIX kernel and standalone diagnostic sources |  |
+| 8:4 | `max_transactions` | established |  | IRIX kernel and standalone diagnostic sources |  |
+| 3:0 | `widget_number` | established |  | IRIX kernel and standalone diagnostic sources |  |
 
 ### Word `WIDGET_ERR_CMD`
 
@@ -61,16 +61,16 @@ The diagnostic expects 0 at power-up.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 31:28 | `destination_id` | established |  |  |  |
-| 27:24 | `source_id` | established |  |  |  |
-| 23:20 | `packet_type` | established |  |  |  |
-| 19:15 | `transaction_number` | established |  |  |  |
-| 14 | `coherent` | established |  |  |  |
-| 13:12 | `data_size` | established |  |  |  |
-| 11 | `bandwidth_reservation` | established |  |  |  |
-| 10 | `valid_byte_per_message` | established |  |  |  |
-| 9 | `error` | established |  |  |  |
-| 8 | `barrier` | established |  |  |  |
+| 31:28 | `destination_id` | established |  | IRIX kernel and standalone diagnostic sources |  |
+| 27:24 | `source_id` | established |  | IRIX kernel and standalone diagnostic sources |  |
+| 23:20 | `packet_type` | established |  | IRIX kernel and standalone diagnostic sources |  |
+| 19:15 | `transaction_number` | established |  | IRIX kernel and standalone diagnostic sources |  |
+| 14 | `coherent` | established |  | IRIX kernel and standalone diagnostic sources |  |
+| 13:12 | `data_size` | established |  | IRIX kernel and standalone diagnostic sources |  |
+| 11 | `bandwidth_reservation` | established |  | IRIX kernel and standalone diagnostic sources |  |
+| 10 | `valid_byte_per_message` | established |  | IRIX kernel and standalone diagnostic sources |  |
+| 9 | `error` | established |  | IRIX kernel and standalone diagnostic sources |  |
+| 8 | `barrier` | established |  | IRIX kernel and standalone diagnostic sources |  |
 
 ### Word `WIDGET_ID`
 
@@ -82,9 +82,9 @@ ID_EXPECT, which does not decompose to those two numbers under this layout; see 
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 31:28 | `revision` | established |  |  |  |
-| 27:12 | `part` | established |  |  |  |
-| 11:1 | `manufacturer` | established |  |  |  |
+| 31:28 | `revision` | established |  | IRIX kernel and standalone diagnostic sources |  |
+| 27:12 | `part` | established |  | IRIX kernel and standalone diagnostic sources |  |
+| 11:1 | `manufacturer` | established |  | IRIX kernel and standalone diagnostic sources |  |
 
 ### Word `WIDGET_INTDEST_UPPER`
 
@@ -96,9 +96,9 @@ register in its own register space is a separate register and packs the target w
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 31:24 | `vector` | established |  |  |  |
-| 19:16 | `target_widget` | established |  |  |  |
-| 15:0 | `address_high` | established |  |  |  |
+| 31:24 | `vector` | established |  | IRIX kernel and standalone diagnostic sources |  |
+| 19:16 | `target_widget` | established |  | IRIX kernel and standalone diagnostic sources |  |
+| 15:0 | `address_high` | established |  | IRIX kernel and standalone diagnostic sources |  |
 
 ### Word `WIDGET_STATUS`
 
@@ -108,9 +108,9 @@ power-up.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 31:24 | `llp_receive_count` | established |  |  |  |
-| 23:16 | `llp_transmit_count` | established |  |  |  |
-| 4:0 | `pending` | established |  |  |  |
+| 31:24 | `llp_receive_count` | established |  | IRIX kernel and standalone diagnostic sources |  |
+| 23:16 | `llp_transmit_count` | established |  | IRIX kernel and standalone diagnostic sources |  |
+| 4:0 | `pending` | established |  | IRIX kernel and standalone diagnostic sources |  |
 
 ## Constants
 
