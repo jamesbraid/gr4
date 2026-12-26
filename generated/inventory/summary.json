@@ -1,5 +1,5 @@
 {
-  "checklist_key": "4234f487476c47f9c62885b7bb97a59103d13e71772e940f2fd77c769fb8bc47",
+  "checklist_key": "c552517e281da45666a4090926f70a6dc0b13fe6cb89b731603080f3f5548db4",
   "functions_in": [
     {
       "address_unknown": 0,
@@ -2532,25 +2532,24 @@
     {
       "done": 11,
       "grades": {
-        "located": 0,
+        "located": 2,
         "named-only": 0,
         "no-software-dependency": 0,
         "understood": 11,
         "undocumented": 0
       },
       "out_of_scope": 0,
-      "partial": 0,
-      "pct_done": "100.0",
+      "partial": 2,
+      "pct_done": "84.6",
       "pct_mentioned": "100.0",
       "pct_partial_or_done": "100.0",
       "reused": 0,
-      "rows": 11,
+      "rows": 13,
       "table": "mmio",
       "templated": 0,
       "to_do": 0,
       "understood_distinct": 11,
-      "understood_with_open": 0,
-      "unresolved_sites": 0
+      "understood_with_open": 0
     },
     {
       "done": 6,

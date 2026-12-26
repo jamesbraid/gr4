@@ -3,9 +3,11 @@
 {"doc":"devices/mgras/MGRAS.h:630","grade":"understood","row":2,"section":"listvisuals, 2026-10-10; not yet compared with a real board):","state":"Done"}
 {"doc":"devices/mgras/MGRAS.h:640","grade":"understood","row":3,"section":"listvisuals, 2026-10-10; not yet compared with a real board):","state":"Done"}
 {"doc":"devices/mgras/MGRAS.h:648","grade":"understood","row":4,"section":"listvisuals, 2026-10-10; not yet compared with a real board):","state":"Done"}
-{"doc":"devices/mgras/indigo2-second-board.md#what-differs-for-board-1","grade":"understood","row":5,"section":"What differs for board 1","state":"Done"}
-{"doc":"devices/hq3/HQ3.h:100","grade":"understood","row":6,"section":"","state":"Done"}
-{"doc":"devices/hq3/HQ3.h:136","grade":"understood","row":7,"section":"","state":"Done"}
-{"doc":"devices/hq3/HQ3.h:164","grade":"understood","row":8,"section":"","state":"Done"}
-{"doc":"devices/hq3/HQ3.h:174","grade":"understood","row":9,"section":"","state":"Done"}
-{"doc":"devices/hq3/HQ3.h:168","grade":"understood","row":10,"section":"","state":"Done"}
+{"doc":"generated/inventory/access.jsonl","grade":"located","row":5,"section":"r1 w1, 2 sites","state":"Partial"}
+{"doc":"generated/inventory/access.jsonl","grade":"located","row":6,"section":"r1 w1, 2 sites","state":"Partial"}
+{"doc":"devices/mgras/indigo2-second-board.md#what-differs-for-board-1","grade":"understood","row":7,"section":"What differs for board 1","state":"Done"}
+{"doc":"devices/hq3/HQ3.h:100","grade":"understood","row":8,"section":"","state":"Done"}
+{"doc":"devices/hq3/HQ3.h:136","grade":"understood","row":9,"section":"","state":"Done"}
+{"doc":"devices/hq3/HQ3.h:164","grade":"understood","row":10,"section":"","state":"Done"}
+{"doc":"devices/hq3/HQ3.h:174","grade":"understood","row":11,"section":"","state":"Done"}
+{"doc":"devices/hq3/HQ3.h:168","grade":"understood","row":12,"section":"","state":"Done"}
