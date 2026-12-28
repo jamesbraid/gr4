@@ -126,7 +126,7 @@
 {"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":129,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
 {"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":130,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#1-reset-mgrasreset-0x1334-and-0x1248","grade":"named-only","row":131,"section":"1. Reset (`MgrasReset`, 0x1334 and 0x1248)","state":"To do"}
-{"doc":"devices/cmap/behaviour.md#bring-up-sequence","grade":"named-only","row":132,"section":"Bring-up sequence","state":"To do"}
+{"doc":"devices/cmap/behaviour.md#routines-and-programs","grade":"understood","row":132,"section":"Routines and programs","state":"Done"}
 {"doc":"software/kernel/default-video-bringup.md#sources-and-grades","grade":"named-only","row":133,"section":"Sources and grades","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#13-vc3-display-control-as-the-software-uses-it","grade":"named-only","row":134,"section":"1.3 VC3 display control, as the software uses it","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"named-only","row":135,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"To do"}
@@ -134,11 +134,11 @@
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"located","row":137,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"Partial"}
 {"doc":"devices/mgras/draw-buffer-pointers.md#the-32db-one-engine-format-the-gl-buffer-words-and-the-swap","grade":"named-only","row":138,"section":"The 32db one-engine format, the GL buffer words and the swap","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#2-which-timing-record-the-monitor-id","grade":"named-only","row":139,"section":"2. Which timing record: the monitor ID","state":"To do"}
-{"doc":"devices/cmap/README.md#cmap","grade":"named-only","row":140,"section":"cmap","state":"To do"}
-{"doc":"devices/cmap/behaviour.md#bring-up-sequence","grade":"named-only","row":141,"section":"Bring-up sequence","state":"To do"}
-{"doc":"devices/cmap/README.md#cmap","grade":"named-only","row":142,"section":"cmap","state":"To do"}
-{"doc":"devices/cmap/README.md#cmap","grade":"named-only","row":143,"section":"cmap","state":"To do"}
-{"doc":"devices/cmap/behaviour.md#palette-addressing-and-the-entry-counter","grade":"named-only","row":144,"section":"Palette addressing and the entry counter","state":"To do"}
+{"doc":"devices/cmap/dac-and-xmap.md#kernel-routines","grade":"understood","row":140,"section":"Kernel routines","state":"Done"}
+{"doc":"devices/cmap/behaviour.md#routines-and-programs","grade":"understood","row":141,"section":"Routines and programs","state":"Done"}
+{"doc":"devices/cmap/dac-and-xmap.md#kernel-routines","grade":"understood","row":142,"section":"Kernel routines","state":"Done"}
+{"doc":"devices/cmap/behaviour.md#routines-and-programs","grade":"understood","row":143,"section":"Routines and programs","state":"Done"}
+{"doc":"devices/cmap/behaviour.md#routines-and-programs","grade":"understood","row":144,"section":"Routines and programs","state":"Done"}
 {"doc":"software/kernel/indigo2-raster-cold-start.md#4-mgrassyncrepp-mgras_inito-0x2744-the-call-before","grade":"located","row":145,"section":"4. `MgrasSyncREPP` (`mgras_init.o` 0x2744), the call before","state":"Partial"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"named-only","row":146,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"To do"}
 {"doc":"software/kernel/indigo2-raster-cold-start.md#1-mgrassyncpprdrams-mgras_inito-0x2bc8","grade":"located","row":147,"section":"1. `MgrasSyncPPRDRAMs` (`mgras_init.o` 0x2bc8)","state":"Partial"}
@@ -153,7 +153,7 @@
 {"doc":"software/kernel/microcode-download.md#sources-and-grades","grade":"named-only","row":156,"section":"Sources and grades","state":"To do"}
 {"doc":"devices/mgras/board-identity.md#the-ge-revision-read-and-what-a-failed-download-looks-like","grade":"located","row":157,"section":"The GE revision read and what a failed download looks like","state":"Partial"}
 {"doc":"devices/mgras/draw-buffer-pointers.md#the-32db-one-engine-format-the-gl-buffer-words-and-the-swap","grade":"named-only","row":158,"section":"The 32db one-engine format, the GL buffer words and the swap","state":"To do"}
-{"doc":"devices/cmap/behaviour.md#reset-values","grade":"named-only","row":159,"section":"Reset values","state":"To do"}
+{"doc":"devices/cmap/behaviour.md#routines-and-programs","grade":"understood","row":159,"section":"Routines and programs","state":"Done"}
 {"doc":"software/kernel/microcode-download.md#the-loaders-order","grade":"named-only","row":160,"section":"The loader's order","state":"To do"}
 {"doc":"devices/mgras/draw-buffer-pointers.md#the-32db-one-engine-format-the-gl-buffer-words-and-the-swap","grade":"named-only","row":161,"section":"The 32db one-engine format, the GL buffer words and the swap","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":162,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
@@ -390,18 +390,18 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#irix-6522-ip28-archive","grade":"understood","row":415,"section":"IRIX 6.5.22 IP28 archive","state":"Done"}
 {"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":416,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#1-reset-mgrasreset-0x1334-and-0x1248","grade":"named-only","row":417,"section":"1. Reset (`MgrasReset`, 0x1334 and 0x1248)","state":"To do"}
-{"doc":"devices/cmap/behaviour.md#bring-up-sequence","grade":"named-only","row":418,"section":"Bring-up sequence","state":"To do"}
+{"doc":"devices/cmap/behaviour.md#routines-and-programs","grade":"understood","row":418,"section":"Routines and programs","state":"Done"}
 {"doc":"devices/mgras/video-sync.md#13-vc3-display-control-as-the-software-uses-it","grade":"named-only","row":419,"section":"1.3 VC3 display control, as the software uses it","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"named-only","row":420,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"To do"}
 {"doc":"devices/vc3/README.md#vc3","grade":"named-only","row":421,"section":"vc3","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"located","row":422,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"Partial"}
 {"doc":"devices/mgras/draw-buffer-pointers.md#the-32db-one-engine-format-the-gl-buffer-words-and-the-swap","grade":"named-only","row":423,"section":"The 32db one-engine format, the GL buffer words and the swap","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#2-which-timing-record-the-monitor-id","grade":"named-only","row":424,"section":"2. Which timing record: the monitor ID","state":"To do"}
-{"doc":"devices/cmap/README.md#cmap","grade":"named-only","row":425,"section":"cmap","state":"To do"}
-{"doc":"devices/cmap/behaviour.md#bring-up-sequence","grade":"named-only","row":426,"section":"Bring-up sequence","state":"To do"}
-{"doc":"devices/cmap/README.md#cmap","grade":"named-only","row":427,"section":"cmap","state":"To do"}
-{"doc":"devices/cmap/README.md#cmap","grade":"named-only","row":428,"section":"cmap","state":"To do"}
-{"doc":"devices/cmap/behaviour.md#palette-addressing-and-the-entry-counter","grade":"named-only","row":429,"section":"Palette addressing and the entry counter","state":"To do"}
+{"doc":"devices/cmap/dac-and-xmap.md#kernel-routines","grade":"understood","row":425,"section":"Kernel routines","state":"Done"}
+{"doc":"devices/cmap/behaviour.md#routines-and-programs","grade":"understood","row":426,"section":"Routines and programs","state":"Done"}
+{"doc":"devices/cmap/dac-and-xmap.md#kernel-routines","grade":"understood","row":427,"section":"Kernel routines","state":"Done"}
+{"doc":"devices/cmap/behaviour.md#routines-and-programs","grade":"understood","row":428,"section":"Routines and programs","state":"Done"}
+{"doc":"devices/cmap/behaviour.md#routines-and-programs","grade":"understood","row":429,"section":"Routines and programs","state":"Done"}
 {"doc":"software/kernel/indigo2-raster-cold-start.md#4-mgrassyncrepp-mgras_inito-0x2744-the-call-before","grade":"located","row":430,"section":"4. `MgrasSyncREPP` (`mgras_init.o` 0x2744), the call before","state":"Partial"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"named-only","row":431,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"To do"}
 {"doc":"software/kernel/indigo2-raster-cold-start.md#1-mgrassyncpprdrams-mgras_inito-0x2bc8","grade":"located","row":432,"section":"1. `MgrasSyncPPRDRAMs` (`mgras_init.o` 0x2bc8)","state":"Partial"}
@@ -418,7 +418,7 @@
 {"doc":"devices/mgras/draw-buffer-pointers.md#the-32db-one-engine-format-the-gl-buffer-words-and-the-swap","grade":"named-only","row":443,"section":"The 32db one-engine format, the GL buffer words and the swap","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#21-the-option-bit-and-what-it-selects","grade":"named-only","row":444,"section":"2.1 The option bit and what it selects","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#21-the-option-bit-and-what-it-selects","grade":"named-only","row":445,"section":"2.1 The option bit and what it selects","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#irix-6522-ip28-archive","grade":"understood","row":446,"section":"IRIX 6.5.22 IP28 archive","state":"Done"}
+{"doc":"devices/cmap/behaviour.md#routines-and-programs","grade":"understood","row":446,"section":"Routines and programs","state":"Done"}
 {"doc":"software/kernel/microcode-download.md#the-loaders-order","grade":"named-only","row":447,"section":"The loader's order","state":"To do"}
 {"doc":"devices/mgras/indigo2-second-board.md#what-differs-for-board-1","grade":"named-only","row":448,"section":"What differs for board 1","state":"To do"}
 {"doc":"devices/mgras/draw-buffer-pointers.md#the-32db-one-engine-format-the-gl-buffer-words-and-the-swap","grade":"named-only","row":449,"section":"The 32db one-engine format, the GL buffer words and the swap","state":"To do"}
@@ -655,7 +655,7 @@
 {"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":686,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
 {"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":687,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#1-reset-mgrasreset-0x1334-and-0x1248","grade":"named-only","row":688,"section":"1. Reset (`MgrasReset`, 0x1334 and 0x1248)","state":"To do"}
-{"doc":"devices/cmap/behaviour.md#bring-up-sequence","grade":"named-only","row":689,"section":"Bring-up sequence","state":"To do"}
+{"doc":"devices/cmap/behaviour.md#routines-and-programs","grade":"understood","row":689,"section":"Routines and programs","state":"Done"}
 {"doc":"software/kernel/default-video-bringup.md#sources-and-grades","grade":"named-only","row":690,"section":"Sources and grades","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#13-vc3-display-control-as-the-software-uses-it","grade":"named-only","row":691,"section":"1.3 VC3 display control, as the software uses it","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"named-only","row":692,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"To do"}
@@ -663,11 +663,11 @@
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"located","row":694,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"Partial"}
 {"doc":"devices/mgras/draw-buffer-pointers.md#the-32db-one-engine-format-the-gl-buffer-words-and-the-swap","grade":"named-only","row":695,"section":"The 32db one-engine format, the GL buffer words and the swap","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#2-which-timing-record-the-monitor-id","grade":"named-only","row":696,"section":"2. Which timing record: the monitor ID","state":"To do"}
-{"doc":"devices/cmap/README.md#cmap","grade":"named-only","row":697,"section":"cmap","state":"To do"}
-{"doc":"devices/cmap/behaviour.md#bring-up-sequence","grade":"named-only","row":698,"section":"Bring-up sequence","state":"To do"}
-{"doc":"devices/cmap/README.md#cmap","grade":"named-only","row":699,"section":"cmap","state":"To do"}
-{"doc":"devices/cmap/README.md#cmap","grade":"named-only","row":700,"section":"cmap","state":"To do"}
-{"doc":"devices/cmap/behaviour.md#palette-addressing-and-the-entry-counter","grade":"named-only","row":701,"section":"Palette addressing and the entry counter","state":"To do"}
+{"doc":"devices/cmap/dac-and-xmap.md#kernel-routines","grade":"understood","row":697,"section":"Kernel routines","state":"Done"}
+{"doc":"devices/cmap/behaviour.md#routines-and-programs","grade":"understood","row":698,"section":"Routines and programs","state":"Done"}
+{"doc":"devices/cmap/dac-and-xmap.md#kernel-routines","grade":"understood","row":699,"section":"Kernel routines","state":"Done"}
+{"doc":"devices/cmap/behaviour.md#routines-and-programs","grade":"understood","row":700,"section":"Routines and programs","state":"Done"}
+{"doc":"devices/cmap/behaviour.md#routines-and-programs","grade":"understood","row":701,"section":"Routines and programs","state":"Done"}
 {"doc":"software/kernel/indigo2-raster-cold-start.md#4-mgrassyncrepp-mgras_inito-0x2744-the-call-before","grade":"located","row":702,"section":"4. `MgrasSyncREPP` (`mgras_init.o` 0x2744), the call before","state":"Partial"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"named-only","row":703,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"To do"}
 {"doc":"software/kernel/indigo2-raster-cold-start.md#1-mgrassyncpprdrams-mgras_inito-0x2bc8","grade":"located","row":704,"section":"1. `MgrasSyncPPRDRAMs` (`mgras_init.o` 0x2bc8)","state":"Partial"}
@@ -684,7 +684,7 @@
 {"doc":"devices/mgras/draw-buffer-pointers.md#the-32db-one-engine-format-the-gl-buffer-words-and-the-swap","grade":"named-only","row":715,"section":"The 32db one-engine format, the GL buffer words and the swap","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#21-the-option-bit-and-what-it-selects","grade":"named-only","row":716,"section":"2.1 The option bit and what it selects","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#21-the-option-bit-and-what-it-selects","grade":"named-only","row":717,"section":"2.1 The option bit and what it selects","state":"To do"}
-{"doc":"devices/cmap/behaviour.md#reset-values","grade":"named-only","row":718,"section":"Reset values","state":"To do"}
+{"doc":"devices/cmap/behaviour.md#routines-and-programs","grade":"understood","row":718,"section":"Routines and programs","state":"Done"}
 {"doc":"software/kernel/microcode-download.md#the-loaders-order","grade":"named-only","row":719,"section":"The loader's order","state":"To do"}
 {"doc":"devices/mgras/draw-buffer-pointers.md#the-32db-one-engine-format-the-gl-buffer-words-and-the-swap","grade":"named-only","row":720,"section":"The 32db one-engine format, the GL buffer words and the swap","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":721,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
@@ -794,7 +794,7 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras_mco.o.md#readings-usrcpusysgenip28bootmgrasamgras_mcoo","grade":"named-only","row":845,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_mco.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":846,"section":"","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_share.o.md#readings-usrcpusysgenip28bootmgrasamgras_shareo","grade":"named-only","row":847,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_share.o)`","state":"To do"}
-{"doc":"devices/cmap/behaviour.md#software-expectations","grade":"named-only","row":852,"section":"Software expectations","state":"To do"}
+{"doc":"devices/cmap/behaviour.md#routines-and-programs","grade":"understood","row":852,"section":"Routines and programs","state":"Done"}
 {"doc":"software/kernel/default-video-bringup.md#1-reset-mgrasreset-0x1334-and-0x1248","grade":"named-only","row":864,"section":"1. Reset (`MgrasReset`, 0x1334 and 0x1248)","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#further-software-expectations-from-the-diagnostic-and-kernel","grade":"named-only","row":1077,"section":"Further software expectations from the diagnostic and kernel","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#further-software-expectations-from-the-diagnostic-and-kernel","grade":"named-only","row":1078,"section":"Further software expectations from the diagnostic and kernel","state":"To do"}
@@ -924,7 +924,7 @@
 {"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":1206,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
 {"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":1207,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#1-reset-mgrasreset-0x1334-and-0x1248","grade":"named-only","row":1208,"section":"1. Reset (`MgrasReset`, 0x1334 and 0x1248)","state":"To do"}
-{"doc":"devices/cmap/behaviour.md#bring-up-sequence","grade":"named-only","row":1209,"section":"Bring-up sequence","state":"To do"}
+{"doc":"devices/cmap/behaviour.md#routines-and-programs","grade":"understood","row":1209,"section":"Routines and programs","state":"Done"}
 {"doc":"software/kernel/default-video-bringup.md#sources-and-grades","grade":"named-only","row":1210,"section":"Sources and grades","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#13-vc3-display-control-as-the-software-uses-it","grade":"named-only","row":1211,"section":"1.3 VC3 display control, as the software uses it","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"named-only","row":1212,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"To do"}
@@ -932,11 +932,11 @@
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"located","row":1214,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"Partial"}
 {"doc":"devices/mgras/draw-buffer-pointers.md#the-32db-one-engine-format-the-gl-buffer-words-and-the-swap","grade":"named-only","row":1215,"section":"The 32db one-engine format, the GL buffer words and the swap","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#2-which-timing-record-the-monitor-id","grade":"named-only","row":1216,"section":"2. Which timing record: the monitor ID","state":"To do"}
-{"doc":"devices/cmap/README.md#cmap","grade":"named-only","row":1217,"section":"cmap","state":"To do"}
-{"doc":"devices/cmap/behaviour.md#bring-up-sequence","grade":"named-only","row":1218,"section":"Bring-up sequence","state":"To do"}
-{"doc":"devices/cmap/README.md#cmap","grade":"named-only","row":1219,"section":"cmap","state":"To do"}
-{"doc":"devices/cmap/README.md#cmap","grade":"named-only","row":1220,"section":"cmap","state":"To do"}
-{"doc":"devices/cmap/behaviour.md#palette-addressing-and-the-entry-counter","grade":"named-only","row":1221,"section":"Palette addressing and the entry counter","state":"To do"}
+{"doc":"devices/cmap/dac-and-xmap.md#kernel-routines","grade":"understood","row":1217,"section":"Kernel routines","state":"Done"}
+{"doc":"devices/cmap/behaviour.md#routines-and-programs","grade":"understood","row":1218,"section":"Routines and programs","state":"Done"}
+{"doc":"devices/cmap/dac-and-xmap.md#kernel-routines","grade":"understood","row":1219,"section":"Kernel routines","state":"Done"}
+{"doc":"devices/cmap/behaviour.md#routines-and-programs","grade":"understood","row":1220,"section":"Routines and programs","state":"Done"}
+{"doc":"devices/cmap/behaviour.md#routines-and-programs","grade":"understood","row":1221,"section":"Routines and programs","state":"Done"}
 {"doc":"software/kernel/indigo2-raster-cold-start.md#4-mgrassyncrepp-mgras_inito-0x2744-the-call-before","grade":"located","row":1222,"section":"4. `MgrasSyncREPP` (`mgras_init.o` 0x2744), the call before","state":"Partial"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"named-only","row":1223,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"To do"}
 {"doc":"software/kernel/indigo2-raster-cold-start.md#1-mgrassyncpprdrams-mgras_inito-0x2bc8","grade":"located","row":1224,"section":"1. `MgrasSyncPPRDRAMs` (`mgras_init.o` 0x2bc8)","state":"Partial"}
@@ -951,7 +951,7 @@
 {"doc":"software/kernel/microcode-download.md#sources-and-grades","grade":"named-only","row":1233,"section":"Sources and grades","state":"To do"}
 {"doc":"devices/mgras/board-identity.md#the-ge-revision-read-and-what-a-failed-download-looks-like","grade":"located","row":1234,"section":"The GE revision read and what a failed download looks like","state":"Partial"}
 {"doc":"devices/mgras/draw-buffer-pointers.md#the-32db-one-engine-format-the-gl-buffer-words-and-the-swap","grade":"named-only","row":1235,"section":"The 32db one-engine format, the GL buffer words and the swap","state":"To do"}
-{"doc":"devices/cmap/behaviour.md#reset-values","grade":"named-only","row":1236,"section":"Reset values","state":"To do"}
+{"doc":"devices/cmap/behaviour.md#routines-and-programs","grade":"understood","row":1236,"section":"Routines and programs","state":"Done"}
 {"doc":"software/kernel/microcode-download.md#the-loaders-order","grade":"named-only","row":1237,"section":"The loader's order","state":"To do"}
 {"doc":"devices/mgras/draw-buffer-pointers.md#the-32db-one-engine-format-the-gl-buffer-words-and-the-swap","grade":"named-only","row":1238,"section":"The 32db one-engine format, the GL buffer words and the swap","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1239,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
@@ -1191,7 +1191,7 @@
 {"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":1499,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
 {"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":1500,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#1-reset-mgrasreset-0x1334-and-0x1248","grade":"named-only","row":1501,"section":"1. Reset (`MgrasReset`, 0x1334 and 0x1248)","state":"To do"}
-{"doc":"devices/cmap/behaviour.md#bring-up-sequence","grade":"named-only","row":1502,"section":"Bring-up sequence","state":"To do"}
+{"doc":"devices/cmap/behaviour.md#routines-and-programs","grade":"understood","row":1502,"section":"Routines and programs","state":"Done"}
 {"doc":"software/kernel/default-video-bringup.md#sources-and-grades","grade":"named-only","row":1503,"section":"Sources and grades","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#13-vc3-display-control-as-the-software-uses-it","grade":"named-only","row":1504,"section":"1.3 VC3 display control, as the software uses it","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"named-only","row":1505,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"To do"}
@@ -1199,11 +1199,11 @@
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"located","row":1507,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"Partial"}
 {"doc":"devices/mgras/draw-buffer-pointers.md#the-32db-one-engine-format-the-gl-buffer-words-and-the-swap","grade":"named-only","row":1508,"section":"The 32db one-engine format, the GL buffer words and the swap","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#2-which-timing-record-the-monitor-id","grade":"named-only","row":1509,"section":"2. Which timing record: the monitor ID","state":"To do"}
-{"doc":"devices/cmap/README.md#cmap","grade":"named-only","row":1510,"section":"cmap","state":"To do"}
-{"doc":"devices/cmap/behaviour.md#bring-up-sequence","grade":"named-only","row":1511,"section":"Bring-up sequence","state":"To do"}
-{"doc":"devices/cmap/README.md#cmap","grade":"named-only","row":1512,"section":"cmap","state":"To do"}
-{"doc":"devices/cmap/README.md#cmap","grade":"named-only","row":1513,"section":"cmap","state":"To do"}
-{"doc":"devices/cmap/behaviour.md#palette-addressing-and-the-entry-counter","grade":"named-only","row":1514,"section":"Palette addressing and the entry counter","state":"To do"}
+{"doc":"devices/cmap/dac-and-xmap.md#kernel-routines","grade":"understood","row":1510,"section":"Kernel routines","state":"Done"}
+{"doc":"devices/cmap/behaviour.md#routines-and-programs","grade":"understood","row":1511,"section":"Routines and programs","state":"Done"}
+{"doc":"devices/cmap/dac-and-xmap.md#kernel-routines","grade":"understood","row":1512,"section":"Kernel routines","state":"Done"}
+{"doc":"devices/cmap/behaviour.md#routines-and-programs","grade":"understood","row":1513,"section":"Routines and programs","state":"Done"}
+{"doc":"devices/cmap/behaviour.md#routines-and-programs","grade":"understood","row":1514,"section":"Routines and programs","state":"Done"}
 {"doc":"software/kernel/indigo2-raster-cold-start.md#4-mgrassyncrepp-mgras_inito-0x2744-the-call-before","grade":"located","row":1515,"section":"4. `MgrasSyncREPP` (`mgras_init.o` 0x2744), the call before","state":"Partial"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"named-only","row":1516,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"To do"}
 {"doc":"software/kernel/indigo2-raster-cold-start.md#1-mgrassyncpprdrams-mgras_inito-0x2bc8","grade":"located","row":1517,"section":"1. `MgrasSyncPPRDRAMs` (`mgras_init.o` 0x2bc8)","state":"Partial"}
@@ -1220,7 +1220,7 @@
 {"doc":"devices/mgras/draw-buffer-pointers.md#the-32db-one-engine-format-the-gl-buffer-words-and-the-swap","grade":"named-only","row":1528,"section":"The 32db one-engine format, the GL buffer words and the swap","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#21-the-option-bit-and-what-it-selects","grade":"named-only","row":1529,"section":"2.1 The option bit and what it selects","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#21-the-option-bit-and-what-it-selects","grade":"named-only","row":1530,"section":"2.1 The option bit and what it selects","state":"To do"}
-{"doc":"devices/cmap/behaviour.md#reset-values","grade":"named-only","row":1531,"section":"Reset values","state":"To do"}
+{"doc":"devices/cmap/behaviour.md#routines-and-programs","grade":"understood","row":1531,"section":"Routines and programs","state":"Done"}
 {"doc":"software/kernel/microcode-download.md#the-loaders-order","grade":"named-only","row":1532,"section":"The loader's order","state":"To do"}
 {"doc":"devices/mgras/draw-buffer-pointers.md#the-32db-one-engine-format-the-gl-buffer-words-and-the-swap","grade":"named-only","row":1533,"section":"The 32db one-engine format, the GL buffer words and the swap","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1534,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
@@ -1330,7 +1330,7 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras_mco.o.md#readings-usrcpusysgenip28bootmgrasamgras_mcoo","grade":"named-only","row":1658,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_mco.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":1659,"section":"","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_share.o.md#readings-usrcpusysgenip28bootmgrasamgras_shareo","grade":"named-only","row":1660,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_share.o)`","state":"To do"}
-{"doc":"devices/cmap/behaviour.md#software-expectations","grade":"named-only","row":1665,"section":"Software expectations","state":"To do"}
+{"doc":"devices/cmap/behaviour.md#routines-and-programs","grade":"understood","row":1665,"section":"Routines and programs","state":"Done"}
 {"doc":"software/kernel/default-video-bringup.md#1-reset-mgrasreset-0x1334-and-0x1248","grade":"named-only","row":1677,"section":"1. Reset (`MgrasReset`, 0x1334 and 0x1248)","state":"To do"}
 {"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"understood","row":1890,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Done"}
 {"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"understood","row":1891,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Done"}
@@ -1370,7 +1370,7 @@
 {"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"understood","row":1925,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Done"}
 {"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"understood","row":1926,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Done"}
 {"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"located","row":1927,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Partial"}
-{"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"located","row":1928,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Partial"}
+{"doc":"devices/cmap/behaviour.md#binaries-read-for-the-palette","grade":"understood","row":1928,"section":"Binaries read for the palette","state":"Done"}
 {"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"located","row":1929,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Partial"}
 {"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"understood","row":1930,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Done"}
 {"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"understood","row":1931,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"Done"}
@@ -1519,18 +1519,18 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasprobe-in-usrcpusysgenip28bootmgrasamgras_inito-at-0x770","grade":"understood","row":2074,"section":"`MgrasProbe` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x770","state":"Done"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasprobe-in-usrcpusysgenip28bootmgrasamgras_inito-at-0x770","grade":"located","row":2075,"section":"`MgrasProbe` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x770","state":"Partial"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasprobe-in-usrcpusysgenip28bootmgrasamgras_inito-at-0x770","grade":"located","row":2076,"section":"`MgrasProbe` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x770","state":"Partial"}
-{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasprobe-in-usrcpusysgenip28bootmgrasamgras_inito-at-0x770","grade":"understood","row":2077,"section":"`MgrasProbe` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x770","state":"Done"}
+{"doc":"devices/cmap/behaviour.md#routines-and-programs","grade":"understood","row":2077,"section":"Routines and programs","state":"Done"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasprobe-in-usrcpusysgenip28bootmgrasamgras_inito-at-0x770","grade":"located","row":2078,"section":"`MgrasProbe` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x770","state":"Partial"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasprobe-in-usrcpusysgenip28bootmgrasamgras_inito-at-0x770","grade":"located","row":2079,"section":"`MgrasProbe` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x770","state":"Partial"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasprobe-in-usrcpusysgenip28bootmgrasamgras_inito-at-0x770","grade":"located","row":2080,"section":"`MgrasProbe` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x770","state":"Partial"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"located","row":2081,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"Partial"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasprobe-in-usrcpusysgenip28bootmgrasamgras_inito-at-0x770","grade":"located","row":2082,"section":"`MgrasProbe` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x770","state":"Partial"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasprobe-in-usrcpusysgenip28bootmgrasamgras_inito-at-0x770","grade":"located","row":2083,"section":"`MgrasProbe` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x770","state":"Partial"}
-{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasprobe-in-usrcpusysgenip28bootmgrasamgras_inito-at-0x770","grade":"located","row":2084,"section":"`MgrasProbe` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x770","state":"Partial"}
-{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasprobe-in-usrcpusysgenip28bootmgrasamgras_inito-at-0x770","grade":"located","row":2085,"section":"`MgrasProbe` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x770","state":"Partial"}
-{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasprobe-in-usrcpusysgenip28bootmgrasamgras_inito-at-0x770","grade":"located","row":2086,"section":"`MgrasProbe` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x770","state":"Partial"}
-{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasprobe-in-usrcpusysgenip28bootmgrasamgras_inito-at-0x770","grade":"located","row":2087,"section":"`MgrasProbe` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x770","state":"Partial"}
-{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasprobe-in-usrcpusysgenip28bootmgrasamgras_inito-at-0x770","grade":"located","row":2088,"section":"`MgrasProbe` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x770","state":"Partial"}
+{"doc":"devices/cmap/dac-and-xmap.md#kernel-routines","grade":"understood","row":2084,"section":"Kernel routines","state":"Done"}
+{"doc":"devices/cmap/behaviour.md#routines-and-programs","grade":"understood","row":2085,"section":"Routines and programs","state":"Done"}
+{"doc":"devices/cmap/dac-and-xmap.md#kernel-routines","grade":"understood","row":2086,"section":"Kernel routines","state":"Done"}
+{"doc":"devices/cmap/behaviour.md#routines-and-programs","grade":"understood","row":2087,"section":"Routines and programs","state":"Done"}
+{"doc":"devices/cmap/behaviour.md#routines-and-programs","grade":"understood","row":2088,"section":"Routines and programs","state":"Done"}
 {"doc":"software/kernel/indigo2-raster-cold-start.md#4-mgrassyncrepp-mgras_inito-0x2744-the-call-before","grade":"located","row":2089,"section":"4. `MgrasSyncREPP` (`mgras_init.o` 0x2744), the call before","state":"Partial"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasprobe-in-usrcpusysgenip28bootmgrasamgras_inito-at-0x770","grade":"understood","row":2090,"section":"`MgrasProbe` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x770","state":"Done"}
 {"doc":"software/kernel/indigo2-raster-cold-start.md#1-mgrassyncpprdrams-mgras_inito-0x2bc8","grade":"located","row":2091,"section":"1. `MgrasSyncPPRDRAMs` (`mgras_init.o` 0x2bc8)","state":"Partial"}
@@ -1547,7 +1547,7 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasprobe-in-usrcpusysgenip28bootmgrasamgras_inito-at-0x770","grade":"located","row":2102,"section":"`MgrasProbe` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x770","state":"Partial"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasprobe-in-usrcpusysgenip28bootmgrasamgras_inito-at-0x770","grade":"located","row":2103,"section":"`MgrasProbe` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x770","state":"Partial"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasprobe-in-usrcpusysgenip28bootmgrasamgras_inito-at-0x770","grade":"located","row":2104,"section":"`MgrasProbe` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x770","state":"Partial"}
-{"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#mgrasprobe-in-usrcpusysgenip28bootmgrasamgras_inito-at-0x770","grade":"understood","row":2105,"section":"`MgrasProbe` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x770","state":"Done"}
+{"doc":"devices/cmap/behaviour.md#routines-and-programs","grade":"understood","row":2105,"section":"Routines and programs","state":"Done"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_retrace.o.md#readings-usrcpusysgenip28bootmgrasamgras_retraceo","grade":"located","row":2106,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_retrace.o)`","state":"Partial"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_retrace.o.md#readings-usrcpusysgenip28bootmgrasamgras_retraceo","grade":"located","row":2107,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_retrace.o)`","state":"Partial"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_retrace.o.md#readings-usrcpusysgenip28bootmgrasamgras_retraceo","grade":"located","row":2108,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_retrace.o)`","state":"Partial"}
@@ -1679,6 +1679,7 @@
 {"doc":"devices/hq3/HQ3.h:339","grade":"named-only","row":2244,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:341","grade":"named-only","row":2245,"section":"","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_retrace.o.md#readings-usrcpusysgenip28bootmgrasamgras_retraceo","grade":"named-only","row":2248,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_retrace.o)`","state":"To do"}
+{"doc":"devices/cmap/dac-and-xmap.md#where-a-clients-own-mode-word-comes-in","grade":"understood","row":2250,"section":"Where a client's own mode word comes in","state":"Done"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_retrace.o.md#readings-usrcpusysgenip28bootmgrasamgras_retraceo","grade":"named-only","row":2254,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_retrace.o)`","state":"To do"}
 {"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"named-only","row":2258,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"To do"}
 {"doc":"devices/hq3/README.md#dma-write-fence-flag-16","grade":"named-only","row":2259,"section":"DMA write fence (flag 16)","state":"To do"}
@@ -1688,7 +1689,7 @@
 {"doc":"devices/mgras/video-sync.md#11-what-exists","grade":"named-only","row":2278,"section":"1.1 What exists","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#11-what-exists","grade":"named-only","row":2279,"section":"1.1 What exists","state":"To do"}
 {"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"named-only","row":2281,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"To do"}
-{"doc":"devices/cmap/behaviour.md#software-expectations","grade":"named-only","row":2288,"section":"Software expectations","state":"To do"}
+{"doc":"devices/cmap/behaviour.md#routines-and-programs","grade":"understood","row":2288,"section":"Routines and programs","state":"Done"}
 {"doc":"software/kernel/ioctl-requests.md#the-generic-graphics-device-queries-that-find-an-impact-board","grade":"named-only","row":2326,"section":"The generic graphics-device queries that find an IMPACT board","state":"To do"}
 {"doc":"devices/ge11/readings/usr-gfx-MGRAS-HQ3-ge11dump.HQ3.md#hw_release_pipe-in-usrgfxmgrashq3ge11dumphq3-at-0x409114","grade":"located","row":2331,"section":"`hw_release_pipe` in `usr/gfx/MGRAS/HQ3/ge11dump.HQ3` at 0x409114","state":"Partial"}
 {"doc":"devices/ge11/readings/usr-gfx-MGRAS-HQ3-ge11dump.HQ3.md#hw_acquire_pipe-in-usrgfxmgrashq3ge11dumphq3-at-0x4091b0","grade":"located","row":2332,"section":"`hw_acquire_pipe` in `usr/gfx/MGRAS/HQ3/ge11dump.HQ3` at 0x4091b0","state":"Partial"}
@@ -2298,12 +2299,12 @@
 {"doc":"software/xsgi/screen-copy-and-image-transfer.md#sources-and-grades","grade":"named-only","row":12551,"section":"Sources and grades","state":"To do"}
 {"doc":"software/opengl/client-controls.md#single-row-ximage-reads","grade":"named-only","row":12552,"section":"Single-row XImage reads","state":"To do"}
 {"doc":"software/opengl/client-controls.md#single-row-ximage-reads","grade":"named-only","row":12553,"section":"Single-row XImage reads","state":"To do"}
-{"doc":"devices/cmap/dac-and-xmap.md#main-mode-words-and-the-colour-map-groups","grade":"named-only","row":12565,"section":"Main mode words and the colour map groups","state":"To do"}
+{"doc":"devices/cmap/dac-and-xmap.md#server-routines-and-binaries","grade":"understood","row":12565,"section":"Server routines and binaries","state":"Done"}
 {"doc":"devices/vc3/cursor-and-did.md#sources-and-grades","grade":"named-only","row":12571,"section":"Sources and grades","state":"To do"}
 {"doc":"devices/vc3/cursor-and-did.md#window-ids-and-clip-ids","grade":"named-only","row":12573,"section":"Window IDs and clip IDs","state":"To do"}
-{"doc":"devices/cmap/dac-and-xmap.md#main-mode-words-and-the-colour-map-groups","grade":"named-only","row":12574,"section":"Main mode words and the colour map groups","state":"To do"}
-{"doc":"devices/cmap/dac-and-xmap.md#main-mode-words-and-the-colour-map-groups","grade":"named-only","row":12582,"section":"Main mode words and the colour map groups","state":"To do"}
-{"doc":"devices/cmap/dac-and-xmap.md#main-mode-words-and-the-colour-map-groups","grade":"named-only","row":12586,"section":"Main mode words and the colour map groups","state":"To do"}
+{"doc":"devices/cmap/dac-and-xmap.md#server-routines-and-binaries","grade":"understood","row":12574,"section":"Server routines and binaries","state":"Done"}
+{"doc":"devices/cmap/dac-and-xmap.md#server-routines-and-binaries","grade":"understood","row":12582,"section":"Server routines and binaries","state":"Done"}
+{"doc":"devices/cmap/dac-and-xmap.md#server-routines-and-binaries","grade":"understood","row":12586,"section":"Server routines and binaries","state":"Done"}
 {"doc":"software/xsgi/screen-copy-and-image-transfer.md#what-the-x-server-does-for-a-screen-copy","grade":"named-only","row":12617,"section":"What the X server does for a screen copy","state":"To do"}
 {"doc":"software/xsgi/screen-copy-and-image-transfer.md#sources-and-grades","grade":"named-only","row":12618,"section":"Sources and grades","state":"To do"}
 {"doc":"software/xsgi/screen-copy-and-image-transfer.md#sources-and-grades","grade":"named-only","row":12619,"section":"Sources and grades","state":"To do"}
@@ -2312,10 +2313,10 @@
 {"doc":"devices/mgras/two-re.md#which-colour-buffer-scanout-shows","grade":"named-only","row":12626,"section":"Which colour buffer scanout shows","state":"To do"}
 {"doc":"software/xsgi/screen-copy-and-image-transfer.md#sources-and-grades","grade":"named-only","row":12666,"section":"Sources and grades","state":"To do"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-impactpc.so.md#readings-usrlibx11dyddximpactpcso","grade":"named-only","row":12685,"section":"Readings: `usr/lib/X11/dyDDX/impactpc.so`","state":"To do"}
-{"doc":"devices/cmap/dac-and-xmap.md#where-bits-11-and-12-come-from","grade":"named-only","row":12690,"section":"Where bits 11 and 12 come from","state":"To do"}
+{"doc":"devices/cmap/dac-and-xmap.md#server-routines-and-binaries","grade":"understood","row":12690,"section":"Server routines and binaries","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-impactpc.so.md#readings-usrlibx11dyddximpactpcso","grade":"located","row":12691,"section":"Readings: `usr/lib/X11/dyDDX/impactpc.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-impactpc.so.md#readings-usrlibx11dyddximpactpcso","grade":"located","row":12692,"section":"Readings: `usr/lib/X11/dyDDX/impactpc.so`","state":"Partial"}
-{"doc":"devices/cmap/dac-and-xmap.md#main-mode-words-and-the-colour-map-groups","grade":"named-only","row":12693,"section":"Main mode words and the colour map groups","state":"To do"}
+{"doc":"devices/cmap/dac-and-xmap.md#server-routines-and-binaries","grade":"understood","row":12693,"section":"Server routines and binaries","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-impactpc.so.md#readings-usrlibx11dyddximpactpcso","grade":"named-only","row":12694,"section":"Readings: `usr/lib/X11/dyDDX/impactpc.so`","state":"To do"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-impactpc.so.md#readings-usrlibx11dyddximpactpcso","grade":"understood","row":12697,"section":"Readings: `usr/lib/X11/dyDDX/impactpc.so`","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-impactpc.so.md#readings-usrlibx11dyddximpactpcso","grade":"located","row":12699,"section":"Readings: `usr/lib/X11/dyDDX/impactpc.so`","state":"Partial"}

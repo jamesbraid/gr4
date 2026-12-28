@@ -1,7 +1,7 @@
 <!-- generated from devices/cmap/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 d828c4cdc5f1f6a441233ead3f1dc06a85722eb48a5d7dea0d7f9d3a4c5b86e1 -->
+<!-- input sha256 6fed4eff1e07382b97e615467d7904841ef5c30cb28bca21b2104f0165deccb8 -->
 
 # CMAP colour map chips of the Impact graphics subsystem
 
@@ -62,12 +62,12 @@ Port: command. The diagnostic, the PROM library and the kernel write 3 (the libr
 
 ### Register `status`
 
-Port: status, read per chip. The loaders wait on it between runs of palette writes: the older builds wait until bit 3 is set and the Octane build waits until bit 2 is clear. Other bits are not read.
+Port: status, read per chip. The loaders wait on it between runs of palette writes: the library, the shipped kernels and the Octane PROM wait until bit 3 is set; only the diagnostic's Octane build waits until bit 2 is clear. Other bits are not read.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 3 | `ready` | inferred |  | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header | Waited on for set by the older builds; read as FIFO ready. |
-| 2 | `busy` | inferred |  | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header | Waited on for clear by the Octane build; read as FIFO busy. |
+| 3 | `ready` | inferred |  | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header | Waited on for set by the library, kernels and PROM; read as FIFO ready. |
+| 2 | `busy` | inferred |  | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header | Waited on for clear by the diagnostic's Octane build; read as FIFO busy. |
 
 ### Register `rev`
 

@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 d828c4cdc5f1f6a441233ead3f1dc06a85722eb48a5d7dea0d7f9d3a4c5b86e1 */
+/* input sha256 6fed4eff1e07382b97e615467d7904841ef5c30cb28bca21b2104f0165deccb8 */
 /* CMAP colour map chips of the Impact graphics subsystem */
 #ifndef CMAP_GEN_H
 #define CMAP_GEN_H
@@ -78,8 +78,9 @@
 
 /*
  * Port: status, read per chip. The loaders wait on it between runs of palette
- * writes: the older builds wait until bit 3 is set and the Octane build waits
- * until bit 2 is clear. Other bits are not read.
+ * writes: the library, the shipped kernels and the Octane PROM wait until bit 3
+ * is set; only the diagnostic's Octane build waits until bit 2 is clear. Other
+ * bits are not read.
  */
 /* status: r8, reset unknown */
 #define CMAP_STATUS_OFFSET                           0x208u /* established */

@@ -40,4 +40,13 @@ Checklist: complete
 
 ## Cold read
 
-Last read at e8f9ec56f479 on 2026-12-24: 1 gaps fixed, 10 hardware-only, 0 model approximations listed below. Partial: whether a GL client builds a mode word of its own, beside the X server's reserved table, was not traced (see dac-and-xmap.md, main mode words).
+Last read at 1852844a9a6d on 2026-12-28, against the QEMU `sgi-origami` model (commit `0adb7c17ae11`): the GL client question is
+closed (a process can pass its own mode word; the shipped GL libraries do not), the command byte and status wait now
+follow the shipped kernels and PROM, and no other software gap is open. Ten hardware-only gaps remain, each with what
+would settle it in [behaviour.md](behaviour.md#still-unknown) and [dac-and-xmap.md](dac-and-xmap.md#still-unknown):
+
+- power-on contents of the CMAP ports and entries, and of the DAC palette RAM and the XMAP;
+- what command bit 1 does and whether the command port reads back;
+- what the diagnostic read mode changes, whether a palette read steps the counter, and the true entry width;
+- what main mode bits 11 and 12 and overlay bits 9:8 do, and which buffer a select bit shows;
+- the XMAP revision value on E-series boards, and the byte lane of a byte write to the DAC address port.

@@ -74,11 +74,11 @@ offset = 0x208
 access = "r"
 width = 8
 grade = "established"
-doc = "Port: status, read per chip. The loaders wait on it between runs of palette writes: the older builds wait until bit 3 is set and the Octane build waits until bit 2 is clear. Other bits are not read."
+doc = "Port: status, read per chip. The loaders wait on it between runs of palette writes: the library, the shipped kernels and the Octane PROM wait until bit 3 is set; only the diagnostic's Octane build waits until bit 2 is clear. Other bits are not read."
 
 [registers.status.fields]
-ready = { bits = [3, 3], grade = "inferred", doc = "Waited on for set by the older builds; read as FIFO ready." }
-busy = { bits = [2, 2], grade = "inferred", doc = "Waited on for clear by the Octane build; read as FIFO busy." }
+ready = { bits = [3, 3], grade = "inferred", doc = "Waited on for set by the library, kernels and PROM; read as FIFO ready." }
+busy = { bits = [2, 2], grade = "inferred", doc = "Waited on for clear by the diagnostic's Octane build; read as FIFO busy." }
 
 [registers.rev]
 offset = 0x308

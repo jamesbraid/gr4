@@ -40,7 +40,7 @@ On HQ4 boards the diagnostic can load the table through the host interface's dis
 
 ## Blanking
 
-The X server and kernel blank by writing the pixel mask: register 4, byte `0x04` to `0x071811`, then `0x00` to blank or `0xff` to unblank at `0x071910`. The server's ioctl for it is `0x6d670028`, and the IP30 kernel also stores 1 or 3 to `0x070d88` and drives the flat-panel on/off routines. Established for the stores. The data sheet says the mask is ANDed with each pixel's red, green and blue input, so 0 forces black (software and data sheet agree). The upper byte of the server's 16-bit store has no documented meaning and no visible effect.
+The X server and kernel blank by writing the pixel mask: register 4, byte `0x04` to `0x071811`, then `0x00` to blank or `0xff` to unblank at `0x071910`. The server's ioctl for it is `0x6d670028`, and the IP30 kernel also stores 1 or 3 to `0x070d88` and drives the flat-panel on/off routines. Established for the stores (the IP28 kernel and IP30 PROM do the same, PROM `0x411a0` to `0x411c8`). The data sheet says the mask is ANDed with each pixel's red, green and blue input, so 0 forces black (software and data sheet agree). The upper byte of the server's 16-bit store has no documented meaning and no visible effect.
 
 ## XMAP access
 
@@ -82,7 +82,21 @@ The colour-map group table in the X server module `impactsr.so` (SHA-256 prefix 
 
 The records are filled by the resource-manager code in the same object. The routine's third argument is the screen's resource-manager structure, holding one 36-byte record per display ID from offset `0x98`: the request flags at offset 8, the mode word at `0xc`, a flag halfword at `0x10`. `SetDIDMode` (`impactpc.so` 0x5e3921f8) calls `mgrasValidateMode` through slot `0x28` of the table `mgrasRRMPriv`, unless flag bit 3 is set and the record already matches the window. It then sets bit 3 and copies the window's request flags (window record offset `0x20`) and mode word (`0x24`, as the routine just rewrote it) into the record (0x5e3922e4 to 0x5e3922fc). `SetReservedID` (0x5e393c24) also loads them, from the record's own words at `0x18` and `0x1c` (0x5e393e40 to 0x5e393e4c). The saved word is taken before the bit 10 and bit 30 rules. So a main ID with bit 3 set keeps its saved format and bits 21:11; a later window still supplies the colour map block and bits 31:22, and the bit 10 and bit 30 rules run again. `SetReservedID` clears bit 3 of the old record when it moves a window off an ID (0x5e393d68). `mgrasInitDIDState` (0x5e3d5e28) starts main records with a zero mode word and overlay records with request flags `0x3c00`. Established by disassembly.
 
-A window's mode word arrives as an argument of the resource manager's calls: `rrmBindRNToClip` stores it at offset `0x24` (0x5e38dc74), and so does the routine at entry `0x28` of `rrmFunctionTable` (0x5e390f38; store at 0x5e390fb8, keeping the old bits 14:13). Unknown: whether a client also builds its own word; the caller of those two routines was not traced. Would be settled by following the mode argument back from `rrmProcessRequestQueue` and the X server core.
+A window's mode word arrives as an argument of the resource manager's calls: `rrmBindRNToClip` stores it at offset `0x24` (0x5e38dc74), and so does the routine in slot 11 (offset `0x2c`) of `rrmFunctionTable` (0x5e390f38; store at 0x5e390fb8, keeping the old bits 14:13).
+
+### Where a client's own mode word comes in
+
+A process with a rendering node can hand the server a mode word of its own. The path:
+
+1. The process issues the rendering-manager ioctl 1008 (`RRM_SETDISPLAYMODE`) with node, hardware mode word and hardware-independent mode, and the kernel's handler (below) passes them to the server as message 11.
+2. The server's `rrmEvent` (`usr/gfx/arch/GENERIC/Xsgi`, sha256 prefix `d407a52144d9`, 0x101e9ff0) calls the screen's function slot numbered by the message with the drawable, the OpenGL bit and the two words.
+3. Slot 11 is 0x5e390f38 above, which keeps the hardware word as the window's mode word and calls `SetDIDMode`.
+
+- `RRM_SetDisplayMode`, at 0x2e20.
+  Sends message 11 (139 for a node with flag 8) holding the window's clip ID, then the independent mode, then the
+  hardware word, and invalidates the window's resources; a node with no window fails with error 14, established by disassembly of the IP28 6.5.22 rendering manager.
+
+Established for the stores and calls; that the screen's slot array is `rrmFunctionTable` is inferred from the slot numbering. None of the held GL libraries (OpenGL, IRIS GL and the font library) loads 1008 as a request number, so the shipped OpenGL and IRIS GL do not build their own word; the server picks it from the window's visual and the reserved table below. Inferred from a search for the immediate, which finds the other requests `libGL.so` issues (1000 to 1003, 1006, 1022 to 1024).
 
 ### Where bits 11 and 12 come from
 
@@ -102,6 +116,62 @@ The table is adjusted by a screen value at offset `0x80` of the screen structure
 
 The traced ID 17 word `0x1419` is ID 12's `0x17b9` with the colour map block (bits 9:5) set to 0, so other IDs probably get bit 12 from a reserved word (inferred from that one value). The words `0x17a8`, `0x17b9`, `0xc13`, `0xfb5`, `0xfb7` and `0x1419` appear in none of the held `glx.so`, `libGL.so` or `libGLcore.so` (IP28GR432) as data words or load-immediates. [Packed colour](../mgras/packed-colour.md#main-mode-words-in-the-irix-x-server) reads the matching table in `impactsr.so` with each word paired to the following number; in `impactpc.so`, `vc3Init`'s stride shows the ID and flags precede their word.
 
+## Kernel routines
+
+Addresses are IP30 6.5.22 `mgras_init.o`; the IP27 and IP28 builds write the same values.
+
+- `MgrasInitDac`, at 0x2590.
+  Pulses the mode port with 3, 2, 3, unlocks with register 5 value `0x89`, writes the start-up values listed above
+  with command 2 `0xec`, then loads 256 gamma rows of `4 * i + 2` into every channel, established by disassembly.
+  Builds: `6.5.22/usr/cpu/sysgen/IP27boot/mgras.a(mgras_init.o)`, `6.5.22/usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)`, `6.5.22/usr/cpu/sysgen/IP30boot/mgras.a(mgras_init.o)`, `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)`.
+- `MgrasInitXMAP`, at 0x2c2c.
+  Selects every pixel processor, sets config byte 1 to `0x48`, writes `0x653` at index `0x1c` of the DIB port and
+  `0x10214` to the RE-PP control, writes the config with the bypass bit, clears both buffer selects, writes 8 to all
+  32 main mode entries and 0 to the 8 overlay entries, and writes the config without bypass as `0x8073f` plus the
+  engine count less one in bits 21:20, established by disassembly.
+  Builds: `6.5.22/usr/cpu/sysgen/IP27boot/mgras.a(mgras_init.o)`, `6.5.22/usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)`, `6.5.22/usr/cpu/sysgen/IP30boot/mgras.a(mgras_init.o)`, `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)`.
+
+## Server routines and binaries
+
+All are in the 6.5.0 `impactpc.so` (sha256 prefix `e501c75dc120`) unless an entry says, read by disassembly and in
+the decompiled listings under `software/xsgi/decomp/`.
+
+- `rrmBindRNToClip`, at 0x5e38dbc8.
+  Attaches a rendering node to a window. On first use it allocates a `0x4c`-byte window record, stores the node ID
+  at offset `0xc`, the request flags at `0x20` and the mode argument at `0x24`, counts the reference and finds the
+  window a display ID, established by disassembly.
+- `rrmProcessRequestQueue`, at 0x5e390034.
+  Takes the first window off the screen's queue (head at `+0x8c`, links at `+0x34` and `+0x38`), gets it a display
+  ID, stealing one if none is free, and calls the screen slots at `+0x24` and `+0x1c` as the flags at byte 5 ask.
+  It carries no mode word and returns whether more windows wait, established by disassembly.
+- `SetDIDMode`, at 0x5e3921f8.
+  Validates a window's mode for its display ID and saves flags and word in the 36-byte record for that ID, as
+  described above, established by disassembly.
+- `SetReservedID`, at 0x5e393c24.
+  Moves a window onto a reserved display ID, loading the saved flags and word from record offsets `0x18` and
+  `0x1c` and clearing bit 3 of the record it left, established by disassembly.
+- `mgrasInitDIDState`, at 0x5e3d5e28.
+  Zeroes the mode word of each main record and gives overlay records request flags `0x3c00`, the starting point the
+  reserved table fills in, established by disassembly.
+- `mgrasInit`, at 0x5e3d358c.
+  Screen start-up: it turns bits 17:16 of the timing table's `MgrasFlag` entry into the screen value at `+0x80` that
+  adjusts the reserved mode words (0x5e3db7a4 to 0x5e3dbde0), established by disassembly.
+- `impactpc.so`, the display server's board driver.
+  It builds every main and overlay mode word from the visual, the colour map group table at 0x5e50bc70 and the
+  23-record reserved table at 0x5e5085c8, and reports each back to the kernel with request 1017 at 0x5e4a4a68, established by disassembly.
+- `libGL.so` (IP28GR432), the client OpenGL library.
+  It binds contexts to windows with rendering-manager requests 1000 to 1003 (1003 at 0xd9bcc70) and 1024 and holds none of the server
+  words `0x17a8`, `0x17b9`, `0xc13`, `0xfb5`, `0xfb7` or `0x1419`, established by a search of its code.
+- `libGLcore.so` (IP28GR432), the client renderer.
+  It holds none of those six words as data or immediates and sends no ioctl 1008, so it draws into whatever the
+  server's window mode already describes; its one immediate 1008, at 0xdaff9f4, is a sixth argument, not a request, established by a search of its code.
+- `0x6d670001`, the reserved-ID ioctl.
+  For each of the 23 reserved records it carries the display ID and mode word to the kernel before the same pair
+  is recorded in the server, established by disassembly of `vc3Init` at 0x5e366e20.
+- `0x6d670023`, the colour map load ioctl.
+  The kernel copies a flag halfword, a count of 1 to 8192 and that many 6-byte records, takes the board's locks and
+  loads them; a count outside the range fails with error 22. Established by disassembly of IP30 `mgras.o` at 0x5980.
+
 ## Checks and errors
 
 The diagnostic fails the XMAP unit when: the revision reads other than 0 or 1; the low nibble of the FIFO capacity read is not 1; any read-write register does not return the pattern written through its mask. It runs the same test for each pixel processor in turn (0 and 1 on one engine; 0 to 3 on two). The diagnostic's own hardware header defines the revision index as 4 and the capacity index as 8, and the XMAP test stores each in the index port and then reads the config port (checked in the IRIX 6.5.7 diagnostic source; this agrees with the Origami datasheet `mgras-raster-display.md`'s reading of the Octane listing and with the repository's reading of the kernel's board-information routine). The values `0x24` and `0x28` that [CMAP.h](CMAP.h) carried for the two are not window offsets: they are the diagnostic's own register-table codes, the config port's select code `0x20` plus the index (4 and 8). The header now gives the indices 4 and 8, established from the diagnostic's definitions. E-series captures read 4 at index 4, which the diagnostic would fail; the difference is recorded on the [board identity page](../mgras/board-identity.md#revision-codes). Nothing is raised by the chip: software finds faults by read-back or by missing video.
@@ -120,7 +190,6 @@ None of the three has an interrupt line or a DMA master. The DAC and the colour 
 |---|---|
 | Power-on contents of the DAC palette RAM and of the XMAP (the DAC's registers are in its data sheet, above) | A read before the PROM writes it, or the XMAP data sheet, which is not held |
 | What main mode bits 11 and 12 and overlay bits 9:8 do | Set each bit on a board and read the screen |
-| Whether a GL client builds a mode word of its own, beside the server's [reserved table](#where-bits-11-and-12-come-from) | Follow the mode argument back through the resource manager's request queue |
 | Which buffer a select bit shows | A known pattern in each buffer and a read of the screen on a board |
 | The XMAP revision convention on E-series boards | Run the diagnostic's XMAP revision check on such a board |
 | Byte lane used by a byte access to the DAC address port | One byte write at each lane followed by a register read on a board |

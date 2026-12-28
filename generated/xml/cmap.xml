@@ -2,7 +2,7 @@
 <!-- generated from devices/cmap/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 d828c4cdc5f1f6a441233ead3f1dc06a85722eb48a5d7dea0d7f9d3a4c5b86e1 -->
+<!-- input sha256 6fed4eff1e07382b97e615467d7904841ef5c30cb28bca21b2104f0165deccb8 -->
 <genxml unit="cmap" prefix="CMAP" title="CMAP colour map chips of the Impact graphics subsystem">
   <doc>The two colour map chips (CMAP0 and CMAP1), each a table of 8192 entries of 24-bit colour that
 turns colour-index pixels into RGB. Every register is a port in the chip's display-bus window,
@@ -35,7 +35,7 @@ not covered here. Grades follow the repository legend.</doc>
     <doc>Port: command. The diagnostic, the PROM library and the kernel write 3 (the library's name is unmask pipes; the diagnostic says enable the timing pipes) before every palette load; flat-panel builds of the library clear one named bit (reset 1) from it, and the shipped kernels store 1 when blanking and 3 when unblanking, which makes reset 1 bit 1 (inferred). A read of each chip's own copy is defined in the header but no shipped code does it, so what a read returns is unknown. The other bit meanings, and what bit 1 does, are unknown.</doc>
   </struct>
   <struct name="STATUS" size="1" grade="established" register="yes" offset="0x208" access="r" reset="unknown">
-    <doc>Port: status, read per chip. The loaders wait on it between runs of palette writes: the older builds wait until bit 3 is set and the Octane build waits until bit 2 is clear. Other bits are not read.</doc>
+    <doc>Port: status, read per chip. The loaders wait on it between runs of palette writes: the library, the shipped kernels and the Octane PROM wait until bit 3 is set; only the diagnostic's Octane build waits until bit 2 is clear. Other bits are not read.</doc>
     <field name="ready" start="3" size="1" type="uint" grade="inferred"/>
     <field name="busy" start="2" size="1" type="uint" grade="inferred"/>
   </struct>
