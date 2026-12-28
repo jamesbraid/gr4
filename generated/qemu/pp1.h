@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 52edee96a5b15b3a29774ee6a6e174e22108fec187649dcfd5faa88b1f39d821 */
+/* input sha256 c4f66d6c64a807156bd2012807f93dd7b34efeeb2331b41ca21b7080bb9997a4 */
 /* PP1 raster state registers of the Impact graphics */
 /* Names are MGRAS_PP1_*; name source: ours. */
 /* A register-indexed space has _INDEX numbers, not byte offsets. */

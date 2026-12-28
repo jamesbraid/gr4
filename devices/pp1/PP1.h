@@ -137,6 +137,7 @@ extern "C" {
  * PP1 FILL MODE REGISTER BITS (PP1_REG_FILLMODE: 0x0161)
  * ============================================================================
  */
+#define PP1_FM_DITHER_EN            (0x3 << 0)  /* two enables; the diagnostic sets both */
 #define PP1_FM_LOGICOP_EN           BIT(2)      /* Enable logic operation */
 
 /* Pixel Types (bits 10:8) */
@@ -191,9 +192,8 @@ extern "C" {
  *           (or 0x500) with 0xFF / 0xFF000
  * So 5,5,5,1 is real (15-bit halves), not 4:4:4; the component order
  * inside the 15 bits is not known (red lowest by analogy).
- * GL_DITHER (HQ3 token 0x067) is sent, but no fill mode bit for dither
- * has been seen, and the dither pattern is unknown (REX3's 4x4 Bayer
- * matrix is the nearest analogy).
+ * GL_DITHER (HQ3 token 0x067) is sent; fill mode bits 1:0 enable dither
+ * (PP1_FM_DITHER_EN) but are clear in the traced words above.
  */
 
 /* Buffer Configuration (bits 13:11) */
@@ -348,9 +348,8 @@ extern "C" {
  * bytes), plus one 9-bit overlay buffer (8-bit CI + 1 spare bit). A buffer
  * is a run of RDRAM pages; a pointer is the page number it starts at.
  *
- * Where pixel (x, y) lives (UNKNOWN as to evidence: the formulas below are
- * the working hypothesis, not read from a binary; a trace of the RDRAM writes for
- * single pixels would settle them):
+ * Where pixel (x, y) lives (the diagnostic's conversion routine; whether the
+ * chip adds the buffer's base page to a device-address read is unknown):
  *   RE4      = y % numRE4s                 (scanlines interleave over RE4s)
  *   PP1      = x % 2
  *   y_hat    = y / numRE4s
@@ -448,7 +447,8 @@ extern "C" {
  */
 #define RAC_CONTROL                 0x08000000  /* RAC Master Control register */
 
-/* RAC Control Bits */
+/* RAC Control Bits, as the diagnostic's constants give them. The start-up
+ * writes' comments imply other positions; see behaviour.md. */
 #define RAC_CTRL_STOPT              BIT(0)      /* Stop transmit clocks */
 #define RAC_CTRL_STOPR              BIT(1)      /* Stop receive clocks */
 #define RAC_CTRL_PWRUP              BIT(2)      /* Power up internal analog PLL */

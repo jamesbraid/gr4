@@ -292,7 +292,7 @@ access = "w"
 width = 32
 grade = "inferred"
 space = "pp1_regs"
-doc = "Front or back selection of the main display buffer. Role inferred from the hand-written header, not measured."
+doc = "Main display buffer select. The diagnostic source declares the register; no code held stores to it, and whether the chip decodes it is unknown."
 
 [registers.overlay_buffer_select]
 # role from the PP1 header's register list; the offset is not named by a public source
@@ -302,7 +302,7 @@ access = "w"
 width = 32
 grade = "inferred"
 space = "pp1_regs"
-doc = "Buffer selection of the overlay display buffer. Role inferred from the hand-written header, not measured."
+doc = "Overlay display buffer select. The diagnostic source declares the register; no code held stores to it, and whether the chip decodes it is unknown."
 
 [constants]
 DRB_POINTERS_COMMAND_WORD = { value = 0x196d04, grade = "established", doc = "kernel constant table" }

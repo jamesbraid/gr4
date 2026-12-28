@@ -2,7 +2,7 @@
 <!-- generated from devices/pp1/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 52edee96a5b15b3a29774ee6a6e174e22108fec187649dcfd5faa88b1f39d821 -->
+<!-- input sha256 c4f66d6c64a807156bd2012807f93dd7b34efeeb2331b41ca21b7080bb9997a4 -->
 <genxml unit="pp1" prefix="PP" title="PP1 raster state registers of the Impact graphics" from="driver readings">
   <doc>Raster state registers of the pixel processor (PP1) of the Impact graphics subsystem: pixel command, blend, stencil, depth, alpha test, display read buffer pointers and size, tag, direct pixel and window registers, written through the command FIFO.</doc>
   <space name="pp1_regs" unit="reg"/>
@@ -114,10 +114,10 @@
     <doc>Pixel-processor window mode. Role inferred from the hand-written header, not measured.</doc>
   </struct>
   <struct name="MAIN_BUFFER_SELECT" size="4" grade="inferred" from="driver readings" register="yes" offset="0xf17e" access="w" space="pp1_regs" reset="unknown">
-    <doc>Front or back selection of the main display buffer. Role inferred from the hand-written header, not measured.</doc>
+    <doc>Main display buffer select. The diagnostic source declares the register; no code held stores to it, and whether the chip decodes it is unknown.</doc>
   </struct>
   <struct name="OVERLAY_BUFFER_SELECT" size="4" grade="inferred" from="driver readings" register="yes" offset="0xf17f" access="w" space="pp1_regs" reset="unknown">
-    <doc>Buffer selection of the overlay display buffer. Role inferred from the hand-written header, not measured.</doc>
+    <doc>Overlay display buffer select. The diagnostic source declares the register; no code held stores to it, and whether the chip decodes it is unknown.</doc>
   </struct>
   <constant name="DRB_POINTERS_COMMAND_WORD" value="0x196d04" grade="established"/>
   <constant name="DRB_SIZE_COMMAND_WORD" value="0x196e04" grade="established"/>

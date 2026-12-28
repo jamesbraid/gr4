@@ -1,7 +1,7 @@
 <!-- generated from devices/pp1/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 52edee96a5b15b3a29774ee6a6e174e22108fec187649dcfd5faa88b1f39d821 -->
+<!-- input sha256 c4f66d6c64a807156bd2012807f93dd7b34efeeb2331b41ca21b7080bb9997a4 -->
 
 # PP1 raster state registers of the Impact graphics
 
@@ -156,11 +156,11 @@ Pixel-processor window mode. Role inferred from the hand-written header, not mea
 
 ### Register `main_buffer_select`
 
-Front or back selection of the main display buffer. Role inferred from the hand-written header, not measured.
+Main display buffer select. The diagnostic source declares the register; no code held stores to it, and whether the chip decodes it is unknown.
 
 ### Register `overlay_buffer_select`
 
-Buffer selection of the overlay display buffer. Role inferred from the hand-written header, not measured.
+Overlay display buffer select. The diagnostic source declares the register; no code held stores to it, and whether the chip decodes it is unknown.
 
 ## Constants
 
