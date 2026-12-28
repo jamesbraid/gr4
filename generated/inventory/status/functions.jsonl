@@ -18,9 +18,9 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":17,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#82-in-the-kernel","grade":"named-only","row":18,"section":"8.2 In the kernel","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":19,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
-{"doc":"devices/ge11/eram-and-two-engines.md#ge11-external-memory-context-slots-and-two-engine-transfers","grade":"named-only","row":20,"section":"GE11 external memory, context slots and two-engine transfers","state":"To do"}
+{"doc":"devices/ge11/readings/mgras.a.md#eram-transfers","grade":"understood","row":20,"section":"ERAM transfers","state":"Done"}
 {"doc":"software/opengl/icd-sequences.md#82-in-the-kernel","grade":"named-only","row":21,"section":"8.2 In the kernel","state":"To do"}
-{"doc":"devices/ge11/eram-and-two-engines.md#ge11-external-memory-context-slots-and-two-engine-transfers","grade":"named-only","row":22,"section":"GE11 external memory, context slots and two-engine transfers","state":"To do"}
+{"doc":"devices/ge11/readings/mgras.a.md#eram-transfers","grade":"understood","row":22,"section":"ERAM transfers","state":"Done"}
 {"doc":"software/kernel/hq4-host-interface.md#flow-control-words","grade":"named-only","row":23,"section":"Flow-control words","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#readings-usrcpusysgenip28bootmgrasamgras_inito","grade":"named-only","row":24,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":25,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
@@ -31,14 +31,14 @@
 {"doc":"","grade":"named-only","row":30,"section":"","state":"To do"}
 {"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":31,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
 {"doc":"software/kernel/microcode-download.md#sources-and-grades","grade":"named-only","row":32,"section":"Sources and grades","state":"To do"}
-{"doc":"devices/ge11/geometry-tokens.md#who-sends-a-token","grade":"named-only","row":33,"section":"Who sends a token","state":"To do"}
+{"doc":"devices/ge11/readings/mgras.a.md#board-start","grade":"understood","row":33,"section":"Board start","state":"Done"}
 {"doc":"software/kernel/host-transfer-tables.md#context-switches-requests-and-exit","grade":"named-only","row":34,"section":"Context switches, requests and exit","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":35,"section":"2.2 First make-current","state":"To do"}
 {"doc":"software/kernel/ioctl-requests.md#the-generic-graphics-device-queries-that-find-an-impact-board","grade":"named-only","row":36,"section":"The generic graphics-device queries that find an IMPACT board","state":"To do"}
 {"doc":"software/kernel/host-transfer-tables.md#context-switches-requests-and-exit","grade":"named-only","row":37,"section":"Context switches, requests and exit","state":"To do"}
 {"doc":"devices/mgras/draw-buffer-pointers.md#the-32db-one-engine-format-the-gl-buffer-words-and-the-swap","grade":"named-only","row":38,"section":"The 32db one-engine format, the GL buffer words and the swap","state":"To do"}
 {"doc":"devices/hq3/context-image.md#hq3-context-image-bank-words-and-flags","grade":"named-only","row":39,"section":"HQ3 context image: bank words and flags","state":"To do"}
-{"doc":"devices/ge11/geometry-tokens.md#the-six-names-in-ge11h","grade":"named-only","row":40,"section":"The six names in GE11.h","state":"To do"}
+{"doc":"devices/ge11/readings/mgras.a.md#window-state","grade":"understood","row":40,"section":"Window state","state":"Done"}
 {"doc":"","grade":"named-only","row":41,"section":"","state":"To do"}
 {"doc":"devices/hq3/token-routing.md#where-the-shipped-code-writes-commands-0x124400-0x120400-and-0x020400","grade":"named-only","row":42,"section":"Where the shipped code writes commands: 0x124400, 0x120400 and 0x020400","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":43,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
@@ -60,7 +60,7 @@
 {"doc":"software/kernel/hq4-host-interface.md#further-software-expectations-from-the-diagnostic-and-kernel","grade":"named-only","row":59,"section":"Further software expectations from the diagnostic and kernel","state":"To do"}
 {"doc":"devices/hq3/README.md#hq3","grade":"named-only","row":60,"section":"hq3","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#further-software-expectations-from-the-diagnostic-and-kernel","grade":"named-only","row":61,"section":"Further software expectations from the diagnostic and kernel","state":"To do"}
-{"doc":"devices/ge11/geometry-tokens.md#who-sends-a-token","grade":"named-only","row":62,"section":"Who sends a token","state":"To do"}
+{"doc":"devices/ge11/readings/mgras.a.md#context-switch","grade":"understood","row":62,"section":"Context switch","state":"Done"}
 {"doc":"devices/mgras/indigo2-second-board.md#interrupts","grade":"named-only","row":63,"section":"Interrupts","state":"To do"}
 {"doc":"","grade":"named-only","row":64,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":65,"section":"","state":"To do"}
@@ -165,7 +165,7 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":168,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":169,"section":"","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_retrace.o.md#readings-usrcpusysgenip28bootmgrasamgras_retraceo","grade":"named-only","row":170,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_retrace.o)`","state":"To do"}
-{"doc":"devices/ge11/geometry-tokens.md#kernel-tokens-and-the-geometry-engine-addresses-they-reach","grade":"named-only","row":171,"section":"Kernel tokens and the geometry-engine addresses they reach","state":"To do"}
+{"doc":"devices/ge11/readings/mgras.a.md#swap-texture-base-and-queries","grade":"understood","row":171,"section":"Swap, texture base and queries","state":"Done"}
 {"doc":"devices/mgras/draw-buffer-pointers.md#the-32db-one-engine-format-the-gl-buffer-words-and-the-swap","grade":"named-only","row":172,"section":"The 32db one-engine format, the GL buffer words and the swap","state":"To do"}
 {"doc":"","grade":"named-only","row":173,"section":"","state":"To do"}
 {"doc":"devices/mgras/two-re.md#which-colour-buffer-scanout-shows","grade":"named-only","row":174,"section":"Which colour buffer scanout shows","state":"To do"}
@@ -184,7 +184,7 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras_tport.o.md#readings-usrcpusysgenip28bootmgrasamgras_tporto","grade":"named-only","row":187,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tport.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":188,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":189,"section":"","state":"To do"}
-{"doc":"devices/ge11/geometry-tokens.md#table-load-and-two-texture-tokens","grade":"named-only","row":190,"section":"Table load and two texture tokens","state":"To do"}
+{"doc":"devices/ge11/readings/mgras.a.md#swap-texture-base-and-queries","grade":"understood","row":190,"section":"Swap, texture base and queries","state":"Done"}
 {"doc":"devices/mgras/two-re.md#texture-path-counts-save-restore-and-passes-on-mxi-and-emxi","grade":"named-only","row":191,"section":"Texture path counts, save, restore and passes on MXI and EMXI","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_share.o.md#readings-usrcpusysgenip28bootmgrasamgras_shareo","grade":"named-only","row":192,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_share.o)`","state":"To do"}
 {"doc":"devices/te1/texture-traces.md#allocation-of-texture-memory","grade":"named-only","row":193,"section":"Allocation of texture memory","state":"To do"}
@@ -211,7 +211,7 @@
 {"doc":"devices/mgras/two-re.md#texture-memory-on-two-engine-boards","grade":"named-only","row":214,"section":"Texture memory on two-engine boards","state":"To do"}
 {"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":215,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#status-bits-and-waits","grade":"named-only","row":216,"section":"Status bits and waits","state":"To do"}
-{"doc":"devices/ge11/geometry-tokens.md#which-results-the-geometry-engine-produces-for-the-guest","grade":"named-only","row":217,"section":"Which results the geometry engine produces for the guest","state":"To do"}
+{"doc":"devices/ge11/readings/mgras.a.md#swap-texture-base-and-queries","grade":"understood","row":217,"section":"Swap, texture base and queries","state":"Done"}
 {"doc":"software/opengl/visual-texture-and-context-words.md#the-second-texture-mode-word-0x5f-and-the-base-word-0xeb","grade":"named-only","row":218,"section":"The second texture-mode word `0x5f` and the base word `0xeb`","state":"To do"}
 {"doc":"devices/mgras/two-re.md#texture-path-counts-save-restore-and-passes-on-mxi-and-emxi","grade":"named-only","row":219,"section":"Texture path counts, save, restore and passes on MXI and EMXI","state":"To do"}
 {"doc":"devices/te1/texture-traces.md#reset","grade":"named-only","row":220,"section":"Reset","state":"To do"}
@@ -283,9 +283,9 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"understood","row":308,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"Done"}
 {"doc":"software/opengl/icd-sequences.md#82-in-the-kernel","grade":"named-only","row":309,"section":"8.2 In the kernel","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":310,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
-{"doc":"devices/ge11/eram-and-two-engines.md#ge11-external-memory-context-slots-and-two-engine-transfers","grade":"named-only","row":311,"section":"GE11 external memory, context slots and two-engine transfers","state":"To do"}
+{"doc":"devices/ge11/readings/mgras.a.md#eram-transfers","grade":"understood","row":311,"section":"ERAM transfers","state":"Done"}
 {"doc":"software/opengl/icd-sequences.md#82-in-the-kernel","grade":"named-only","row":312,"section":"8.2 In the kernel","state":"To do"}
-{"doc":"devices/ge11/eram-and-two-engines.md#ge11-external-memory-context-slots-and-two-engine-transfers","grade":"named-only","row":313,"section":"GE11 external memory, context slots and two-engine transfers","state":"To do"}
+{"doc":"devices/ge11/readings/mgras.a.md#eram-transfers","grade":"understood","row":313,"section":"ERAM transfers","state":"Done"}
 {"doc":"software/kernel/hq4-host-interface.md#flow-control-words","grade":"named-only","row":314,"section":"Flow-control words","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#readings-usrcpusysgenip28bootmgrasamgras_inito","grade":"named-only","row":315,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":316,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
@@ -296,14 +296,14 @@
 {"doc":"","grade":"named-only","row":321,"section":"","state":"To do"}
 {"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":322,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
 {"doc":"software/kernel/microcode-download.md#sources-and-grades","grade":"named-only","row":323,"section":"Sources and grades","state":"To do"}
-{"doc":"devices/ge11/geometry-tokens.md#who-sends-a-token","grade":"named-only","row":324,"section":"Who sends a token","state":"To do"}
+{"doc":"devices/ge11/readings/mgras.a.md#board-start","grade":"understood","row":324,"section":"Board start","state":"Done"}
 {"doc":"software/kernel/host-transfer-tables.md#context-switches-requests-and-exit","grade":"named-only","row":325,"section":"Context switches, requests and exit","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":326,"section":"2.2 First make-current","state":"To do"}
 {"doc":"software/kernel/ioctl-requests.md#the-generic-graphics-device-queries-that-find-an-impact-board","grade":"named-only","row":327,"section":"The generic graphics-device queries that find an IMPACT board","state":"To do"}
 {"doc":"software/kernel/host-transfer-tables.md#context-switches-requests-and-exit","grade":"named-only","row":328,"section":"Context switches, requests and exit","state":"To do"}
 {"doc":"devices/mgras/draw-buffer-pointers.md#the-32db-one-engine-format-the-gl-buffer-words-and-the-swap","grade":"named-only","row":329,"section":"The 32db one-engine format, the GL buffer words and the swap","state":"To do"}
 {"doc":"devices/hq3/context-image.md#hq3-context-image-bank-words-and-flags","grade":"named-only","row":330,"section":"HQ3 context image: bank words and flags","state":"To do"}
-{"doc":"devices/ge11/geometry-tokens.md#the-six-names-in-ge11h","grade":"named-only","row":331,"section":"The six names in GE11.h","state":"To do"}
+{"doc":"devices/ge11/readings/mgras.a.md#window-state","grade":"understood","row":331,"section":"Window state","state":"Done"}
 {"doc":"","grade":"named-only","row":332,"section":"","state":"To do"}
 {"doc":"devices/hq3/token-routing.md#where-the-shipped-code-writes-commands-0x124400-0x120400-and-0x020400","grade":"named-only","row":333,"section":"Where the shipped code writes commands: 0x124400, 0x120400 and 0x020400","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":334,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
@@ -322,7 +322,7 @@
 {"doc":"software/kernel/hq4-host-interface.md#flag-bit-20-0x100000-in-the-flags-word","grade":"named-only","row":347,"section":"Flag bit 20 (`0x100000`) in the flags word","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":348,"section":"A command cut short","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":349,"section":"A command cut short","state":"To do"}
-{"doc":"devices/ge11/geometry-tokens.md#who-sends-a-token","grade":"named-only","row":350,"section":"Who sends a token","state":"To do"}
+{"doc":"devices/ge11/readings/mgras.a.md#context-switch","grade":"understood","row":350,"section":"Context switch","state":"Done"}
 {"doc":"devices/mgras/indigo2-second-board.md#interrupts","grade":"named-only","row":351,"section":"Interrupts","state":"To do"}
 {"doc":"devices/mgras/indigo2-second-board.md#interrupts","grade":"named-only","row":352,"section":"Interrupts","state":"To do"}
 {"doc":"","grade":"named-only","row":353,"section":"","state":"To do"}
@@ -431,7 +431,7 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":456,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":457,"section":"","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_retrace.o.md#readings-usrcpusysgenip28bootmgrasamgras_retraceo","grade":"named-only","row":458,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_retrace.o)`","state":"To do"}
-{"doc":"devices/ge11/geometry-tokens.md#kernel-tokens-and-the-geometry-engine-addresses-they-reach","grade":"named-only","row":459,"section":"Kernel tokens and the geometry-engine addresses they reach","state":"To do"}
+{"doc":"devices/ge11/readings/mgras.a.md#swap-texture-base-and-queries","grade":"understood","row":459,"section":"Swap, texture base and queries","state":"Done"}
 {"doc":"devices/mgras/draw-buffer-pointers.md#the-32db-one-engine-format-the-gl-buffer-words-and-the-swap","grade":"named-only","row":460,"section":"The 32db one-engine format, the GL buffer words and the swap","state":"To do"}
 {"doc":"","grade":"named-only","row":461,"section":"","state":"To do"}
 {"doc":"devices/mgras/two-re.md#which-colour-buffer-scanout-shows","grade":"named-only","row":462,"section":"Which colour buffer scanout shows","state":"To do"}
@@ -477,7 +477,7 @@
 {"doc":"devices/mgras/two-re.md#texture-memory-on-two-engine-boards","grade":"named-only","row":502,"section":"Texture memory on two-engine boards","state":"To do"}
 {"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":503,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#status-bits-and-waits","grade":"named-only","row":504,"section":"Status bits and waits","state":"To do"}
-{"doc":"devices/ge11/geometry-tokens.md#which-results-the-geometry-engine-produces-for-the-guest","grade":"named-only","row":505,"section":"Which results the geometry engine produces for the guest","state":"To do"}
+{"doc":"devices/ge11/readings/mgras.a.md#swap-texture-base-and-queries","grade":"understood","row":505,"section":"Swap, texture base and queries","state":"Done"}
 {"doc":"software/opengl/visual-texture-and-context-words.md#the-second-texture-mode-word-0x5f-and-the-base-word-0xeb","grade":"named-only","row":506,"section":"The second texture-mode word `0x5f` and the base word `0xeb`","state":"To do"}
 {"doc":"devices/mgras/two-re.md#texture-path-counts-save-restore-and-passes-on-mxi-and-emxi","grade":"named-only","row":507,"section":"Texture path counts, save, restore and passes on MXI and EMXI","state":"To do"}
 {"doc":"devices/te1/texture-traces.md#reset","grade":"named-only","row":508,"section":"Reset","state":"To do"}
@@ -545,9 +545,9 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":572,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#82-in-the-kernel","grade":"named-only","row":573,"section":"8.2 In the kernel","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":574,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
-{"doc":"devices/ge11/eram-and-two-engines.md#ge11-external-memory-context-slots-and-two-engine-transfers","grade":"named-only","row":575,"section":"GE11 external memory, context slots and two-engine transfers","state":"To do"}
+{"doc":"devices/ge11/readings/mgras.a.md#eram-transfers","grade":"understood","row":575,"section":"ERAM transfers","state":"Done"}
 {"doc":"software/opengl/icd-sequences.md#82-in-the-kernel","grade":"named-only","row":576,"section":"8.2 In the kernel","state":"To do"}
-{"doc":"devices/ge11/eram-and-two-engines.md#ge11-external-memory-context-slots-and-two-engine-transfers","grade":"named-only","row":577,"section":"GE11 external memory, context slots and two-engine transfers","state":"To do"}
+{"doc":"devices/ge11/readings/mgras.a.md#eram-transfers","grade":"understood","row":577,"section":"ERAM transfers","state":"Done"}
 {"doc":"software/kernel/hq4-host-interface.md#flow-control-words","grade":"named-only","row":578,"section":"Flow-control words","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#readings-usrcpusysgenip28bootmgrasamgras_inito","grade":"named-only","row":579,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":580,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
@@ -558,14 +558,14 @@
 {"doc":"","grade":"named-only","row":585,"section":"","state":"To do"}
 {"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":586,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
 {"doc":"software/kernel/microcode-download.md#sources-and-grades","grade":"named-only","row":587,"section":"Sources and grades","state":"To do"}
-{"doc":"devices/ge11/geometry-tokens.md#who-sends-a-token","grade":"named-only","row":588,"section":"Who sends a token","state":"To do"}
+{"doc":"devices/ge11/readings/mgras.a.md#board-start","grade":"understood","row":588,"section":"Board start","state":"Done"}
 {"doc":"software/kernel/host-transfer-tables.md#context-switches-requests-and-exit","grade":"named-only","row":589,"section":"Context switches, requests and exit","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":590,"section":"2.2 First make-current","state":"To do"}
 {"doc":"software/kernel/ioctl-requests.md#the-generic-graphics-device-queries-that-find-an-impact-board","grade":"named-only","row":591,"section":"The generic graphics-device queries that find an IMPACT board","state":"To do"}
 {"doc":"software/kernel/host-transfer-tables.md#context-switches-requests-and-exit","grade":"named-only","row":592,"section":"Context switches, requests and exit","state":"To do"}
 {"doc":"devices/mgras/draw-buffer-pointers.md#the-32db-one-engine-format-the-gl-buffer-words-and-the-swap","grade":"named-only","row":593,"section":"The 32db one-engine format, the GL buffer words and the swap","state":"To do"}
 {"doc":"devices/hq3/context-image.md#hq3-context-image-bank-words-and-flags","grade":"named-only","row":594,"section":"HQ3 context image: bank words and flags","state":"To do"}
-{"doc":"devices/ge11/geometry-tokens.md#the-six-names-in-ge11h","grade":"named-only","row":595,"section":"The six names in GE11.h","state":"To do"}
+{"doc":"devices/ge11/readings/mgras.a.md#window-state","grade":"understood","row":595,"section":"Window state","state":"Done"}
 {"doc":"","grade":"named-only","row":596,"section":"","state":"To do"}
 {"doc":"devices/hq3/token-routing.md#where-the-shipped-code-writes-commands-0x124400-0x120400-and-0x020400","grade":"named-only","row":597,"section":"Where the shipped code writes commands: 0x124400, 0x120400 and 0x020400","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":598,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
@@ -587,7 +587,7 @@
 {"doc":"software/kernel/hq4-host-interface.md#further-software-expectations-from-the-diagnostic-and-kernel","grade":"named-only","row":614,"section":"Further software expectations from the diagnostic and kernel","state":"To do"}
 {"doc":"devices/hq3/README.md#hq3","grade":"named-only","row":615,"section":"hq3","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#further-software-expectations-from-the-diagnostic-and-kernel","grade":"named-only","row":616,"section":"Further software expectations from the diagnostic and kernel","state":"To do"}
-{"doc":"devices/ge11/geometry-tokens.md#who-sends-a-token","grade":"named-only","row":617,"section":"Who sends a token","state":"To do"}
+{"doc":"devices/ge11/readings/mgras.a.md#context-switch","grade":"understood","row":617,"section":"Context switch","state":"Done"}
 {"doc":"devices/mgras/indigo2-second-board.md#interrupts","grade":"named-only","row":618,"section":"Interrupts","state":"To do"}
 {"doc":"","grade":"named-only","row":619,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":620,"section":"","state":"To do"}
@@ -696,7 +696,7 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":727,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":728,"section":"","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_retrace.o.md#readings-usrcpusysgenip28bootmgrasamgras_retraceo","grade":"named-only","row":729,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_retrace.o)`","state":"To do"}
-{"doc":"devices/ge11/geometry-tokens.md#kernel-tokens-and-the-geometry-engine-addresses-they-reach","grade":"named-only","row":730,"section":"Kernel tokens and the geometry-engine addresses they reach","state":"To do"}
+{"doc":"devices/ge11/readings/mgras.a.md#swap-texture-base-and-queries","grade":"understood","row":730,"section":"Swap, texture base and queries","state":"Done"}
 {"doc":"devices/mgras/draw-buffer-pointers.md#the-32db-one-engine-format-the-gl-buffer-words-and-the-swap","grade":"named-only","row":731,"section":"The 32db one-engine format, the GL buffer words and the swap","state":"To do"}
 {"doc":"","grade":"named-only","row":732,"section":"","state":"To do"}
 {"doc":"devices/mgras/two-re.md#which-colour-buffer-scanout-shows","grade":"named-only","row":733,"section":"Which colour buffer scanout shows","state":"To do"}
@@ -715,7 +715,7 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras_tport.o.md#readings-usrcpusysgenip28bootmgrasamgras_tporto","grade":"named-only","row":746,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tport.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":747,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":748,"section":"","state":"To do"}
-{"doc":"devices/ge11/geometry-tokens.md#table-load-and-two-texture-tokens","grade":"named-only","row":749,"section":"Table load and two texture tokens","state":"To do"}
+{"doc":"devices/ge11/readings/mgras.a.md#swap-texture-base-and-queries","grade":"understood","row":749,"section":"Swap, texture base and queries","state":"Done"}
 {"doc":"devices/mgras/two-re.md#texture-path-counts-save-restore-and-passes-on-mxi-and-emxi","grade":"named-only","row":750,"section":"Texture path counts, save, restore and passes on MXI and EMXI","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_share.o.md#readings-usrcpusysgenip28bootmgrasamgras_shareo","grade":"named-only","row":751,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_share.o)`","state":"To do"}
 {"doc":"devices/te1/texture-traces.md#allocation-of-texture-memory","grade":"named-only","row":752,"section":"Allocation of texture memory","state":"To do"}
@@ -742,7 +742,7 @@
 {"doc":"devices/mgras/two-re.md#texture-memory-on-two-engine-boards","grade":"named-only","row":773,"section":"Texture memory on two-engine boards","state":"To do"}
 {"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":774,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#status-bits-and-waits","grade":"named-only","row":775,"section":"Status bits and waits","state":"To do"}
-{"doc":"devices/ge11/geometry-tokens.md#which-results-the-geometry-engine-produces-for-the-guest","grade":"named-only","row":776,"section":"Which results the geometry engine produces for the guest","state":"To do"}
+{"doc":"devices/ge11/readings/mgras.a.md#swap-texture-base-and-queries","grade":"understood","row":776,"section":"Swap, texture base and queries","state":"Done"}
 {"doc":"software/opengl/visual-texture-and-context-words.md#the-second-texture-mode-word-0x5f-and-the-base-word-0xeb","grade":"named-only","row":777,"section":"The second texture-mode word `0x5f` and the base word `0xeb`","state":"To do"}
 {"doc":"devices/mgras/two-re.md#texture-path-counts-save-restore-and-passes-on-mxi-and-emxi","grade":"named-only","row":778,"section":"Texture path counts, save, restore and passes on MXI and EMXI","state":"To do"}
 {"doc":"devices/te1/texture-traces.md#reset","grade":"named-only","row":779,"section":"Reset","state":"To do"}
@@ -816,9 +816,9 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1094,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#82-in-the-kernel","grade":"named-only","row":1095,"section":"8.2 In the kernel","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1096,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
-{"doc":"devices/ge11/eram-and-two-engines.md#ge11-external-memory-context-slots-and-two-engine-transfers","grade":"named-only","row":1097,"section":"GE11 external memory, context slots and two-engine transfers","state":"To do"}
+{"doc":"devices/ge11/readings/mgras.a.md#eram-transfers","grade":"understood","row":1097,"section":"ERAM transfers","state":"Done"}
 {"doc":"software/opengl/icd-sequences.md#82-in-the-kernel","grade":"named-only","row":1098,"section":"8.2 In the kernel","state":"To do"}
-{"doc":"devices/ge11/eram-and-two-engines.md#ge11-external-memory-context-slots-and-two-engine-transfers","grade":"named-only","row":1099,"section":"GE11 external memory, context slots and two-engine transfers","state":"To do"}
+{"doc":"devices/ge11/readings/mgras.a.md#eram-transfers","grade":"understood","row":1099,"section":"ERAM transfers","state":"Done"}
 {"doc":"software/kernel/hq4-host-interface.md#flow-control-words","grade":"named-only","row":1100,"section":"Flow-control words","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#readings-usrcpusysgenip28bootmgrasamgras_inito","grade":"named-only","row":1101,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1102,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
@@ -829,14 +829,14 @@
 {"doc":"","grade":"named-only","row":1107,"section":"","state":"To do"}
 {"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":1108,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
 {"doc":"software/kernel/microcode-download.md#sources-and-grades","grade":"named-only","row":1109,"section":"Sources and grades","state":"To do"}
-{"doc":"devices/ge11/geometry-tokens.md#who-sends-a-token","grade":"named-only","row":1110,"section":"Who sends a token","state":"To do"}
+{"doc":"devices/ge11/readings/mgras.a.md#board-start","grade":"understood","row":1110,"section":"Board start","state":"Done"}
 {"doc":"software/kernel/host-transfer-tables.md#context-switches-requests-and-exit","grade":"named-only","row":1111,"section":"Context switches, requests and exit","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":1112,"section":"2.2 First make-current","state":"To do"}
 {"doc":"software/kernel/ioctl-requests.md#the-generic-graphics-device-queries-that-find-an-impact-board","grade":"named-only","row":1113,"section":"The generic graphics-device queries that find an IMPACT board","state":"To do"}
 {"doc":"software/kernel/host-transfer-tables.md#context-switches-requests-and-exit","grade":"named-only","row":1114,"section":"Context switches, requests and exit","state":"To do"}
 {"doc":"devices/mgras/draw-buffer-pointers.md#the-32db-one-engine-format-the-gl-buffer-words-and-the-swap","grade":"named-only","row":1115,"section":"The 32db one-engine format, the GL buffer words and the swap","state":"To do"}
 {"doc":"devices/hq3/context-image.md#hq3-context-image-bank-words-and-flags","grade":"named-only","row":1116,"section":"HQ3 context image: bank words and flags","state":"To do"}
-{"doc":"devices/ge11/geometry-tokens.md#the-six-names-in-ge11h","grade":"named-only","row":1117,"section":"The six names in GE11.h","state":"To do"}
+{"doc":"devices/ge11/readings/mgras.a.md#window-state","grade":"understood","row":1117,"section":"Window state","state":"Done"}
 {"doc":"","grade":"named-only","row":1118,"section":"","state":"To do"}
 {"doc":"devices/hq3/token-routing.md#where-the-shipped-code-writes-commands-0x124400-0x120400-and-0x020400","grade":"named-only","row":1119,"section":"Where the shipped code writes commands: 0x124400, 0x120400 and 0x020400","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1120,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
@@ -858,7 +858,7 @@
 {"doc":"software/kernel/hq4-host-interface.md#further-software-expectations-from-the-diagnostic-and-kernel","grade":"named-only","row":1136,"section":"Further software expectations from the diagnostic and kernel","state":"To do"}
 {"doc":"devices/hq3/README.md#hq3","grade":"named-only","row":1137,"section":"hq3","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#further-software-expectations-from-the-diagnostic-and-kernel","grade":"named-only","row":1138,"section":"Further software expectations from the diagnostic and kernel","state":"To do"}
-{"doc":"devices/ge11/geometry-tokens.md#who-sends-a-token","grade":"named-only","row":1139,"section":"Who sends a token","state":"To do"}
+{"doc":"devices/ge11/readings/mgras.a.md#context-switch","grade":"understood","row":1139,"section":"Context switch","state":"Done"}
 {"doc":"devices/mgras/indigo2-second-board.md#interrupts","grade":"named-only","row":1140,"section":"Interrupts","state":"To do"}
 {"doc":"","grade":"named-only","row":1141,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":1142,"section":"","state":"To do"}
@@ -963,7 +963,7 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1245,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":1246,"section":"","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_retrace.o.md#readings-usrcpusysgenip28bootmgrasamgras_retraceo","grade":"named-only","row":1247,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_retrace.o)`","state":"To do"}
-{"doc":"devices/ge11/geometry-tokens.md#kernel-tokens-and-the-geometry-engine-addresses-they-reach","grade":"named-only","row":1248,"section":"Kernel tokens and the geometry-engine addresses they reach","state":"To do"}
+{"doc":"devices/ge11/readings/mgras.a.md#swap-texture-base-and-queries","grade":"understood","row":1248,"section":"Swap, texture base and queries","state":"Done"}
 {"doc":"devices/mgras/draw-buffer-pointers.md#the-32db-one-engine-format-the-gl-buffer-words-and-the-swap","grade":"named-only","row":1249,"section":"The 32db one-engine format, the GL buffer words and the swap","state":"To do"}
 {"doc":"","grade":"named-only","row":1250,"section":"","state":"To do"}
 {"doc":"devices/mgras/two-re.md#which-colour-buffer-scanout-shows","grade":"named-only","row":1251,"section":"Which colour buffer scanout shows","state":"To do"}
@@ -982,7 +982,7 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras_tport.o.md#readings-usrcpusysgenip28bootmgrasamgras_tporto","grade":"named-only","row":1264,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tport.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":1265,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":1266,"section":"","state":"To do"}
-{"doc":"devices/ge11/geometry-tokens.md#table-load-and-two-texture-tokens","grade":"named-only","row":1267,"section":"Table load and two texture tokens","state":"To do"}
+{"doc":"devices/ge11/readings/mgras.a.md#swap-texture-base-and-queries","grade":"understood","row":1267,"section":"Swap, texture base and queries","state":"Done"}
 {"doc":"devices/mgras/two-re.md#texture-path-counts-save-restore-and-passes-on-mxi-and-emxi","grade":"named-only","row":1268,"section":"Texture path counts, save, restore and passes on MXI and EMXI","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_share.o.md#readings-usrcpusysgenip28bootmgrasamgras_shareo","grade":"named-only","row":1269,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_share.o)`","state":"To do"}
 {"doc":"devices/te1/texture-traces.md#allocation-of-texture-memory","grade":"named-only","row":1270,"section":"Allocation of texture memory","state":"To do"}
@@ -1009,7 +1009,7 @@
 {"doc":"devices/mgras/two-re.md#texture-memory-on-two-engine-boards","grade":"named-only","row":1291,"section":"Texture memory on two-engine boards","state":"To do"}
 {"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":1292,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#status-bits-and-waits","grade":"named-only","row":1293,"section":"Status bits and waits","state":"To do"}
-{"doc":"devices/ge11/geometry-tokens.md#which-results-the-geometry-engine-produces-for-the-guest","grade":"named-only","row":1294,"section":"Which results the geometry engine produces for the guest","state":"To do"}
+{"doc":"devices/ge11/readings/mgras.a.md#swap-texture-base-and-queries","grade":"understood","row":1294,"section":"Swap, texture base and queries","state":"Done"}
 {"doc":"software/opengl/visual-texture-and-context-words.md#the-second-texture-mode-word-0x5f-and-the-base-word-0xeb","grade":"named-only","row":1295,"section":"The second texture-mode word `0x5f` and the base word `0xeb`","state":"To do"}
 {"doc":"devices/mgras/two-re.md#texture-path-counts-save-restore-and-passes-on-mxi-and-emxi","grade":"named-only","row":1296,"section":"Texture path counts, save, restore and passes on MXI and EMXI","state":"To do"}
 {"doc":"devices/te1/texture-traces.md#reset","grade":"named-only","row":1297,"section":"Reset","state":"To do"}
@@ -1081,9 +1081,9 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1385,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#82-in-the-kernel","grade":"named-only","row":1386,"section":"8.2 In the kernel","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1387,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
-{"doc":"devices/ge11/eram-and-two-engines.md#ge11-external-memory-context-slots-and-two-engine-transfers","grade":"named-only","row":1388,"section":"GE11 external memory, context slots and two-engine transfers","state":"To do"}
+{"doc":"devices/ge11/readings/mgras.a.md#eram-transfers","grade":"understood","row":1388,"section":"ERAM transfers","state":"Done"}
 {"doc":"software/opengl/icd-sequences.md#82-in-the-kernel","grade":"named-only","row":1389,"section":"8.2 In the kernel","state":"To do"}
-{"doc":"devices/ge11/eram-and-two-engines.md#ge11-external-memory-context-slots-and-two-engine-transfers","grade":"named-only","row":1390,"section":"GE11 external memory, context slots and two-engine transfers","state":"To do"}
+{"doc":"devices/ge11/readings/mgras.a.md#eram-transfers","grade":"understood","row":1390,"section":"ERAM transfers","state":"Done"}
 {"doc":"software/kernel/hq4-host-interface.md#flow-control-words","grade":"named-only","row":1391,"section":"Flow-control words","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_init.o.md#readings-usrcpusysgenip28bootmgrasamgras_inito","grade":"named-only","row":1392,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1393,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
@@ -1094,14 +1094,14 @@
 {"doc":"","grade":"named-only","row":1398,"section":"","state":"To do"}
 {"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":1399,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
 {"doc":"software/kernel/microcode-download.md#sources-and-grades","grade":"named-only","row":1400,"section":"Sources and grades","state":"To do"}
-{"doc":"devices/ge11/geometry-tokens.md#who-sends-a-token","grade":"named-only","row":1401,"section":"Who sends a token","state":"To do"}
+{"doc":"devices/ge11/readings/mgras.a.md#board-start","grade":"understood","row":1401,"section":"Board start","state":"Done"}
 {"doc":"software/kernel/host-transfer-tables.md#context-switches-requests-and-exit","grade":"named-only","row":1402,"section":"Context switches, requests and exit","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":1403,"section":"2.2 First make-current","state":"To do"}
 {"doc":"software/kernel/ioctl-requests.md#the-generic-graphics-device-queries-that-find-an-impact-board","grade":"named-only","row":1404,"section":"The generic graphics-device queries that find an IMPACT board","state":"To do"}
 {"doc":"software/kernel/host-transfer-tables.md#context-switches-requests-and-exit","grade":"named-only","row":1405,"section":"Context switches, requests and exit","state":"To do"}
 {"doc":"devices/mgras/draw-buffer-pointers.md#the-32db-one-engine-format-the-gl-buffer-words-and-the-swap","grade":"named-only","row":1406,"section":"The 32db one-engine format, the GL buffer words and the swap","state":"To do"}
 {"doc":"devices/hq3/context-image.md#hq3-context-image-bank-words-and-flags","grade":"named-only","row":1407,"section":"HQ3 context image: bank words and flags","state":"To do"}
-{"doc":"devices/ge11/geometry-tokens.md#the-six-names-in-ge11h","grade":"named-only","row":1408,"section":"The six names in GE11.h","state":"To do"}
+{"doc":"devices/ge11/readings/mgras.a.md#window-state","grade":"understood","row":1408,"section":"Window state","state":"Done"}
 {"doc":"","grade":"named-only","row":1409,"section":"","state":"To do"}
 {"doc":"devices/hq3/token-routing.md#where-the-shipped-code-writes-commands-0x124400-0x120400-and-0x020400","grade":"named-only","row":1410,"section":"Where the shipped code writes commands: 0x124400, 0x120400 and 0x020400","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1411,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
@@ -1123,7 +1123,7 @@
 {"doc":"software/kernel/hq4-host-interface.md#further-software-expectations-from-the-diagnostic-and-kernel","grade":"named-only","row":1427,"section":"Further software expectations from the diagnostic and kernel","state":"To do"}
 {"doc":"devices/hq3/README.md#hq3","grade":"named-only","row":1428,"section":"hq3","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#further-software-expectations-from-the-diagnostic-and-kernel","grade":"named-only","row":1429,"section":"Further software expectations from the diagnostic and kernel","state":"To do"}
-{"doc":"devices/ge11/geometry-tokens.md#who-sends-a-token","grade":"named-only","row":1430,"section":"Who sends a token","state":"To do"}
+{"doc":"devices/ge11/readings/mgras.a.md#context-switch","grade":"understood","row":1430,"section":"Context switch","state":"Done"}
 {"doc":"devices/mgras/indigo2-second-board.md#interrupts","grade":"named-only","row":1431,"section":"Interrupts","state":"To do"}
 {"doc":"","grade":"named-only","row":1432,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":1433,"section":"","state":"To do"}
@@ -1232,7 +1232,7 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1540,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":1541,"section":"","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_retrace.o.md#readings-usrcpusysgenip28bootmgrasamgras_retraceo","grade":"named-only","row":1542,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_retrace.o)`","state":"To do"}
-{"doc":"devices/ge11/geometry-tokens.md#kernel-tokens-and-the-geometry-engine-addresses-they-reach","grade":"named-only","row":1543,"section":"Kernel tokens and the geometry-engine addresses they reach","state":"To do"}
+{"doc":"devices/ge11/readings/mgras.a.md#swap-texture-base-and-queries","grade":"understood","row":1543,"section":"Swap, texture base and queries","state":"Done"}
 {"doc":"devices/mgras/draw-buffer-pointers.md#the-32db-one-engine-format-the-gl-buffer-words-and-the-swap","grade":"named-only","row":1544,"section":"The 32db one-engine format, the GL buffer words and the swap","state":"To do"}
 {"doc":"","grade":"named-only","row":1545,"section":"","state":"To do"}
 {"doc":"devices/mgras/two-re.md#which-colour-buffer-scanout-shows","grade":"named-only","row":1546,"section":"Which colour buffer scanout shows","state":"To do"}
@@ -1251,7 +1251,7 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras_tport.o.md#readings-usrcpusysgenip28bootmgrasamgras_tporto","grade":"named-only","row":1559,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tport.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":1560,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":1561,"section":"","state":"To do"}
-{"doc":"devices/ge11/geometry-tokens.md#table-load-and-two-texture-tokens","grade":"named-only","row":1562,"section":"Table load and two texture tokens","state":"To do"}
+{"doc":"devices/ge11/readings/mgras.a.md#swap-texture-base-and-queries","grade":"understood","row":1562,"section":"Swap, texture base and queries","state":"Done"}
 {"doc":"devices/mgras/two-re.md#texture-path-counts-save-restore-and-passes-on-mxi-and-emxi","grade":"named-only","row":1563,"section":"Texture path counts, save, restore and passes on MXI and EMXI","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_share.o.md#readings-usrcpusysgenip28bootmgrasamgras_shareo","grade":"named-only","row":1564,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_share.o)`","state":"To do"}
 {"doc":"devices/te1/texture-traces.md#allocation-of-texture-memory","grade":"named-only","row":1565,"section":"Allocation of texture memory","state":"To do"}
@@ -1278,7 +1278,7 @@
 {"doc":"devices/mgras/two-re.md#texture-memory-on-two-engine-boards","grade":"named-only","row":1586,"section":"Texture memory on two-engine boards","state":"To do"}
 {"doc":"devices/hq3/README.md#offset-group-of-the-indigo2-board-hq3-on-gio64","grade":"named-only","row":1587,"section":"Offset group of the Indigo2 board (HQ3 on GIO64)","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#status-bits-and-waits","grade":"named-only","row":1588,"section":"Status bits and waits","state":"To do"}
-{"doc":"devices/ge11/geometry-tokens.md#which-results-the-geometry-engine-produces-for-the-guest","grade":"named-only","row":1589,"section":"Which results the geometry engine produces for the guest","state":"To do"}
+{"doc":"devices/ge11/readings/mgras.a.md#swap-texture-base-and-queries","grade":"understood","row":1589,"section":"Swap, texture base and queries","state":"Done"}
 {"doc":"software/opengl/visual-texture-and-context-words.md#the-second-texture-mode-word-0x5f-and-the-base-word-0xeb","grade":"named-only","row":1590,"section":"The second texture-mode word `0x5f` and the base word `0xeb`","state":"To do"}
 {"doc":"devices/mgras/two-re.md#texture-path-counts-save-restore-and-passes-on-mxi-and-emxi","grade":"named-only","row":1591,"section":"Texture path counts, save, restore and passes on MXI and EMXI","state":"To do"}
 {"doc":"devices/te1/texture-traces.md#reset","grade":"named-only","row":1592,"section":"Reset","state":"To do"}
@@ -1691,8 +1691,8 @@
 {"doc":"software/kernel/readings/gfx.o.md#readings-usrcpusysgenip28bootgfxo","grade":"named-only","row":2281,"section":"Readings: `usr/cpu/sysgen/IP28boot/gfx.o`","state":"To do"}
 {"doc":"devices/cmap/behaviour.md#routines-and-programs","grade":"understood","row":2288,"section":"Routines and programs","state":"Done"}
 {"doc":"software/kernel/ioctl-requests.md#the-generic-graphics-device-queries-that-find-an-impact-board","grade":"named-only","row":2326,"section":"The generic graphics-device queries that find an IMPACT board","state":"To do"}
-{"doc":"devices/ge11/readings/usr-gfx-MGRAS-HQ3-ge11dump.HQ3.md#hw_release_pipe-in-usrgfxmgrashq3ge11dumphq3-at-0x409114","grade":"located","row":2331,"section":"`hw_release_pipe` in `usr/gfx/MGRAS/HQ3/ge11dump.HQ3` at 0x409114","state":"Partial"}
-{"doc":"devices/ge11/readings/usr-gfx-MGRAS-HQ3-ge11dump.HQ3.md#hw_acquire_pipe-in-usrgfxmgrashq3ge11dumphq3-at-0x4091b0","grade":"located","row":2332,"section":"`hw_acquire_pipe` in `usr/gfx/MGRAS/HQ3/ge11dump.HQ3` at 0x4091b0","state":"Partial"}
+{"doc":"devices/ge11/readings/usr-gfx-MGRAS-HQ3-ge11dump.HQ3.md#hw_release_pipe-in-usrgfxmgrashq3ge11dumphq3-at-0x409114","grade":"understood","row":2331,"section":"`hw_release_pipe` in `usr/gfx/MGRAS/HQ3/ge11dump.HQ3` at 0x409114","state":"Done"}
+{"doc":"devices/ge11/readings/usr-gfx-MGRAS-HQ3-ge11dump.HQ3.md#hw_acquire_pipe-in-usrgfxmgrashq3ge11dumphq3-at-0x4091b0","grade":"understood","row":2332,"section":"`hw_acquire_pipe` in `usr/gfx/MGRAS/HQ3/ge11dump.HQ3` at 0x4091b0","state":"Done"}
 {"doc":"devices/hq3/README.md#dma-write-fence-flag-16","grade":"named-only","row":3388,"section":"DMA write fence (flag 16)","state":"To do"}
 {"doc":"","grade":"named-only","row":3722,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":3744,"section":"","state":"To do"}
@@ -1720,7 +1720,7 @@
 {"doc":"software/opengl/gl-command-details.md#begin-and-end-emitters","grade":"named-only","row":6764,"section":"Begin and end emitters","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#sources-and-grades","grade":"named-only","row":6765,"section":"Sources and grades","state":"To do"}
 {"doc":"devices/mgras/board-identity.md#the-gl_renderer-and-gl_version-text","grade":"named-only","row":6766,"section":"The GL_RENDERER and GL_VERSION text","state":"To do"}
-{"doc":"devices/ge11/geometry-tokens.md#table-load-and-two-texture-tokens","grade":"named-only","row":6767,"section":"Table load and two texture tokens","state":"To do"}
+{"doc":"devices/ge11/readings/libGLcore.so.md#readings-ge11-facing-routines-of-the-ip28-libglcoreso","grade":"understood","row":6767,"section":"Readings: GE11-facing routines of the IP28 `libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/icd-sequences.md#6-swap","grade":"named-only","row":6769,"section":"6. Swap","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#__glmgrim_rendermode-in-usrgfxarchip28gr432libglcoreso-at-0xda6e7e4","grade":"located","row":6770,"section":"`__glMgrim_RenderMode` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xda6e7e4","state":"Partial"}
 {"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":6772,"section":"2.2 First make-current","state":"To do"}
@@ -1750,7 +1750,7 @@
 {"doc":"devices/hq3/HQ3.h:931","grade":"named-only","row":6805,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#emitter-addresses-of-the-state-and-enable-calls","grade":"named-only","row":6817,"section":"Emitter addresses of the state and enable calls","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#emitter-addresses-of-the-state-and-enable-calls","grade":"named-only","row":6843,"section":"Emitter addresses of the state and enable calls","state":"To do"}
-{"doc":"devices/ge11/geometry-tokens.md#the-six-names-in-ge11h","grade":"named-only","row":6885,"section":"The six names in GE11.h","state":"To do"}
+{"doc":"devices/ge11/readings/libGLcore.so.md#readings-ge11-facing-routines-of-the-ip28-libglcoreso","grade":"understood","row":6885,"section":"Readings: GE11-facing routines of the IP28 `libGLcore.so`","state":"Done"}
 {"doc":"software/kernel/indigo2-host-startup.md#command-port-and-packet-framing","grade":"named-only","row":6905,"section":"Command port and packet framing","state":"To do"}
 {"doc":"devices/mgras/two-re.md#addresses-of-the-select-register-writers","grade":"named-only","row":6906,"section":"Addresses of the select-register writers","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#emitter-addresses-of-the-state-and-enable-calls","grade":"named-only","row":6907,"section":"Emitter addresses of the state and enable calls","state":"To do"}
@@ -1880,10 +1880,10 @@
 {"doc":"software/opengl/gl-command-details.md#emitter-addresses-of-the-state-and-enable-calls","grade":"named-only","row":7190,"section":"Emitter addresses of the state and enable calls","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:999","grade":"named-only","row":7191,"section":"","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#begin-routines-and-small-command-writers-irix-650-ip28-libglcore","grade":"understood","row":7193,"section":"Begin routines and small command writers (IRIX 6.5.0 IP28 libGLcore)","state":"Done"}
-{"doc":"devices/ge11/geometry-tokens.md#the-six-names-in-ge11h","grade":"named-only","row":7194,"section":"The six names in GE11.h","state":"To do"}
+{"doc":"devices/ge11/readings/libGLcore.so.md#readings-ge11-facing-routines-of-the-ip28-libglcoreso","grade":"understood","row":7194,"section":"Readings: GE11-facing routines of the IP28 `libGLcore.so`","state":"Done"}
 {"doc":"devices/hq3/HQ3.h:999","grade":"named-only","row":7195,"section":"","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#begin-routines-and-small-command-writers-irix-650-ip28-libglcore","grade":"understood","row":7197,"section":"Begin routines and small command writers (IRIX 6.5.0 IP28 libGLcore)","state":"Done"}
-{"doc":"devices/ge11/geometry-tokens.md#the-six-names-in-ge11h","grade":"named-only","row":7198,"section":"The six names in GE11.h","state":"To do"}
+{"doc":"devices/ge11/readings/libGLcore.so.md#readings-ge11-facing-routines-of-the-ip28-libglcoreso","grade":"understood","row":7198,"section":"Readings: GE11-facing routines of the IP28 `libGLcore.so`","state":"Done"}
 {"doc":"devices/hq3/HQ3.h:1231","grade":"named-only","row":7199,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:1232","grade":"named-only","row":7200,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:1233","grade":"named-only","row":7201,"section":"","state":"To do"}
@@ -1904,7 +1904,7 @@
 {"doc":"devices/hq3/HQ3.h:1224","grade":"named-only","row":7268,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:1224","grade":"named-only","row":7269,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:1223","grade":"named-only","row":7274,"section":"","state":"To do"}
-{"doc":"devices/ge11/geometry-tokens.md#which-results-the-geometry-engine-produces-for-the-guest","grade":"named-only","row":7275,"section":"Which results the geometry engine produces for the guest","state":"To do"}
+{"doc":"devices/ge11/readings/libGLcore.so.md#readings-ge11-facing-routines-of-the-ip28-libglcoreso","grade":"understood","row":7275,"section":"Readings: GE11-facing routines of the IP28 `libGLcore.so`","state":"Done"}
 {"doc":"devices/hq3/HQ3.h:1098","grade":"named-only","row":7276,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:1017","grade":"named-only","row":7277,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#queries-fences-and-transfers","grade":"named-only","row":7279,"section":"Queries, fences and transfers","state":"To do"}
@@ -1966,14 +1966,14 @@
 {"doc":"devices/hq3/HQ3.h:1003","grade":"named-only","row":7392,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:1008","grade":"named-only","row":7397,"section":"","state":"To do"}
 {"doc":"devices/mgras/two-re.md#addresses-of-the-select-register-writers","grade":"named-only","row":7400,"section":"Addresses of the select-register writers","state":"To do"}
-{"doc":"devices/ge11/geometry-tokens.md#which-results-the-geometry-engine-produces-for-the-guest","grade":"named-only","row":7409,"section":"Which results the geometry engine produces for the guest","state":"To do"}
-{"doc":"devices/ge11/geometry-tokens.md#which-results-the-geometry-engine-produces-for-the-guest","grade":"named-only","row":7414,"section":"Which results the geometry engine produces for the guest","state":"To do"}
+{"doc":"devices/ge11/readings/libGLcore.so.md#readings-ge11-facing-routines-of-the-ip28-libglcoreso","grade":"understood","row":7409,"section":"Readings: GE11-facing routines of the IP28 `libGLcore.so`","state":"Done"}
+{"doc":"devices/ge11/readings/libGLcore.so.md#readings-ge11-facing-routines-of-the-ip28-libglcoreso","grade":"understood","row":7414,"section":"Readings: GE11-facing routines of the IP28 `libGLcore.so`","state":"Done"}
 {"doc":"devices/hq3/HQ3.h:1237","grade":"named-only","row":7418,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:1238","grade":"named-only","row":7419,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:1239","grade":"named-only","row":7420,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:1240","grade":"named-only","row":7421,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:994","grade":"named-only","row":7423,"section":"","state":"To do"}
-{"doc":"devices/ge11/geometry-tokens.md#which-results-the-geometry-engine-produces-for-the-guest","grade":"named-only","row":7425,"section":"Which results the geometry engine produces for the guest","state":"To do"}
+{"doc":"devices/ge11/readings/libGLcore.so.md#readings-ge11-facing-routines-of-the-ip28-libglcoreso","grade":"understood","row":7425,"section":"Readings: GE11-facing routines of the IP28 `libGLcore.so`","state":"Done"}
 {"doc":"devices/hq3/HQ3.h:731","grade":"named-only","row":7434,"section":"","state":"To do"}
 {"doc":"devices/te1/texture-traces.md#upload","grade":"named-only","row":7436,"section":"Upload","state":"To do"}
 {"doc":"devices/mgras/two-re.md#addresses-of-the-select-register-writers","grade":"named-only","row":7440,"section":"Addresses of the select-register writers","state":"To do"}
@@ -2015,7 +2015,7 @@
 {"doc":"devices/hq3/HQ3.h:1007","grade":"named-only","row":7514,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:1004","grade":"named-only","row":7515,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:1004","grade":"named-only","row":7517,"section":"","state":"To do"}
-{"doc":"devices/ge11/GE11.h:549","grade":"named-only","row":7559,"section":"","state":"To do"}
+{"doc":"devices/ge11/readings/libGLcore.so.md#readings-ge11-facing-routines-of-the-ip28-libglcoreso","grade":"understood","row":7559,"section":"Readings: GE11-facing routines of the IP28 `libGLcore.so`","state":"Done"}
 {"doc":"devices/mgras/two-re.md#addresses-of-the-select-register-writers","grade":"named-only","row":7608,"section":"Addresses of the select-register writers","state":"To do"}
 {"doc":"software/opengl/client-pixel-read.md#glreadpixels","grade":"named-only","row":7610,"section":"glReadPixels","state":"To do"}
 {"doc":"devices/mgras/two-re.md#addresses-of-the-select-register-writers","grade":"named-only","row":7619,"section":"Addresses of the select-register writers","state":"To do"}
@@ -2033,7 +2033,7 @@
 {"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":8329,"section":"2.2 First make-current","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":8331,"section":"2.2 First make-current","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#81-in-the-client","grade":"named-only","row":8332,"section":"8.1 In the client","state":"To do"}
-{"doc":"devices/ge11/README.md#where-the-chip-and-unit-names-come-from","grade":"named-only","row":8452,"section":"Where the chip and unit names come from","state":"To do"}
+{"doc":"devices/ge11/readings/libGLcore.so.md#readings-ge11-facing-routines-of-the-ip28-libglcoreso","grade":"understood","row":8452,"section":"Readings: GE11-facing routines of the IP28 `libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/gl-commands.md#display-lists-vertex-arrays-and-element-arrays-what-the-head-fetches","grade":"named-only","row":9238,"section":"Display lists, vertex arrays and element arrays: what the head fetches","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#display-lists-vertex-arrays-and-element-arrays-what-the-head-fetches","grade":"named-only","row":9246,"section":"Display lists, vertex arrays and element arrays: what the head fetches","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":9295,"section":"2.2 First make-current","state":"To do"}
@@ -2055,7 +2055,7 @@
 {"doc":"software/opengl/gl-command-details.md#begin-and-end-emitters","grade":"named-only","row":10911,"section":"Begin and end emitters","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#attribute-headers","grade":"named-only","row":10913,"section":"Attribute headers","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#begin-and-end-emitters","grade":"named-only","row":10915,"section":"Begin and end emitters","state":"To do"}
-{"doc":"devices/ge11/geometry-tokens.md#how-the-host-interface-program-dispatches-a-token","grade":"named-only","row":10921,"section":"How the host-interface program dispatches a token","state":"To do"}
+{"doc":"devices/ge11/readings/libGLcore.so.md#public-entry-stubs","grade":"understood","row":10921,"section":"Public entry stubs","state":"Done"}
 {"doc":"software/opengl/gl-command-details.md#vertex-attribute-headers","grade":"named-only","row":10927,"section":"Vertex attribute headers","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#lighting-materials-and-further-state","grade":"named-only","row":10933,"section":"Lighting, materials and further state","state":"To do"}
 {"doc":"devices/hq3/token-routing.md#what-each-class-means","grade":"named-only","row":10935,"section":"What each class means","state":"To do"}
@@ -2076,9 +2076,9 @@
 {"doc":"software/opengl/gl-commands.md#attribute-headers","grade":"named-only","row":11018,"section":"Attribute headers","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#begin-and-end-emitters","grade":"named-only","row":11020,"section":"Begin and end emitters","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#attribute-headers","grade":"named-only","row":11022,"section":"Attribute headers","state":"To do"}
-{"doc":"devices/ge11/vertex-token-path.md#how-the-words-reach-the-engine","grade":"named-only","row":11024,"section":"How the words reach the engine","state":"To do"}
-{"doc":"devices/ge11/vertex-token-path.md#the-two-component-vertex-control-word-hq-command-0x59000004","grade":"named-only","row":11025,"section":"The two-component vertex control word (HQ command 0x59000004)","state":"To do"}
-{"doc":"devices/ge11/geometry-tokens.md#how-the-host-interface-program-dispatches-a-token","grade":"named-only","row":11028,"section":"How the host-interface program dispatches a token","state":"To do"}
+{"doc":"devices/ge11/readings/libGLcore.so.md#public-entry-stubs","grade":"understood","row":11024,"section":"Public entry stubs","state":"Done"}
+{"doc":"devices/ge11/readings/libGLcore.so.md#public-entry-stubs","grade":"understood","row":11025,"section":"Public entry stubs","state":"Done"}
+{"doc":"devices/ge11/readings/libGLcore.so.md#public-entry-stubs","grade":"understood","row":11028,"section":"Public entry stubs","state":"Done"}
 {"doc":"software/opengl/gl-commands.md#the-0x00009d10-header-and-what-does-not-use-it","grade":"named-only","row":11029,"section":"The `0x00009d10` header, and what does not use it","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#begin-and-end-emitters","grade":"named-only","row":11032,"section":"Begin and end emitters","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:1193","grade":"named-only","row":11034,"section":"","state":"To do"}
@@ -2119,7 +2119,7 @@
 {"doc":"software/opengl/gl-command-details.md#per-call-arithmetic-the-client-applies","grade":"understood","row":11107,"section":"Per-call arithmetic the client applies","state":"Done"}
 {"doc":"software/kernel/hq4-host-interface.md#status-bits-and-waits","grade":"named-only","row":11108,"section":"Status bits and waits","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#flag-bit-20-0x100000-in-the-flags-word","grade":"named-only","row":11109,"section":"Flag bit 20 (`0x100000`) in the flags word","state":"To do"}
-{"doc":"devices/ge11/GE11.h:692","grade":"named-only","row":11111,"section":"","state":"To do"}
+{"doc":"devices/ge11/readings/libGLcore.so.md#public-entry-stubs","grade":"understood","row":11111,"section":"Public entry stubs","state":"Done"}
 {"doc":"software/opengl/gl-command-details.md#per-call-arithmetic-the-client-applies","grade":"named-only","row":11117,"section":"Per-call arithmetic the client applies","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#per-call-arithmetic-the-client-applies","grade":"named-only","row":11119,"section":"Per-call arithmetic the client applies","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#per-call-arithmetic-the-client-applies","grade":"named-only","row":11132,"section":"Per-call arithmetic the client applies","state":"To do"}
@@ -2132,14 +2132,14 @@
 {"doc":"devices/re4/2d-transactions.md#copies","grade":"named-only","row":11147,"section":"Copies","state":"To do"}
 {"doc":"devices/mgras/raster-reference.md#4-depth-interpolation-store-rounding","grade":"understood","row":11148,"section":"4. Depth interpolation, store, rounding","state":"Done"}
 {"doc":"devices/te1/texture-traces.md#upload","grade":"named-only","row":11149,"section":"Upload","state":"To do"}
-{"doc":"devices/ge11/pixel-program-and-state-words.md#state-words-behind-queries","grade":"named-only","row":11150,"section":"State words behind queries","state":"To do"}
+{"doc":"devices/ge11/readings/libGLcore.so.md#public-entry-stubs","grade":"understood","row":11150,"section":"Public entry stubs","state":"Done"}
 {"doc":"software/opengl/gl-command-details.md#further-words-and-values-the-ip27-client-sends","grade":"named-only","row":11153,"section":"Further words and values the IP27 client sends","state":"To do"}
-{"doc":"devices/ge11/geometry-tokens.md#which-results-the-geometry-engine-produces-for-the-guest","grade":"named-only","row":11154,"section":"Which results the geometry engine produces for the guest","state":"To do"}
+{"doc":"devices/ge11/readings/libGLcore.so.md#public-entry-stubs","grade":"understood","row":11154,"section":"Public entry stubs","state":"Done"}
 {"doc":"software/opengl/pixel-texture.md#the-two-dimensional-pair-capture","grade":"named-only","row":11155,"section":"The two-dimensional pair capture","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#lighting-light-model-and-per-fragment-state-words-and-the-queries-that-read-them-back","grade":"named-only","row":11156,"section":"Lighting, light-model and per-fragment state words, and the queries that read them back","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#lighting-light-model-and-per-fragment-state-words-and-the-queries-that-read-them-back","grade":"named-only","row":11161,"section":"Lighting, light-model and per-fragment state words, and the queries that read them back","state":"To do"}
 {"doc":"devices/te1/texture-traces.md#upload","grade":"named-only","row":11173,"section":"Upload","state":"To do"}
-{"doc":"devices/ge11/geometry-tokens.md#which-results-the-geometry-engine-produces-for-the-guest","grade":"named-only","row":11178,"section":"Which results the geometry engine produces for the guest","state":"To do"}
+{"doc":"devices/ge11/readings/libGLcore.so.md#public-entry-stubs","grade":"understood","row":11178,"section":"Public entry stubs","state":"Done"}
 {"doc":"software/opengl/gl-command-details.md#emitter-addresses-of-the-state-and-enable-calls","grade":"named-only","row":11180,"section":"Emitter addresses of the state and enable calls","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#per-call-arithmetic-the-client-applies","grade":"named-only","row":11181,"section":"Per-call arithmetic the client applies","state":"To do"}
 {"doc":"devices/mgras/board-facts.md#software-limits","grade":"named-only","row":11182,"section":"Software limits","state":"To do"}
@@ -2152,11 +2152,12 @@
 {"doc":"software/opengl/gl-command-details.md#further-words-and-values-the-ip27-client-sends","grade":"named-only","row":11192,"section":"Further words and values the IP27 client sends","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#further-words-and-values-the-ip27-client-sends","grade":"named-only","row":11194,"section":"Further words and values the IP27 client sends","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#further-words-and-values-the-ip27-client-sends","grade":"named-only","row":11196,"section":"Further words and values the IP27 client sends","state":"To do"}
-{"doc":"devices/ge11/geometry-tokens.md#framing","grade":"named-only","row":11197,"section":"Framing","state":"To do"}
+{"doc":"devices/ge11/readings/libGLcore.so.md#public-entry-stubs","grade":"understood","row":11197,"section":"Public entry stubs","state":"Done"}
 {"doc":"","grade":"named-only","row":11199,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":11201,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#per-call-arithmetic-the-client-applies","grade":"named-only","row":11202,"section":"Per-call arithmetic the client applies","state":"To do"}
 {"doc":"","grade":"named-only","row":11205,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":11240,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":11254,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":11257,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":11260,"section":"","state":"To do"}

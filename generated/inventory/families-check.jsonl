@@ -70,6 +70,15 @@
 {"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"3d49aa0dad53b9d4","name":"__glMgrim_TexCoord3sv","ok":true,"values":[["tok5","0x3900"],["tok6","0x806"]],"why":""}
 {"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"3d49aa0dad53b9d4","name":"__glMgrim_Vertex2f","ok":false,"values":[],"why":"byte 0 is 0x44, the pattern wants 0x88 under mask 0xff"}
 {"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"3d49aa0dad53b9d4","name":"__glMgrim_Vertex3sv","ok":true,"values":[["tok5","0x3900"],["tok6","0x6"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"4233a01ed2c2bcca","name":"glColor4f","ok":true,"values":[["slot","0x16c4"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"4233a01ed2c2bcca","name":"glVertex2s","ok":true,"values":[["slot","0x162c"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"4233a01ed2c2bcca","name":"glVertex2sv","ok":true,"values":[["slot","0x1630"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"4233a01ed2c2bcca","name":"glVertex3f","ok":true,"values":[["slot","0x163c"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"4233a01ed2c2bcca","name":"glPushAttrib","ok":true,"values":[["slot","0x118c"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"4233a01ed2c2bcca","name":"glGetBooleanv","ok":true,"values":[["slot","0x1228"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"4233a01ed2c2bcca","name":"glGetFloatv","ok":true,"values":[["slot","0x1238"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"4233a01ed2c2bcca","name":"glIsEnabled","ok":true,"values":[["slot","0x1298"]],"why":""}
+{"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"4233a01ed2c2bcca","name":"glViewport","ok":true,"values":[["slot","0x12e4"]],"why":""}
 {"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"47896c0e74726612","name":"__glMgrim_Color3d","ok":false,"values":[],"why":"byte 1 is 0x02, the pattern wants 0x0e under mask 0xff"}
 {"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"47896c0e74726612","name":"__glMgrim_Color4sv","ok":false,"values":[],"why":"byte 1 is 0x0d, the pattern wants 0x0e under mask 0xff"}
 {"binary":"usr/gfx/arch/IP28GR432/libGLcore.so","key":"47896c0e74726612","name":"__glMgrim_Color4usv","ok":false,"values":[],"why":"byte 1 is 0x0d, the pattern wants 0x0e under mask 0xff"}
