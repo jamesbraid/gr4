@@ -1,34 +1,51 @@
 {"doc":"devices/ge11/readings/mgras.a.md#the-objects-read","grade":"understood","row":0,"section":"The objects read","state":"Done"}
+{"doc":"devices/te1/texture-traces.md#the-other-kernel-builds","grade":"named-only","row":2,"section":"The other kernel builds","state":"To do"}
 {"doc":"devices/cmap/behaviour.md#binaries-read-for-the-palette","grade":"understood","row":3,"section":"Binaries read for the palette","state":"Done"}
 {"doc":"devices/ge11/readings/mgras.a.md#the-objects-read","grade":"understood","row":4,"section":"The objects read","state":"Done"}
 {"doc":"devices/re4/2d-transactions.md#what-the-irix-text-port-does-with-glyphs","grade":"named-only","row":6,"section":"What the IRIX text port does with glyphs","state":"To do"}
+{"doc":"devices/te1/texture-traces.md#the-other-kernel-builds","grade":"named-only","row":7,"section":"The other kernel builds","state":"To do"}
+{"doc":"devices/te1/texture-traces.md#the-other-kernel-builds","grade":"named-only","row":8,"section":"The other kernel builds","state":"To do"}
+{"doc":"devices/te1/texture-traces.md#the-other-kernel-builds","grade":"named-only","row":9,"section":"The other kernel builds","state":"To do"}
 {"doc":"devices/ge11/readings/mgras.a.md#the-objects-read","grade":"understood","row":16,"section":"The objects read","state":"Done"}
+{"doc":"devices/te1/texture-traces.md#the-other-kernel-builds","grade":"named-only","row":18,"section":"The other kernel builds","state":"To do"}
 {"doc":"devices/cmap/behaviour.md#binaries-read-for-the-palette","grade":"understood","row":19,"section":"Binaries read for the palette","state":"Done"}
 {"doc":"devices/ge11/readings/mgras.a.md#the-objects-read","grade":"understood","row":20,"section":"The objects read","state":"Done"}
 {"doc":"devices/re4/2d-transactions.md#what-the-irix-text-port-does-with-glyphs","grade":"named-only","row":22,"section":"What the IRIX text port does with glyphs","state":"To do"}
+{"doc":"devices/te1/texture-traces.md#the-other-kernel-builds","grade":"named-only","row":23,"section":"The other kernel builds","state":"To do"}
+{"doc":"devices/te1/texture-traces.md#the-other-kernel-builds","grade":"named-only","row":24,"section":"The other kernel builds","state":"To do"}
 {"doc":"devices/ge11/readings/mgras.a.md#the-objects-read","grade":"understood","row":25,"section":"The objects read","state":"Done"}
 {"doc":"devices/ge11/readings/mgras.a.md#the-objects-read","grade":"understood","row":30,"section":"The objects read","state":"Done"}
+{"doc":"devices/te1/texture-traces.md#the-other-kernel-builds","grade":"named-only","row":32,"section":"The other kernel builds","state":"To do"}
 {"doc":"devices/cmap/behaviour.md#binaries-read-for-the-palette","grade":"understood","row":33,"section":"Binaries read for the palette","state":"Done"}
 {"doc":"devices/ge11/readings/mgras.a.md#the-objects-read","grade":"understood","row":34,"section":"The objects read","state":"Done"}
 {"doc":"devices/re4/2d-transactions.md#what-the-irix-text-port-does-with-glyphs","grade":"named-only","row":36,"section":"What the IRIX text port does with glyphs","state":"To do"}
 {"doc":"devices/ge11/readings/mgras.a.md#the-objects-read","grade":"understood","row":37,"section":"The objects read","state":"Done"}
+{"doc":"devices/te1/texture-traces.md#the-other-kernel-builds","grade":"named-only","row":38,"section":"The other kernel builds","state":"To do"}
 {"doc":"devices/ge11/readings/mgras.a.md#the-objects-read","grade":"understood","row":39,"section":"The objects read","state":"Done"}
 {"doc":"devices/cmap/behaviour.md#binaries-read-for-the-palette","grade":"understood","row":45,"section":"Binaries read for the palette","state":"Done"}
+{"doc":"devices/te1/texture-traces.md#the-other-kernel-builds","grade":"named-only","row":48,"section":"The other kernel builds","state":"To do"}
 {"doc":"devices/vc3/cursor-and-did.md#routines-behind-the-cursor-and-the-tables","grade":"named-only","row":50,"section":"Routines behind the cursor and the tables","state":"To do"}
+{"doc":"devices/te1/texture-traces.md#the-other-kernel-builds","grade":"named-only","row":53,"section":"The other kernel builds","state":"To do"}
+{"doc":"devices/te1/texture-traces.md#the-other-kernel-builds","grade":"named-only","row":54,"section":"The other kernel builds","state":"To do"}
+{"doc":"devices/te1/texture-traces.md#the-other-kernel-builds","grade":"named-only","row":55,"section":"The other kernel builds","state":"To do"}
+{"doc":"devices/te1/texture-traces.md#the-other-kernel-builds","grade":"named-only","row":63,"section":"The other kernel builds","state":"To do"}
 {"doc":"devices/vc3/behaviour.md#kernel-timing-load","grade":"named-only","row":64,"section":"Kernel timing load","state":"To do"}
 {"doc":"devices/vc3/cursor-and-did.md#routines-behind-the-cursor-and-the-tables","grade":"named-only","row":65,"section":"Routines behind the cursor and the tables","state":"To do"}
+{"doc":"devices/te1/texture-traces.md#the-other-kernel-builds","grade":"named-only","row":68,"section":"The other kernel builds","state":"To do"}
+{"doc":"devices/te1/texture-traces.md#the-other-kernel-builds","grade":"named-only","row":69,"section":"The other kernel builds","state":"To do"}
+{"doc":"devices/te1/texture-traces.md#the-other-kernel-builds","grade":"named-only","row":70,"section":"The other kernel builds","state":"To do"}
 {"doc":"devices/cmap/behaviour.md#binaries-read-for-the-palette","grade":"understood","row":76,"section":"Binaries read for the palette","state":"Done"}
 {"doc":"software/kernel/host-transfer-tables.md#context-switches-requests-and-exit","grade":"named-only","row":77,"section":"Context switches, requests and exit","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":78,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_ccv.o.md#readings-usrcpusysgenip28bootmgrasamgras_ccvo","grade":"named-only","row":79,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_ccv.o)`","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras_dma.o.md#readings-usrcpusysgenip28bootmgrasamgras_dmao","grade":"named-only","row":80,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_dma.o)`","state":"To do"}
+{"doc":"devices/te1/texture-traces.md#kernel","grade":"named-only","row":80,"section":"Kernel","state":"To do"}
 {"doc":"devices/cmap/behaviour.md#binaries-read-for-the-palette","grade":"understood","row":81,"section":"Binaries read for the palette","state":"Done"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_retrace.o.md#readings-usrcpusysgenip28bootmgrasamgras_retraceo","grade":"named-only","row":82,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_retrace.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_timing.o.md#readings-usrcpusysgenip28bootmgrasamgras_timingo","grade":"named-only","row":83,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_timing.o)`","state":"To do"}
 {"doc":"devices/re4/2d-transactions.md#what-the-irix-text-port-does-with-glyphs","grade":"named-only","row":84,"section":"What the IRIX text port does with glyphs","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras_tex.o.md#readings-usrcpusysgenip28bootmgrasamgras_texo","grade":"named-only","row":85,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex.o)`","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras_texsr.o.md#readings-usrcpusysgenip28bootmgrasamgras_texsro","grade":"named-only","row":86,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_texsr.o)`","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"named-only","row":87,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"To do"}
+{"doc":"devices/te1/texture-traces.md#kernel","grade":"named-only","row":85,"section":"Kernel","state":"To do"}
+{"doc":"devices/te1/texture-traces.md#kernel","grade":"named-only","row":86,"section":"Kernel","state":"To do"}
+{"doc":"devices/te1/texture-traces.md#kernel","grade":"named-only","row":87,"section":"Kernel","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_corona_i2c.o.md#readings-usrcpusysgenip28bootmgrasamgras_corona_i2co","grade":"named-only","row":88,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_corona_i2c.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_mco.o.md#readings-usrcpusysgenip28bootmgrasamgras_mcoo","grade":"named-only","row":89,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_mco.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_share.o.md#readings-usrcpusysgenip28bootmgrasamgras_shareo","grade":"named-only","row":90,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_share.o)`","state":"To do"}

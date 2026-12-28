@@ -224,7 +224,7 @@ Level of detail, approximated from OpenGL 1.2.1 section 3.8.5:
   bits. Bits 3:0 hold the last level for a mipmap filter. For a non-mipmap filter
   the client writes 1 there, which is unexplained. The minimum is `trunc(64 * m) & 0x3ff` with `m` the base level plus `TEXTURE_MIN_LOD_SGIS`
   clamped to the last level (0 by default); the last level is the base level plus the ceiling of `TEXTURE_MAX_LOD_SGIS`, clamped to the last
-  loaded level, for a mipmapped minification filter. Bits 15:10 come from context state and were 0 in both traced loads; the public gr4 work reports them as twice the index of the last nonzero detail weight (inferred). Software expectation.
+  loaded level, for a mipmapped minification filter. Bits 15:10 come from context state, are sent only with detail on ([the state sender](texture-traces.md#what-the-texture-routines-do)) and were 0 in both traced loads; the public gr4 work reports them as twice the index of the last nonzero detail weight (inferred). Software expectation.
 - TEXMODE2 bit 4 is 1 only for a 4- or 8-bit kept format while `glHint(GL_TEXTURE_MULTI_BUFFER_HINT_SGIX)` is `GL_FASTEST`; bits 5 and 19 are
   1 when the minification filter is a mipmap filter and more than one level is drawn. An incomplete mipmap chain sends `0x0c00` and leaves
   TEXMODE1 bit 0 clear. Software expectation, from the client's arithmetic and two traced values.
@@ -261,11 +261,15 @@ Level of detail, approximated from OpenGL 1.2.1 section 3.8.5:
   15:12: 0 for no table, 1 for alpha, 9 for intensity or luminance-alpha, 14 for
   anything else. Established as the words. The table is applied after filtering
   and shares the fog table, so the two cannot be used together (report, page 75).
+  The report has the tables act on luminance or RGB textures. That an RGB texel
+  goes through all three and a luminance or intensity texel through the red one,
+  with alpha left alone, is inferred; a draw with three different tables loaded
+  would settle it.
 
 ## Detail texture
 
-- DETAILSCALE is a 32-entry table of 6-bit values, filled through the indexed-write
-  token. The client's default is 31, 31, 31, 29, 28 down to 1. The detail
+- DETAILSCALE is a 32-entry table, 6 bits wide in the diagnostic's mask, filled through the
+  indexed-write token. The client writes five-bit weights; its default is 31, 31, 31, 29, 28 down to 1. The detail
   extension (glDetailTexFuncSGIS) replaces the table. Established as the client's
   defaults and writes. The table's use by the board is inferred from the detail
   extension's specification.
@@ -273,6 +277,19 @@ Level of detail, approximated from OpenGL 1.2.1 section 3.8.5:
   the level-table pattern.
 - Only GL_ADD is accepted for the detail texture mode, and nothing is sent for it.
   Established.
+- What the board does with them, inferred from measurements the public gr4
+  repository reports on a High IMPACT (IRIX 6.5.22), not from anything read here:
+  detail applies when magnifying only. The image is a level twice as wide as
+  high, of which the left square is loaded, in the base texture's format, and is
+  sampled bilinear and repeating at the level-0 coordinate times 2^-L. Entry k
+  of the table serves a level of detail of log2(k / 32), with 31 meaning 31/32,
+  blended linearly between entries. In 12-bit units with texels widened by
+  replication, the result is base + w (detail - 2185) / 32, and every GL detail
+  mode gives the same words. No detail applies from the table index in TXLOD
+  bits 15:10, halved, onwards. The
+  [header](TE1.h) records the measured points, and that L = -2 shows seams on the
+  board. A render of a uniform base and detail on a textured board would settle
+  it.
 
 ## Volume and multi-dimensional textures
 

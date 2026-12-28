@@ -45,10 +45,19 @@ Checklist: complete
 
 ## Cold read
 
-Last read at e8f9ec56f479 on 2026-12-24: 2 gaps fixed, 2 hardware-only, 5 model approximations listed below. Partial: whether the `perfly`, town-database, volume and pixel texture trace words were transcribed exactly (their raw traces are not held; a new trace of each scene would settle it).
+Last read at 025d671c99f8, with this page's changes, on 2026-12-28: 4 gaps fixed, 2 unknown on this checklist, 6 model
+approximations listed below. Fixed: the detail texture arithmetic, the colour table's use by texel class, the origin of
+a bordered load and when TXLOD bits 15:10 are sent. Partial: not every `perfly`, town-database, volume and pixel texture
+trace word could be checked against a raw trace. The held software-send logs cover some `perfly` load words; a new
+trace of each scene would settle the rest.
+
+Hardware-only gaps, with the longer list in [the texture path's unknowns](texture-path.md#unknowns):
 
 - Reset state: the model starts TRAM zeroed and the texture base at zero.
-- Out-of-range block numbers and table indices wrap (256 pages, 32 entries); the board's behaviour is unknown.
-- Texel layout inside a TRAM block is the engine's own.
-- Filtering, wrap, detail and texture-environment arithmetic is the engine's own.
+- Out-of-range block numbers and table indices wrap in the model (256 pages, 32 entries); the board's behaviour is
+  unknown.
+- Texel layout inside a TRAM block, the device each TRAM select names and the slice layout of a volume are the engine's
+  own.
+- Filtering, wrap, level-of-detail and texture-environment arithmetic is the engine's own.
+- Detail and colour table arithmetic follow second-hand board readings and are unchecked here.
 - The texture base is added to the level tables' block numbers; the hardware's arithmetic is unknown.

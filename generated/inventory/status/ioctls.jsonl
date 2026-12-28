@@ -10,7 +10,7 @@
 {"doc":"software/kernel/host-transfer-tables.md#who-programs-the-display-servers-slot-and-whether-it-restores-it","grade":"named-only","row":9,"section":"Who programs the display server's slot, and whether it restores it","state":"To do"}
 {"doc":"software/kernel/host-transfer-tables.md#who-programs-the-display-servers-slot-and-whether-it-restores-it","grade":"named-only","row":10,"section":"Who programs the display server's slot, and whether it restores it","state":"To do"}
 {"doc":"software/kernel/host-transfer-tables.md#who-programs-the-display-servers-slot-and-whether-it-restores-it","grade":"named-only","row":11,"section":"Who programs the display server's slot, and whether it restores it","state":"To do"}
-{"doc":"devices/te1/texture-traces.md#allocation-of-texture-memory","grade":"named-only","row":12,"section":"Allocation of texture memory","state":"To do"}
+{"doc":"devices/te1/texture-traces.md#kernel","grade":"understood","row":12,"section":"Kernel","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#__glmgrim_rendermode-in-usrgfxarchip28gr432libglcoreso-at-0xda6e7e4","grade":"named-only","row":14,"section":"`__glMgrim_RenderMode` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xda6e7e4","state":"To do"}
 {"doc":"devices/video-option/README.md#6-interrupt-period-counters-and-the-preroll-stall","grade":"understood","row":15,"section":"6. Interrupt period, counters and the preroll stall","state":"Done"}
 {"doc":"devices/video-option/README.md#6-interrupt-period-counters-and-the-preroll-stall","grade":"understood","row":16,"section":"6. Interrupt period, counters and the preroll stall","state":"Done"}

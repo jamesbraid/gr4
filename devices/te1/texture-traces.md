@@ -19,8 +19,13 @@ come from IRIX 6.5.22 traces on its own Indigo2 emulator and are **inferred**.
 
 The raw SI-with-texture traces held are those of small 2D test scenes. The words from the `perfly`, town-database,
 volume and pixel texture runs are carried from notes taken in those sessions. **Unknown:** whether each was
-transcribed exactly; a new trace of each scene would settle it. The 6.5.22 words can be checked against the comments
-in `TE1.h` at the gr4 commit.
+transcribed exactly; a new trace of each scene would settle it. The `TL_MODE`, TEXMODE1 and TXSIZE words listed for
+them can all be produced by the client's senders ([routines](#what-the-texture-routines-do)), which catches a slipped
+digit in most fields but not a value taken from the wrong run. The `mgras-texdiag` logs in the evidence store hold the
+load words of `perfly` runs: they show `TL_MODE` `0x34e04` and `0x34e06` and border blocks spaced 0, 3, 5, 6 and 7 from
+the first level's, the spacing [quoted for `perfly`](#more-client-and-kernel-words-from-the-sit-runs), at other base
+blocks. Their town run loads under `0x34e06` only and is not the town-database run quoted here. The 6.5.22 words can
+be checked against the comments in `TE1.h` at the gr4 commit.
 
 ## Detecting texture RAM
 
@@ -100,9 +105,9 @@ The kernel divides each path's TRAM into 256 blocks and gives each context a run
 **Established** unless marked.
 
 1. At context creation the client's `mgrTM_SetBasereg` calls `ioctl(fd, 0x6d670010, &count)` with the block count.
-2. The kernel entry (inferred to be `MgrasAddTexSpace`) writes texture base 0, saves the blocks of any context whose
+2. The kernel entry, `MgrasAddTexSpace`, writes texture base 0, saves the blocks of any context whose
    run overlaps (`MgrasSaveOverlap`, `MgrasSaveTexData`), then writes the new base with `0x0000eb04`.
-   `MgrasPlaceBaseAddr` picks the least-used run in a 256-entry reference-count table.
+   `MgrasPlaceBaseAddr` picks a run from a 256-entry reference-count table ([how](#what-the-texture-routines-do)).
 3. On a context switch `MgrasRestoreOverlap` restores the incoming context's blocks (`MgrasRestoreTexData`) and
    rewrites the base.
 
@@ -254,6 +259,182 @@ zeroes the block table and recomputes the TRAM size from the board info. `MgrasR
 **Established.** What a board reset does to TE1 state, TRAM contents and the base is **unknown**; writing a known
 texture, resetting and reading back through the kernel's save path would settle it.
 
+## What the texture routines do
+
+Read from the IP28 `mgras.a` kernel members and the IP28GR432 `libGLcore.so`; addresses are from those two builds.
+Offsets such as `+0xa6` are into the client's texture record or level record unless a structure is named.
+
+### Kernel
+
+The kernel keeps its texture manager, `0xd28` bytes, at board state `+0x6d0`: a mutex beside it at `+0x6c0`, the list
+of texture records at manager `+0x18`, one resident byte per block at `+0x20`, one owner pointer per block at
+`+0x120`, one reference count per block at `+0x924` and the highest count at `+0xd24`.
+
+- `MgrasInitGblTexMgr` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)` at `0x16cc`
+  **Established.** Sets up the manager. With no manager at board state `+0x6d0` it allocates 3,368 bytes with
+  `kern_malloc` and zeroes them; otherwise it destroys the old mutex. It then calls `init_mutex` on board state
+  `+0x6c0` and `MgrasCleanTexBdata`.
+- `MgrasCleanTexBdata` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)` at `0x15a8`
+  **Established.** Empties the manager. For each record on the list it releases the save pages with `kvpfree`, the
+  page count being the record's block count at `+0x18` times the unit count shifted left 12, rounded up to 16 KiB,
+  then frees the record with `kern_free`. It zeroes the whole manager and the three block tables, and stores 2 at
+  manager `+0xc` when the board record's unit byte `+0x2d` is 4, else 0.
+- `MgrasPlaceBaseAddr` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex.o)` at `0x4c4`
+  **Established.** Chooses the first block for a context needing `count` blocks. Starting at reference count 0 it
+  scans the 256 counts for blocks at that level and keeps the start of the longest run; only a level with no block at
+  all moves it to the next, up to the highest count. It then adds 1 to `count` blocks from that start, wrapping at
+  256, raises the highest count at manager `+0xd24` if needed, and returns the start. The run length is not reset by
+  a shorter run that ends, and nothing checks that the chosen run holds `count` blocks.
+- `MgrasRestoreOverlap` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_texsr.o)` at `0x2f0`
+  **Established.** Brings an incoming context's blocks back into TRAM under the manager mutex. For each block that has
+  a saved copy in the context's record it looks at the owner table: a block the record already owns is skipped, and
+  another record's block is first saved with `MgrasSaveTexData`. Before the first transfer it switches the board to the
+  kernel's context (call at `0x59c`), waits for the pipe to finish, writes texture base 0 (call at `0x6c4`) and installs
+  its page table (call at `0x6e0`). It then loads the block with `MgrasRestoreTexData`, records the owner
+  and the record's byte `+0x20`, and on leaving undoes the page table (call at `0x634`). It returns 0 when
+  nothing had to be switched, 1 after a switch and -1 when the switch failed. A failed save or restore drops the
+  record (call at `0x718`).
+- `MgrasDmaUpdateTMTLB` in `usr/cpu/sysgen/IP28boot/mgras.a(mgras_dma.o)` at `0x2de4`
+  **Established.** Points HQ DMA slot 1 at a texture manager page buffer. It returns 14 when the context has no
+  buffer descriptor or `RRM_CheckValidFault` fails and 22 when the descriptor is empty. Otherwise it takes the
+  physical address with `kvtophys` and writes the slot: on IP28 it stores 0 at register offset `0x50900`,
+  `0x00482208` at `0x50084` and two doublewords at `0x50080`. The 6.5.22 IP27 build writes a header doubleword,
+  `0x000e0100` five times, `0x00482208` and the same two doublewords to the source-mapping port at `0x130400`. The
+  first doubleword is the physical address with bit 0 set when a descriptor word is nonzero; the second is the product
+  of two descriptor words, a byte count, combined with a constant.
+- `0x6d670010` ioctl on the graphics device
+  **Established.** The kernel's allocate-texture-blocks call, dispatched in `MgrasPrivate` of `mgras.a(mgras.o)`. It
+  returns 6 when the board has no texture manager, copies in 8 bytes (the block count and a result word) and calls
+  `MgrasAddTexSpace`, then copies the 8 bytes back when that succeeds. `MgrasAddTexSpace` (`mgras_tex.o` at `0x2c`)
+  returns -22 for a context with no texture pointer, makes the 2,064-byte texture record on first use, places the run
+  with `MgrasPlaceBaseAddr`, writes base 0, calls `MgrasSaveOverlap` and writes the new base. The result word is 1
+  when the overlap save reports that it moved another context's blocks.
+
+### The other kernel builds
+
+The 6.5.22 and 6.5.30 members were compiled separately. Their calls and branches were checked against the base-release
+readings above; what differs is the code addresses, the structure offsets and, for the DMA slot, the port.
+
+- `MgrasInitGblTexMgr` in `6.5.22/usr/cpu/sysgen/IP27boot/mgras.a(mgras_tex_io.o)` at 0x1588
+  **Established.** Allocates and zeroes the manager, or destroys its old mutex: pointer test at `0x158c` on board state `+0x700`, then `kern_malloc` at `0x15a8`, `bzero` at `0x15b8`, `init_mutex` at `0x15e0` and the clean-out call at `0x15ec`.
+- `MgrasInitGblTexMgr` in `6.5.22/usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)` at 0x1614
+  **Established.** Allocates and zeroes the manager, or destroys its old mutex: pointer test at `0x1618` on board state `+0x6d0`, then `kern_malloc` at `0x1634`, `bzero` at `0x1648`, `init_mutex` at `0x1670` and the clean-out call at `0x167c`.
+- `MgrasInitGblTexMgr` in `6.5.22/usr/cpu/sysgen/IP30boot/mgras.a(mgras_tex_io.o)` at 0x1584
+  **Established.** Allocates and zeroes the manager, or destroys its old mutex: pointer test at `0x1588` on board state `+0x6d8`, then `kern_malloc` at `0x15a4`, `bzero` at `0x15b4`, `init_mutex` at `0x15dc` and the clean-out call at `0x15e8`.
+- `MgrasInitGblTexMgr` in `6.5.30/usr/cpu/sysgen/IP27boot/mgras.a(mgras_tex_io.o)` at 0x1588
+  **Established.** Allocates and zeroes the manager, or destroys its old mutex: pointer test at `0x158c` on board state `+0x700`, then `kern_malloc` at `0x15a8`, `bzero` at `0x15b8`, `init_mutex` at `0x15e0` and the clean-out call at `0x15ec`.
+- `MgrasInitGblTexMgr` in `6.5.30/usr/cpu/sysgen/IP30boot/mgras.a(mgras_tex_io.o)` at 0x1584
+  **Established.** Allocates and zeroes the manager, or destroys its old mutex: pointer test at `0x1588` on board state `+0x6d8`, then `kern_malloc` at `0x15a4`, `bzero` at `0x15b4`, `init_mutex` at `0x15dc` and the clean-out call at `0x15e8`.
+- `MgrasCleanTexBdata` in `6.5.22/usr/cpu/sysgen/IP27boot/mgras.a(mgras_tex_io.o)` at 0x1458
+  **Established.** Empties the manager at board state `+0x700` (load at `0x1468`): `kvpfree` of each record's save pages at `0x14b4`, `kern_free` at `0x14c8` and `0x14d4`, four `bzero` calls at `0x1518` and `0x1544` and `0x1558` and `0x1568`, then 2 or 0 at manager `+0xc` from unit byte `+0x2d`.
+- `MgrasCleanTexBdata` in `6.5.22/usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)` at 0x14dc
+  **Established.** Empties the manager at board state `+0x6d0` (load at `0x14ec`): `kvpfree` of each record's save pages at `0x1538`, `kern_free` at `0x154c` and `0x1558`, four `bzero` calls at `0x159c` and `0x15cc` and `0x15e0` and `0x15f0`, then 2 or 0 at manager `+0xc` from unit byte `+0x2d`.
+- `MgrasCleanTexBdata` in `6.5.22/usr/cpu/sysgen/IP30boot/mgras.a(mgras_tex_io.o)` at 0x1454
+  **Established.** Empties the manager at board state `+0x6d8` (load at `0x1464`): `kvpfree` of each record's save pages at `0x14b0`, `kern_free` at `0x14c4` and `0x14d0`, four `bzero` calls at `0x1514` and `0x1540` and `0x1554` and `0x1564`, then 2 or 0 at manager `+0xc` from unit byte `+0x2d`.
+- `MgrasCleanTexBdata` in `6.5.30/usr/cpu/sysgen/IP27boot/mgras.a(mgras_tex_io.o)` at 0x1458
+  **Established.** Empties the manager at board state `+0x700` (load at `0x1468`): `kvpfree` of each record's save pages at `0x14b4`, `kern_free` at `0x14c8` and `0x14d4`, four `bzero` calls at `0x1518` and `0x1544` and `0x1558` and `0x1568`, then 2 or 0 at manager `+0xc` from unit byte `+0x2d`.
+- `MgrasCleanTexBdata` in `6.5.30/usr/cpu/sysgen/IP30boot/mgras.a(mgras_tex_io.o)` at 0x1454
+  **Established.** Empties the manager at board state `+0x6d8` (load at `0x1464`): `kvpfree` of each record's save pages at `0x14b0`, `kern_free` at `0x14c4` and `0x14d0`, four `bzero` calls at `0x1514` and `0x1540` and `0x1554` and `0x1564`, then 2 or 0 at manager `+0xc` from unit byte `+0x2d`.
+- `MgrasPlaceBaseAddr` in `6.5.22/usr/cpu/sysgen/IP27boot/mgras.a(mgras_tex.o)` at 0x400
+  **Established.** Longest run of blocks at the lowest reference count, as above, with the same run-length behaviour: manager `+0x700` loaded at `0x400`, the 256-block scan bounded at `0x478`, counts at `+0x924` incremented and the maximum at `+0xd24` raised; returns the start block.
+- `MgrasPlaceBaseAddr` in `6.5.22/usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex.o)` at 0x448
+  **Established.** Longest run of blocks at the lowest reference count, as above, with the same run-length behaviour: manager `+0x6d0` loaded at `0x448`, the 256-block scan bounded at `0x4c4`, counts at `+0x924` incremented and the maximum at `+0xd24` raised; returns the start block.
+- `MgrasPlaceBaseAddr` in `6.5.22/usr/cpu/sysgen/IP30boot/mgras.a(mgras_tex.o)` at 0x400
+  **Established.** Longest run of blocks at the lowest reference count, as above, with the same run-length behaviour: manager `+0x6d8` loaded at `0x400`, the 256-block scan bounded at `0x478`, counts at `+0x924` incremented and the maximum at `+0xd24` raised; returns the start block.
+- `MgrasPlaceBaseAddr` in `6.5.30/usr/cpu/sysgen/IP27boot/mgras.a(mgras_tex.o)` at 0x400
+  **Established.** Longest run of blocks at the lowest reference count, as above, with the same run-length behaviour: manager `+0x700` loaded at `0x400`, the 256-block scan bounded at `0x478`, counts at `+0x924` incremented and the maximum at `+0xd24` raised; returns the start block.
+- `MgrasPlaceBaseAddr` in `6.5.30/usr/cpu/sysgen/IP30boot/mgras.a(mgras_tex.o)` at 0x400
+  **Established.** Longest run of blocks at the lowest reference count, as above, with the same run-length behaviour: manager `+0x6d8` loaded at `0x400`, the 256-block scan bounded at `0x478`, counts at `+0x924` incremented and the maximum at `+0xd24` raised; returns the start block.
+- `MgrasRestoreOverlap` in `6.5.22/usr/cpu/sysgen/IP27boot/mgras.a(mgras_texsr.o)` at 0x2d0
+  **Established.** Restores a context's blocks: mutex taken at `0x314`, context switch at `0x370` and `0x44c`, another owner's block saved at `0x390`, the block loaded at `0x46c`, page table installed at `0x630` and `0x674` and removed at `0x5a8`; returns 0, 1 or -1.
+- `MgrasRestoreOverlap` in `6.5.22/usr/cpu/sysgen/IP28boot/mgras.a(mgras_texsr.o)` at 0x31c
+  **Established.** Restores a context's blocks: mutex taken at `0x360`, context switch at `0x3bc` and `0x4a4`, another owner's block saved at `0x3e4`, the block loaded at `0x4cc`, page table installed at `0x6a8` and `0x6ec` and removed at `0x618`; returns 0, 1 or -1.
+- `MgrasRestoreOverlap` in `6.5.22/usr/cpu/sysgen/IP30boot/mgras.a(mgras_texsr.o)` at 0x2d0
+  **Established.** Restores a context's blocks: mutex taken at `0x314`, context switch at `0x370` and `0x44c`, another owner's block saved at `0x390`, the block loaded at `0x46c`, page table installed at `0x630` and `0x674` and removed at `0x5a8`; returns 0, 1 or -1.
+- `MgrasRestoreOverlap` in `6.5.30/usr/cpu/sysgen/IP27boot/mgras.a(mgras_texsr.o)` at 0x2d0
+  **Established.** Restores a context's blocks: mutex taken at `0x314`, context switch at `0x370` and `0x44c`, another owner's block saved at `0x390`, the block loaded at `0x46c`, page table installed at `0x630` and `0x674` and removed at `0x5a8`; returns 0, 1 or -1.
+- `MgrasRestoreOverlap` in `6.5.30/usr/cpu/sysgen/IP30boot/mgras.a(mgras_texsr.o)` at 0x2d0
+  **Established.** Restores a context's blocks: mutex taken at `0x314`, context switch at `0x370` and `0x44c`, another owner's block saved at `0x390`, the block loaded at `0x46c`, page table installed at `0x630` and `0x674` and removed at `0x5a8`; returns 0, 1 or -1.
+- `MgrasDmaUpdateTMTLB` in `6.5.22/usr/cpu/sysgen/IP27boot/mgras.a(mgras_dma.o)` at 0x2ab8
+  **Established.** Points DMA slot 1 at the manager's page buffer (descriptor pointer at `+0x498`, loaded at `0x2abc`): `RRM_CheckValidFault` at `0x2aec`, `kvtophys` at `0x2b74`, then `0x00482208`, the address and the byte count go to the source-mapping port at `0x130400`, after a header doubleword holding the master node ID and five `0x000e0100` words.
+- `MgrasDmaUpdateTMTLB` in `6.5.22/usr/cpu/sysgen/IP28boot/mgras.a(mgras_dma.o)` at 0x2a84
+  **Established.** Points DMA slot 1 at the manager's page buffer (descriptor pointer at `+0x468`, loaded at `0x2a88`): `RRM_CheckValidFault` at `0x2ab8`, `kvtophys` at `0x2b1c`, then `0x00482208`, the address and the byte count go to register offsets `0x50900`, `0x50084` and `0x50080`.
+- `MgrasDmaUpdateTMTLB` in `6.5.22/usr/cpu/sysgen/IP30boot/mgras.a(mgras_dma.o)` at 0x2828
+  **Established.** Points DMA slot 1 at the manager's page buffer (descriptor pointer at `+0x470`, loaded at `0x282c`): `RRM_CheckValidFault` at `0x285c`, `kvtophys` at `0x28d0`, then `0x00482208`, the address and the byte count go to the source-mapping port at `0x130400`, after a constant header doubleword and five `0x000e0100` words.
+- `MgrasDmaUpdateTMTLB` in `6.5.30/usr/cpu/sysgen/IP27boot/mgras.a(mgras_dma.o)` at 0x2ab8
+  **Established.** Points DMA slot 1 at the manager's page buffer (descriptor pointer at `+0x498`, loaded at `0x2abc`): `RRM_CheckValidFault` at `0x2aec`, `kvtophys` at `0x2b74`, then `0x00482208`, the address and the byte count go to the source-mapping port at `0x130400`, after a header doubleword holding the master node ID and five `0x000e0100` words.
+- `MgrasDmaUpdateTMTLB` in `6.5.30/usr/cpu/sysgen/IP30boot/mgras.a(mgras_dma.o)` at 0x2828
+  **Established.** Points DMA slot 1 at the manager's page buffer (descriptor pointer at `+0x470`, loaded at `0x282c`): `RRM_CheckValidFault` at `0x285c`, `kvtophys` at `0x28d0`, then `0x00482208`, the address and the byte count go to the source-mapping port at `0x130400`, after a constant header doubleword and five `0x000e0100` words.
+
+### Client
+
+- `mgrTM_process_level` in `libGLcore.so` at `0xdab84d8`
+  **Established.** Gives a mipmap level its TRAM blocks. It halves the width for record byte `+0xb3` below 4, shifts
+  width and height by bytes `+0xa9` and `+0xb4`, and counts `(w >> 5) * (h >> 5)` blocks, each at least 1, times half
+  the depth and times the fourth size; border blocks are added for bordered or one-dimensional levels, and the total
+  goes to level record `+0x30`, the border block offset to `+0x38`. A level at most 16 high and 8 halved texels wide
+  shares one block with the other small levels. When the total would pass the halfword at `+0x4d2` of the texture
+  state it raises `GL_INVALID_VALUE`, zeroes the level and returns 0; a first, borderless level whose own blocks fit
+  keeps only those and sets record byte `+0xb6`. Otherwise it adds the total to the used count at `+0xa0`.
+- `mgrTM_DrawSetup` in `libGLcore.so` at `0xdabb8ac`
+  **Established.** Sends the sampler state before a textured draw. With texturing off or the object incomplete it
+  sends the off token `0x0c00` once. Otherwise it computes the first and last level from the base level, the level
+  clamps and the minimum and maximum LOD (floats at `+0x80` and `+0x84`): TXLOD takes the last level (1 if zero) in
+  bits 3:0, the minimum LOD times 64 in bits 25:16 and, only with detail on, a context word in bits 15:10. It sets
+  TEXMODE2 bits 5 and 19 for a mipmap filter with a last level above 0, and bits 5, 6, 9 and 19 for detail, with bit 10
+  for a detail image of log2 width 7. TXSIZE takes log2 width in bits 3:0 and 11:8, log2 height in 7:4 and 15:12 and
+  log2 depth in 22:19, plus 1 in bits 3:0 for record byte `+0xb3` of 4 or more (volumes, which also get `0x18a`). It
+  makes the levels resident, runs the TRAM select routine at `0xdabc4c8` when a select byte is set, calls `mgrTM_SendTexmode1`, then writes
+  `0x180`, `0x184` and `0x185` (no border), `0x190`, the two level tables, `0x181`, `0x183` and `0x18c` =
+  `(width << 13 | height) << first level`.
+- `mgrTM_SendTexmode1` in `libGLcore.so` at `0xdabcc34`
+  **Established.** Builds TEXMODE1 and writes `0x111`, after token `0x0b00` for a complete object or `0x0c00`. Bit 0 is
+  the enable, bits 2:1 the environment mode (context `+0x915c`), bits 4:3 the layout code `+0xa6`, replaced by
+  `1 - select` or `2 - select` for layouts 1 and 3 when byte `+0xbb` is set, bits 6:5 the TRAM size code (context
+  `+0x924c`), bits 8:7 the select word at `+0x494` of the texture state, bits 11:9 the class (alpha 1, luminance 2,
+  intensity 3, colour 4; alpha also forces bits 2:1 to 3), bits 15:12 the colour table mode, bits 18:16 4 for depth
+  codes below 2 and 1 above (or a context flag's 1 or 4), and bit 19 a context condition. It then writes the float
+  texture offset (`+0x78`, negated, or a constant) to the command port.
+- `mgrTM_SendTlMode` in `libGLcore.so` at `0xdabc9f4`
+  **Established.** Builds the loader mode from record bytes `+0xa6`, `+0xa7`, `+0xb3`, `+0xb5`, `+0xb6`, `+0xb7`,
+  `+0xba` and `+0xc2` and writes it to raster register `0x1a1`; the bit rules are in
+  [TL_MODE composition](#more-client-and-kernel-words-from-the-sit-runs).
+- `__glMgr_FormatTexels` in `libGLcore.so` at `0xdad144c`
+  **Established.** The read-back unpacker: it converts a run of texels read from TRAM into the application's buffer.
+  It switches on the OpenGL type (`GL_BYTE` to `GL_FLOAT`, `0x1400` to `0x1406`), then on the format
+  (`0x1903` to `0x190a`), and loops over a texel count storing bytes, halfwords or floats. Its one caller is
+  `mgrTM_DoTexRead`, so it is on the `glGetTexImage` path and not on upload.
+- `__glMgrExtractTypeInfo` in `libGLcore.so` at `0xdaf4f00`
+  **Established.** Describes a pixel type for the transfer. It stores the host element code at `+0x3c` (1 for bytes,
+  2 for signed short, 3 for 16-bit units including 4-4-4-4 and 5-5-5-1, 4 for 32-bit), the component size code at
+  `+0x40`, scale floats at `+0x6c` to `+0x74` and the alignment skip at `+0x69`, and puts a type index in the low
+  nibble at `+0x610` and context `+0x97e4`. An unlisted type returns `0x500`; a packed type without bits `0x1020000`
+  in the flags at `+0x1a8` returns `0x502`.
+- `__glMgrNeedSoftFilter4` in `libGLcore.so` at `0xda92de0`
+  **Established.** Returns 1 when the enabled 1D (`0xde0`) or 2D (`0xde1`) texture has `GL_FILTER4_SGIS` (`0x8146`)
+  as its minification (`0x2801`) or magnification (`0x2800`) filter, else 0; it asks `glIsEnabled` at `0xdbd95b8`
+  and the integer texture parameter query at `0xdbd9594`. A result of 1 sends drawing to the software filter.
+- `__glMgrim_TexEnvi` in `libGLcore.so` at `0xda95508`
+  **Established.** For `GL_TEXTURE_ENV_MODE` (`0x2200`) it passes the address of the argument to
+  the array form at `0xda95320`; any other parameter name records the error `0x500`.
+- `__glMgrim_TexSubImage2DEXT` in `libGLcore.so` at `0xda96fd8`
+  **Established.** Returns at once for a null pixel pointer. Otherwise a check routine at `0xda97258` validates the
+  call and `mgrTM_DoTexLoad` loads the rectangle. The check raises `0x502` inside `glBegin`, `0x500` for a target
+  other than 2D or detail 2D, and `0x501` for a level outside 0 to 13, a rectangle outside the level and its border,
+  a right edge that is neither a multiple of 32 texels nor the level's edge, or a width below 32 that is not the whole
+  level.
+- `glTexImage2D` in `libGLcore.so` at `0xdbd90e4`
+  **Established.** A three-instruction stub that loads the current context's dispatch slot at offset 0x10fc and jumps
+  to it; texture loads go to the Impact routine installed there.
+- `glDrawPixels` in `libGLcore.so` at `0xdbd945c`
+  **Established.** The same three-instruction stub for the dispatch slot at offset 0x1224, so pixel draws reach the installed routine.
+- `glGetTexImage` in `libGLcore.so` at `0xdbd957c`
+  **Established.** The same three-instruction stub for the dispatch slot at offset 0x1284, the way into the read-back path.
+- `glHint` in `libGLcore.so` at `0xdbd8fb8`
+  **Established.** The same three-instruction stub for the dispatch slot at offset 0x1098; the multi-buffer hint it records reaches TEXMODE2 bit 4.
+- `glDetailTexFuncSGIS` in `libGLcore.so` at `0xdbd99d8`
+  **Established.** The same stub for the dispatch slot at offset 0x13f0, whose routine replaces the `DETAILSCALE` table.
+
 ## Client routine addresses behind the traced words
 
 Software expectation, read from the shipped OpenGL client library (the IP27 6.5 build, listing addresses; file offset is
@@ -307,7 +488,8 @@ client sends; what the board does with them is not.
   `0xba` on its path where record word `+0x4c` is zero (`0xd99ac8c`) and sets `0xb9` to 1 when context word `+0x9248` is
   non-zero and the component layout `0xa6` is below 2 (`0xd99ac94`-`0xd99acbc`). Context word `+0x9248` is the TRAM size
   code the texture-manager initialiser stores and the TEXMODE1 sender puts in bits 6:5, so the condition means a
-  four-TRAM board only as far as that code's meaning, which is inferred. Byte `0xba` is the residency allocation index
+  four-TRAM board only as far as that code's meaning, which is inferred. In the IP28 build the sender takes bits 6:5
+  from `+0x924c` and `+0x9248` is the flag that texture state has been sent; the IP27 offsets were not re-read. Byte `0xba` is the residency allocation index
   less one, shifted right once when allocation byte `+0x52` is 1 (`0xd99b678`-`0xd99b694` and `0xd99b890`-`0xd99b8ac`);
   it is also written at `0xd99acf0`, `0xd99d190` (from allocation byte `0x54` of another structure), `0xd99e410` and
   `0xd99ea64`. The select routine at `0xd99e640` stores at `+0x494` the TEXMODE1 bits 8:7: with `0xb9` set it is `0xba`, or
@@ -392,8 +574,8 @@ carried from the earlier datasheet and were not re-decoded.
   the low bit of the byte at `+0xb7` (multi-buffer). Bit 14 is set when the byte at `+0xc2` is zero, which is the ordinary
   load (`0x34000`); when that byte is nonzero bit 14 stays clear and bit 7 is set instead if the byte at `+0xb5` is nonzero,
   so bits 7 and 14 are never both set. Bits 9 to 12 come from a second input (the word at `+0x14` of the caller's record,
-  called P here) and a flag that is true when the byte at `+0xb5` is nonzero and the byte at `+0xb6` is zero: bit 9 is set
-  when P is nonzero or the flag is true, bits 11:10 when P is zero and the flag is true, and bit 12 takes the low bit of P. A
+  called P here) and a flag that is true when the byte at `+0xb5` is nonzero and the byte at `+0xb6` is zero: bits 9 and 11 are set
+  when P is nonzero or the flag is true, bit 10 when P is zero and the flag is true, and bit 12 takes the low bit of P. A
   last override on the byte at `+0xb3`: 0 forces bits 0 and 12 on, 8 forces bits 9, 11 and 12 off, other values leave the word
   alone. Both traced words fit: `0x34006` (flag false, layout 3) and `0x34e26` (flag true, P zero, depth code 1). The earlier
   reading that bit 7 means a mipmapped minification filter at load time and bit 12 a level count is **not supported** by
@@ -476,7 +658,9 @@ carried from the earlier datasheet and were not re-decoded.
   TL_MODE changed from `0x34e26` to `0x35a26`. Bit 16 set means no border texels, so a clamped fetch takes the border
   colour; clear means border texels were loaded into the level's TXBORDER block. The record field that sources bit 16 is
   consistent with a per-texture border flag. A discriminating probe: a clamped quad with and without a border should flip
-  bit 16 and change TL_MODE bits 10 and 12 together.
+  bit 16 and change TL_MODE bits 10 and 12 together. The header records that a bordered image loads from
+  (-1, -1): the sub-image origin that goes to `0x1ab` and `0x1ac` is signed, and the outermost row and column are
+  border texels (**inferred**, from the gr4 repository's traces).
 - **Loader border flags.** The diagnostic names four loader border controls (store the border at the outer edge, replicate
   the edge into the border, use border data at the S boundary between texel groups, store the border on top). Their TL_MODE
   bit positions are **unknown**; a trace of a load with each border option set, or the loader's register description, would settle them. TL_MODE bit 14 is set on every ordinary load (a copy clears it, see the TL_MODE composition above); the diagnostic's word for it reads "bottom-up".
@@ -487,7 +671,7 @@ carried from the earlier datasheet and were not re-decoded.
   inference without wiring evidence.
 - **Sub-image rule.** The 6.5.22 client rejects `glTexSubImage2D` and `glCopyTexSubImage2D` with `GL_INVALID_VALUE`
   unless the sub-image covers the level's full width, or is at least 32 texels wide and ends on a 32-texel boundary or
-  at the level's edge. `glCopyTexImage2D` reads the screen into host memory and loads it as an ordinary image; there is
+  at the level's edge. The IP28 build's check is [read above](#what-the-texture-routines-do). `glCopyTexImage2D` reads the screen into host memory and loads it as an ordinary image; there is
   no screen-to-TRAM path in the client.
 - **`glGetTexImage` expansion.** The client widens returned texels by component count alone: one component goes to red,
   two to red and alpha, missing components read 0, so an alpha texture reads back (A, 0, 0, 0) where OpenGL 1.1 wants
