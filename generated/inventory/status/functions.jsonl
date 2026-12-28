@@ -131,7 +131,7 @@
 {"doc":"software/kernel/default-video-bringup.md#sources-and-grades","grade":"named-only","row":133,"section":"Sources and grades","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#13-vc3-display-control-as-the-software-uses-it","grade":"named-only","row":134,"section":"1.3 VC3 display control, as the software uses it","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"named-only","row":135,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"To do"}
-{"doc":"devices/vc3/README.md#vc3","grade":"named-only","row":136,"section":"vc3","state":"To do"}
+{"doc":"devices/vc3/behaviour.md#kernel-timing-load","grade":"understood","row":136,"section":"Kernel timing load","state":"Done"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"located","row":137,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"Partial"}
 {"doc":"devices/mgras/draw-buffer-pointers.md#the-32db-one-engine-format-the-gl-buffer-words-and-the-swap","grade":"named-only","row":138,"section":"The 32db one-engine format, the GL buffer words and the swap","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#2-which-timing-record-the-monitor-id","grade":"named-only","row":139,"section":"2. Which timing record: the monitor ID","state":"To do"}
@@ -170,7 +170,7 @@
 {"doc":"devices/mgras/draw-buffer-pointers.md#the-32db-one-engine-format-the-gl-buffer-words-and-the-swap","grade":"named-only","row":172,"section":"The 32db one-engine format, the GL buffer words and the swap","state":"To do"}
 {"doc":"","grade":"named-only","row":173,"section":"","state":"To do"}
 {"doc":"devices/mgras/two-re.md#which-colour-buffer-scanout-shows","grade":"named-only","row":174,"section":"Which colour buffer scanout shows","state":"To do"}
-{"doc":"devices/vc3/cursor-and-did.md#sources-and-grades","grade":"named-only","row":175,"section":"Sources and grades","state":"To do"}
+{"doc":"devices/vc3/cursor-and-did.md#routines-behind-the-cursor-and-the-tables","grade":"understood","row":175,"section":"Routines behind the cursor and the tables","state":"Done"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":176,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"devices/mgras/two-re.md#selecting-a-pixel-processor","grade":"named-only","row":177,"section":"Selecting a pixel processor","state":"To do"}
 {"doc":"devices/mgras/two-re.md#selecting-a-pixel-processor","grade":"named-only","row":178,"section":"Selecting a pixel processor","state":"To do"}
@@ -394,7 +394,7 @@
 {"doc":"devices/cmap/behaviour.md#routines-and-programs","grade":"understood","row":418,"section":"Routines and programs","state":"Done"}
 {"doc":"devices/mgras/video-sync.md#13-vc3-display-control-as-the-software-uses-it","grade":"named-only","row":419,"section":"1.3 VC3 display control, as the software uses it","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"named-only","row":420,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"To do"}
-{"doc":"devices/vc3/README.md#vc3","grade":"named-only","row":421,"section":"vc3","state":"To do"}
+{"doc":"devices/vc3/behaviour.md#kernel-timing-load","grade":"understood","row":421,"section":"Kernel timing load","state":"Done"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"located","row":422,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"Partial"}
 {"doc":"devices/mgras/draw-buffer-pointers.md#the-32db-one-engine-format-the-gl-buffer-words-and-the-swap","grade":"named-only","row":423,"section":"The 32db one-engine format, the GL buffer words and the swap","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#2-which-timing-record-the-monitor-id","grade":"named-only","row":424,"section":"2. Which timing record: the monitor ID","state":"To do"}
@@ -436,7 +436,7 @@
 {"doc":"devices/mgras/draw-buffer-pointers.md#the-32db-one-engine-format-the-gl-buffer-words-and-the-swap","grade":"named-only","row":460,"section":"The 32db one-engine format, the GL buffer words and the swap","state":"To do"}
 {"doc":"","grade":"named-only","row":461,"section":"","state":"To do"}
 {"doc":"devices/mgras/two-re.md#which-colour-buffer-scanout-shows","grade":"named-only","row":462,"section":"Which colour buffer scanout shows","state":"To do"}
-{"doc":"devices/vc3/cursor-and-did.md#sources-and-grades","grade":"named-only","row":463,"section":"Sources and grades","state":"To do"}
+{"doc":"devices/vc3/cursor-and-did.md#routines-behind-the-cursor-and-the-tables","grade":"understood","row":463,"section":"Routines behind the cursor and the tables","state":"Done"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":464,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"devices/mgras/two-re.md#selecting-a-pixel-processor","grade":"named-only","row":465,"section":"Selecting a pixel processor","state":"To do"}
 {"doc":"devices/mgras/two-re.md#selecting-a-pixel-processor","grade":"named-only","row":466,"section":"Selecting a pixel processor","state":"To do"}
@@ -661,7 +661,7 @@
 {"doc":"software/kernel/default-video-bringup.md#sources-and-grades","grade":"named-only","row":690,"section":"Sources and grades","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#13-vc3-display-control-as-the-software-uses-it","grade":"named-only","row":691,"section":"1.3 VC3 display control, as the software uses it","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"named-only","row":692,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"To do"}
-{"doc":"devices/vc3/README.md#vc3","grade":"named-only","row":693,"section":"vc3","state":"To do"}
+{"doc":"devices/vc3/behaviour.md#kernel-timing-load","grade":"understood","row":693,"section":"Kernel timing load","state":"Done"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"located","row":694,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"Partial"}
 {"doc":"devices/mgras/draw-buffer-pointers.md#the-32db-one-engine-format-the-gl-buffer-words-and-the-swap","grade":"named-only","row":695,"section":"The 32db one-engine format, the GL buffer words and the swap","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#2-which-timing-record-the-monitor-id","grade":"named-only","row":696,"section":"2. Which timing record: the monitor ID","state":"To do"}
@@ -702,7 +702,7 @@
 {"doc":"devices/mgras/draw-buffer-pointers.md#the-32db-one-engine-format-the-gl-buffer-words-and-the-swap","grade":"named-only","row":731,"section":"The 32db one-engine format, the GL buffer words and the swap","state":"To do"}
 {"doc":"","grade":"named-only","row":732,"section":"","state":"To do"}
 {"doc":"devices/mgras/two-re.md#which-colour-buffer-scanout-shows","grade":"named-only","row":733,"section":"Which colour buffer scanout shows","state":"To do"}
-{"doc":"devices/vc3/cursor-and-did.md#sources-and-grades","grade":"named-only","row":734,"section":"Sources and grades","state":"To do"}
+{"doc":"devices/vc3/cursor-and-did.md#routines-behind-the-cursor-and-the-tables","grade":"understood","row":734,"section":"Routines behind the cursor and the tables","state":"Done"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":735,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"devices/mgras/two-re.md#selecting-a-pixel-processor","grade":"named-only","row":736,"section":"Selecting a pixel processor","state":"To do"}
 {"doc":"devices/mgras/two-re.md#selecting-a-pixel-processor","grade":"named-only","row":737,"section":"Selecting a pixel processor","state":"To do"}
@@ -931,7 +931,7 @@
 {"doc":"software/kernel/default-video-bringup.md#sources-and-grades","grade":"named-only","row":1210,"section":"Sources and grades","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#13-vc3-display-control-as-the-software-uses-it","grade":"named-only","row":1211,"section":"1.3 VC3 display control, as the software uses it","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"named-only","row":1212,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"To do"}
-{"doc":"devices/vc3/README.md#vc3","grade":"named-only","row":1213,"section":"vc3","state":"To do"}
+{"doc":"devices/vc3/behaviour.md#kernel-timing-load","grade":"understood","row":1213,"section":"Kernel timing load","state":"Done"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"located","row":1214,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"Partial"}
 {"doc":"devices/mgras/draw-buffer-pointers.md#the-32db-one-engine-format-the-gl-buffer-words-and-the-swap","grade":"named-only","row":1215,"section":"The 32db one-engine format, the GL buffer words and the swap","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#2-which-timing-record-the-monitor-id","grade":"named-only","row":1216,"section":"2. Which timing record: the monitor ID","state":"To do"}
@@ -970,7 +970,7 @@
 {"doc":"devices/mgras/draw-buffer-pointers.md#the-32db-one-engine-format-the-gl-buffer-words-and-the-swap","grade":"named-only","row":1249,"section":"The 32db one-engine format, the GL buffer words and the swap","state":"To do"}
 {"doc":"","grade":"named-only","row":1250,"section":"","state":"To do"}
 {"doc":"devices/mgras/two-re.md#which-colour-buffer-scanout-shows","grade":"named-only","row":1251,"section":"Which colour buffer scanout shows","state":"To do"}
-{"doc":"devices/vc3/cursor-and-did.md#sources-and-grades","grade":"named-only","row":1252,"section":"Sources and grades","state":"To do"}
+{"doc":"devices/vc3/cursor-and-did.md#routines-behind-the-cursor-and-the-tables","grade":"understood","row":1252,"section":"Routines behind the cursor and the tables","state":"Done"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1253,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"devices/mgras/two-re.md#selecting-a-pixel-processor","grade":"named-only","row":1254,"section":"Selecting a pixel processor","state":"To do"}
 {"doc":"devices/mgras/two-re.md#selecting-a-pixel-processor","grade":"named-only","row":1255,"section":"Selecting a pixel processor","state":"To do"}
@@ -1199,7 +1199,7 @@
 {"doc":"software/kernel/default-video-bringup.md#sources-and-grades","grade":"named-only","row":1503,"section":"Sources and grades","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#13-vc3-display-control-as-the-software-uses-it","grade":"named-only","row":1504,"section":"1.3 VC3 display control, as the software uses it","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"named-only","row":1505,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"To do"}
-{"doc":"devices/vc3/README.md#vc3","grade":"named-only","row":1506,"section":"vc3","state":"To do"}
+{"doc":"devices/vc3/behaviour.md#kernel-timing-load","grade":"understood","row":1506,"section":"Kernel timing load","state":"Done"}
 {"doc":"software/kernel/default-video-bringup.md#3-mgrasinitrasterbackend-0x15a4-and-0x14a8-ip27-offsets","grade":"located","row":1507,"section":"3. `MgrasInitRasterBackend` (0x15a4 and 0x14a8), IP27 offsets","state":"Partial"}
 {"doc":"devices/mgras/draw-buffer-pointers.md#the-32db-one-engine-format-the-gl-buffer-words-and-the-swap","grade":"named-only","row":1508,"section":"The 32db one-engine format, the GL buffer words and the swap","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#2-which-timing-record-the-monitor-id","grade":"named-only","row":1509,"section":"2. Which timing record: the monitor ID","state":"To do"}
@@ -1240,7 +1240,7 @@
 {"doc":"devices/mgras/draw-buffer-pointers.md#the-32db-one-engine-format-the-gl-buffer-words-and-the-swap","grade":"named-only","row":1544,"section":"The 32db one-engine format, the GL buffer words and the swap","state":"To do"}
 {"doc":"","grade":"named-only","row":1545,"section":"","state":"To do"}
 {"doc":"devices/mgras/two-re.md#which-colour-buffer-scanout-shows","grade":"named-only","row":1546,"section":"Which colour buffer scanout shows","state":"To do"}
-{"doc":"devices/vc3/cursor-and-did.md#sources-and-grades","grade":"named-only","row":1547,"section":"Sources and grades","state":"To do"}
+{"doc":"devices/vc3/cursor-and-did.md#routines-behind-the-cursor-and-the-tables","grade":"understood","row":1547,"section":"Routines behind the cursor and the tables","state":"Done"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":1548,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}
 {"doc":"devices/mgras/two-re.md#selecting-a-pixel-processor","grade":"named-only","row":1549,"section":"Selecting a pixel processor","state":"To do"}
 {"doc":"devices/mgras/two-re.md#selecting-a-pixel-processor","grade":"named-only","row":1550,"section":"Selecting a pixel processor","state":"To do"}
@@ -2295,7 +2295,7 @@
 {"doc":"software/xsgi/text-and-8bit-modes.md#8-bit-pixels-in-host-image-transfers","grade":"named-only","row":12485,"section":"8-bit pixels in host image transfers","state":"To do"}
 {"doc":"software/kernel/ioctl-requests.md#the-generic-graphics-device-queries-that-find-an-impact-board","grade":"named-only","row":12493,"section":"The generic graphics-device queries that find an IMPACT board","state":"To do"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-impactpc.so.md#readings-usrlibx11dyddximpactpcso","grade":"located","row":12494,"section":"Readings: `usr/lib/X11/dyDDX/impactpc.so`","state":"Partial"}
-{"doc":"devices/vc3/cursor-and-did.md#display-id-tables","grade":"named-only","row":12495,"section":"Display-ID tables","state":"To do"}
+{"doc":"devices/vc3/cursor-and-did.md#routines-behind-the-cursor-and-the-tables","grade":"understood","row":12495,"section":"Routines behind the cursor and the tables","state":"Done"}
 {"doc":"software/xsgi/captured-raster-writes.md#fill-point-line-and-stipple-conventions","grade":"named-only","row":12508,"section":"Fill, point, line and stipple conventions","state":"To do"}
 {"doc":"software/xsgi/captured-raster-writes.md#fill-point-line-and-stipple-conventions","grade":"named-only","row":12510,"section":"Fill, point, line and stipple conventions","state":"To do"}
 {"doc":"software/xsgi/text-and-8bit-modes.md#sources-and-grades","grade":"named-only","row":12511,"section":"Sources and grades","state":"To do"}
@@ -2305,8 +2305,8 @@
 {"doc":"software/opengl/client-controls.md#single-row-ximage-reads","grade":"named-only","row":12552,"section":"Single-row XImage reads","state":"To do"}
 {"doc":"software/opengl/client-controls.md#single-row-ximage-reads","grade":"named-only","row":12553,"section":"Single-row XImage reads","state":"To do"}
 {"doc":"devices/cmap/dac-and-xmap.md#server-routines-and-binaries","grade":"understood","row":12565,"section":"Server routines and binaries","state":"Done"}
-{"doc":"devices/vc3/cursor-and-did.md#sources-and-grades","grade":"named-only","row":12571,"section":"Sources and grades","state":"To do"}
-{"doc":"devices/vc3/cursor-and-did.md#window-ids-and-clip-ids","grade":"named-only","row":12573,"section":"Window IDs and clip IDs","state":"To do"}
+{"doc":"devices/vc3/cursor-and-did.md#routines-behind-the-cursor-and-the-tables","grade":"understood","row":12571,"section":"Routines behind the cursor and the tables","state":"Done"}
+{"doc":"devices/vc3/cursor-and-did.md#routines-behind-the-cursor-and-the-tables","grade":"understood","row":12573,"section":"Routines behind the cursor and the tables","state":"Done"}
 {"doc":"devices/cmap/dac-and-xmap.md#server-routines-and-binaries","grade":"understood","row":12574,"section":"Server routines and binaries","state":"Done"}
 {"doc":"devices/cmap/dac-and-xmap.md#server-routines-and-binaries","grade":"understood","row":12582,"section":"Server routines and binaries","state":"Done"}
 {"doc":"devices/cmap/dac-and-xmap.md#server-routines-and-binaries","grade":"understood","row":12586,"section":"Server routines and binaries","state":"Done"}
@@ -2340,7 +2340,7 @@
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-impactpc.so.md#readings-usrlibx11dyddximpactpcso","grade":"named-only","row":12726,"section":"Readings: `usr/lib/X11/dyDDX/impactpc.so`","state":"To do"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-impactpc.so.md#readings-usrlibx11dyddximpactpcso","grade":"named-only","row":12727,"section":"Readings: `usr/lib/X11/dyDDX/impactpc.so`","state":"To do"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-impactpc.so.md#readings-usrlibx11dyddximpactpcso","grade":"understood","row":12929,"section":"Readings: `usr/lib/X11/dyDDX/impactpc.so`","state":"Done"}
-{"doc":"devices/vc3/cursor-and-did.md#sources-and-grades","grade":"named-only","row":12932,"section":"Sources and grades","state":"To do"}
+{"doc":"devices/vc3/cursor-and-did.md#routines-behind-the-cursor-and-the-tables","grade":"understood","row":12932,"section":"Routines behind the cursor and the tables","state":"Done"}
 {"doc":"software/xsgi/text-and-8bit-modes.md#sources-and-grades","grade":"named-only","row":12935,"section":"Sources and grades","state":"To do"}
 {"doc":"devices/hq3/README.md#dma-write-fence-flag-16","grade":"named-only","row":12938,"section":"DMA write fence (flag 16)","state":"To do"}
 {"doc":"devices/mgras/draw-buffer-pointers.md#reading-the-pointer-word-register-0x16d","grade":"named-only","row":12939,"section":"Reading the pointer word (register 0x16D)","state":"To do"}
@@ -2351,7 +2351,7 @@
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-impactpc.so.md#readings-usrlibx11dyddximpactpcso","grade":"understood","row":12946,"section":"Readings: `usr/lib/X11/dyDDX/impactpc.so`","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-impactpc.so.md#readings-usrlibx11dyddximpactpcso","grade":"understood","row":12947,"section":"Readings: `usr/lib/X11/dyDDX/impactpc.so`","state":"Done"}
 {"doc":"devices/mgras/two-re.md#which-colour-buffer-scanout-shows","grade":"named-only","row":12948,"section":"Which colour buffer scanout shows","state":"To do"}
-{"doc":"devices/vc3/cursor-and-did.md#sources-and-grades","grade":"named-only","row":12949,"section":"Sources and grades","state":"To do"}
+{"doc":"devices/vc3/cursor-and-did.md#routines-behind-the-cursor-and-the-tables","grade":"understood","row":12949,"section":"Routines behind the cursor and the tables","state":"Done"}
 {"doc":"devices/mgras/draw-buffer-pointers.md#reading-the-pointer-word-register-0x16d","grade":"named-only","row":12951,"section":"Reading the pointer word (register 0x16D)","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#6-dac-access-screen-blanking-and-the-identity-checks","grade":"named-only","row":13009,"section":"6. DAC access, screen blanking and the identity checks","state":"To do"}
 {"doc":"devices/mgras/draw-buffer-pointers.md#reading-the-pointer-word-register-0x16d","grade":"named-only","row":13038,"section":"Reading the pointer word (register 0x16D)","state":"To do"}

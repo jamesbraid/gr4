@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 75bc313daaeba1db5f6fef2cdae5e391fa778261cc198b13c8e6ecf0bc5fde19 */
+/* input sha256 b79aa33ced5aae8d9c2f958b9118649cc89f89eddebced5a9c68747f1fb83f60 */
 /* VC3 video controller registers of the Impact graphics subsystem */
 #ifndef VC3_GEN_H
 #define VC3_GEN_H
@@ -288,7 +288,7 @@
 #define VC3_SRAM_CURS_GLYPH                          0x400u /* established */
 #define VC3_SRAM_DID_FRAMETAB1                       0x500u /* established */
 #define VC3_SRAM_DID_FRAME_MAX_WORDS                 0x43eu /* established */
-#define VC3_SRAM_END                                 0x2000u /* inferred */
+#define VC3_SRAM_END                                 0x8000u /* inferred */
 #define VC3_SRAM_FRAMETAB                            0x380u /* established */
 #define VC3_SRAM_FRAMETAB_WORDS                      0x80u /* established */
 #define VC3_SRAM_LINETAB                             0x0u /* established */

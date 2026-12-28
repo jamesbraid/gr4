@@ -2,7 +2,7 @@
 
 Video Controller 3 (VC3), Video Timing, Cursor, and DID Frame Composition for SGI Impact (GR4).
 
-Also searched as: VC3, VC2 (the earlier video controller it descends from), video controller, video timing generator, VTG, hardware cursor, DID, display ID, window ID, line table, frame table, VID_EP, retrace, `VINT_N`, genlock, `MgrasInitVC3`, `MgrasSetVC3Timing`, `MgrasInitCursor`, the diagnostic's vc3 tests, MGRAS, IMPACT, GR4.
+Also searched as: VC3, VC2 (the earlier video controller it descends from), video controller, video timing generator, VTG, hardware cursor, DID, display ID, window ID, line table, frame table, VID_EP, retrace, `VINT_N`, genlock, `MgrasInitVC3`, `MgrasSetVC3Timing`, `MgrasInitCursor`, `MgrasPositionCursor`, `vc3LoadDIDTable`, VC3 SRAM, clip ID, CID, pixel clock, blackout, the diagnostic's vc3 tests, MGRAS, IMPACT, GR4.
 
 [VC3.h](VC3.h) is the commented C description of the chip.
 
@@ -43,14 +43,28 @@ Checklist: complete
 
 ## Cold read
 
-Last read at f22f1c83f8e7 on 2026-12-24: 12 gaps fixed, 13 hardware-only, 9 model approximations listed below.
+Last read at 141b8deec13d on 2026-12-28: 4 gaps fixed (SRAM is 32768 entries, one retrace per frame for two-field formats, about 130 MHz for the 72 Hz timings, column `0x7ff` ends a line), 12 hardware-only and 6 model approximations listed below. The QEMU model is the `sgi-mgras` device with its engine at the pinned `jamesbraid/iris` commit `2ae6ead2513c`.
 
-- Retrace: one retrace per pass of the table for interlaced and stereo tables alike, and fields stay at one. Partial: whether a two-field format raises one retrace per frame or one per field.
-- Retrace is a message at each retrace with no acknowledge, and its period and phase are approximate. Partial: which VC3 output is the retrace interrupt and on which edge.
-- SRAM is 0x8000 halfwords in the model, against SRAM_END 0x2000 inferred here. Partial: whether SRAM holds 8192 or 16384 entries.
-- Display-ID run lists end at column 0x7ff and frame tables at 0xffff. Partial: whether column 0x7ff alone ends a hardware line.
-- Only bits 0 and 2 of register 0x1e act (retrace and display). Partial: whether blackout (bit 1) blanks the picture.
-- Every board reads VC3 revision 0 (A) and ignores writes to the field. Partial: revisions other than A.
-- Before a timing loads the model shows the stock 1280x1024 screen, and its table pointers read 0 until written. Partial: the power-on values of the VC3 registers and SRAM.
-- The line counter (register 0x0b) advances 1 us per read, wraps at 1066 before a timing is loaded, and holds a written value until display is re-enabled. Partial: whether a bus read takes that long, and whether the hardware counter takes writes.
-- Bit-2 timings: the engine halves the pixel clock from a 33 MHz reference, which four shipped timing files contradict. Partial: the pixel clock of the 72 Hz formats.
+Hardware-only:
+
+- Partial: which VC3 output is the retrace interrupt, and on which edge (the line table's vertical-interrupt signal is inferred).
+- Partial: the power-on values of the registers and SRAM.
+- Partial: whether a write of register `0x1f` clears the underflow flags, and which polarity bit 1 has.
+- Partial: what display control bits 1 (cleared), 3, 4 and 7 do inside the chip.
+- Partial: whether bits 5 and 6 (genlock) have a status counterpart.
+- Partial: revisions of the chip other than A.
+- Partial: how long a read of the line counter takes and whether the counter takes writes.
+- Partial: when a newly written cursor X shows in register `0x0e` (the diagnostic allows two frames).
+- Partial: which glyph plane is the low bit of the cursor colour.
+- Partial: whether the chip limits the entries on one display-ID line.
+- Partial: whether tables may be rewritten while the timing runs.
+- Partial: the reference frequency the low-resolution formats select, which four shipped timing files need.
+
+Model approximations:
+
+- The line counter advances 1 us per read, wraps at 1066 before a timing is loaded, and holds a written value until display is enabled.
+- A new cursor X reaches register `0x0e` at the next frame.
+- A display-ID line stops after 64 entries.
+- Before a timing loads the screen is the stock 1280x1024, and fields stay at one.
+- Only bits 0 and 2 of register `0x1e` act (retrace and display).
+- The cursor colour is plane 0 plus twice plane 1, and control bit 2 of the DAC PLL halves the pixel clock.

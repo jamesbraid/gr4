@@ -15,7 +15,7 @@ The VC3 is display-bus device 8 with its control word `0x210a`. On Octane its wi
 - **Index.** A byte write to the index port (`+0x08`) selects a register.
 - **Indexed write.** One 32-bit store to `+0x38`: the register number in the top byte and the 16-bit value in bits 23:8. This is what the kernel and PROM use for every register write. The low byte is ignored.
 - **Read.** After a byte write of the index, a 16-bit read at `+0xb0` returns the register. Only the diagnostic reads; the kernel reads just the line count and the revision.
-- **SRAM.** Register 7 is the SRAM address. A 16-bit store to `+0x190` writes one SRAM halfword at that address and steps it, so a table loads by one address write and a run of data stores (inferred from the loaders, which set the address once). `+0x180` is a 64-bit variant of the same port. Software waits for display-bus room before bursts (the display-bus fill counter is below 8, or lower for short writes).
+- **SRAM.** Register 7 is the SRAM address. A 16-bit store to `+0x190` writes one SRAM halfword at that address and steps it, so a table loads by one address write and a run of data stores (inferred from the loaders, which set the address once). The diagnostic's block read sets the address once and reads the port repeatedly, so reads step it too (inferred). `+0x180` is a 64-bit variant of the same port. Software waits for display-bus room before bursts (the display-bus fill counter is below 8, or lower for short writes).
 
 The indexed store puts the register number in bits 31:24 of the CPU's 32-bit word and the value in bits 23:8 (established as the stores). The port is the width-3 address, so the device receives the first three bytes in address order, the index byte then the two data bytes, and the low byte is not sent (inferred from the public drivers, [display-bus data](../hq3/byte-order.md#dcb-data)).
 
@@ -57,9 +57,20 @@ Whether a write of the config register clears the flags is not known; the diagno
 
 ## Interrupts
 
-The VC3 is the likely source of the retrace interrupt (inferred; see below). Bit 0 of the display control register enables it, set by the kernel's retrace enable and skipped when a kernel variable suppresses it. The line table drives one vertical-interrupt output pulse per frame at the end of the last field's active lines (software expectation). Whether a two-field format therefore raises one retrace per frame or one per field is unknown, see the unknowns table. That the line table drives it is a software expectation from the shipped timing files ([signals the line table drives](../../software/kernel/display-timing.md#signals-the-line-table-drives)); that this output is what reaches the host interface as the retrace interrupt, and on which edge, is inferred from the sibling Newport video controller's interrupt enable in the same bit position. The kernel's side is in [the retrace interrupt](../../software/kernel/hq4-host-interface.md#retrace-interrupt). No acknowledge write is known.
+The VC3 is the likely source of the retrace interrupt (inferred; see below). Bit 0 of the display control register enables it, set by the kernel's retrace enable and skipped when a kernel variable suppresses it. The line table drives one vertical-interrupt output pulse per frame, at the end of the last field's active lines (software expectation), so a two-field format raises one retrace per frame, not one per field (inferred; the kernel's handler reads no field parity and counts every interrupt as a frame, [retrace](../../software/kernel/display-timing.md#retrace)). That the line table drives it is a software expectation from the shipped timing files ([signals the line table drives](../../software/kernel/display-timing.md#signals-the-line-table-drives)); that this output is what reaches the host interface as the retrace interrupt, and on which edge, is inferred from the sibling Newport video controller's interrupt enable in the same bit position. The kernel's side is in [the retrace interrupt](../../software/kernel/hq4-host-interface.md#retrace-interrupt). No acknowledge write is known.
 
 The diagnostic's cursor position test and frame waits poll the line counter at index `0x0b` instead of using the interrupt. Software expectation.
+
+## Kernel timing load
+
+- `MgrasSetVC3Timing` in `6.5.30/usr/cpu/sysgen/IP30boot/mgras.a(mgras_init.o)` at 0x1c80.
+  **Established.** Takes the board and a timing record and loads that format into the VC3: register `0x1f` gets `0x0003` when the record's pixel clock (+0x10, MHz) is below 85 and `0x0001` otherwise; the line sequences (pointer +0x28, count +0x30) go to SRAM 0; register 0 gets `0x0380`; the frame table (+0x18, count +0x20) goes to SRAM `0x380`; then register 6 gets the width (+4) shifted left 5, register 4 gets `0x0500` and register 5 `0x093e`. Last it computes the display control shadow, `0x9e` when bit 2 of the record's flag word (+0) is set and `0x1e` when clear, with bit 5 added for flag bit 1 and bit 6 as well for flag bit 3, and keeps it at +80 of its per-board record. Register `0x1e` itself is written when the video timing is enabled. The 6.5.22 IP30 code is byte for byte the same.
+
+- `MgrasSetVC3Timing` in `6.5.22/usr/cpu/sysgen/IP27boot/mgras.a(mgras_init.o)` at 0x1d1c.
+  **Established.** The Origin build of the IP30 load above, identical between 6.5.22 and 6.5.30: it waits for the fill count at +0x20100 to leave fewer than 8 halved entries before the config store to +0x78248, then makes the same table loads and register writes.
+
+- `MgrasSetVC3Timing` in `6.5.22/usr/cpu/sysgen/IP28boot/mgras.a(mgras_init.o)` at 0x1738.
+  **Established.** The Indigo2 build of the same load: its display-bus window puts the fill count at +0x70100 and the indexed port at +0x62038, and it allows fewer than 6 halved entries before the config store. The values written are those of the IP30 build.
 
 ## DMA
 
@@ -68,6 +79,12 @@ Not a bus master. On HQ4 boards the diagnostic can load VC3 SRAM through the hos
 ## Display control register
 
 The register-by-bit table, with who sets each bit and the genlock bits 5 and 6, is [VC3 display control, as the software uses it](../mgras/video-sync.md#13-vc3-display-control-as-the-software-uses-it). Unresolved there and here: what bits 1 to 4 and 7 do inside the chip beyond their names, and whether bits 5 and 6 (sync output, genlock) have a status counterpart, because the kernel never reads the register and the diagnostic reads it back only to print what it wrote.
+
+Bit 1 carries the name blackout, but every shipped timing set-up writes it set (`0x1e`) for a picture that is visible, so a set bit does not blank the screen (inferred). The kernel's blackout routine sets or clears it from its argument and has no caller inside the 6.5.30 IP30 `mgras.a`; what a cleared bit does is unknown.
+
+## Pixel clock of the 72 Hz timings
+
+The kernel and PROM record for 1280 by 1024 at 72 Hz states a 130 MHz pixel clock and programs the DAC PLL bytes `2, 13, 0xd5`, or `4, 9, 0xc5` on two-engine boards ([built-in records](../../software/kernel/display-timing.md#built-in-timing-records)). Read with control bit 2 as a divide by two from a 33 MHz reference those give 129.94 and 129.25 MHz, so a model runs these formats at about 130 MHz (software expectation for the 130, inferred for the arithmetic). The ADV7162 data sheet defines that bit differently, and four low-resolution interlaced files do not fit the reading ([clocks](../../software/kernel/display-timing.md#clocks)).
 
 ## Error behaviour
 
@@ -98,8 +115,8 @@ Bits 7:6 of the config register are the revision. The kernel prints it as letter
 None are noted in the source for the VC3 itself. Items a model should know:
 
 - The writers and the diagnostic disagree on the polarity of config bit 1.
-- The overlay display-ID frame table is at `0x93e` in the kernel and PROM and appears at `0x901` in the X server's traced writes; both fit a table sized by the line count, one word per line plus an end marker, placed after the main table (inferred).
-- A field-interleaved format changes the cursor Y mapping (unknown, [cursor page](cursor-and-did.md#still-unknown-and-what-would-settle-it)).
+- The overlay display-ID frame table is at `0x93e` in the kernel and PROM and at `0x901` in the X server, which sizes it from the screen height ([layout](cursor-and-did.md#the-x-servers-sram-layout)). Register 5 says which is in use.
+- With one multi-channel option format the kernel interleaves the two halves of the screen in the cursor Y it writes ([`MgrasPositionCursor`](cursor-and-did.md#routines-behind-the-cursor-and-the-tables)).
 - The diagnostic corrupts the bus with a dummy write before each read-back, so a model must not return stale data for a read that follows a write to a different register.
 
 ## Board wiring
@@ -109,7 +126,8 @@ None are noted in the source for the VC3 itself. Items a model should know:
 - The VC3 drives the DAC's blank and sync and the XMAP's display-ID (window ID) input, and takes its dot clock from the DAC's PLL at half the pixel clock (inferred from the timing files; the pixel-clock doubler chip on device 1 is not understood). The signal names `VINT_N` and the pin it sits on come from the sibling analogy and are not established.
 - The back end around the VC3 is, per the OCTANE Technical Report (Silicon Graphics, 1997, section 4.2.6, page 4-11): the VC3 timing generator, two VIO1 video interface ASICs (one per colour map, with a bus for an optional video, compression or flat-panel board), two colour maps, one RAMDAC and a 13W3 connector. The VIO1 is not otherwise described in anything held here.
 - Genlock is requested through bits 5 and 6 of the display control register and through the board configuration word ([video and sync hooks](../mgras/video-sync.md#12-the-genlock-request)).
-- SRAM size: the diagnostic's memory tests cover 8192 halfwords, its address-bus test masks addresses with `0x7ffe` (named "last 16 bit entry" in its constants), and the header calls 32768 the chip's capacity (four banks of 8192, the size of the Newport VC2's RAM it descends from); the registers file records the readings and [the cursor page](cursor-and-did.md#line-table-entries-frame-tables-and-the-cursor-map-read-from-the-657-diagnostic) the evidence.
+- SRAM is 32768 16-bit entries (inferred): the X server puts its overlay line tables just below entry `0x8000` ([layout](cursor-and-did.md#the-x-servers-sram-layout)), the diagnostic's header gives the same capacity and its address-bus test walks entry addresses under the mask `0x7ffe`. Its memory tests cover only the first 8192 entries.
+- Low-resolution formats select another crystal through a board configuration bit: the IRIX library sets it for timing records flagged low resolution (software expectation). That this is bit 24 of `0x072408`, which the kernel sets for `RefPixClkSel`, is inferred, and its frequency is unknown.
 
 ## Still unknown
 
@@ -119,6 +137,5 @@ None are noted in the source for the VC3 itself. Items a model should know:
 | Whether a config register write clears the underflow flags | A write of 1 followed by a read after an underflow, on a board |
 | What display control bits 1 to 4 and 7 do inside the chip | The chip description, or writes of each bit on a board with the effect observed |
 | Whether display control bits 5 and 6 have a status counterpart | A read of registers `0x1e` and `0x1f` with a reference connected and removed, on a board; plan in [video and sync hooks](../mgras/video-sync.md) |
-| Which VC3 output is the retrace interrupt and its edge | The VC3 and host interface descriptions, or a capture of the pending bit with a two-field format loaded |
-| Whether a retrace is raised once or twice per frame for the two-field formats | The same capture |
+| Which VC3 output is the retrace interrupt and its edge (the line table's vertical-interrupt signal is inferred) | The VC3 and host interface descriptions, or a capture of the pending bit with a two-field format loaded |
 | Revisions other than A | A second board's config register read |

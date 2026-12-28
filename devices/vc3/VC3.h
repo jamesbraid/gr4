@@ -27,7 +27,7 @@ extern "C" {
  *
  * Gate Count:      ~80,000 gates (UNKNOWN grade: an estimate with no held source;
  *                  no held document gives a VC3 figure)
- * Dot Clock:       Up to 220 MHz (drives ADV7125 / Brooktree RAMDAC)
+ * Dot Clock:       Up to 220 MHz (drives the ADV7162 RAMDAC)
  * SRAM Capacity:   32,768 x 16-bit words (64 KB total internal SRAM)
  *
  * VC3 is the master video timing generator, hardware cursor engine, and display

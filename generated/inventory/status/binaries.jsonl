@@ -14,6 +14,9 @@
 {"doc":"devices/ge11/readings/mgras.a.md#the-objects-read","grade":"understood","row":37,"section":"The objects read","state":"Done"}
 {"doc":"devices/ge11/readings/mgras.a.md#the-objects-read","grade":"understood","row":39,"section":"The objects read","state":"Done"}
 {"doc":"devices/cmap/behaviour.md#binaries-read-for-the-palette","grade":"understood","row":45,"section":"Binaries read for the palette","state":"Done"}
+{"doc":"devices/vc3/cursor-and-did.md#routines-behind-the-cursor-and-the-tables","grade":"named-only","row":50,"section":"Routines behind the cursor and the tables","state":"To do"}
+{"doc":"devices/vc3/behaviour.md#kernel-timing-load","grade":"named-only","row":64,"section":"Kernel timing load","state":"To do"}
+{"doc":"devices/vc3/cursor-and-did.md#routines-behind-the-cursor-and-the-tables","grade":"named-only","row":65,"section":"Routines behind the cursor and the tables","state":"To do"}
 {"doc":"devices/cmap/behaviour.md#binaries-read-for-the-palette","grade":"understood","row":76,"section":"Binaries read for the palette","state":"Done"}
 {"doc":"software/kernel/host-transfer-tables.md#context-switches-requests-and-exit","grade":"named-only","row":77,"section":"Context switches, requests and exit","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras.o.md#readings-usrcpusysgenip28bootmgrasamgraso","grade":"named-only","row":78,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras.o)`","state":"To do"}

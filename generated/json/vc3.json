@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "75bc313daaeba1db5f6fef2cdae5e391fa778261cc198b13c8e6ecf0bc5fde19",
+ "input_sha256": "b79aa33ced5aae8d9c2f958b9118649cc89f89eddebced5a9c68747f1fb83f60",
  "schema": "defs-flat/1",
  "source": "devices/vc3/registers.toml",
  "profile": "public",
@@ -606,7 +606,7 @@
    "unit": "vc3",
    "kind": "constant",
    "name": "SRAM_END",
-   "value": 8192,
+   "value": 32768,
    "count": 1,
    "grade": "inferred"
   },

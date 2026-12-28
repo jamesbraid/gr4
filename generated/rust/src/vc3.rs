@@ -1,7 +1,7 @@
 // @generated from devices/vc3/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 75bc313daaeba1db5f6fef2cdae5e391fa778261cc198b13c8e6ecf0bc5fde19
+// input sha256 b79aa33ced5aae8d9c2f958b9118649cc89f89eddebced5a9c68747f1fb83f60
 // VC3 video controller registers of the Impact graphics subsystem
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -392,7 +392,7 @@ pub const DCB_DEVICE: u32 = 0x8; // established
 pub const SRAM_CURS_GLYPH: u32 = 0x400; // established
 pub const SRAM_DID_FRAMETAB1: u32 = 0x500; // established
 pub const SRAM_DID_FRAME_MAX_WORDS: u32 = 0x43e; // established
-pub const SRAM_END: u32 = 0x2000; // inferred
+pub const SRAM_END: u32 = 0x8000; // inferred
 pub const SRAM_FRAMETAB: u32 = 0x380; // established
 pub const SRAM_FRAMETAB_WORDS: u32 = 0x80; // established
 pub const SRAM_LINETAB: u32 = 0x0; // established

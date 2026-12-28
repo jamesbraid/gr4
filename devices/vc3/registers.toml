@@ -25,7 +25,7 @@ SRAM_FRAMETAB_WORDS = { value = 128, grade = "established", doc = "Size of the f
 SRAM_CURS_GLYPH = { value = 0x400, grade = "established", doc = "Start of the cursor glyph in SRAM, on a 256-word boundary. Shipped code loads a 32 by 32 glyph (128 words); a 64 by 64 one would run into the display-ID frame table at 0x500." }
 SRAM_DID_FRAMETAB1 = { value = 0x500, grade = "established", doc = "Start of the first display-ID frame table. The second follows it, then the two line tables fill the rest of SRAM up to SRAM_END." }
 SRAM_DID_FRAME_MAX_WORDS = { value = 1086, grade = "established", doc = "Room reserved for each display-ID frame table: 1085 lines plus an end-of-frame entry (the size is sized for HDTV)." }
-SRAM_END = { value = 0x2000, grade = "inferred", doc = "End of SRAM in 16-bit entries, exclusive. Two readings, not settled. The diagnostic's SRAM tests cover entries 0 to 8191 (its VC3_RAMSIZE constant). Its address mask, which the same constants call the last 16-bit entry, means 16384 entries if the address is a byte offset. The header's capacity line gives 32768 x 16 bits (four banks of 8192), which is also the sibling Newport VC2's RAM size (inferred)." }
+SRAM_END = { value = 0x8000, grade = "inferred", doc = "End of SRAM in 16-bit entries, exclusive. The X server loads its overlay line tables just below this end (vc3Init), the diagnostic's header gives the same capacity and its address-bus test walks entry addresses under its SRAM address mask. Its memory tests cover only entries 0 to 8191." }
 CURS_HOTSPOT_OFFSET = { value = 31, grade = "established", doc = "The kernel adds 31 to both axes when it writes the cursor position, minus the shape's hot spot. That the hardware puts the glyph corner at register value minus 31 is the reading of that arithmetic." }
 
 [registers.index]
@@ -259,7 +259,7 @@ doc = "Display control. The kernel keeps a shadow of the value, never reads the 
 
 [registers.display_control.fields]
 retrace_interrupt = { bits = [0, 0], grade = "inferred", doc = "Set by the kernel's retrace enable; that it gates the once-per-frame retrace message is inferred." }
-blackout = { bits = [1, 1], grade = "inferred", doc = "Set by the kernel's blackout routine and by the diagnostic's start-timing together with bits 4:2; the polarity of the name is unknown." }
+blackout = { bits = [1, 1], grade = "inferred", doc = "Set by the kernel's blackout routine and by every shipped timing start together with bits 4:2. A picture is visible with it set, so a set bit does not blank the screen despite the name; what a cleared bit does is unknown." }
 video_enable = { bits = [2, 2], grade = "inferred", doc = "Named as the master video enable (VIDEO_ENAB in the header); set by the diagnostic's start-timing. This is the name of record: the QEMU model's own label for the bit, display, is a local define and stands for the same bit." }
 did_enable1 = { bits = [3, 3], grade = "inferred", doc = "Named as enabling the first display-ID table; set by the diagnostic's start-timing." }
 did_enable2 = { bits = [4, 4], grade = "inferred", doc = "Named as enabling the second display-ID table; set by the diagnostic's start-timing." }

@@ -1,7 +1,7 @@
 <!-- generated from devices/vc3/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 75bc313daaeba1db5f6fef2cdae5e391fa778261cc198b13c8e6ecf0bc5fde19 -->
+<!-- input sha256 b79aa33ced5aae8d9c2f958b9118649cc89f89eddebced5a9c68747f1fb83f60 -->
 
 # VC3 video controller registers of the Impact graphics subsystem
 
@@ -187,7 +187,7 @@ Display control. The kernel keeps a shadow of the value, never reads the registe
 | 4 | `did_enable2` | inferred |  | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header | Named as enabling the second display-ID table; set by the diagnostic's start-timing. |
 | 3 | `did_enable1` | inferred |  | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header | Named as enabling the first display-ID table; set by the diagnostic's start-timing. |
 | 2 | `video_enable` | inferred |  | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header | Named as the master video enable (VIDEO_ENAB in the header); set by the diagnostic's start-timing. This is the name of record: the QEMU model's own label for the bit, display, is a local define and stands for the same bit. |
-| 1 | `blackout` | inferred |  | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header | Set by the kernel's blackout routine and by the diagnostic's start-timing together with bits 4:2; the polarity of the name is unknown. |
+| 1 | `blackout` | inferred |  | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header | Set by the kernel's blackout routine and by every shipped timing start together with bits 4:2. A picture is visible with it set, so a set bit does not blank the screen despite the name; what a cleared bit does is unknown. |
 | 0 | `retrace_interrupt` | inferred |  | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header | Set by the kernel's retrace enable; that it gates the once-per-frame retrace message is inferred. |
 
 ### Register `config`
@@ -213,7 +213,7 @@ Master configuration. The PROM and kernel write 1, or 3 when the pixel clock is 
 | `SRAM_CURS_GLYPH` | 0x400 | established | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header | Start of the cursor glyph in SRAM, on a 256-word boundary. Shipped code loads a 32 by 32 glyph (128 words); a 64 by 64 one would run into the display-ID frame table at 0x500. |
 | `SRAM_DID_FRAMETAB1` | 0x500 | established | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header | Start of the first display-ID frame table. The second follows it, then the two line tables fill the rest of SRAM up to SRAM_END. |
 | `SRAM_DID_FRAME_MAX_WORDS` | 0x43e | established | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header | Room reserved for each display-ID frame table: 1085 lines plus an end-of-frame entry (the size is sized for HDTV). |
-| `SRAM_END` | 0x2000 | inferred | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header | End of SRAM in 16-bit entries, exclusive. Two readings, not settled. The diagnostic's SRAM tests cover entries 0 to 8191 (its VC3_RAMSIZE constant). Its address mask, which the same constants call the last 16-bit entry, means 16384 entries if the address is a byte offset. The header's capacity line gives 32768 x 16 bits (four banks of 8192), which is also the sibling Newport VC2's RAM size (inferred). |
+| `SRAM_END` | 0x8000 | inferred | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header | End of SRAM in 16-bit entries, exclusive. The X server loads its overlay line tables just below this end (vc3Init), the diagnostic's header gives the same capacity and its address-bus test walks entry addresses under its SRAM address mask. Its memory tests cover only entries 0 to 8191. |
 | `SRAM_FRAMETAB` | 0x380 | established | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header | Start of the frame tables in SRAM (128 words). |
 | `SRAM_FRAMETAB_WORDS` | 0x80 | established | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header | Size of the frame-table area in words. |
 | `SRAM_LINETAB` | 0x0 | established | irix-6.5.7 standalone graphics diagnostic: hardware-structure header, simulation header, VC3 module, CMAP module, macro header | Start of the horizontal line tables in the chip's 16-bit SRAM (768 words). |
