@@ -2574,25 +2574,25 @@
       "understood_with_open": 0
     },
     {
-      "done": 3,
+      "done": 6,
       "grades": {
         "located": 0,
-        "named-only": 23,
+        "named-only": 20,
         "no-software-dependency": 0,
-        "understood": 3,
+        "understood": 6,
         "undocumented": 2
       },
       "out_of_scope": 0,
       "partial": 0,
-      "pct_done": "10.7",
+      "pct_done": "21.4",
       "pct_mentioned": "92.9",
-      "pct_partial_or_done": "10.7",
+      "pct_partial_or_done": "21.4",
       "reused": 0,
       "rows": 28,
       "table": "ioctls",
       "templated": 0,
-      "to_do": 25,
-      "understood_distinct": 3,
+      "to_do": 22,
+      "understood_distinct": 6,
       "understood_with_open": 0
     },
     {

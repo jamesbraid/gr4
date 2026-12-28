@@ -5,15 +5,15 @@
 {"doc":"devices/ge11/README.md#the-dump-programs-two-ioctls","grade":"understood","row":4,"section":"The dump program's two ioctls","state":"Done"}
 {"doc":"software/kernel/microcode-download.md#the-loaders-order","grade":"named-only","row":5,"section":"The loader's order","state":"To do"}
 {"doc":"software/opengl/icd-sequences.md#22-first-make-current","grade":"named-only","row":6,"section":"2.2 First make-current","state":"To do"}
-{"doc":"devices/video-option/README.md#6-interrupt-period-counters-and-the-preroll-stall","grade":"named-only","row":7,"section":"6. Interrupt period, counters and the preroll stall","state":"To do"}
+{"doc":"devices/video-option/README.md#6-interrupt-period-counters-and-the-preroll-stall","grade":"understood","row":7,"section":"6. Interrupt period, counters and the preroll stall","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-impactpc.so.md#readings-usrlibx11dyddximpactpcso","grade":"named-only","row":8,"section":"Readings: `usr/lib/X11/dyDDX/impactpc.so`","state":"To do"}
 {"doc":"software/kernel/host-transfer-tables.md#who-programs-the-display-servers-slot-and-whether-it-restores-it","grade":"named-only","row":9,"section":"Who programs the display server's slot, and whether it restores it","state":"To do"}
 {"doc":"software/kernel/host-transfer-tables.md#who-programs-the-display-servers-slot-and-whether-it-restores-it","grade":"named-only","row":10,"section":"Who programs the display server's slot, and whether it restores it","state":"To do"}
 {"doc":"software/kernel/host-transfer-tables.md#who-programs-the-display-servers-slot-and-whether-it-restores-it","grade":"named-only","row":11,"section":"Who programs the display server's slot, and whether it restores it","state":"To do"}
 {"doc":"devices/te1/texture-traces.md#allocation-of-texture-memory","grade":"named-only","row":12,"section":"Allocation of texture memory","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#__glmgrim_rendermode-in-usrgfxarchip28gr432libglcoreso-at-0xda6e7e4","grade":"named-only","row":14,"section":"`__glMgrim_RenderMode` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xda6e7e4","state":"To do"}
-{"doc":"devices/video-option/README.md#6-interrupt-period-counters-and-the-preroll-stall","grade":"named-only","row":15,"section":"6. Interrupt period, counters and the preroll stall","state":"To do"}
-{"doc":"devices/video-option/README.md#6-interrupt-period-counters-and-the-preroll-stall","grade":"named-only","row":16,"section":"6. Interrupt period, counters and the preroll stall","state":"To do"}
+{"doc":"devices/video-option/README.md#6-interrupt-period-counters-and-the-preroll-stall","grade":"understood","row":15,"section":"6. Interrupt period, counters and the preroll stall","state":"Done"}
+{"doc":"devices/video-option/README.md#6-interrupt-period-counters-and-the-preroll-stall","grade":"understood","row":16,"section":"6. Interrupt period, counters and the preroll stall","state":"Done"}
 {"doc":"devices/mgras/two-re.md#texture-path-counts-save-restore-and-passes-on-mxi-and-emxi","grade":"named-only","row":17,"section":"Texture path counts, save, restore and passes on MXI and EMXI","state":"To do"}
 {"doc":"devices/mgras/video-sync.md#31-there-is-no-direct-video-to-framebuffer-path","grade":"named-only","row":18,"section":"3.1 There is no direct video-to-framebuffer path","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#__glmgrasinitdefaultvalues-in-usrgfxarchip28gr432libglcoreso-at-0xda719b8","grade":"named-only","row":19,"section":"`__glMgrasInitDefaultValues` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xda719b8","state":"To do"}
