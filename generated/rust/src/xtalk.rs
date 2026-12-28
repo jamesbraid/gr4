@@ -1,7 +1,7 @@
 // @generated from devices/xtalk/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 9e3f811820cee9dcc8186d0d6699415d54a5d0bfc7ad20fca711fcbcfc0b0f76
+// input sha256 80cdf97282864670c7b556b92bf08b252c7b86535345b329204fbbc95348ff95
 // expected power-up values of the host interface's crosstalk
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]

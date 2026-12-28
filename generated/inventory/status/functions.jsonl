@@ -116,7 +116,8 @@
 {"doc":"devices/mgras/board-identity.md#where-the-identity-words-go-and-what-irix-prints","grade":"named-only","row":118,"section":"Where the identity words go and what IRIX prints","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#1-reset-mgrasreset-0x1334-and-0x1248","grade":"named-only","row":119,"section":"1. Reset (`MgrasReset`, 0x1334 and 0x1248)","state":"To do"}
 {"doc":"devices/mgras/board-identity.md#where-the-identity-words-go-and-what-irix-prints","grade":"named-only","row":120,"section":"Where the identity words go and what IRIX prints","state":"To do"}
-{"doc":"devices/xtalk/README.md#errata-and-driver-workarounds","grade":"named-only","row":121,"section":"Errata and driver workarounds","state":"To do"}
+{"doc":"devices/xtalk/README.md#interrupts","grade":"understood","row":121,"section":"Interrupts","state":"Done"}
+{"doc":"devices/xtalk/README.md#interrupts","grade":"understood","row":122,"section":"Interrupts","state":"Done"}
 {"doc":"devices/mgras/two-re.md#selecting-a-pixel-processor","grade":"named-only","row":123,"section":"Selecting a pixel processor","state":"To do"}
 {"doc":"devices/mgras/board-identity.md#where-the-identity-words-go-and-what-irix-prints","grade":"named-only","row":124,"section":"Where the identity words go and what IRIX prints","state":"To do"}
 {"doc":"devices/mgras/indigo2-second-board.md#sources-and-grades","grade":"named-only","row":125,"section":"Sources and grades","state":"To do"}
@@ -645,7 +646,8 @@
 {"doc":"devices/mgras/board-identity.md#where-the-identity-words-go-and-what-irix-prints","grade":"named-only","row":675,"section":"Where the identity words go and what IRIX prints","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#1-reset-mgrasreset-0x1334-and-0x1248","grade":"named-only","row":676,"section":"1. Reset (`MgrasReset`, 0x1334 and 0x1248)","state":"To do"}
 {"doc":"devices/mgras/board-identity.md#where-the-identity-words-go-and-what-irix-prints","grade":"named-only","row":677,"section":"Where the identity words go and what IRIX prints","state":"To do"}
-{"doc":"devices/xtalk/README.md#errata-and-driver-workarounds","grade":"named-only","row":678,"section":"Errata and driver workarounds","state":"To do"}
+{"doc":"devices/xtalk/README.md#interrupts","grade":"understood","row":678,"section":"Interrupts","state":"Done"}
+{"doc":"devices/xtalk/README.md#interrupts","grade":"understood","row":679,"section":"Interrupts","state":"Done"}
 {"doc":"devices/mgras/two-re.md#selecting-a-pixel-processor","grade":"named-only","row":680,"section":"Selecting a pixel processor","state":"To do"}
 {"doc":"devices/mgras/board-identity.md#where-the-identity-words-go-and-what-irix-prints","grade":"named-only","row":681,"section":"Where the identity words go and what IRIX prints","state":"To do"}
 {"doc":"devices/mgras/indigo2-second-board.md#sources-and-grades","grade":"named-only","row":682,"section":"Sources and grades","state":"To do"}
@@ -914,7 +916,8 @@
 {"doc":"devices/mgras/board-identity.md#where-the-identity-words-go-and-what-irix-prints","grade":"named-only","row":1195,"section":"Where the identity words go and what IRIX prints","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#1-reset-mgrasreset-0x1334-and-0x1248","grade":"named-only","row":1196,"section":"1. Reset (`MgrasReset`, 0x1334 and 0x1248)","state":"To do"}
 {"doc":"devices/mgras/board-identity.md#where-the-identity-words-go-and-what-irix-prints","grade":"named-only","row":1197,"section":"Where the identity words go and what IRIX prints","state":"To do"}
-{"doc":"devices/xtalk/README.md#errata-and-driver-workarounds","grade":"named-only","row":1198,"section":"Errata and driver workarounds","state":"To do"}
+{"doc":"devices/xtalk/README.md#interrupts","grade":"understood","row":1198,"section":"Interrupts","state":"Done"}
+{"doc":"devices/xtalk/README.md#interrupts","grade":"understood","row":1199,"section":"Interrupts","state":"Done"}
 {"doc":"devices/mgras/two-re.md#selecting-a-pixel-processor","grade":"named-only","row":1200,"section":"Selecting a pixel processor","state":"To do"}
 {"doc":"devices/mgras/board-identity.md#where-the-identity-words-go-and-what-irix-prints","grade":"named-only","row":1201,"section":"Where the identity words go and what IRIX prints","state":"To do"}
 {"doc":"devices/mgras/indigo2-second-board.md#sources-and-grades","grade":"named-only","row":1202,"section":"Sources and grades","state":"To do"}
@@ -1181,7 +1184,8 @@
 {"doc":"devices/mgras/board-identity.md#where-the-identity-words-go-and-what-irix-prints","grade":"named-only","row":1488,"section":"Where the identity words go and what IRIX prints","state":"To do"}
 {"doc":"software/kernel/default-video-bringup.md#1-reset-mgrasreset-0x1334-and-0x1248","grade":"named-only","row":1489,"section":"1. Reset (`MgrasReset`, 0x1334 and 0x1248)","state":"To do"}
 {"doc":"devices/mgras/board-identity.md#where-the-identity-words-go-and-what-irix-prints","grade":"named-only","row":1490,"section":"Where the identity words go and what IRIX prints","state":"To do"}
-{"doc":"devices/xtalk/README.md#errata-and-driver-workarounds","grade":"named-only","row":1491,"section":"Errata and driver workarounds","state":"To do"}
+{"doc":"devices/xtalk/README.md#interrupts","grade":"understood","row":1491,"section":"Interrupts","state":"Done"}
+{"doc":"devices/xtalk/README.md#interrupts","grade":"understood","row":1492,"section":"Interrupts","state":"Done"}
 {"doc":"devices/mgras/two-re.md#selecting-a-pixel-processor","grade":"named-only","row":1493,"section":"Selecting a pixel processor","state":"To do"}
 {"doc":"devices/mgras/board-identity.md#where-the-identity-words-go-and-what-irix-prints","grade":"named-only","row":1494,"section":"Where the identity words go and what IRIX prints","state":"To do"}
 {"doc":"devices/mgras/indigo2-second-board.md#sources-and-grades","grade":"named-only","row":1495,"section":"Sources and grades","state":"To do"}

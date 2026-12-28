@@ -1,7 +1,7 @@
 <!-- generated from devices/xtalk/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 9e3f811820cee9dcc8186d0d6699415d54a5d0bfc7ad20fca711fcbcfc0b0f76 -->
+<!-- input sha256 80cdf97282864670c7b556b92bf08b252c7b86535345b329204fbbc95348ff95 -->
 
 # expected power-up values of the host interface's crosstalk
 
@@ -40,7 +40,8 @@ timeout of 6, a retry limit of 0x3ff and a maximum burst of 16.
 Widget control word, window offset 0x24. Fields from the crosstalk widget header in the IRIX kernel sources: bad-packet force at bit 16, crossbar
 credit count in bits 15:12, clear-receive-counter at bit 11, clear-transmit-counter at bit 10, system-endianness at
 bit 9, maximum outstanding transactions in bits 8:4 and the widget number in bits 3:0. The diagnostic's expected
-power-up value is 0x32f. The standalone graphics library saves this word when it finds the board and writes it back at reset.
+power-up value is 0x32f. The standalone graphics library saves this word when it finds the board and writes it back at reset; it and the kernel
+make both accesses at window offset 0x20, the slot, not 0x24.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -92,7 +93,8 @@ Interrupt destination, upper word, window offset 0x34 in the widget header's lay
 copy of the pair land at 0x30 and 0x38; see the host-interface page). Vector in bits 31:24, target widget in bits
 19:16, address bits 47:32 in bits 15:0. That is the widget header's layout. The HQ4's own destination
 register in its own register space is a separate register and packs the target widget in bits 27:24
-(inferred, see the MGRAS page); no source shows that the words at 0x30 and 0x38 follow either layout.
+(inferred, see the MGRAS page). The kernel builds the upper word it stores at 0x30 in the widget
+header's layout and also sets bit 20, the address-error interrupt enable.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
