@@ -286,7 +286,8 @@ typedef union {
 #define MGRAS_DCB_DEV_XMAP      7   /* Convenience alias */
 #define MGRAS_DCB_DEV_VC3       8   /* VC3 Video Controller (0x62000, dcbctrl[8]: 0x68020) */
 #define MGRAS_DCB_DEV_BDVERS    9   /* Board version / strapping resistors (0x62400, dcbctrl[9]: 0x68024) */
-#define MGRAS_DCB_DEV_I2C       11  /* Corona / DDC I2C bus controller (0x62C00, dcbctrl[11]: 0x6802C) */
+#define MGRAS_DCB_DEV_I2C       11  /* Corona flat-panel I2C bus controller (0x62C00, dcbctrl[11]: 0x6802C) */
+#define MGRAS_DCB_DEV_DDC       15  /* monitor I2C (DDC) controller, Octane and Origin: data 0x73C08, control 0x73C88 */
 /*
  * Device 11 is shared by two parts. The Corona I2C controller takes its
  * data and control bytes at CRS 0 and CRS 1 (PROM code). The

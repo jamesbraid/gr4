@@ -219,11 +219,27 @@ Software expectation, `mgras_corona_i2c.o` of the same archive. It shares the op
 
 A model with no panel must make the probe fail: leave `+0x072c08` unreadable as `0x55`, so `mgras_i2cProbe` returns 0.
 
-[The kernel timing notes](../../software/kernel/timing-readback-and-derivation.md) record a second I2C master that uses device 15's
-window (`+0x073c08`, `+0x073c88`) and its own display-bus control word. Which of the two the Octane and Origin kernels probe, and what
-that probe expects back, is unknown; a disassembly of the 6.5.30 IP30 `mgras.a` member that loads those addresses would settle it.
+### 2.3 The monitor's I2C controller
 
-### 2.3 What is not exposed
+The Octane and Origin kernels drive a second I2C controller, in display-bus device 15's window: data byte at `+0x073c08`,
+control byte at `+0x073c88`, with its own control word (`0x14a58` at `+0x061078`). They probe both buses, and the two are
+separate windows: the flat-panel bus above is device 11 (`+0x072c08`, `+0x072c88`), the monitor bus device 15. Established
+from `mgras_i2c.o` and `mgras_corona_i2c.o` of the 6.5.30 IP27 and IP30 `mgras.a`.
+
+- Probe (`mgras_i2cDcbProbe`, `mgras_i2c.o` `0x264`): write `0` to the data byte and wait 500 microseconds; then write
+  `0x40` to control, `0x55` to data and `0x40` to control, and require data to read back `0x55`; then `0xaa`, `0x40` and
+  require `0xaa`. One microsecond follows each access. The control byte is never read by the probe. Established (IP30).
+- The result is kept in the board record at `+0x38`: 2 present, 1 absent. `mgras_i2cProbe` (`0x6d0`) runs the probe only
+  when that halfword is 0 and gives up at once when it is 1. Established (IP30).
+- Its user is the monitor identity read: raster back-end set-up calls `mgras_i2cProbe` and then `mgras_validate_ddc_data`
+  ([call order](../../software/kernel/hq4-host-interface.md)). So this is the DDC bus to the monitor, inferred from that
+  routine's name. The controller is probably a PCD8584 like the flat-panel one, inferred from the same data and control
+  pairing.
+
+A model that keeps each window's bytes as written passes the probe and reports a controller. The Indigo2 kernel archive held
+here has no `mgras_i2c.o`.
+
+### 2.4 What is not exposed
 
 - **External sync lock:** no register, bit or interrupt source reads it. Unknown whether the board has one.
 - **Genlock input present, house sync, composite sync status:** none read. The Digital Video driver reads VC3's line counter

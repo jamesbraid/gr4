@@ -1,7 +1,7 @@
 <!-- generated from devices/mgras/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 d58535e9c058d428d3dc9c3d2143610b7c4282228c207103ec50a6877f808cc9 -->
+<!-- input sha256 73a3809ebcf1f2006fbdc2788321dd06dfc6060b3e413141d2d9d0394ca1bf9b -->
 
 # board-level words of the Impact graphics subsystem
 
@@ -347,7 +347,7 @@ revision. Inferred from the kernel object.
 | `DAC_ADDR_LOW_PORT` | 0x71811 | established | IRIX 6.5.22 and 6.5.30 IP27 and IP30 kernel | low byte of the DAC address; the PLL registers 0x0c, 0x0f and 0x09 are written here; see software/kernel/default-video-bringup.md |
 | `DAC_DATA_PORT` | 0x71910 | established | IRIX 6.5.22 and 6.5.30 IP27 and IP30 kernel | DAC data byte port; see software/kernel/default-video-bringup.md |
 | `DAC_GAMMA_PORT` | 0x71890 | established | IRIX 6.5.22 and 6.5.30 IP27 and IP30 kernel | halfword port the 256-entry ramp is written to, three stores per entry; see software/kernel/default-video-bringup.md |
-| `DCBCTRL_DEV15_VALUE` | 0x14a58 | established | IRIX 6.5.22 and 6.5.30 IP27 and IP30 kernel | device 15's word; role unknown; see software/kernel/default-video-bringup.md |
+| `DCBCTRL_DEV15_VALUE` | 0x14a58 | established | IRIX 6.5.22 and 6.5.30 IP27 and IP30 kernel | control word of device 15, the monitor's I2C controller; see devices/mgras/video-sync.md |
 | `DCBCTRL_DEV1_VALUE` | 0x1088 | established | IRIX 6.5.22 and 6.5.30 IP27 and IP30 kernel | device 1 (pixel-clock doubler port) display-bus control word; see software/kernel/default-video-bringup.md |
 | `DCBCTRL_DEV3_VALUE` | 0x108c | established | IRIX 6.5.22 and 6.5.30 IP27 and IP30 kernel | device 3 (colormap broadcast) display-bus control word; see software/kernel/default-video-bringup.md |
 | `DCBCTRL_DEV4_VALUE` | 0x108c | established | IRIX 6.5.22 and 6.5.30 IP27 and IP30 kernel | device 4 (first colormap); see software/kernel/default-video-bringup.md |
