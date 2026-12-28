@@ -45,9 +45,26 @@ Checklist: complete
 
 ## Cold read
 
-Last read at e8f9ec56f479 on 2026-12-24: 12 gaps fixed, 12 hardware-only, 4 model approximations listed below. Partial: whether the geometry engine's program uses the diagnostic's triangle set-up arithmetic, rounding and texture scales, and where the chip puts the binary point in a texture iterator register pair.
+Last read at 8aed2e6e94b3 on 2026-12-28: 2 gaps fixed (the scales of the texture iterator words, and the client routines behind zoom, pixel transfer and copy), 9 hardware-only, 1 open to further analysis, 5 model approximations listed below. The model is QEMU's `sgi-mgras.c` with the engine crate at iris `2ae6ead2513c`.
+
+Hardware-only:
+
+- Register reset values, what a write to an unimplemented register does, and whether `0x2d0` to `0x3ff` exist.
+- How many bits of each texture iterator word the chip keeps.
+- The rounding RE4 applies to fixed-point values.
+- The dither pattern and its enable bits.
+- Component placement in the 12-bit, 4,4,4,4 and 15-bit layouts, and whether the background colour's high nibble is expanded.
+- What the board does with a flagged line end, and with the zoom words under each mode.
+- How the window-mode words combine overlapping screen masks.
+- What starts a raster DMA, and what transfer mode bits 17, 18 and 21 do.
+- Whether the board can copy frame buffer to frame buffer.
+
+Open to analysis: how the geometry engine's program rounds its triangle set-up. That is the GE11 instruction arithmetic, needed by a model that runs the program and not by one of RE4.
+
+Model approximations:
 
 - Drawing rules not fitted to the diagnostic's stored tables (depth, points, blends, logic operations) are the model's own.
 - The model's pixel memory layout is its own.
 - A data-port read of one-byte colour-index pixels returns them in the high end of the first word, then zero.
 - The model dithers with thresholds fitted to the diagnostic's three colour tables.
+- The model reads all nine texture iterator pairs at 2^32, including the 1/W edge and x steps, so a perspective triangle written register by register, as the diagnostic writes one, gets those two steps 4096 times too large.

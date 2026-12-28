@@ -1,13 +1,16 @@
 {"doc":"devices/ge11/readings/mgras.a.md#the-objects-read","grade":"understood","row":0,"section":"The objects read","state":"Done"}
 {"doc":"devices/cmap/behaviour.md#binaries-read-for-the-palette","grade":"understood","row":3,"section":"Binaries read for the palette","state":"Done"}
 {"doc":"devices/ge11/readings/mgras.a.md#the-objects-read","grade":"understood","row":4,"section":"The objects read","state":"Done"}
+{"doc":"devices/re4/2d-transactions.md#what-the-irix-text-port-does-with-glyphs","grade":"named-only","row":6,"section":"What the IRIX text port does with glyphs","state":"To do"}
 {"doc":"devices/ge11/readings/mgras.a.md#the-objects-read","grade":"understood","row":16,"section":"The objects read","state":"Done"}
 {"doc":"devices/cmap/behaviour.md#binaries-read-for-the-palette","grade":"understood","row":19,"section":"Binaries read for the palette","state":"Done"}
 {"doc":"devices/ge11/readings/mgras.a.md#the-objects-read","grade":"understood","row":20,"section":"The objects read","state":"Done"}
+{"doc":"devices/re4/2d-transactions.md#what-the-irix-text-port-does-with-glyphs","grade":"named-only","row":22,"section":"What the IRIX text port does with glyphs","state":"To do"}
 {"doc":"devices/ge11/readings/mgras.a.md#the-objects-read","grade":"understood","row":25,"section":"The objects read","state":"Done"}
 {"doc":"devices/ge11/readings/mgras.a.md#the-objects-read","grade":"understood","row":30,"section":"The objects read","state":"Done"}
 {"doc":"devices/cmap/behaviour.md#binaries-read-for-the-palette","grade":"understood","row":33,"section":"Binaries read for the palette","state":"Done"}
 {"doc":"devices/ge11/readings/mgras.a.md#the-objects-read","grade":"understood","row":34,"section":"The objects read","state":"Done"}
+{"doc":"devices/re4/2d-transactions.md#what-the-irix-text-port-does-with-glyphs","grade":"named-only","row":36,"section":"What the IRIX text port does with glyphs","state":"To do"}
 {"doc":"devices/ge11/readings/mgras.a.md#the-objects-read","grade":"understood","row":37,"section":"The objects read","state":"Done"}
 {"doc":"devices/ge11/readings/mgras.a.md#the-objects-read","grade":"understood","row":39,"section":"The objects read","state":"Done"}
 {"doc":"devices/cmap/behaviour.md#binaries-read-for-the-palette","grade":"understood","row":45,"section":"Binaries read for the palette","state":"Done"}
@@ -19,7 +22,7 @@
 {"doc":"devices/cmap/behaviour.md#binaries-read-for-the-palette","grade":"understood","row":81,"section":"Binaries read for the palette","state":"Done"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_retrace.o.md#readings-usrcpusysgenip28bootmgrasamgras_retraceo","grade":"named-only","row":82,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_retrace.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_timing.o.md#readings-usrcpusysgenip28bootmgrasamgras_timingo","grade":"named-only","row":83,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_timing.o)`","state":"To do"}
-{"doc":"devices/mgras/readings/mgras.a-mgras_tport.o.md#readings-usrcpusysgenip28bootmgrasamgras_tporto","grade":"named-only","row":84,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tport.o)`","state":"To do"}
+{"doc":"devices/re4/2d-transactions.md#what-the-irix-text-port-does-with-glyphs","grade":"named-only","row":84,"section":"What the IRIX text port does with glyphs","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_tex.o.md#readings-usrcpusysgenip28bootmgrasamgras_texo","grade":"named-only","row":85,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_texsr.o.md#readings-usrcpusysgenip28bootmgrasamgras_texsro","grade":"named-only","row":86,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_texsr.o)`","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_tex_io.o.md#readings-usrcpusysgenip28bootmgrasamgras_tex_ioo","grade":"named-only","row":87,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tex_io.o)`","state":"To do"}

@@ -40,6 +40,19 @@ Grades, after a disassembly check of the same routine in the 6.5.0 library: esta
 
 `__glMgrSlowCopyPixels`'s first call (0xda86100) passes the record's own existing word back (the load at 0xda85dc4), so it adds no value. `__glMgrMakePixelDesc` branches straight past part of its work for 3, 4, 8 and 9 (0xdaf6060 to 0xdaf607c). So the no-zoom shortcut covers the two span kinds, 6 and 7, and the value 5 that no site in this build passes; draw, copy, read and the texture kinds go on to the zoom computation. Grades: established for the writers and the constants of this build; the kind names are inferred from the exported routine names; unknown whether another build passes 5.
 
+### The client routines
+
+Read from the IP28GR432 `libGLcore.so` (SHA-256 prefix `eca0027567a5ae88`). Context offsets are that build's.
+
+- `glPixelZoom` (12 bytes) is a stub: it loads the handler at offset 4600 of the thread's dispatch table and jumps to it. The Impact handler starts at 0xda8ac48 (**established**).
+- `__glMgrim_PixelZoom` raises error 1282 (invalid operation, the call at 0xda8b028) inside `glBegin` and ignores a non-finite factor. Otherwise it stores the replication count at context offset 32088, the 8.8 factor at 32092, the mode code in bits 29:28 of offset 32100 and both zoom floats at 720 and 724, then sets bit `0x40000` of offset 32096 (**established**).
+- `__glMgrInitHostToRSS` turns a pixel descriptor into the raster writes, including the two zoom registers and bits 19 and 20 of `0x159` as tabled above, from the factor and mode code the zoom handler stored at 0xda8ac48 onwards (**established**).
+- `__glMgrim_ReadPixels` handles `glReadPixels`: it builds a kind 2 descriptor at context offset 31676 (the call at 0xda87458), raises any error that returns, and otherwise sends `0x9600`, runs the read and sends `0x9700` (**established**).
+- `__glMgrFastDrawPixels` truncates the raster position at offsets 344 and 348 to integers and builds a kind 0 descriptor for it in a 1680-byte stack buffer (the call at 0xda87748). It sends no pixels itself (**established**).
+- `__glMgrFastReadPixels` is the same wrapper for a read: a kind 2 descriptor built from the caller's rectangle (the call at 0xda8ba10), with no transfer of its own (**established**).
+- `__glMgrReadSpan` reads one span for the client's software paths: it swaps in a default pixel-store state of 9 words, runs a kind 7 read (the call at 0xda907f4) as `GL_RGBA` unsigned integers (5125), restores the state and scales each component into a float (**established**).
+- `__glMgrReturnSpan` writes a span back: it clamps and packs the colours, saves the pixel-store state, replication count and mode word, forces count 1 and mode word `0x100e8f03` (code 1), draws through a kind 6 descriptor (the call at 0xda90e58) and restores them (**established**).
+
 ### The 6.5.30 client's mode codes
 
 **Established** as the client's arithmetic, from a second reading of `__glMgrim_PixelZoom` (`0xd96cc10`). It always

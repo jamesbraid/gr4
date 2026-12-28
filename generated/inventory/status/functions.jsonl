@@ -179,7 +179,7 @@
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":182,"section":"A command cut short","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":183,"section":"A command cut short","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":184,"section":"A command cut short","state":"To do"}
-{"doc":"devices/re4/2d-transactions.md#what-the-irix-text-port-does-with-glyphs","grade":"named-only","row":185,"section":"What the IRIX text port does with glyphs","state":"To do"}
+{"doc":"devices/re4/2d-transactions.md#what-the-irix-text-port-does-with-glyphs","grade":"understood","row":185,"section":"What the IRIX text port does with glyphs","state":"Done"}
 {"doc":"","grade":"named-only","row":186,"section":"","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_tport.o.md#readings-usrcpusysgenip28bootmgrasamgras_tporto","grade":"named-only","row":187,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tport.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":188,"section":"","state":"To do"}
@@ -445,7 +445,7 @@
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":470,"section":"A command cut short","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":471,"section":"A command cut short","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":472,"section":"A command cut short","state":"To do"}
-{"doc":"devices/re4/2d-transactions.md#what-the-irix-text-port-does-with-glyphs","grade":"named-only","row":473,"section":"What the IRIX text port does with glyphs","state":"To do"}
+{"doc":"devices/re4/2d-transactions.md#what-the-irix-text-port-does-with-glyphs","grade":"understood","row":473,"section":"What the IRIX text port does with glyphs","state":"Done"}
 {"doc":"","grade":"named-only","row":474,"section":"","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_tport.o.md#readings-usrcpusysgenip28bootmgrasamgras_tporto","grade":"named-only","row":475,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tport.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":476,"section":"","state":"To do"}
@@ -710,7 +710,7 @@
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":741,"section":"A command cut short","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":742,"section":"A command cut short","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":743,"section":"A command cut short","state":"To do"}
-{"doc":"devices/re4/2d-transactions.md#what-the-irix-text-port-does-with-glyphs","grade":"named-only","row":744,"section":"What the IRIX text port does with glyphs","state":"To do"}
+{"doc":"devices/re4/2d-transactions.md#what-the-irix-text-port-does-with-glyphs","grade":"understood","row":744,"section":"What the IRIX text port does with glyphs","state":"Done"}
 {"doc":"","grade":"named-only","row":745,"section":"","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_tport.o.md#readings-usrcpusysgenip28bootmgrasamgras_tporto","grade":"named-only","row":746,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tport.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":747,"section":"","state":"To do"}
@@ -977,7 +977,7 @@
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":1259,"section":"A command cut short","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":1260,"section":"A command cut short","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":1261,"section":"A command cut short","state":"To do"}
-{"doc":"devices/re4/2d-transactions.md#what-the-irix-text-port-does-with-glyphs","grade":"named-only","row":1262,"section":"What the IRIX text port does with glyphs","state":"To do"}
+{"doc":"devices/re4/2d-transactions.md#what-the-irix-text-port-does-with-glyphs","grade":"understood","row":1262,"section":"What the IRIX text port does with glyphs","state":"Done"}
 {"doc":"","grade":"named-only","row":1263,"section":"","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_tport.o.md#readings-usrcpusysgenip28bootmgrasamgras_tporto","grade":"named-only","row":1264,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tport.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":1265,"section":"","state":"To do"}
@@ -1246,7 +1246,7 @@
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":1554,"section":"A command cut short","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":1555,"section":"A command cut short","state":"To do"}
 {"doc":"software/kernel/hq4-host-interface.md#a-command-cut-short","grade":"named-only","row":1556,"section":"A command cut short","state":"To do"}
-{"doc":"devices/re4/2d-transactions.md#what-the-irix-text-port-does-with-glyphs","grade":"named-only","row":1557,"section":"What the IRIX text port does with glyphs","state":"To do"}
+{"doc":"devices/re4/2d-transactions.md#what-the-irix-text-port-does-with-glyphs","grade":"understood","row":1557,"section":"What the IRIX text port does with glyphs","state":"Done"}
 {"doc":"","grade":"named-only","row":1558,"section":"","state":"To do"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_tport.o.md#readings-usrcpusysgenip28bootmgrasamgras_tporto","grade":"named-only","row":1559,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tport.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":1560,"section":"","state":"To do"}
@@ -1574,7 +1574,7 @@
 {"doc":"devices/mgras/readings/mgras.a-mgras_tport.o.md#readings-usrcpusysgenip28bootmgrasamgras_tporto","grade":"located","row":2129,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tport.o)`","state":"Partial"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_tport.o.md#readings-usrcpusysgenip28bootmgrasamgras_tporto","grade":"located","row":2130,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tport.o)`","state":"Partial"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_tport.o.md#readings-usrcpusysgenip28bootmgrasamgras_tporto","grade":"understood","row":2131,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tport.o)`","state":"Done"}
-{"doc":"devices/mgras/readings/mgras.a-mgras_tport.o.md#readings-usrcpusysgenip28bootmgrasamgras_tporto","grade":"located","row":2132,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tport.o)`","state":"Partial"}
+{"doc":"devices/re4/2d-transactions.md#what-the-irix-text-port-does-with-glyphs","grade":"understood","row":2132,"section":"What the IRIX text port does with glyphs","state":"Done"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_tport.o.md#readings-usrcpusysgenip28bootmgrasamgras_tporto","grade":"located","row":2133,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tport.o)`","state":"Partial"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_tport.o.md#readings-usrcpusysgenip28bootmgrasamgras_tporto","grade":"located","row":2134,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tport.o)`","state":"Partial"}
 {"doc":"devices/mgras/readings/mgras.a-mgras_tport.o.md#readings-usrcpusysgenip28bootmgrasamgras_tporto","grade":"located","row":2135,"section":"Readings: `usr/cpu/sysgen/IP28boot/mgras.a(mgras_tport.o)`","state":"Partial"}
@@ -1783,7 +1783,7 @@
 {"doc":"devices/hq3/HQ3.h:1254","grade":"named-only","row":6945,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:1254","grade":"named-only","row":6946,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#emitter-addresses-of-the-state-and-enable-calls","grade":"named-only","row":6950,"section":"Emitter addresses of the state and enable calls","state":"To do"}
-{"doc":"devices/re4/zoom-and-line-flags.md#re4-pixel-zoom-registers-and-line-endpoint-flags","grade":"named-only","row":6960,"section":"RE4 pixel zoom registers and line endpoint flags","state":"To do"}
+{"doc":"devices/re4/zoom-and-line-flags.md#the-client-routines","grade":"understood","row":6960,"section":"The client routines","state":"Done"}
 {"doc":"devices/mgras/two-re.md#addresses-of-the-select-register-writers","grade":"named-only","row":6961,"section":"Addresses of the select-register writers","state":"To do"}
 {"doc":"software/opengl/client-pixel-read.md#glcopypixels","grade":"named-only","row":6962,"section":"glCopyPixels","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:1245","grade":"named-only","row":6964,"section":"","state":"To do"}
@@ -1796,13 +1796,13 @@
 {"doc":"software/opengl/readings/usr-gfx-arch-IP28GR432-libGLcore.so.md#__glmgrasinitdefaultvalues-in-usrgfxarchip28gr432libglcoreso-at-0xda719b8","grade":"understood","row":6972,"section":"`__glMgrasInitDefaultValues` in `usr/gfx/arch/IP28GR432/libGLcore.so` at 0xda719b8","state":"Done"}
 {"doc":"software/opengl/client-pixel-read.md#glcopypixels","grade":"named-only","row":6973,"section":"glCopyPixels","state":"To do"}
 {"doc":"devices/re4/transfer-mode.md#what-glreadpixels-sends","grade":"understood","row":6976,"section":"What glReadPixels sends","state":"Done"}
-{"doc":"devices/re4/zoom-and-line-flags.md#pixel-transfer-zoom-registers","grade":"named-only","row":6977,"section":"Pixel transfer zoom registers","state":"To do"}
-{"doc":"devices/re4/zoom-and-line-flags.md#pixel-transfer-zoom-registers","grade":"named-only","row":6978,"section":"Pixel transfer zoom registers","state":"To do"}
+{"doc":"devices/re4/zoom-and-line-flags.md#the-client-routines","grade":"understood","row":6977,"section":"The client routines","state":"Done"}
+{"doc":"devices/re4/zoom-and-line-flags.md#the-client-routines","grade":"understood","row":6978,"section":"The client routines","state":"Done"}
 {"doc":"devices/hq3/token-routing.md#token-names-against-engine-modules","grade":"named-only","row":6979,"section":"Token names against engine modules","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#further-words-and-values-the-ip27-client-sends","grade":"named-only","row":6980,"section":"Further words and values the IP27 client sends","state":"To do"}
 {"doc":"devices/hq3/token-routing.md#token-names-against-engine-modules","grade":"named-only","row":6981,"section":"Token names against engine modules","state":"To do"}
-{"doc":"devices/re4/zoom-and-line-flags.md#re4-pixel-zoom-registers-and-line-endpoint-flags","grade":"named-only","row":6995,"section":"RE4 pixel zoom registers and line endpoint flags","state":"To do"}
-{"doc":"devices/re4/zoom-and-line-flags.md#pixel-transfer-zoom-registers","grade":"named-only","row":6998,"section":"Pixel transfer zoom registers","state":"To do"}
+{"doc":"devices/re4/zoom-and-line-flags.md#the-client-routines","grade":"understood","row":6995,"section":"The client routines","state":"Done"}
+{"doc":"devices/re4/zoom-and-line-flags.md#the-client-routines","grade":"understood","row":6998,"section":"The client routines","state":"Done"}
 {"doc":"software/opengl/client-controls.md#mgras-gl-client-polygon-stipple-upload-clip-queries-and-colour-index-lighting","grade":"named-only","row":7001,"section":"MGRAS GL client: polygon stipple upload, clip queries and colour-index lighting","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#display-lists-vertex-arrays-and-element-arrays-what-the-head-fetches","grade":"named-only","row":7017,"section":"Display lists, vertex arrays and element arrays: what the head fetches","state":"To do"}
 {"doc":"software/opengl/gl-commands.md#display-lists-vertex-arrays-and-element-arrays-what-the-head-fetches","grade":"named-only","row":7026,"section":"Display lists, vertex arrays and element arrays: what the head fetches","state":"To do"}
@@ -1836,8 +1836,8 @@
 {"doc":"devices/hq3/HQ3.h:1242","grade":"named-only","row":7098,"section":"","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#begin-and-end-emitters","grade":"named-only","row":7099,"section":"Begin and end emitters","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#begin-and-end-emitters","grade":"named-only","row":7100,"section":"Begin and end emitters","state":"To do"}
-{"doc":"devices/re4/zoom-and-line-flags.md#pixel-transfer-zoom-registers","grade":"named-only","row":7101,"section":"Pixel transfer zoom registers","state":"To do"}
-{"doc":"devices/re4/zoom-and-line-flags.md#pixel-transfer-zoom-registers","grade":"named-only","row":7102,"section":"Pixel transfer zoom registers","state":"To do"}
+{"doc":"devices/re4/zoom-and-line-flags.md#the-client-routines","grade":"understood","row":7101,"section":"The client routines","state":"Done"}
+{"doc":"devices/re4/zoom-and-line-flags.md#the-client-routines","grade":"understood","row":7102,"section":"The client routines","state":"Done"}
 {"doc":"software/opengl/gl-command-details.md#begin-and-end-emitters","grade":"named-only","row":7103,"section":"Begin and end emitters","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:924","grade":"named-only","row":7109,"section":"","state":"To do"}
 {"doc":"devices/hq3/HQ3.h:925","grade":"named-only","row":7110,"section":"","state":"To do"}
@@ -2128,8 +2128,8 @@
 {"doc":"software/opengl/gl-command-details.md#per-call-arithmetic-the-client-applies","grade":"named-only","row":11135,"section":"Per-call arithmetic the client applies","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#per-call-arithmetic-the-client-applies","grade":"named-only","row":11136,"section":"Per-call arithmetic the client applies","state":"To do"}
 {"doc":"software/opengl/gl-command-details.md#emitter-addresses-of-the-state-and-enable-calls","grade":"named-only","row":11137,"section":"Emitter addresses of the state and enable calls","state":"To do"}
-{"doc":"devices/re4/zoom-and-line-flags.md#re4-pixel-zoom-registers-and-line-endpoint-flags","grade":"named-only","row":11138,"section":"RE4 pixel zoom registers and line endpoint flags","state":"To do"}
-{"doc":"devices/re4/2d-transactions.md#copies","grade":"named-only","row":11147,"section":"Copies","state":"To do"}
+{"doc":"devices/re4/zoom-and-line-flags.md#the-client-routines","grade":"understood","row":11138,"section":"The client routines","state":"Done"}
+{"doc":"devices/re4/2d-transactions.md#copies","grade":"understood","row":11147,"section":"Copies","state":"Done"}
 {"doc":"devices/mgras/raster-reference.md#4-depth-interpolation-store-rounding","grade":"understood","row":11148,"section":"4. Depth interpolation, store, rounding","state":"Done"}
 {"doc":"devices/te1/texture-traces.md#upload","grade":"named-only","row":11149,"section":"Upload","state":"To do"}
 {"doc":"devices/ge11/readings/libGLcore.so.md#public-entry-stubs","grade":"understood","row":11150,"section":"Public entry stubs","state":"Done"}

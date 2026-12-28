@@ -49,16 +49,34 @@ C top, B middle, A bottom.
   is negated for right to left. The edge step is the y gradient plus the truncated major slope times the span step,
   less one span step when direction and slope sign disagree. Z follows the same rule.
 
-**Texture iterators, as the diagnostic writes them** (**established** as its arithmetic, IRIX 6.5.7 diagnostic source;
-what the chip makes of the words is **inferred**). Each value and step is converted to a signed 64-bit integer, high
-word to the `_U` register and low word to `_L`. The scale is 2^12 for S/W, T/W, 1/W and their steps, except the edge
-and x steps of 1/W (`0x086` to `0x089`), which use 2^24. The diagnostic first rescales the three vertices' 1/w so that
-the largest is about 2^18 - 1, and multiplies s, in texels with up to 7 extra fraction bits, by it. Start values and
-edge and span steps follow the colour rules above. The routine works in unsigned integers and, in what is apparently a
-slip, does not scale t to texels, so it shows the register formats more than a working set-up. Its warped texture mode
-uses other scales (2^17, 2^29 and 2^37). The same diagnostic's register test compares only 26 bits of each `_L` word,
-which does not fit a plain 32 + 32 split, so where the chip puts the binary point across a pair is **unknown**;
-drawing one textured triangle on a board with single bits of a pair set in turn would settle it.
+**Texture iterators** (**established** as what the IRIX 6.5.7 diagnostic writes; what the chip does with the words
+is **inferred**). Each value and step is one signed 64-bit integer, high word in the `_U` register and low word in
+`_L`; carries cross the word boundary. The scales are:
+
+| Registers | Value | Scale |
+|---|---|---|
+| `0x080` to `0x083`, `0x0c0` to `0x0cb` | S/W, T/W and their edge, x and y steps | 2^12 |
+| `0x084`/`0x085`, `0x08a`/`0x08b` | 1/W and its y step | 2^12 |
+| `0x086` to `0x089` | 1/W edge and x steps | 2^24 |
+
+So the 1/W edge and x steps carry 12 more fraction bits than 1/W itself. The diagnostic's warped texture mode uses
+2^17 (S, T), 2^29 (the S and T edge steps and their x steps) and 2^37 (the rest).
+
+The register words stored in the diagnostic's ten triangle texture tests (24 triangles) follow the same rule, and the
+colour set-up's edge rule: with n the major slope truncated toward zero, x' the x step of a left-to-right triangle
+(the negated x-step register otherwise) and x the x-step register, edge = y + n x', less x when the direction and the
+slope sign disagree. S and T match to two units; 1/W matches with the y step shifted left 12. In the perspective
+test, whose x step of 1/W is zero, the edge step is `0x4d63fcde4` and the y step `0x4d63fc`.
+
+The chip divides S/W and T/W by 1/W, so a binary point common to all three cancels and only the relative scales
+matter; with S/W, T/W and 1/W all at 2^12, the quotient is in texels with the extra fraction bits the diagnostic multiplies s by
+(up to 7). Before converting, the diagnostic rescales the three vertices' 1/w so that the largest is about 2^18 - 1.
+Its set-up routine for hand-drawn triangles works in unsigned integers and, in what is apparently a slip, does not
+scale t to texels, so take the formats from it and not the arithmetic.
+
+**Unknown:** how many bits of each word the chip keeps. The diagnostic's register test compares 25 bits of each
+`_U` word and 26 of each `_L` word, but its writes use all 32 bits of `_L`. Reading a pair back on a board with single
+bits set would settle it.
 
 **The engine program** holds the +49151.5 bias as a float immediate (**established**, 6.5.0 `mgras_ge.hex`, words
 `0x7b6e`, `0x7d4c`, `0x7d4e`, `0x8e20`, `0xc44b`), but none of those words is in a triangle set-up module, and the
@@ -66,10 +84,11 @@ colour scale `0xfff000` as a float is in no 32-bit immediate of that program. Th
 `trigeom` and `trirgbz` (words `0x2956` to `0x2b39`) hold no nonzero 32-bit immediate, so none of them loads a float
 scale directly.
 
-**Unknown.** The rounding RE4 applies to the fixed-point values, and whether the engine program uses the
-diagnostic's arithmetic, rounding and texture scales: several of the operations its set-up modules use are not decoded
-([GE11.h](../ge11/GE11.h)). A trace of the register writes the program makes for one known triangle, textured, would
-settle both for those inputs.
+**Unknown.** The rounding RE4 applies to the fixed-point values (a board trace would settle it), and how the engine
+program rounds its set-up: several of the operations its set-up modules use are not decoded
+([GE11.h](../ge11/GE11.h)). RE4 sees only the resulting register words, so this matters to a model of the geometry
+engine's program and not to one of RE4. Decoding those operations, or a trace of the register writes the program makes
+for one known textured triangle, would settle it.
 
 ## Pixel storage
 
