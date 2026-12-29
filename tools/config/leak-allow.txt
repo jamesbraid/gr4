@@ -2,3 +2,5 @@ irix-657m-src	public submodule holding the IRIX 6.5.7 sources
 qemu-irix	public third-party tree whose system call numbers are cross-checked
 /emdash	PostScript glyph name (the em dash character) inside vendor PDF font tables; not a tool name
 /products/storage/	path of a public sgi.com web page in a saved vendor page or in a commit message about it
+linux-mips.org/~skylark/	user page of a linux-mips.org contributor, linked from saved public web pages
+href="/~skylark/"	the same linux-mips.org user page as a relative link in the saved linux-mips IP30 page
