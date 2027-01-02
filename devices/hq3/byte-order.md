@@ -64,7 +64,7 @@ capture or run backs any claim here.
 
 | Rule | Rating | Source |
 |---|---|---|
-| GIO64 numbers bytes from the little end in a little-endian transfer (byte 0 on bits 7:0 of a doubleword, byte 7 on 63:56) and from the big end in a big-endian one. The byte-count cycle carries a little-endian bit (bit 28). The bus does nothing different; devices that follow the bit must use it to read address and byte count. | established | GIO Bus Specification, version 1.1 (draft), 7 April 1992, section 4.2.1 and Table 7 (printed pages 4-1, 4-2, 4-6) |
+| GIO64 numbers bytes from the little end in a little-endian transfer (byte 0 on bits 7:0 of a doubleword, byte 7 on 63:56) and from the big end in a big-endian one. The byte-count cycle carries a little-endian bit (bit 28). The bus does nothing different; devices that follow the bit must use it to read address and byte count. | established | GIO Bus Specification, version 1.1 (draft), 7 April 1992, section 4.2.1 (printed pages 4-1, 4-2) and section 4.4, Table 7 (printed page 4-6) |
 | A device that cannot switch endian mode does not follow the bit. Software fixes its data, and a transfer between devices in different endian modes writes the wrong data unless it is word-aligned (32-bit devices) or doubleword-aligned (64-bit devices), because the byte addresses differ. | established | GIO Bus Specification, version 1.1 (draft), 7 April 1992, section 4.2.1 (printed page 4-1) |
 | The Crosstalk "data section" numbering is endian independent: DS0 is bits 63:56 of the doubleword, whatever the mode. In big-endian mode DS n is byte n; in little-endian mode DS n is byte 7 minus n. | established | Bridge ASIC Specification, revision 4.0 (for Rev D silicon, 26 April 1998), "Crosstalk Data Ordering", section 7.2, printed page 87 and Figure 10, quoting the Crosstalk specification; the chips repository's Crosstalk packet notes, section 3.5 |
 | On the processor's system bus, a sub-doubleword request puts its bytes on lanes chosen by address modulo 8 and the endian mode: a byte at modulo 1 is on SysAD[15:8] little-endian and SysAD[55:48] big-endian. | established for the NEC VR10000; inferred for the R4000, R4400 and R10000 | VR10000/VR12000 User's Manual, NEC document U10278EJ3V0UM00 (3rd edition, May 1998), page 126; the R10000 manual is not held |
@@ -175,5 +175,5 @@ Read for the little-endian question after the rest of this page was written (gr4
 - Public drivers: the OpenBSD sgi `impact` driver (`sys/arch/sgi/dev/impactreg.h`, `impact.c`, `xbow/impact_xbow.c`) and the
   Linux Indigo2 and Octane framebuffer driver in the 2011 linux-mips posting "Impact video driver for SGI Indigo2"
   (`include/video/impact.h`); both big-endian only.
-- GIO64 specification (6 May 1992), Bridge ASIC specification rev 4.0, NEC VR10000 user's manual, as cited.
+- GIO64 specification, version 1.1 (draft), 7 April 1992 (its running footers say 6 May 1992), Bridge ASIC specification rev 4.0, NEC VR10000 user's manual, as cited.
 - Chips repository notes on Crosstalk packets, the MC and HPC3 byte order: cross-checks only, not a source for any fact here.
