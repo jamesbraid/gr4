@@ -82,7 +82,7 @@
 "GE11_TOKEN_LINEVERTEX":["software expectation a one word state command not a line vertex token id and id store id at six sites the first at # on the branch for enumerant id inferred from that pairing a polygon offset enable"],
 "GE11_TOKEN_TRISVERTEX":["software expectation texture read back set up not a triangle vertex token the client stores id # payload bytes a row count a format word and a fixed third word at five sites the first at # and the kernel s id at address # in the # # # ip build"],
 "GE11_UCODE_BASE":["microcode physical load address"],
-"GIO64":["gio specification # may # bridge asic specification rev # # nec vr user s manual as cited"],
+"GIO64":["gio specification version # # draft # april # its running footers say # may # bridge asic specification rev # # nec vr user s manual as cited"],
 "GL_ADD":["gl add is refused by the client with gl invalid enum the board has no add mode"],
 "GL_FLOAT":["a byte component written as the big endian word id produced the expected float within id"],
 "GL_PIXEL_TEX_GEN_ALPHA_LS_SGIX":["id id and id id store one or zero at context offset id"],
